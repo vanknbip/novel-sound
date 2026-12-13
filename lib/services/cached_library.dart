@@ -106,7 +106,7 @@ class CachedLibrary {
     try {
       entries.addAll(await _videos());
     } catch (_) {
-      failedKinds.add('短剧/漫剧');
+      failedKinds.add('phim ngắn/truyện tranh động');
     }
     try {
       entries.addAll(await _audio());

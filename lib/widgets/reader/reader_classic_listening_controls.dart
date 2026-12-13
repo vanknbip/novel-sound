@@ -173,8 +173,9 @@ class _ReaderClassicListeningControlsState
                         max: 180,
                         divisions: 180,
                         value: playback.sleepMinutes.clamp(0, 180).toDouble(),
-                        semanticFormatterCallback: (value) =>
-                            value == 0 ? '关闭定时' : '${value.round()} 分钟后关闭',
+                        semanticFormatterCallback: (value) => value == 0
+                            ? 'Tắt hẹn giờ'
+                            : 'Đóng sau ${value.round()} phút',
                         onChanged: (value) =>
                             playback.onSleepMinutes!(value.round()),
                       ),

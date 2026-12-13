@@ -209,7 +209,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
       if (preview == null) {
         _message = 'Đã hủy lựa chọn';
       } else {
-        _previewSource = '历史文件';
+        _previewSource = 'Tệp lịch sử';
         _libraryPreview = FanqieImportPreview(
           [
             for (final record in preview.validated.history)
@@ -282,7 +282,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
   });
 
   String _previewSummary(FanqieImportPreview parsed) {
-    if (_previewSource == '历史文件') {
+    if (_previewSource == 'Tệp lịch sử') {
       return 'Tệp lịch sử chỉ chứa bản ghi đọc, sẽ nhập toàn bộ ${parsed.records.length} cuốn vào lịch sử duyệt,'
           'Không thêm vào kệ sách; giữ vị trí đọc mới hơn trên máy này.';
     }
@@ -299,7 +299,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
   }
 
   String _mergeButtonLabel(FanqieImportPreview parsed) => parsed.shelfCount > 0
-      ? '导入书架 ${parsed.shelfCount} 本、历史 ${parsed.records.length} 本'
+      ? 'Nhập kệ sách ${parsed.shelfCount} cuốn, lịch sử ${parsed.records.length} cuốn'
       : 'Nhập ${parsed.records.length} cuốn vào lịch sử duyệt';
 
   Future<void> _loadLatest() async {
@@ -514,7 +514,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Text(
                   parsed.shelfCount > 0
-                      ? '仅展示前 6 本（书架优先），导入包含书架 ${parsed.shelfCount} 本、历史 ${parsed.records.length} 本'
+                      ? 'Chỉ hiển thị 6 cuốn đầu (ưu tiên kệ sách), nhập gồm kệ sách ${parsed.shelfCount} cuốn, lịch sử ${parsed.records.length} cuốn'
                       : 'Chỉ hiển thị 6 cuốn đầu, nhập gồm toàn bộ ${parsed.records.length} cuốn trong lịch sử duyệt',
                   style: subtle,
                 ),
@@ -700,7 +700,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                         setState(
                           () => _message = saved
                               ? 'Tệp dữ liệu gốc đã được xuất'
-                              : '已取消导出',
+                              : 'Đã hủy xuất',
                         );
                       }
                     }),
@@ -732,7 +732,9 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
         : record['title'] as String;
     final chapter =
         record['ep'] as String? ??
-        (record['chapterId'] == null ? '未取得阅读章节' : '打开时重新匹配章节');
+        (record['chapterId'] == null
+            ? 'Chưa lấy được chương đang đọc'
+            : 'Khi mở sẽ khớp lại chương');
     final subtitle =
         '${inShelf ? 'Kệ sách + lịch sử · ' : 'Chỉ lịch sử · '}$chapter';
     if (classic) {

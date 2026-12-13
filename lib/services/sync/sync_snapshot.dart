@@ -229,9 +229,15 @@ class SyncSnapshot {
           );
         }
       case 'trm':
-        if (id != 'enabled') throw const FormatException('替换规则状态标识无效');
+        if (id != 'enabled')
+          throw const FormatException(
+            'Mã định danh trạng thái quy tắc thay thế không hợp lệ',
+          );
       case 'th':
-        if (id != 'meta') throw const FormatException('主题设置同步标识无效');
+        if (id != 'meta')
+          throw const FormatException(
+            'Mã định danh đồng bộ cài đặt chủ đề không hợp lệ',
+          );
       case 'thp':
         if (!_ruleOrPkgIdPattern.hasMatch(id)) {
           throw const FormatException(

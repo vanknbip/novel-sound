@@ -467,7 +467,7 @@ class _WindowCaptionButtons extends StatelessWidget {
         ),
         _CaptionButton(
           key: const Key('desktop-window-close'),
-          tooltip: '关闭',
+          tooltip: 'Đóng',
           ink: ink,
           hoverColor: hoverColor,
           eink: eink,

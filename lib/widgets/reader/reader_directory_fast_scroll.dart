@@ -231,7 +231,7 @@ class _ReaderDirectoryFastScrollState extends State<ReaderDirectoryFastScroll>
 
   String _chapterLabel(double fraction) {
     final index = _chapterIndex(fraction);
-    return '第 ${index + 1} 章，${widget.chapters[index].title}';
+    return 'Chương ${index + 1}, ${widget.chapters[index].title}';
   }
 
   @override

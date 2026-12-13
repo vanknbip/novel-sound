@@ -364,7 +364,7 @@ class _RankPageState extends State<RankPage> {
         key: const Key('rank_retry'),
         icon: LucideIcons.cloud_off,
         title: _error!,
-        actionLabel: '重试',
+        actionLabel: 'Thử lại',
         // Re-runs the whole bootstrap: when the catalogue itself failed
         // there is no rank to reload, so a page-only retry would no-op.
         onAction: () => unawaited(_bootstrap()),

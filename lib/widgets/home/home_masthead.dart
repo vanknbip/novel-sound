@@ -61,7 +61,7 @@ class HomeMasthead extends StatelessWidget {
           _HeaderAction(
             key: const Key('home_search_button'),
             icon: LucideIcons.search,
-            label: '搜索',
+            label: 'Tìm kiếm',
             palette: palette,
             onTap: onSearch,
           ),
@@ -70,7 +70,7 @@ class HomeMasthead extends StatelessWidget {
             _HeaderAction(
               key: const Key('home_category_button'),
               icon: LucideIcons.layout_grid,
-              label: '分类',
+              label: 'Thể loại',
               palette: palette,
               onTap: onCategory!,
             ),

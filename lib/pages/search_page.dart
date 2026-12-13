@@ -13,6 +13,7 @@ import '../models/media_item.dart';
 import '../models/media_id.dart';
 import '../models/search_discovery.dart';
 import '../services/api_client.dart';
+import '../services/zh_vi_labels.dart';
 import '../services/drama_feature_preferences.dart';
 import '../services/app_theme_style.dart';
 import '../services/backend_transport.dart';
@@ -1256,8 +1257,8 @@ class _SearchPageState extends State<SearchPage> {
         // large text no longer fits one line per cell, keep each label on one
         // line and let the row scroll instead of wrapping characters.
         final labels = [
-          for (final category in _categories) category.title,
-          '书旗',
+          for (final category in _categories) zhViLabel(category.title),
+          'Shuqi',
         ];
         final scaler = MediaQuery.textScalerOf(context);
         var widest = 0.0;
@@ -1294,8 +1295,8 @@ class _SearchPageState extends State<SearchPage> {
     groupValue: _shuqiSource ? _shuqiSegment : _tabIndex,
     children: {
       for (var index = 0; index < _categories.length; index++)
-        index: Text(_categories[index].title),
-      _shuqiSegment: const Text('书旗'),
+        index: Text(zhViLabel(_categories[index].title)),
+      _shuqiSegment: const Text('Shuqi'),
     },
     onValueChanged: (value) {
       if (value == null) return;
@@ -1380,7 +1381,7 @@ class _SearchPageState extends State<SearchPage> {
             : feed.hasMore
             ? GlassTextButton(
                 onPressed: feed.loading ? null : _loadMore,
-                child: AppText(feed.loading ? 'Đang tải…' : '加载更多'),
+                child: AppText(feed.loading ? 'Đang tải…' : 'Tải thêm'),
               )
             : null,
       );
@@ -1490,8 +1491,8 @@ class _SearchPageState extends State<SearchPage> {
 
   static const _statusLabels = <int, String>{
     -1: 'Không giới hạn trạng thái',
-    0: '已完结',
-    1: '连载中',
+    0: 'Đã hoàn thành',
+    1: 'Đang ra',
     4: 'Đã ngừng cập nhật',
   };
 
@@ -1772,9 +1773,15 @@ class _SearchPageState extends State<SearchPage> {
             )
           else if (feed.error != null) ...[
             AppText('Tải trang tiếp theo thất bại', style: style),
-            GlassTextButton(onPressed: _loadMore, child: const AppText('重试')),
+            GlassTextButton(
+              onPressed: _loadMore,
+              child: const AppText('Thử lại'),
+            ),
           ] else if (_idQuery == null && feed.hasMore)
-            GlassTextButton(onPressed: _loadMore, child: const AppText('加载更多'))
+            GlassTextButton(
+              onPressed: _loadMore,
+              child: const AppText('Tải thêm'),
+            )
           else
             AppText('Đã đến cuối rồi', style: style),
         ],
@@ -1811,7 +1818,7 @@ class _SearchPageState extends State<SearchPage> {
             children: [
               ClassicSearchScopeBar(
                 categories: [
-                  for (final category in _categories) category.title,
+                  for (final category in _categories) zhViLabel(category.title),
                 ],
                 selectedIndex: _tabIndex,
                 shuqi: _shuqiSource,
@@ -1892,7 +1899,7 @@ class _SearchPageState extends State<SearchPage> {
                     onPressed: _clearSearchInput,
                   ),
                 IconButton(
-                  tooltip: '搜索',
+                  tooltip: 'Tìm kiếm',
                   icon: Icon(
                     LucideIcons.search,
                     size: 17,
@@ -2144,7 +2151,9 @@ class _SearchPageState extends State<SearchPage> {
           behavior: HitTestBehavior.opaque,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 44),
-            child: Center(child: Text('加载失败，点击重试', style: style)),
+            child: Center(
+              child: Text('Tải thất bại, nhấn để thử lại', style: style),
+            ),
           ),
         ),
       );
@@ -2180,7 +2189,7 @@ class _SearchPageState extends State<SearchPage> {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: const Text(
-            '加载更多',
+            'Tải thêm',
             style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500),
           ),
         ),

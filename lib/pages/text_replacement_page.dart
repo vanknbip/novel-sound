@@ -604,7 +604,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
                           child: GlassPillButton(
                             key: const ValueKey('replacement-add'),
                             icon: CupertinoIcons.add,
-                            label: '添加规则',
+                            label: 'Thêm quy tắc',
                             onPressed: _loading || _saving ? null : _edit,
                           ),
                         ),
@@ -626,7 +626,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: SettingsAction(
           key: const ValueKey('replacement-add'),
-          label: '添加规则',
+          label: 'Thêm quy tắc',
           icon: LucideIcons.plus,
           style: SettingsActionStyle.filled,
           expand: true,
@@ -641,7 +641,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       if (rule.group.isNotEmpty) 'Nhóm:${rule.group}',
       if (rule.isRegex) 'Regex' else 'Văn bản thường',
       if (rule.scopeTitle) 'Tiêu đề',
-      if (rule.scopeContent) '正文',
+      if (rule.scopeContent) 'Nội dung chính',
       if (rule.scopeTts) 'Đọc thành tiếng',
       if (rule.crossParagraph) 'Xuyên đoạn',
       if (rule.scope.isNotEmpty) 'Tác dụng:${rule.scope}',
@@ -1030,7 +1030,7 @@ class _RuleEditorState extends State<_RuleEditor> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(widget.rule == null ? '添加规则' : '编辑规则'),
+    title: Text(widget.rule == null ? 'Thêm quy tắc' : 'Sửa quy tắc'),
     content: SizedBox(
       width: 480,
       child: SingleChildScrollView(
@@ -1088,7 +1088,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                 ),
                 FilterChip(
                   key: const ValueKey('replacement-toggle-content'),
-                  label: const Text('正文'),
+                  label: const Text('Nội dung chính'),
                   selected: _scopeContent,
                   onSelected: _busy
                       ? null

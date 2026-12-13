@@ -169,7 +169,7 @@ Future<String?> _chooseAuthor(
                 Expanded(child: AppText(author)),
                 const SizedBox(width: 12),
                 AppText(
-                  '${counts[author]} 本',
+                  '${counts[author]} cuốn',
                   style: const TextStyle(fontSize: 12),
                 ),
               ],
@@ -199,8 +199,8 @@ class _CategoriesSheet extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         for (final entry in {
-          ShelfCategory.all: '全部书籍',
-          ShelfCategory.unfiled: '未分类',
+          ShelfCategory.all: 'Tất cả sách',
+          ShelfCategory.unfiled: 'Chưa phân loại',
           ...store.groups,
         }.entries)
           Padding(
@@ -244,7 +244,7 @@ class _CategoriesSheet extends StatelessWidget {
         _CategoryRow(
           key: const ValueKey('shelf-category-create'),
           icon: CupertinoIcons.plus,
-          label: '新建分类',
+          label: 'Tạo thể loại mới',
           onPressed: () => Navigator.pop(context, '_new'),
         ),
       ],
@@ -325,7 +325,7 @@ class _AssignSheet extends StatelessWidget {
       ),
       const SizedBox(height: 16),
       for (final entry in {
-        ShelfCategory.unfiled: '未分类',
+        ShelfCategory.unfiled: 'Chưa phân loại',
         ...store.groups,
       }.entries)
         GlassTextButton(
@@ -335,7 +335,7 @@ class _AssignSheet extends StatelessWidget {
       const SizedBox(height: 12),
       GlassPillButton(
         icon: CupertinoIcons.plus,
-        label: '新建分类',
+        label: 'Tạo thể loại mới',
         onPressed: () => Navigator.pop(context, '_new'),
       ),
     ],
@@ -362,7 +362,7 @@ class _ReadOnlyCategories extends StatelessWidget {
         const SizedBox(height: 12),
         GlassTextButton(
           onPressed: () => Navigator.pop(context, ShelfCategory.all),
-          child: const AppText('全部书籍'),
+          child: const AppText('Tất cả sách'),
         ),
       ],
     ),
@@ -420,7 +420,7 @@ class _GroupNameSheetState extends State<_GroupNameSheet> {
       mainAxisSize: MainAxisSize.min,
       children: [
         ArchiveSection(
-          title: widget.id == null ? '新建分类' : '重命名分类',
+          title: widget.id == null ? 'Tạo thể loại mới' : 'Đổi tên thể loại',
           code: 'LIBRARY / CATEGORY',
         ),
         const SizedBox(height: 20),

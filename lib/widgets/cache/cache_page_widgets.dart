@@ -118,7 +118,7 @@ class CacheErrorState extends StatelessWidget {
     icon: LucideIcons.cloud_off,
     title: message,
     message: 'Vui lòng thử lại sau',
-    actionLabel: '重试',
+    actionLabel: 'Thử lại',
     actionIcon: LucideIcons.rotate_ccw,
     onAction: onRetry,
     scrollable: true,

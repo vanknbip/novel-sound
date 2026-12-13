@@ -151,7 +151,7 @@ class AboutPage extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('关闭'),
+                  child: const Text('Đóng'),
                 ),
               ),
             ],

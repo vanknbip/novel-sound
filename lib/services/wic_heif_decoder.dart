@@ -58,7 +58,9 @@ class WicHeifDecoder {
       throw ReaderImageFailure(
         error.code == 'unsupported_image'
             ? heifUnavailableMessage
-            : (error.message?.isNotEmpty == true ? error.message! : '插图解码失败'),
+            : (error.message?.isNotEmpty == true
+                  ? error.message!
+                  : 'Giải mã ảnh minh họa thất bại'),
         retryable: !keepCachedBytes,
       );
     }

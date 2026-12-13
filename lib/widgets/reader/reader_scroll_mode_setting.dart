@@ -25,7 +25,9 @@ class ReaderScrollModeSetting extends StatelessWidget {
         ])
           ReaderSettingsChip(
             key: ValueKey('reader-cross-chapter-${mode.name}'),
-            label: mode == ReaderScrollChapterMode.joined ? '分割线拼接' : '直接切换',
+            label: mode == ReaderScrollChapterMode.joined
+                ? 'Ghép bằng đường phân cách'
+                : 'Chuyển trực tiếp',
             selected: value == mode,
             onTap: () => onChanged(mode),
           ),

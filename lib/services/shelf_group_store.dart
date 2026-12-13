@@ -178,14 +178,14 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
   }
 
   String nameOf(String category) {
-    if (category == all) return '全部书籍';
-    if (category == unfiled) return '未分类';
+    if (category == all) return 'Tất cả sách';
+    if (category == unfiled) return 'Chưa phân loại';
     final author = shelfCategoryAuthor(category);
-    if (author != null) return '作者 · $author';
+    if (author != null) return 'Tác giả · $author';
     if (_hasVisibleGroup(category)) {
       return _groups[category]!['name'] as String;
     }
-    return '全部书籍';
+    return 'Tất cả sách';
   }
 
   bool matches(MediaItem item, String category) =>
@@ -542,7 +542,8 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
 
   Box<dynamic> _requireBox() {
     final box = _box;
-    if (box == null || !box.isOpen) throw StateError('分类尚未初始化');
+    if (box == null || !box.isOpen)
+      throw StateError('Phân loại chưa được khởi tạo');
     return box;
   }
 

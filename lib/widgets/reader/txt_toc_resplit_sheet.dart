@@ -204,7 +204,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
                     controller: _customPattern,
                     decoration: const InputDecoration(
                       labelText: 'Biểu thức chính quy tiêu đề chương',
-                      hintText: r'例如：^===.*===$',
+                      hintText: r'Ví dụ: ^===.*===$',
                       isDense: true,
                     ),
                   ),

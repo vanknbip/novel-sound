@@ -415,7 +415,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: const Text(
-                    '重试',
+                    'Thử lại',
                     style: TextStyle(fontSize: 13, color: Colors.white),
                   ),
                 ),

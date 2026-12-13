@@ -171,7 +171,7 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
         return ReaderSettingsSheetFrame(
           preset: widget.readerPreset,
           title: 'Cache chương',
-          closeTooltip: '关闭',
+          closeTooltip: 'Đóng',
           scrollKey: const ValueKey('chapter-cache-scroll'),
           groupChildren: false,
           children: children,

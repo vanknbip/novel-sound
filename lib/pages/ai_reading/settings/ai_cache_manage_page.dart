@@ -226,7 +226,9 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     final palette = HomePalette.of(context);
     final canSelect = !_loading && _books.isNotEmpty;
     return SettingsScaffold(
-      title: _selecting ? '已选 ${_selected.length} 本' : 'Cache hiệu đính AI',
+      title: _selecting
+          ? 'Đã chọn ${_selected.length} cuốn'
+          : 'Cache hiệu đính AI',
       actions: [
         if (canSelect)
           TextButton(
@@ -288,7 +290,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
         icon: LucideIcons.triangle_alert,
         title: 'Đọc thất bại',
         message: error,
-        actionLabel: '重试',
+        actionLabel: 'Thử lại',
         onAction: () => unawaited(_load()),
       );
     }
@@ -505,7 +507,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     final title = titles[status.chapterId];
     if (title != null && title.isNotEmpty) return title;
     final index = order[status.chapterId];
-    if (index != null) return '第${index + 1}章';
+    if (index != null) return 'Chương ${index + 1}';
     final id = status.chapterId;
     return 'Chương ${id.length > 12 ? id.substring(0, 12) : id}';
   }
@@ -600,7 +602,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     final canSelect = !_loading && _chapters.isNotEmpty;
     return SettingsScaffold(
       title: _selecting
-          ? '已选 ${_selected.length} 章'
+          ? 'Đã chọn ${_selected.length} chương'
           : 'Cache hiệu đính của cuốn này',
       actions: [
         if (canSelect)
@@ -664,7 +666,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
         icon: LucideIcons.triangle_alert,
         title: 'Đọc thất bại',
         message: error,
-        actionLabel: '重试',
+        actionLabel: 'Thử lại',
         onAction: () => unawaited(_load()),
       );
     }
@@ -727,7 +729,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
         : 'Đã kiểm tra';
     final edits = '${chapter.edits} chỗ sửa';
     final shared = chapter.sharedChapters > 1
-        ? ' · 同正文 ${chapter.sharedChapters} 章共享'
+        ? ' · Dùng chung nội dung với ${chapter.sharedChapters} chương'
         : '';
     return '$state · $edits$shared';
   }

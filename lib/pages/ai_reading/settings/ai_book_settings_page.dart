@@ -368,7 +368,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                             ),
                           ),
                           IconButton(
-                            tooltip: '关闭',
+                            tooltip: 'Đóng',
                             onPressed: () => Navigator.pop(sheetContext),
                             icon: Icon(Icons.close, color: palette.muted),
                           ),
@@ -464,7 +464,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
       title: 'Phạm vi',
       options: [
         for (final count in const [1, 2, 3])
-          (key: '$count', label: '$count 章', selected: count == current),
+          (key: '$count', label: '$count chương', selected: count == current),
       ],
     );
     if (choice == null) return;
@@ -621,7 +621,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                     icon: Icons.article_outlined,
                     title: 'Prompt',
                     subtitle: resolvedPrompt.source == 'builtin'
-                        ? '默认（保守校对）'
+                        ? 'Mặc định (hiệu đính thận trọng)'
                         : 'Tùy chỉnh cho cuốn này',
                     trailing: aiSourceTrailing(context, resolvedPrompt.source),
                     onTap: _promptActions,
@@ -756,7 +756,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
 
   static String _modeLabel(AiDisplayMode mode) => switch (mode) {
     AiDisplayMode.original => 'Văn bản gốc',
-    AiDisplayMode.customOnly => '仅自定义替换',
+    AiDisplayMode.customOnly => 'Chỉ thay thế tùy chỉnh',
     AiDisplayMode.aiOptimized => 'Tối ưu AI',
   };
 }

@@ -5,6 +5,7 @@ import '../pages/legado_source_manager_page.dart';
 import '../pages/plugin_manager_page.dart';
 import '../services/legado_source_store.dart';
 import '../services/plugin_manager.dart';
+import '../services/zh_vi_labels.dart';
 
 /// Compact first-class book source switcher chip for the home top bar.
 ///
@@ -285,7 +286,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                                   : Icons.extension_outlined,
                             ),
                             title: Text(
-                              '${plugin.name} (${plugin.id == PluginManager.defaultOfficialPluginId ? 'Mặc định chính thức' : (plugin.isOfficial ? 'Chữ ký chính thức' : 'Bên thứ ba')})',
+                              '${zhViLabel(plugin.name)} (${plugin.id == PluginManager.defaultOfficialPluginId ? 'Mặc định chính thức' : (plugin.isOfficial ? 'Chữ ký chính thức' : 'Bên thứ ba')})',
                             ),
                             subtitle: Text(
                               'v${plugin.version} · ${plugin.capabilityLabels.isEmpty ? 'Khả năng chưa khai báo' : plugin.capabilityLabels.join(' / ')}',
@@ -357,7 +358,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                             subtitle: Text(
                               [
                                 'Legado',
-                                if (src.supportsSearch) '搜索',
+                                if (src.supportsSearch) 'Tìm kiếm',
                                 if (src.supportsExplore) 'Khám phá',
                                 if (src.bookSourceGroup.isNotEmpty)
                                   src.bookSourceGroup,

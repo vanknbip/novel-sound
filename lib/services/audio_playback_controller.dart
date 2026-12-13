@@ -31,7 +31,7 @@ class _AudioPlaybackController extends ChangeNotifier
   static bool isSupportedRate(double rate) =>
       rate.isFinite && rate >= minRate && rate <= maxRate;
 
-  static const _defaultVoice = AudioVoice(id: '0', label: '默认音色');
+  static const _defaultVoice = AudioVoice(id: '0', label: 'Giọng mặc định');
 
   late String _bookId;
   late String _title;

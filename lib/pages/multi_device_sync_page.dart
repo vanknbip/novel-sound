@@ -125,7 +125,9 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
                   RadioListTile<String>(
                     value: item.id,
                     title: Text(
-                      item.id == 'weiyun' ? '${item.title}（操作繁琐）' : item.title,
+                      item.id == 'weiyun'
+                          ? '${item.title} (thao tác rườm rà)'
+                          : item.title,
                     ),
                   ),
               ],
@@ -179,7 +181,7 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
                   padding: const EdgeInsets.all(16),
                   child: Text(message, textAlign: TextAlign.center),
                 ),
-                TextButton(onPressed: initialize, child: const Text('重试')),
+                TextButton(onPressed: initialize, child: const Text('Thử lại')),
               ],
             ),
           );

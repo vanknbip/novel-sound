@@ -109,7 +109,7 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('关闭'),
+            child: const Text('Đóng'),
           ),
         ],
       ),

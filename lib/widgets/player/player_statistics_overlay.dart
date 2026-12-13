@@ -529,7 +529,7 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
         ),
         IconButton(
           key: const ValueKey('player-statistics-close'),
-          tooltip: '关闭',
+          tooltip: 'Đóng',
           onPressed: widget.onClose,
           visualDensity: VisualDensity.compact,
           iconSize: 18,

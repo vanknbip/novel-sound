@@ -15,8 +15,8 @@ class DesktopAppFrame extends StatefulWidget {
   final Widget child;
 
   static const _destinations = <({IconData icon, String label})>[
-    (icon: LucideIcons.house, label: '首页'),
-    (icon: LucideIcons.clapperboard, label: '短剧'),
+    (icon: LucideIcons.house, label: 'Trang chủ'),
+    (icon: LucideIcons.clapperboard, label: 'Phim ngắn'),
     (icon: LucideIcons.library_big, label: 'Kệ sách'),
     (icon: LucideIcons.circle_user_round, label: 'Của tôi'),
   ];

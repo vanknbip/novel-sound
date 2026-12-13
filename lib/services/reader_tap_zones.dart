@@ -29,7 +29,7 @@ enum ReaderTapZoneAction {
   bookmark('Thêm dấu trang'),
   editContent('Chỉnh sửa nội dung'),
   toggleReplacement('Công tắc thay thế'),
-  search('搜索'),
+  search('Tìm kiếm'),
   syncProgress('Đồng bộ tiến độ'),
   toggleNarration('Tạm dừng/tiếp tục đọc thành tiếng');
 

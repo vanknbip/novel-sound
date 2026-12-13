@@ -14,9 +14,9 @@ class _CollectionTypeFilter extends StatelessWidget {
   final ValueChanged<String?> onChanged;
 
   static const _options = <({String key, String label, String? value})>[
-    (key: 'all', label: '全部', value: null),
-    (key: 'video', label: '短剧', value: 'video'),
-    (key: 'manju', label: '漫剧', value: 'manju'),
+    (key: 'all', label: 'Tất cả', value: null),
+    (key: 'video', label: 'Phim ngắn', value: 'video'),
+    (key: 'manju', label: 'Truyện tranh động', value: 'manju'),
   ];
 
   @override

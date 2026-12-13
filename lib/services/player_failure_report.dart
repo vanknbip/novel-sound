@@ -73,8 +73,8 @@ class PlayerFailureReport {
     stageLabel,
     issue.name,
     if (httpStatusCode != null) 'HTTP $httpStatusCode',
-    if (errorCode != null) '播放器 $errorCode',
-    if (upstreamCode != null) '上游 $upstreamCode',
+    if (errorCode != null) 'Trình phát $errorCode',
+    if (upstreamCode != null) 'Upstream $upstreamCode',
   ].join(' · ');
 
   Future<String> text() async {
@@ -98,7 +98,7 @@ class PlayerFailureReport {
       'Chẩn đoán phát Thập Cẩm Phô',
       'Phiên bản ứng dụng: $version',
       if (Platform.isAndroid)
-        '设备：${_safeText(environment['model'] as String? ?? 'Chưa lấy')}',
+        'Thiết bị: ${_safeText(environment['model'] as String? ?? 'Chưa lấy')}',
       'Hệ thống: ${_safeText(environment['system'] as String? ?? '${Platform.operatingSystem} ${Platform.operatingSystemVersion}')}',
       'Thời gian thất bại: ${time.toIso8601String()}',
       'Tác phẩm: $title',
@@ -108,10 +108,10 @@ class PlayerFailureReport {
       'Lần thử phát: $attempt',
       'Phân loại lỗi: ${issue.name}',
       'Giai đoạn thất bại: $stageLabel ($stage)',
-      if (httpStatusCode != null) 'HTTP 状态：$httpStatusCode',
-      if (errorCode != null) '播放器错误码：$errorCode',
-      if (upstreamCode != null) '上游错误码：$upstreamCode',
-      if (sample != null) '加载记录：${jsonEncode(sample!.toJson())}',
+      if (httpStatusCode != null) 'Trạng thái HTTP: $httpStatusCode',
+      if (errorCode != null) 'Mã lỗi trình phát: $errorCode',
+      if (upstreamCode != null) 'Mã lỗi upstream: $upstreamCode',
+      if (sample != null) 'Bản ghi tải: ${jsonEncode(sample!.toJson())}',
     ].join('\n');
   }
 

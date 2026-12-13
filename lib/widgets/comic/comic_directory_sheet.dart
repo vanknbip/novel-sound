@@ -93,7 +93,9 @@ class _ChapterRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: HomePressable(
         onTap: () => Navigator.pop(context, index),
-        semanticLabel: selected ? '${chapter.title}，当前章节' : chapter.title,
+        semanticLabel: selected
+            ? '${chapter.title}, chương hiện tại'
+            : chapter.title,
         borderRadius: BorderRadius.circular(12),
         child: Container(
           key: selected ? const Key('comic-directory-current') : null,

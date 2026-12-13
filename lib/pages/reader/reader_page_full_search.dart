@@ -100,7 +100,9 @@ extension _ReaderPageFullSearch on _ReaderPageState {
       await task;
     } catch (_) {
       if (mounted && generation == _readerNavigationGeneration) {
-        _showMessage('搜索结果暂时无法打开，请重试');
+        _showMessage(
+          'Kết quả tìm kiếm tạm thời không mở được, vui lòng thử lại',
+        );
       }
     } finally {
       if (identical(_bookmarkNavigationTask, task)) {
@@ -131,7 +133,11 @@ extension _ReaderPageFullSearch on _ReaderPageState {
     }
     if (!mounted || generation != _readerNavigationGeneration) return;
     if (_chapter.itemId != hit.chapterId || _error != null) {
-      _showMessage(_error != null ? '目标章节加载失败，请重试' : '搜索结果暂时无法打开，请重试');
+      _showMessage(
+        _error != null
+            ? 'Tải chương đích thất bại, vui lòng thử lại'
+            : 'Kết quả tìm kiếm tạm thời không mở được, vui lòng thử lại',
+      );
       return;
     }
     // Wait for chapter restore before positioning the selected hit.

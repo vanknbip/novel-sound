@@ -43,7 +43,7 @@ class ClassicMineTopBooks extends StatelessWidget {
           title: 'Đọc nhiều nhất',
           action: rank.length > previewCount
               ? HomeBlockMore(
-                  label: '全部',
+                  label: 'Tất cả',
                   onTap: () => showClassicMineRankSheet(context, rank, onOpen),
                 )
               : null,

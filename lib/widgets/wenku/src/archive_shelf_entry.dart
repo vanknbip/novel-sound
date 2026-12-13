@@ -60,8 +60,8 @@ class ArchiveShelfEntry {
       return ep.isEmpty ? null : ep;
     }
     return switch (item.creationStatus) {
-      0 => '已完结',
-      1 => '连载中',
+      0 => 'Đã hoàn thành',
+      1 => 'Đang ra',
       _ => null,
     };
   }
@@ -119,7 +119,7 @@ class ArchiveShelfEntry {
     final label = chapterLabel;
     if (label != null && label.isNotEmpty) return label;
     final total = totalChapters;
-    if (total != null && total > 0) return '共$total章';
+    if (total != null && total > 0) return 'Tổng $total chương';
     return '';
   }
 }
@@ -129,12 +129,12 @@ final RegExp _episodeCountPattern = RegExp(r'^[0-9]+$');
 /// The source/kinds label shown on the cover and in the wide information pane.
 String? archiveSourceLabel(MediaItem item, {required bool local}) {
   if (local) return 'Cục bộ';
-  if (item.source == 'shuqi') return '书旗';
+  if (item.source == 'shuqi') return 'Shuqi';
   return switch (item.kind) {
-    'video' => '短剧',
-    'manju' => '漫剧',
-    'manga' => '漫画',
-    'audio' => '听书',
-    _ => '番茄',
+    'video' => 'Phim ngắn',
+    'manju' => 'Truyện tranh động',
+    'manga' => 'Truyện tranh',
+    'audio' => 'Nghe sách',
+    _ => 'Fanqie',
   };
 }

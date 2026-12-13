@@ -235,12 +235,15 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
               Row(
                 children: [
                   Expanded(
-                    child: _MinimalStatPair(label: '藏书', value: '$_shelfBooks'),
+                    child: _MinimalStatPair(
+                      label: 'Sách trên kệ',
+                      value: '$_shelfBooks',
+                    ),
                   ),
                   Container(width: 0.6, height: 28, color: palette.line),
                   Expanded(
                     child: _MinimalStatPair(
-                      label: '有阅读记录',
+                      label: 'Có lịch sử đọc',
                       value: '${_stats.rank.length}',
                     ),
                   ),
@@ -276,8 +279,8 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
                 children: [
                   Expanded(
                     child: Text(
-                      '${dates[selected].year}年${dates[selected].month}月'
-                      '${dates[selected].day}日',
+                      '${dates[selected].year} · Tháng ${dates[selected].month} · '
+                      'Ngày ${dates[selected].day}',
                       style: TextStyle(fontSize: 12, color: palette.muted),
                     ),
                   ),
@@ -341,7 +344,10 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
               ),
               const SizedBox(height: 12),
               SettingsStats(
-                values: {'藏书': _shelfBooks, '有阅读记录': _stats.rank.length},
+                values: {
+                  'Sách trên kệ': _shelfBooks,
+                  'Có lịch sử đọc': _stats.rank.length,
+                },
               ),
             ],
           ),
@@ -400,8 +406,8 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
           children: [
             Expanded(
               child: AppText(
-                '${dates[selected].year}年${dates[selected].month}月'
-                '${dates[selected].day}日',
+                '${dates[selected].year} · Tháng ${dates[selected].month} · '
+                'Ngày ${dates[selected].day}',
                 style: muted,
               ),
             ),

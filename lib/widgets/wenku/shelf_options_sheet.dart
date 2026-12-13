@@ -210,9 +210,9 @@ class ShelfFilterOptions extends StatelessWidget {
     required this.onReading,
     required this.onSource,
     this.sourceOptions = const {
-      'all': '全部',
+      'all': 'Tất cả',
       'local': 'Nhập từ cục bộ',
-      'cached': '已缓存',
+      'cached': 'Đã cache',
       'online': 'Yêu thích online',
     },
     this.cachedAvailable = true,
@@ -246,7 +246,7 @@ class ShelfFilterOptions extends StatelessWidget {
           label: 'Trạng thái đọc',
           value: reading,
           options: const {
-            ShelfReadingFilter.all: '全部',
+            ShelfReadingFilter.all: 'Tất cả',
             ShelfReadingFilter.unread: 'Chưa đọc',
             ShelfReadingFilter.reading: 'Đang đọc',
             ShelfReadingFilter.finished: 'Đã đọc xong',
@@ -406,7 +406,7 @@ class _ShelfCountSettingState extends State<ShelfCountSetting> {
       const SizedBox(width: 8),
       GlassIconButton(
         icon: CupertinoIcons.minus,
-        label: '减少${widget.label}',
+        label: 'Giảm ${widget.label}',
         onPressed: widget.value > 1 ? () => _step(-1) : null,
       ),
       SizedBox(

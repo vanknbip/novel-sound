@@ -131,7 +131,7 @@ class ClassicSearchContentToolbar extends StatelessWidget {
           color: active ? palette.accentText : palette.muted,
         ),
         items: const [
-          DropdownMenuItem(value: 0, child: Text('评分不限')),
+          DropdownMenuItem(value: 0, child: Text('Không giới hạn điểm')),
           DropdownMenuItem(value: 8, child: Text('Từ 8 điểm trở lên')),
           DropdownMenuItem(value: 9, child: Text('Từ 9 điểm trở lên')),
         ],

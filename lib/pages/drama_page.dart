@@ -129,19 +129,19 @@ class DramaChannel {
 
 final dramaChannels = <DramaChannel>[
   DramaChannel(
-    label: '推荐',
+    label: 'Đề xuất',
     tabIndex: HomeNotifier.tabs.indexOf('视频'),
     kind: 'video',
     serverType: kChannelVideoFeed,
   ),
   DramaChannel(
-    label: '看剧',
+    label: 'Xem phim',
     tabIndex: HomeNotifier.tabs.indexOf('短剧'),
     kind: 'video',
     serverType: kChannelVideoEpisode,
   ),
   DramaChannel(
-    label: '漫剧',
+    label: 'Truyện tranh động',
     tabIndex: HomeNotifier.tabs.indexOf('漫剧'),
     kind: 'manju',
     serverType: kChannelDynamicComic,
@@ -181,7 +181,7 @@ DramaChannel? serverChannelOf(ChannelTab tab) {
   switch (tab.type) {
     case kChannelVideoFeed:
       return DramaChannel(
-        label: label('推荐'),
+        label: label('Đề xuất'),
         tabIndex: HomeNotifier.tabs.indexOf('视频'),
         kind: 'video',
         serverType: tab.type,
@@ -189,14 +189,14 @@ DramaChannel? serverChannelOf(ChannelTab tab) {
     case kChannelVideoEpisode:
     case kChannelVideo:
       return DramaChannel(
-        label: label('看剧'),
+        label: label('Xem phim'),
         tabIndex: HomeNotifier.tabs.indexOf('短剧'),
         kind: 'video',
         serverType: tab.type,
       );
     case kChannelDynamicComic:
       return DramaChannel(
-        label: label('漫剧'),
+        label: label('Truyện tranh động'),
         tabIndex: HomeNotifier.tabs.indexOf('漫剧'),
         kind: 'manju',
         serverType: tab.type,
@@ -2654,7 +2654,9 @@ class _DramaPageState extends ConsumerState<DramaPage>
             kind: entry.kind,
             author: '',
             badge: '',
-            ep: entry.episodeCount > 0 ? '共 ${entry.episodeCount} 集' : '',
+            ep: entry.episodeCount > 0
+                ? 'Tổng cộng ${entry.episodeCount} tập'
+                : '',
           ),
         ),
       );
@@ -5002,7 +5004,7 @@ class _BrowseCard extends StatelessWidget {
   String? get _subtitle {
     final cats = item.categories.take(2).join('·');
     final ep = item.ep.trim();
-    final epText = RegExp(r'^\d+$').hasMatch(ep) ? '$ep集' : ep;
+    final epText = RegExp(r'^\d+$').hasMatch(ep) ? '$ep tập' : ep;
     final parts = [if (cats.isNotEmpty) cats, if (epText.isNotEmpty) epText];
     if (parts.isEmpty) return null;
     return parts.join('·');
@@ -5247,24 +5249,24 @@ class _LocalListState extends State<_LocalList> {
   /// 下的取值：全部→视频、短剧、漫剧、其他视频。
   String get _filterTitle => switch (_filter) {
     'other' => 'Video khác',
-    'manju' => '漫剧',
-    'video' => '短剧',
-    _ => '视频',
+    'manju' => 'Truyện tranh động',
+    'video' => 'Phim ngắn',
+    _ => 'Video',
   };
 
   /// 收藏频道官方 `ye()`：全部→「全部」（与最近不同，最近是「视频」）。
   String get _shelfFilterTitle => switch (_filter) {
-    'manju' => '漫剧',
-    'video' => '短剧',
-    'other' => '视频',
-    _ => '全部',
+    'manju' => 'Truyện tranh động',
+    'video' => 'Phim ngắn',
+    'other' => 'Video',
+    _ => 'Tất cả',
   };
 
   /// 官方 `De()`/`xe()`（已选择后缀）：漫剧/短剧，其余一律「视频」。
   String get _selectionSuffix => switch (_filter) {
-    'manju' => '漫剧',
-    'video' => '短剧',
-    _ => '视频',
+    'manju' => 'Truyện tranh động',
+    'video' => 'Phim ngắn',
+    _ => 'Video',
   };
 
   @override
@@ -5340,7 +5342,7 @@ class _LocalListState extends State<_LocalList> {
                       // 官方 `v3()`/m0 角标条件同构：漫剧角标只在非漫剧
                       // 筛选下出现。
                       tagText: item.kind == 'manju' && _filter != 'manju'
-                          ? '漫剧'
+                          ? 'Truyện tranh động'
                           : null,
                       subtitle: fromShelf
                           ? _shelfProgressLabel(item)
@@ -5424,11 +5426,11 @@ class _LocalListState extends State<_LocalList> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _filterChip(null, '全部'),
+                  _filterChip(null, 'Tất cả'),
                   const SizedBox(width: 6),
-                  _filterChip('video', '短剧'),
+                  _filterChip('video', 'Phim ngắn'),
                   const SizedBox(width: 6),
-                  _filterChip('manju', '漫剧'),
+                  _filterChip('manju', 'Truyện tranh động'),
                   const SizedBox(width: 6),
                   _filterChip('other', 'Video khác'),
                 ],
@@ -5562,7 +5564,9 @@ class _LocalListState extends State<_LocalList> {
               if (!fromShelfEdit) ...[
                 _barAction(
                   key: const Key('drama_recent_follow'),
-                  label: _filter == 'manju' ? '追漫' : '追剧',
+                  label: _filter == 'manju'
+                      ? 'Theo dõi truyện tranh động'
+                      : 'Theo dõi phim',
                   color: palette.ink,
                   enabled: enabled,
                   onTap: enabled
@@ -5635,7 +5639,11 @@ class _LocalListState extends State<_LocalList> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(_filter == 'manju' ? '追漫后可在书架找到该漫剧' : '追剧后可在书架找到该短剧'),
+        content: Text(
+          _filter == 'manju'
+              ? 'Sau khi theo dõi truyện tranh động, có thể tìm thấy truyện này trong kệ sách'
+              : 'Sau khi theo dõi phim, có thể tìm thấy phim ngắn này trong kệ sách',
+        ),
       ),
     );
     Timer(const Duration(milliseconds: 300), () {
@@ -5800,7 +5808,7 @@ class _LocalListState extends State<_LocalList> {
       break;
     }
     if (total == null && !hasSeen) return null;
-    if (total == null) return '$seen集';
+    if (total == null) return '$seen tập';
     return '$seen tập/$total tập';
   }
 }

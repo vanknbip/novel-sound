@@ -282,7 +282,7 @@ class _CalendarSegment {
 }
 
 String _dayLabel(DateTime day, DateTime today) {
-  if (day == today) return '今天';
-  if (day == DateTime(today.year, today.month, today.day - 1)) return '昨天';
+  if (day == today) return 'Hôm nay';
+  if (day == DateTime(today.year, today.month, today.day - 1)) return 'Hôm qua';
   return 'Tháng ${day.month}, ngày ${day.day}';
 }

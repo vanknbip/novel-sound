@@ -145,7 +145,7 @@ class _RelatedSeriesBlockState extends State<RelatedSeriesBlock> {
               style: OutlinedButton.styleFrom(
                 foregroundColor: dark ? Colors.white : palette.accentText,
               ),
-              child: const Text('重试'),
+              child: const Text('Thử lại'),
             ),
           ],
         ),
@@ -252,7 +252,7 @@ class _RelatedSeriesBlockState extends State<RelatedSeriesBlock> {
               item.unavailable
                   ? 'Tạm thời không phát được'
                   : item.episodeCount > 0
-                  ? '共 ${item.episodeCount} 集'
+                  ? 'Tổng ${item.episodeCount} tập'
                   : 'Xem tập phim',
               style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: _mutedColor(palette)),

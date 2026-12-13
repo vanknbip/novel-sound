@@ -102,7 +102,7 @@ class PlatformImageGallerySink implements ImageGallerySink {
       });
     } on PlatformException catch (error) {
       throw ImageSaveException(
-        error.message?.isNotEmpty == true ? error.message! : '保存图片失败',
+        error.message?.isNotEmpty == true ? error.message! : 'Lưu ảnh thất bại',
         cancelled: error.code == 'cancelled',
       );
     } on MissingPluginException {
@@ -464,7 +464,7 @@ class CommentImageSaver {
       return 'Đã mở bảng lưu hệ thống';
     }
     return result.isPublic
-        ? '已保存到 ${result.path}'
+        ? 'Đã lưu vào ${result.path}'
         : 'Đã lưu vào thư mục ứng dụng: ${result.path}';
   }
 }

@@ -80,14 +80,14 @@ class LibraryBackupService {
       try {
         bookmarks = await ReaderBookmarkStore.instance.backupSnapshot();
       } catch (error) {
-        unavailable.add('书签（$error）');
+        unavailable.add('Dấu trang ($error)');
       }
       try {
         final underlines = await ReaderUnderlineStore.instance.backupSnapshot();
         paragraphs = underlines.paragraphs;
         selections = underlines.selections;
       } catch (error) {
-        unavailable.add('划线（$error）');
+        unavailable.add('Gạch chân ($error)');
       }
       if (unavailable.isNotEmpty) {
         // Broken/unready reading-mark storage must not block exporting the

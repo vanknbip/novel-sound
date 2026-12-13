@@ -756,19 +756,19 @@ class LegadoThemeImporter {
     final ignored = <String>[];
     if (_nonEmptyString(config['bookInfoBackgroundImgPath']) != null ||
         _nonEmptyString(config['panelBackgroundImgPath']) != null) {
-      ignored.add('容器独立背景');
+      ignored.add('Nền riêng của container');
     }
     if (_parseDouble(config['cardBackgroundBlur']) != null ||
         config['cardShadow'] != null ||
         _nonEmptyString(config['panelBorderColor']) != null ||
         config['uiLayoutAlpha'] != null ||
         config['dialogAlpha'] != null) {
-      ignored.add('抽屉与毛玻璃参数');
+      ignored.add('Tham số ngăn kéo và kính mờ');
     }
     if (_nonEmptyString(config['uiFontPath']) != null ||
         _nonEmptyString(config['titleFontPath']) != null ||
         _hasFontEntry(entries)) {
-      ignored.add('自定义字体文件');
+      ignored.add('File phông chữ tùy chỉnh');
     }
 
     final unknownSummary = _extractUnknownSummary(config, _knownRimvoidKeys);
@@ -1054,7 +1054,7 @@ class LegadoThemeImporter {
               k.toLowerCase().contains('shader') ||
               k.toLowerCase().contains('script'),
         )) {
-      ignored.add('特效脚本与专有渲染器');
+      ignored.add('Script hiệu ứng và trình kết xuất độc quyền');
     }
     return ignored;
   }

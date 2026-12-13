@@ -455,7 +455,12 @@ extension _ReaderPageSelection on _ReaderPageState {
       case ReaderParagraphAction.bookmark:
         try {
           final bookmark = await _addBookmark(selection: selection);
-          if (mounted) _showMessage(bookmark == null ? '阅读位置尚未就绪' : '已保存书签');
+          if (mounted)
+            _showMessage(
+              bookmark == null
+                  ? 'Vị trí đọc chưa sẵn sàng'
+                  : 'Đã lưu dấu trang',
+            );
         } catch (_) {
           if (mounted) _showMessage('Lưu dấu trang thất bại, vui lòng thử lại');
         }

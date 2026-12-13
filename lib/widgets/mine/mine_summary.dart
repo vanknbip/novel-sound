@@ -298,13 +298,13 @@ class MineLibraryOverview extends StatelessWidget {
         const SizedBox(height: 16),
         _Metrics([
           _Metric(
-            '藏书',
+            'Sách trên kệ',
             '$shelfBooks',
             'cuốn',
             key: const ValueKey('mine-metric-shelf'),
           ),
           _Metric(
-            '有阅读记录',
+            'Có lịch sử đọc',
             '$readingBooks',
             'cuốn',
             key: const ValueKey('mine-metric-reading'),

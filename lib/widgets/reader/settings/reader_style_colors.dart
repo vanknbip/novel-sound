@@ -29,7 +29,9 @@ class ReaderStyleColorRow extends StatelessWidget {
     final color = readerStyleColor(raw, zeroIsUnset: allowFollow);
     return ListTile(
       title: Text(label),
-      subtitle: Text(color == null ? '跟随正文' : formatReaderHexColor(color)),
+      subtitle: Text(
+        color == null ? 'Theo nội dung chính' : formatReaderHexColor(color),
+      ),
       trailing: Container(
         width: 28,
         height: 28,
@@ -47,7 +49,7 @@ class ReaderStyleColorRow extends StatelessWidget {
           companionColor: companionColor,
           editingBackground: editingBackground,
           allowReset: allowFollow,
-          resetLabel: '跟随正文',
+          resetLabel: 'Theo nội dung chính',
         );
         if (result == null) return;
         if (result.resetToDefault && allowFollow) {
@@ -96,7 +98,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
     final bgSubtitle = isEinkSlot
         ? 'Màn hình mực điện tử cố định trắng tinh, bỏ qua ảnh nền'
         : bgType == 1
-        ? '内置纹理：${ReaderBackgroundTextures.find(bgStr)?.label ?? bgStr}'
+        ? 'Họa tiết tích hợp: ${ReaderBackgroundTextures.find(bgStr)?.label ?? bgStr}'
         : bgType > 0
         ? bgStr
         : 'Chưa chọn';
@@ -123,7 +125,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
           children: [
             for (final mode in const {
               '': 'Ban ngày',
-              'Night': '夜间',
+              'Night': 'Ban đêm',
               'EInk': 'Màn hình mực điện tử',
             }.entries)
               ChoiceChip(

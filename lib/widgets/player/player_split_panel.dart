@@ -232,7 +232,7 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
       if (widget.onOpenListenMode != null)
         _action('Nghe phim', widget.onOpenListenMode, palette),
       if (widget.onOpenDownload != null)
-        _action('下载', widget.onOpenDownload, palette),
+        _action('Tải xuống', widget.onOpenDownload, palette),
       if (widget.relateBook != null && widget.onOpenRelateBook != null)
         _action('Nguyên tác', widget.onOpenRelateBook, palette),
     ];
@@ -258,7 +258,7 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
                         children: [
                           Flexible(
                             child: Text(
-                              widget.title.isEmpty ? '短剧' : widget.title,
+                              widget.title.isEmpty ? 'Phim ngắn' : widget.title,
                               maxLines: largeText ? 1 : 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -345,8 +345,8 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
       parts.add(status);
     }
     if (hasCompleteEpisodeCatalogue(widget.episodes) &&
-        !widget.episodeLabel.contains('${widget.episodes.length}集')) {
-      parts.add('全${widget.episodes.length}集');
+        !widget.episodeLabel.contains('${widget.episodes.length} tập')) {
+      parts.add('Toàn bộ ${widget.episodes.length} tập');
     }
     return parts.join(' · ');
   }
@@ -415,8 +415,8 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
             _tabButton('Giới thiệu', 0, palette),
             _tabButton(
               _shownCommentTotal > 0
-                  ? '评论 ${formatCount(_shownCommentTotal)}'
-                  : '评论',
+                  ? 'Bình luận ${formatCount(_shownCommentTotal)}'
+                  : 'Bình luận',
               1,
               palette,
             ),

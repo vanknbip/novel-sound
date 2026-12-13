@@ -160,7 +160,7 @@ class ReaderClassicControls extends StatefulWidget {
     required this.onAi,
     this.autoTurnActive = false,
     this.playback,
-    this.aiLabel = 'AI 校对',
+    this.aiLabel = 'Hiệu đính AI',
     this.menuSettings = const ReaderMenuSettings(),
     this.onToolSelected,
     this.progressControl,
@@ -368,7 +368,9 @@ class _ReaderClassicControlsState extends State<ReaderClassicControls> {
           child: Semantics(
             key: const ValueKey('reader-classic-chapter-seek-semantics'),
             label: 'Chọn chương cho cả cuốn sách',
-            value: count == 0 ? '没有章节' : '第 ${index + 1} 章 / 共 $count 章',
+            value: count == 0
+                ? 'Không có chương'
+                : 'Chương ${index + 1} / Tổng $count chương',
             increasedValue: count == 0
                 ? null
                 : 'Chương ${(index + 2).clamp(1, count)} / tổng $count chương',
@@ -504,7 +506,7 @@ class _ReaderClassicControlsState extends State<ReaderClassicControls> {
             _action(
               'reader-full-search-entry',
               LucideIcons.search,
-              '搜索',
+              'Tìm kiếm',
               widget.onSearch,
             ),
             _action(

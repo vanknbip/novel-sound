@@ -119,7 +119,7 @@ class DesktopMedia {
       final request = jsonEncode({'url': url, 'key': key}).toNativeUtf8();
       try {
         final response = open(request);
-        if (response == nullptr) throw StateError('无法创建媒体会话');
+        if (response == nullptr) throw StateError('Không thể tạo phiên media');
         try {
           return jsonDecode(response.toDartString()) as Map<String, dynamic>;
         } finally {

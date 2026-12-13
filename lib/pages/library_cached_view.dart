@@ -119,8 +119,9 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
 
   void _message(String message) {
     if (mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -131,7 +132,7 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
       title: 'Xóa cache của 《${entry.item.title}》',
       message: entry.item.kind == 'book'
           ? 'Chỉ dọn nội dung và mục lục đã cache, lịch sử đọc và cài đặt dàn trang sẽ được giữ lại.'
-          : '已下载的 ${entry.progress}会从设备删除，联网后可重新缓存。${entry.toneId == null ? '' : 'Chỉ xoá audio của giọng hiện tại, cache nội dung chương không bị ảnh hưởng.'}',
+          : 'Phần đã tải ${entry.progress} sẽ bị xóa khỏi thiết bị, khi có mạng có thể cache lại.${entry.toneId == null ? '' : 'Chỉ xoá audio của giọng hiện tại, cache nội dung chương không bị ảnh hưởng.'}',
       confirmLabel: 'Xóa',
       destructive: true,
     );
@@ -297,7 +298,9 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
               SliverFillRemaining(
                 hasScrollBody: false,
                 child: Center(
-                  child: Text('暂无已缓存的${ShelfKindFilter.labels[_kind]}'),
+                  child: Text(
+                    'Chưa có ${ShelfKindFilter.labels[_kind]} đã cache',
+                  ),
                 ),
               )
             else if (snapshot.entries.isEmpty &&
@@ -353,7 +356,7 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
     ),
     title: Text(entry.item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
     subtitle: Text(
-      '已缓存 ${entry.progress} · ${formatCacheBytes(entry.bytes)}${entry.toneId == null ? '' : '\nGiọng ${entry.toneId}'}${entry.typeUnknown ? '\nCache cũ chưa ghi loại (phim ngắn/truyện tranh động)' : ''}',
+      'Đã cache ${entry.progress} · ${formatCacheBytes(entry.bytes)}${entry.toneId == null ? '' : '\nGiọng ${entry.toneId}'}${entry.typeUnknown ? '\nCache cũ chưa ghi loại (phim ngắn/truyện tranh động)' : ''}',
     ),
     onTap: () => _open(entry),
     trailing: IconButton(

@@ -72,7 +72,7 @@ class ReadingRhythmChart extends StatelessWidget {
     final labelStyle = ArchiveDesign.codeStyle(context)
         .copyWith(fontSize: 10, letterSpacing: 0);
     final selectedValue = count == 0
-        ? '尚未记录'
+        ? 'Chưa ghi nhận'
         : '${_dateLabel(dates[selected])}，${_durationLabel(minutes[selected])}';
 
     void select(int index) {
@@ -648,10 +648,10 @@ String _number(double value) => value == value.roundToDouble()
     ? '${value.toInt()}'
     : value.toStringAsFixed(1);
 String _durationLabel(double? minutes) => minutes == null || !minutes.isFinite
-    ? '尚未记录'
+    ? 'Chưa ghi nhận'
     : _secondsLabel((math.max(0, minutes) * 60).round());
 String _secondsLabel(int? seconds) {
-  if (seconds == null) return '尚未记录';
+  if (seconds == null) return 'Chưa ghi nhận';
   final value = math.max(0, seconds);
-  return value < 60 ? '$value秒' : '${value ~/ 60} phút ${value % 60} giây';
+  return value < 60 ? '$value giây' : '${value ~/ 60} phút ${value % 60} giây';
 }

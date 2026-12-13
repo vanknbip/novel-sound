@@ -71,7 +71,7 @@ class ClassicHomeStreamFooter extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 44),
               child: Center(
                 child: Text(
-                  '加载失败，点击重试',
+                  'Tải thất bại, nhấn để thử lại',
                   style: TextStyle(fontSize: 12, height: 1.2, color: color),
                 ),
               ),

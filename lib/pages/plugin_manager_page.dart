@@ -122,7 +122,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                   ),
                   child: Text(
                     isDowngrade
-                        ? '注意：导入包版本（v${inspection.version}）低于当前版本（v${existing.version}），将覆盖降级并保留隔离私有存储、启用状态与书源设置。'
+                        ? 'Lưu ý: Phiên bản gói nhập (v${inspection.version}) thấp hơn phiên bản hiện tại (v${existing.version}), sẽ ghi đè hạ cấp và giữ lại bộ nhớ riêng cách ly, trạng thái bật và cài đặt nguồn truyện.'
                         : 'Sẽ cập nhật ghi đè gói plugin, giữ nguyên bộ nhớ riêng cách ly hiện có, trạng thái bật và cài đặt nguồn truyện.',
                     style: const TextStyle(fontSize: 12),
                   ),
@@ -210,9 +210,9 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
       if (!mounted) return;
       setState(
         () => _statusMessage = isDowngrade
-            ? '已覆盖降级：${installed.name} v${existing.version} → v${installed.version}（数据与设置已保留）'
+            ? 'Đã ghi đè hạ cấp: ${installed.name} v${existing.version} → v${installed.version} (dữ liệu và cài đặt đã được giữ lại)'
             : isUpgrade
-            ? '已覆盖升级：${installed.name} v${existing.version} → v${installed.version}（数据与设置已保留）'
+            ? 'Đã ghi đè nâng cấp: ${installed.name} v${existing.version} → v${installed.version} (dữ liệu và cài đặt đã được giữ lại)'
             : 'Đã cài đặt và bật: ${installed.name} v${installed.version}',
       );
     } catch (e) {
@@ -247,7 +247,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('关闭'),
+            child: const Text('Đóng'),
           ),
         ],
       ),
@@ -275,19 +275,19 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
             ok
                 ? 'Nguồn truyện: ${plugin.name}\n'
                       'Nhà phát hành: ${plugin.publisherTrustLabel} (${plugin.publisher})\n'
-                      '命名空间：${shortHash(res['selfNamespace'])}...\n\n'
-                      '1. 本插件读写探针值：命中 (${res['selfValue']})\n'
+                      'Không gian tên: ${shortHash(res['selfNamespace'])}...\\n\\n'
+                      '1. Giá trị thăm dò đọc/ghi của plugin này: Trúng (${res['selfValue']})\\n'
                       '2. Cùng ID nguồn truyện khác nhà phát hành (${shortHash(res['diffPublisherNamespace'])}...) đọc: null (không nhiễu chéo)\n'
                       '3. Cùng nhà phát hành khác ID nguồn truyện (${shortHash(res['diffSourceNamespace'])}...) đọc: null (không nhiễu chéo)\n'
                       '4. Trạng thái đăng nhập tài khoản Fanqie thật của máy chủ: hoàn toàn cách ly, không tiếp xúc'
-                : '自检失败：${res['error'] ?? res}',
+                : 'Tự kiểm tra thất bại: ${res['error'] ?? res}',
             style: const TextStyle(fontSize: 13),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('关闭'),
+            child: const Text('Đóng'),
           ),
         ],
       ),

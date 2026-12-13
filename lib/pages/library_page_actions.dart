@@ -122,7 +122,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       _exitEdit();
       _showSnack(
         pin
-            ? '已置顶 ${selected.length} 本'
+            ? 'Đã ghim ${selected.length} cuốn'
             : 'Đã hủy ghim ${selected.length} cuốn',
       );
     } catch (_) {
@@ -136,7 +136,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       final pinned = await ShelfStore.instance.togglePin(entry.item);
       if (mounted) {
         _showSnack(
-          pinned ? '已置顶《${entry.title}》' : 'Đã hủy ghim 《${entry.title}》',
+          pinned ? 'Đã ghim 《${entry.title}》' : 'Đã hủy ghim 《${entry.title}》',
         );
       }
     } catch (_) {
@@ -568,7 +568,9 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
               builder: (_, p, _) => AlertDialog(
                 key: const ValueKey('local-batch-import-progress'),
                 title: Text(
-                  folderName != null ? '正在导入文件夹：$folderName' : '正在批量导入书籍',
+                  folderName != null
+                      ? 'Đang nhập thư mục: $folderName'
+                      : 'Đang nhập sách hàng loạt',
                 ),
                 content: Column(
                   mainAxisSize: MainAxisSize.min,

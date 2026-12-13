@@ -14,14 +14,14 @@ class PluginDiscoverPage extends StatefulWidget {
 
 class _PluginDiscoverPageState extends State<PluginDiscoverPage> {
   static const _genres = [
-    '全部',
+    'Tất cả',
     'Đô thị',
     'Nghịch tập',
     'Cổ trang',
     'Hồi hộp',
     'Sủng ngọt',
   ];
-  String _selectedGenre = '全部';
+  String _selectedGenre = 'Tất cả';
   PluginDiscoverResult? _result;
   String? _error;
   bool _loading = true;
@@ -69,7 +69,7 @@ class _PluginDiscoverPageState extends State<PluginDiscoverPage> {
             color: Theme.of(context).colorScheme.surfaceContainerHighest,
             child: Text(
               _result == null
-                  ? '数据源：WASM 插件 ${widget.plugin.id} v${widget.plugin.version}'
+                  ? 'Nguồn dữ liệu: Plugin WASM ${widget.plugin.id} v${widget.plugin.version}'
                   : 'Nguồn dữ liệu: ${widget.plugin.name} (hộp cát WASM) · ${_result!.items.length} mục · ${_result!.elapsedMs.toStringAsFixed(1)} ms · fuel ${_result!.fuel}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -118,7 +118,9 @@ class _PluginDiscoverPageState extends State<PluginDiscoverPage> {
                           isThreeLine: true,
                           trailing: Chip(
                             label: Text(
-                              item.status == 'completed' ? '完结' : '连载',
+                              item.status == 'completed'
+                                  ? 'Hoàn thành'
+                                  : 'Đang ra',
                               style: const TextStyle(fontSize: 11),
                             ),
                             visualDensity: VisualDensity.compact,

@@ -416,7 +416,9 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
               padding: const EdgeInsets.only(right: 8),
               child: HomeChip(
                 key: ValueKey('download-ahead-$count'),
-                label: count == remaining ? '剩余 $count 集' : '往后 $count 集',
+                label: count == remaining
+                    ? 'Còn $count tập'
+                    : 'Tiếp theo $count tập',
                 selected: false,
                 onTap: () => unawaited(_cacheAhead(count)),
               ),
@@ -524,7 +526,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
                 ),
                 Text(
                   enabled
-                      ? '看到哪集就自动往后续存 ${prefs.ahead.value} 集（仅 Wi-Fi）'
+                      ? 'Xem đến tập nào sẽ tự động lưu tiếp ${prefs.ahead.value} tập (chỉ Wi-Fi)'
                       : 'Đã tắt, lưu đệm thủ công không bị ảnh hưởng',
                   style: TextStyle(fontSize: 11, color: palette.muted),
                 ),
@@ -582,7 +584,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
     if (_downloaded.contains(itemId)) {
       return _cellContainer(
         key: ValueKey('download-cell-$itemId'),
-        label: '已缓存',
+        label: 'Đã cache',
         foreground: palette.muted,
         background: idleBackground,
         trailing: Icons.check,
@@ -596,11 +598,13 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
         key: ValueKey('download-cell-$itemId'),
         label: switch (task.status) {
           DramaDownloadStatus.downloading =>
-            progress != null ? '${(progress * 100).round()}%' : '下载中',
+            progress != null
+                ? '${(progress * 100).round()}%'
+                : 'Đang tải xuống',
           DramaDownloadStatus.waiting => 'Đang xếp hàng',
           DramaDownloadStatus.paused => 'Đã tạm dừng',
           DramaDownloadStatus.failed => 'Thất bại',
-          DramaDownloadStatus.completed => '已缓存',
+          DramaDownloadStatus.completed => 'Đã cache',
         },
         foreground: task.status == DramaDownloadStatus.failed
             ? const Color(0xFFD33918)

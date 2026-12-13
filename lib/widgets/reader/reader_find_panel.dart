@@ -291,7 +291,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
                     style: TextButton.styleFrom(
                       foregroundColor: preset.paletteOf(context).accentColor,
                     ),
-                    child: const Text('重试'),
+                    child: const Text('Thử lại'),
                   ),
               ],
             ),
@@ -507,7 +507,10 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
                   ),
                 ),
                 if (_failed)
-                  GlassTextButton(onPressed: _search, child: const Text('重试')),
+                  GlassTextButton(
+                    onPressed: _search,
+                    child: const Text('Thử lại'),
+                  ),
               ],
             ),
           ),

@@ -27,8 +27,9 @@ class ComicChapterBar extends StatelessWidget {
   final VoidCallback? onPrevious;
   final VoidCallback? onNext;
 
-  String get _pageLabel =>
-      pageCount == 0 ? '漫画阅读' : '第 ${visiblePage + 1} / $pageCount 页';
+  String get _pageLabel => pageCount == 0
+      ? 'Đọc truyện tranh'
+      : 'Trang ${visiblePage + 1} / $pageCount';
 
   @override
   Widget build(BuildContext context) {

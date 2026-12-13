@@ -811,6 +811,21 @@ class Chapter {
     this.hasKnownIndex = true,
   });
 
+  Chapter copyWith({String? title}) => Chapter(
+    itemId: itemId,
+    title: title ?? this.title,
+    volumeName: volumeName,
+    version: version,
+    wordCount: wordCount,
+    tag: tag,
+    trailer: trailer,
+    highlight: highlight,
+    disabled: disabled,
+    newlyUpdate: newlyUpdate,
+    vertical: vertical,
+    hasKnownIndex: hasKnownIndex,
+  );
+
   factory Chapter.fromRaw(Map<String, dynamic> m, {int? index}) => Chapter(
     itemId: _entryId(m),
     title: _entryTitle(m, index: index),
@@ -868,7 +883,7 @@ class Episode {
 
   factory Episode.fromRaw(Map<String, dynamic> m, {int index = 0}) => Episode(
     itemId: _entryId(m),
-    title: _entryTitle(m, index: index, fallbackPrefix: 'Thứ', suffix: '集'),
+    title: _entryTitle(m, index: index, fallbackPrefix: 'Thứ', suffix: 'tập'),
     index: _asInt(m['index'] ?? m['episode_index'] ?? m['episode_no']) ?? index,
     durationSeconds: _asInt(m['duration'] ?? m['duration_seconds']) ?? 0,
     // 官方字段名（`EpisodeInfo.java` 的 @SerializedName）：
@@ -1172,7 +1187,7 @@ List<SearchTab> separateManjuSearchTabs(List<SearchTab> tabs) {
   }
   if (source == null && manju.isEmpty) return tabs;
   final manjuTab = SearchTab(
-    title: '漫剧',
+    title: 'Truyện tranh động',
     items: manju,
     hasMore: source?.hasMore,
     nextOffset: source?.nextOffset,
@@ -1420,7 +1435,7 @@ String _entryTitle(
   Map<String, dynamic> m, {
   int? index,
   String fallbackPrefix = 'Thứ',
-  String suffix = '章',
+  String suffix = 'chương',
 }) {
   for (final key in [
     'title',

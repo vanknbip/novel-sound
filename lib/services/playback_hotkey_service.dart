@@ -231,7 +231,8 @@ class PlaybackHotkeyService {
     if (error is MissingPluginException)
       return 'Môi trường desktop hiện tại chưa kết nối kênh phím tắt toàn cục';
     if (error is PlatformException) {
-      if (error.code == 'HOTKEY_CONFLICT') return '该快捷键已被其他应用或老板键占用，请更换组合键';
+      if (error.code == 'HOTKEY_CONFLICT')
+        return 'Phím tắt này đã bị ứng dụng khác hoặc phím sếp chiếm, hãy đổi tổ hợp phím';
       return error.message ?? 'Đăng ký phím tắt phát toàn cục thất bại';
     }
     return 'Không lưu hoặc đăng ký được phím tắt phát toàn cục, vui lòng thử lại';

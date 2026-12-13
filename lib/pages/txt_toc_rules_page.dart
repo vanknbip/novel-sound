@@ -383,7 +383,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
                   },
           );
     final subtitle = rule.example.isNotEmpty
-        ? '示例：${rule.example}\n${rule.rule}'
+        ? 'Ví dụ: ${rule.example}\n${rule.rule}'
         : rule.rule;
     return Column(
       children: [
@@ -478,7 +478,9 @@ class _TxtTocRuleEditorDialogState extends State<_TxtTocRuleEditorDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(widget.rule == null ? '新增目录规则' : '编辑目录规则'),
+    title: Text(
+      widget.rule == null ? 'Thêm quy tắc mục lục' : 'Sửa quy tắc mục lục',
+    ),
     content: SizedBox(
       width: 460,
       child: SingleChildScrollView(

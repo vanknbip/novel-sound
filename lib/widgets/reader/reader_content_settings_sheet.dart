@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../services/chapter_translation_service.dart';
 import '../../services/reader_config_values.dart';
 import '../../services/reader_content_config.dart';
 import '../../services/reader_preferences.dart';
@@ -53,6 +54,29 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
   final store = ReaderStyleStore.instance;
   late ReaderConfigValues layout = widget.layout;
   String? error;
+  String? _modelStatus;
+  bool _downloadingModel = false;
+
+  Future<void> _downloadOfflineModel() async {
+    if (_downloadingModel) return;
+    setState(() {
+      _downloadingModel = true;
+      _modelStatus = 'Đang chuẩn bị tải model dịch offline…';
+    });
+    final ok = await ChapterTranslationService.instance.downloadOfflineModels(
+      onStatus: (status) {
+        if (mounted) setState(() => _modelStatus = status);
+      },
+    );
+    if (!mounted) return;
+    setState(() {
+      _downloadingModel = false;
+      _modelStatus = ok
+          ? 'Đã sẵn sàng dịch offline trên máy'
+          : 'Tải model thất bại, tạm dùng Google online';
+    });
+  }
+
   Future<void> change(Future<void> Function() action) async {
     try {
       await action();
@@ -148,13 +172,49 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
         SwitchListTile(
           title: const Text('Dịch Việt'),
           subtitle: const Text(
-            'Dịch chương tiếng Trung sang tiếng Việt. Cần mạng ở lần dịch '
-            'đầu tiên, sau đó đọc offline từ cache.',
+            'Dịch tên truyện, giới thiệu và chương tiếng Trung sang tiếng '
+            'Việt. Bản dịch được cache để đọc lại offline.',
           ),
           value: book.flag('translateVi'),
           onChanged: (v) =>
               change(() => store.updateBook(widget.bookId, {'translateVi': v})),
         ),
+        ReaderPanelDropdown<String>(
+          label: 'Engine dịch',
+          value: global.text('translateEngine', 'google'),
+          items: const [
+            DropdownMenuItem(
+              value: 'google',
+              child: Text('Google online (miễn phí, cần mạng lần đầu)'),
+            ),
+            DropdownMenuItem(
+              value: 'offline',
+              child: Text('Offline trên máy (ML Kit)'),
+            ),
+          ],
+          onChanged: (v) => change(
+            () => ReaderContentConfig.saveGlobal({'translateEngine': v}),
+          ),
+        ),
+        if (global.text('translateEngine', 'google') == 'offline')
+          ListTile(
+            title: const Text('Model dịch offline'),
+            subtitle: Text(
+              _modelStatus ??
+                  'Model Trung + Việt khoảng 30 MB mỗi model, tải một lần '
+                      'rồi dịch hoàn toàn offline, không cần khóa API.',
+            ),
+            trailing: _downloadingModel
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : TextButton(
+                    onPressed: _downloadOfflineModel,
+                    child: const Text('Tải model'),
+                  ),
+          ),
         const ReaderSettingsSectionHeader(title: 'Biểu tượng bình luận đoạn'),
         ListTile(
           title: const Text('Kích thước biểu tượng'),

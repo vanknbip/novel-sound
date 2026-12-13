@@ -7,7 +7,7 @@ import '../home/home_design.dart';
 export '../../services/logging/log_models.dart' show LogFilterSelection;
 
 String logTimeWindowLabel(Duration? window) {
-  if (window == null) return '不限时间';
+  if (window == null) return 'Không giới hạn thời gian';
   if (window.inMinutes < 60) return 'Trong ${window.inMinutes} phút gần đây';
   return 'Trong ${window.inHours} giờ gần đây';
 }
@@ -50,7 +50,11 @@ class _LogFilterSheetState extends State<LogFilterSheet> {
     spacing: 8,
     runSpacing: 0,
     children: [
-      _chip('全部级别', _level == null, () => setState(() => _level = null)),
+      _chip(
+        'Tất cả cấp độ',
+        _level == null,
+        () => setState(() => _level = null),
+      ),
       for (final level in LogLevel.values)
         _chip(
           level.label,

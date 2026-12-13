@@ -50,7 +50,7 @@ String aiFormatDate(DateTime time) =>
 
 String aiSourceLabel(String? source) => switch (source) {
   'book' => 'Cuốn sách này',
-  'global' => '全局',
+  'global' => 'Toàn cục',
   'builtin' => 'Tích hợp sẵn',
   _ => 'Không xác định',
 };

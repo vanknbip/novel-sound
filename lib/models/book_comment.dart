@@ -358,10 +358,10 @@ String formatCount(int value) {
   if (value < 10000) return '$value';
   if (value < 100000000) {
     final text = (value / 10000).toStringAsFixed(1);
-    return '${text.endsWith('.0') ? text.substring(0, text.length - 2) : text}万';
+    return '${text.endsWith('.0') ? text.substring(0, text.length - 2) : text} vạn';
   }
   final text = (value / 100000000).toStringAsFixed(1);
-  return '${text.endsWith('.0') ? text.substring(0, text.length - 2) : text}亿';
+  return '${text.endsWith('.0') ? text.substring(0, text.length - 2) : text} trăm triệu';
 }
 
 /// Upstream timestamps are seconds; tolerate milliseconds as well.

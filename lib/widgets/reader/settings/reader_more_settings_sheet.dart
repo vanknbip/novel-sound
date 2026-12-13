@@ -316,7 +316,7 @@ class _ReaderMoreSettingsSheetState
   Widget _listeningSection() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const ReaderSettingsSectionHeader(title: '听书'),
+      const ReaderSettingsSectionHeader(title: 'Nghe sách'),
       if (widget.showListeningSource)
         ReaderSettingsNavRow(
           label: 'Cách nghe sách',
@@ -478,7 +478,7 @@ class _ReaderMoreSettingsSheetState
                 selected: active,
                 label: argb == null
                     ? 'Màu làm nổi bật tự động'
-                    : '高亮颜色 ${ReaderPreferences.narrationHighlightPresets.indexOf(argb) + 1}',
+                    : 'Màu tô sáng ${ReaderPreferences.narrationHighlightPresets.indexOf(argb) + 1}',
                 child: target,
               )
             : target,
@@ -528,7 +528,7 @@ class _ReaderMoreSettingsSheetState
           ReaderSettingsChip(
             key: ValueKey('reader-info-${mode.name}'),
             label: switch (mode) {
-              ReaderInfoMode.hidden => '关闭',
+              ReaderInfoMode.hidden => 'Đóng',
               ReaderInfoMode.compact => 'Tối giản',
               ReaderInfoMode.detailed => 'Chi tiết',
             },
@@ -545,7 +545,7 @@ class _ReaderMoreSettingsSheetState
     child: ReaderSettingsStepper(
       key: const ValueKey('einkRefreshInterval'),
       value: value.einkRefreshInterval == 0
-          ? '关闭'
+          ? 'Đóng'
           : '${value.einkRefreshInterval} trang',
       decreaseTooltip: 'Giảm khoảng thời gian làm mới',
       increaseTooltip: 'Tăng khoảng thời gian làm mới',

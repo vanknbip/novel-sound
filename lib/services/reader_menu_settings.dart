@@ -24,7 +24,7 @@ enum ReaderBottomTool {
 
 enum ReaderFloatingTool {
   brightness('brightness', 'Độ sáng'),
-  search('search', '搜索'),
+  search('search', 'Tìm kiếm'),
   replace('replace', 'Thay thế'),
   theme('theme', 'Chủ đề giao diện'),
   ai('ai', 'AI'),

@@ -63,7 +63,7 @@ class ClassicSearchSourceSwitch extends StatelessWidget {
                 _segment(
                   palette,
                   key: const Key('search-source-fanqie'),
-                  label: '番茄',
+                  label: 'Fanqie',
                   selected: !shuqi,
                   segmentHeight: segmentHeight,
                   onTap: () => onChanged(false),
@@ -71,7 +71,7 @@ class ClassicSearchSourceSwitch extends StatelessWidget {
                 _segment(
                   palette,
                   key: const Key('search-shuqi-source'),
-                  label: '书旗',
+                  label: 'Shuqi',
                   selected: shuqi,
                   segmentHeight: segmentHeight,
                   onTap: () => onChanged(true),

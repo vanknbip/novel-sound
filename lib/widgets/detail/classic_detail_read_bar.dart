@@ -60,7 +60,7 @@ class ClassicDetailReadBar extends StatelessWidget {
       if (onListen != null)
         (
           icon: LucideIcons.headset,
-          label: '听书',
+          label: 'Nghe sách',
           keyName: '听书',
           onTap: onListen!,
           progress: null,
@@ -68,8 +68,8 @@ class ClassicDetailReadBar extends StatelessWidget {
       if (onDownload != null)
         (
           icon: LucideIcons.download,
-          label: '下载',
-          keyName: '下载',
+          label: 'Tải xuống',
+          keyName: 'Tải xuống',
           onTap: onDownload!,
           progress: download == null ? null : _fraction(download!),
         ),

@@ -240,11 +240,11 @@ class BookGridGeometry {
     responsiveColumns,
   );
   String get status => requested.size != null
-      ? '${requested.label}封面'
+      ? 'Bìa ${requested.label}'
       : adjusted
       ? effective == null
-            ? '已设 ${requested.label}；当前自动布局（窗口或字号限制）'
-            : '已设 ${requested.label}；当前 ${effective!.label}（窗口或字号限制）'
+            ? 'Đã đặt ${requested.label}; hiện bố cục tự động (giới hạn cửa sổ hoặc cỡ chữ)'
+            : 'Đã đặt ${requested.label}; hiện ${effective!.label} (giới hạn cửa sổ hoặc cỡ chữ)'
       : 'Mỗi màn hình ${effective!.columns} cột × ${effective!.rows} hàng';
 }
 

@@ -8,6 +8,7 @@ import '../services/app_style_tokens.dart';
 import '../services/legado_source_store.dart';
 import '../services/plugin_manager.dart';
 import '../services/plugin_media_router.dart';
+import '../services/zh_vi_labels.dart';
 import '../widgets/book_source_switcher.dart';
 import '../widgets/home/home_archive.dart';
 import '../widgets/home/home_design.dart';
@@ -60,9 +61,9 @@ Future<void> openBookSourceSearch(
     await nav.push<void>(
       MaterialPageRoute<void>(
         builder: (routeCtx) => Scaffold(
-          appBar: AppBar(title: const Text('搜索')),
+          appBar: AppBar(title: const Text('Tìm kiếm')),
           body: PluginSourceUnavailableView(
-            featureLabel: '搜索',
+            featureLabel: 'Tìm kiếm',
             onRecovered: (plugin) {
               Navigator.pushReplacement<void, void>(
                 routeCtx,
@@ -116,21 +117,29 @@ class PluginMediaChannel {
 }
 
 const List<PluginMediaChannel> kPluginMediaChannels = [
-  PluginMediaChannel(id: 'novel', label: '小说', icon: Icons.menu_book_outlined),
-  PluginMediaChannel(id: 'audio', label: '听书', icon: Icons.headphones_outlined),
+  PluginMediaChannel(
+    id: 'novel',
+    label: 'Truyện',
+    icon: Icons.menu_book_outlined,
+  ),
+  PluginMediaChannel(
+    id: 'audio',
+    label: 'Nghe sách',
+    icon: Icons.headphones_outlined,
+  ),
   PluginMediaChannel(
     id: 'drama',
-    label: '短剧',
+    label: 'Phim ngắn',
     icon: Icons.smart_display_outlined,
   ),
   PluginMediaChannel(
     id: 'motion_comic',
-    label: '漫剧',
+    label: 'Truyện tranh động',
     icon: Icons.movie_filter_outlined,
   ),
   PluginMediaChannel(
     id: 'comic',
-    label: '漫画',
+    label: 'Truyện tranh',
     icon: Icons.auto_stories_outlined,
   ),
 ];
@@ -387,7 +396,7 @@ class _PluginSourceHomeBodyState extends State<PluginSourceHomeBody> {
     if (!widget.plugin.supportsHome) {
       content = PluginCapabilityDegradedView(
         plugin: widget.plugin,
-        capabilityLabel: '首页',
+        capabilityLabel: 'Trang chủ',
         onSwitchSource: () => showBookSourceSwitcherSheet(context),
       );
     } else if (!channelSupported) {
@@ -413,7 +422,10 @@ class _PluginSourceHomeBodyState extends State<PluginSourceHomeBody> {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
-              FilledButton.tonal(onPressed: _load, child: const Text('重试')),
+              FilledButton.tonal(
+                onPressed: _load,
+                child: const Text('Thử lại'),
+              ),
             ],
           ),
         ),
@@ -531,7 +543,7 @@ class _PluginSourceBanner extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Nguồn truyện hiện tại: ${plugin.name} (v${plugin.version}) · $caps',
+                  'Nguồn truyện hiện tại: ${zhViLabel(plugin.name)} (v${plugin.version}) · $caps',
                   style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: palette.ink),
                   maxLines: 2,
@@ -555,7 +567,7 @@ class _PluginSourceBanner extends StatelessWidget {
                   size: 16,
                 ),
                 label: Text(
-                  plugin.supportsSearch ? '搜索' : 'Tìm kiếm (chưa hỗ trợ)',
+                  plugin.supportsSearch ? 'Tìm kiếm' : 'Tìm kiếm (chưa hỗ trợ)',
                 ),
                 onPressed: () {
                   Navigator.push(
@@ -576,7 +588,9 @@ class _PluginSourceBanner extends StatelessWidget {
                   size: 16,
                 ),
                 label: Text(
-                  plugin.supportsCategories ? '分类' : 'Thể loại (chưa hỗ trợ)',
+                  plugin.supportsCategories
+                      ? 'Thể loại'
+                      : 'Thể loại (chưa hỗ trợ)',
                 ),
                 onPressed: () {
                   Navigator.push(
@@ -596,7 +610,7 @@ class _PluginSourceBanner extends StatelessWidget {
                 ),
                 label: Text(
                   plugin.supportsRankings
-                      ? '榜单'
+                      ? 'Bảng xếp hạng'
                       : 'Bảng xếp hạng (chưa hỗ trợ)',
                 ),
                 onPressed: () {
@@ -679,11 +693,13 @@ class _PluginSourceCategoryPageState extends State<PluginSourceCategoryPage> {
     final palette = HomePalette.of(context);
     return Scaffold(
       backgroundColor: palette.canvas,
-      appBar: AppBar(title: Text('${widget.plugin.name} · Thể loại')),
+      appBar: AppBar(
+        title: Text('${zhViLabel(widget.plugin.name)} · Thể loại'),
+      ),
       body: !widget.plugin.supportsCategories
           ? PluginCapabilityDegradedView(
               plugin: widget.plugin,
-              capabilityLabel: '分类',
+              capabilityLabel: 'Thể loại',
               onSwitchSource: () => showBookSourceSwitcherSheet(context),
             )
           : _loading
@@ -695,7 +711,10 @@ class _PluginSourceCategoryPageState extends State<PluginSourceCategoryPage> {
                 children: [
                   Text('Tải thể loại thất bại: $_error'),
                   const SizedBox(height: 12),
-                  FilledButton.tonal(onPressed: _load, child: const Text('重试')),
+                  FilledButton.tonal(
+                    onPressed: _load,
+                    child: const Text('Thử lại'),
+                  ),
                 ],
               ),
             )
@@ -725,7 +744,7 @@ class _PluginSourceCategoryPageState extends State<PluginSourceCategoryPage> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  'Nguồn truyện hiện tại «${widget.plugin.name}» chưa khai báo tính năng «Tìm kiếm»',
+                                  'Nguồn truyện hiện tại «${zhViLabel(widget.plugin.name)}» chưa khai báo tính năng «Tìm kiếm»',
                                 ),
                               ),
                             );
@@ -751,7 +770,7 @@ class _PluginSourceCategoryPageState extends State<PluginSourceCategoryPage> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                cat.name,
+                                zhViLabel(cat.name),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -856,11 +875,13 @@ class _PluginSourceRankPageState extends State<PluginSourceRankPage> {
     final palette = HomePalette.of(context);
     return Scaffold(
       backgroundColor: palette.canvas,
-      appBar: AppBar(title: Text('${widget.plugin.name} · Bảng xếp hạng')),
+      appBar: AppBar(
+        title: Text('${zhViLabel(widget.plugin.name)} · Bảng xếp hạng'),
+      ),
       body: !widget.plugin.supportsRankings
           ? PluginCapabilityDegradedView(
               plugin: widget.plugin,
-              capabilityLabel: '榜单',
+              capabilityLabel: 'Bảng xếp hạng',
               onSwitchSource: () => showBookSourceSwitcherSheet(context),
             )
           : _loading
@@ -872,7 +893,10 @@ class _PluginSourceRankPageState extends State<PluginSourceRankPage> {
                 children: [
                   Text('Tải bảng xếp hạng thất bại: $_error'),
                   const SizedBox(height: 12),
-                  FilledButton.tonal(onPressed: _load, child: const Text('重试')),
+                  FilledButton.tonal(
+                    onPressed: _load,
+                    child: const Text('Thử lại'),
+                  ),
                 ],
               ),
             )
@@ -1095,10 +1119,10 @@ class PluginSourceSearchDegradedPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${plugin.name} · Tìm kiếm')),
+      appBar: AppBar(title: Text('${zhViLabel(plugin.name)} · Tìm kiếm')),
       body: PluginCapabilityDegradedView(
         plugin: plugin,
-        capabilityLabel: '搜索',
+        capabilityLabel: 'Tìm kiếm',
         onSwitchSource: () => showBookSourceSwitcherSheet(context),
       ),
     );
@@ -1163,7 +1187,7 @@ class _PluginBookCommentsSectionState extends State<PluginBookCommentsSection> {
     if (!widget.plugin.supportsBookReviews) {
       return PluginCapabilityDegradedView(
         plugin: widget.plugin,
-        capabilityLabel: '评论',
+        capabilityLabel: 'Bình luận',
         compact: true,
       );
     }

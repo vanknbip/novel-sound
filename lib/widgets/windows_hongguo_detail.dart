@@ -238,7 +238,9 @@ class WindowsHongguoDetail extends StatelessWidget {
                                       : Icons.favorite_border,
                                   size: 18,
                                 ),
-                                label: Text(saved ? 'Đã theo dõi phim' : '追剧'),
+                                label: Text(
+                                  saved ? 'Đã theo dõi phim' : 'Theo dõi phim',
+                                ),
                               ),
                             ],
                           ),

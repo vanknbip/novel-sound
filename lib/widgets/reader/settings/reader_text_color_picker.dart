@@ -579,7 +579,7 @@ class ReaderTextColorRow extends StatelessWidget {
               Flexible(
                 child: Text(
                   explicit == null
-                      ? '默认 (${formatReaderHexColor(effective)})'
+                      ? 'Mặc định (${formatReaderHexColor(effective)})'
                       : formatReaderHexColor(explicit),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -819,7 +819,7 @@ class _CustomColorChip extends StatelessWidget {
               Icon(LucideIcons.palette, size: 14, color: labelColor),
               const SizedBox(width: 4),
               Text(
-                '自定义',
+                'Tùy chỉnh',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,

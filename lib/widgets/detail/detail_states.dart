@@ -159,7 +159,7 @@ class DetailInlineError extends StatelessWidget {
               minimumSize: const Size(88, 40),
             ),
             icon: const Icon(LucideIcons.refresh_cw, size: 16),
-            label: const Text('重试'),
+            label: const Text('Thử lại'),
           ),
         ],
       ),

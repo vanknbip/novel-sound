@@ -173,7 +173,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('关闭'),
+            child: const Text('Đóng'),
           ),
         ],
       ),
@@ -270,7 +270,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
               ),
             ),
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: _load, child: const Text('重试')),
+            OutlinedButton(onPressed: _load, child: const Text('Thử lại')),
           ],
         ),
       ),
@@ -305,7 +305,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
               for (final record in _history.take(6))
                 SettingsRow(
                   title: record.active
-                      ? '当前版本 v${record.revision}'
+                      ? 'Phiên bản hiện tại v${record.revision}'
                       : 'v${record.revision}',
                   subtitle:
                       '${record.source} · ${aiFormatDateTime(record.createdAt)}',

@@ -368,9 +368,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
       _colorsExpanded = true;
     });
     final colors = _draft.colors(issue.brightness);
-    if (issue.textLabel == '正文') {
+    if (issue.textLabel == 'Nội dung chính') {
       await _editColor(
-        '正文',
+        'Nội dung chính',
         colors.text,
         (color) => _draft.colors(_brightness).copyWith(text: color),
       );
@@ -514,7 +514,7 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
       child: Builder(
         builder: (context) => Scaffold(
           appBar: AppBar(
-            title: Text(widget.package == null ? '新建主题' : '编辑主题'),
+            title: Text(widget.package == null ? 'Chủ đề mới' : 'Sửa chủ đề'),
             actions: [
               TextButton(
                 key: const ValueKey('theme-save'),
@@ -550,8 +550,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                     labelText: 'Tên chủ đề giao diện',
                   ),
                   onChanged: (_) => setState(() => _dirty = true),
-                  validator: (value) =>
-                      value == null || value.trim().isEmpty ? '请输入主题名称' : null,
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? 'Vui lòng nhập tên chủ đề'
+                      : null,
                 ),
                 Text(
                   'Dựa trên ${_draft.baseStyle.label} · Giữ nguyên bố cục ban đầu',
@@ -797,7 +798,7 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                                   .withManualOverride(card: color),
                             ),
                             (
-                              '正文',
+                              'Nội dung chính',
                               colors.text,
                               (color) => _draft
                                   .colors(_brightness)
@@ -862,8 +863,8 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                       const SizedBox(height: 4),
                       Text(
                         _presentation.background(_brightness).path == null
-                            ? '当前${_brightness == Brightness.light ? 'Ban ngày' : 'Ban đêm'}未设置图片'
-                            : '已设置${_brightness == Brightness.light ? 'Ban ngày' : 'Ban đêm'}背景图片',
+                            ? 'Chưa đặt hình ảnh cho ${_brightness == Brightness.light ? 'Ban ngày' : 'Ban đêm'}'
+                            : 'Đã đặt hình nền ${_brightness == Brightness.light ? 'Ban ngày' : 'Ban đêm'}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -993,7 +994,10 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                             label: Text('Chi tiết sách'),
                           ),
                           ButtonSegment(value: 'panel', label: Text('Bảng')),
-                          ButtonSegment(value: 'search', label: Text('搜索')),
+                          ButtonSegment(
+                            value: 'search',
+                            label: Text('Tìm kiếm'),
+                          ),
                           ButtonSegment(
                             value: 'drawer',
                             label: Text('Ngăn kéo'),
@@ -1021,7 +1025,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                                       : 'Thay ảnh nền vùng chứa',
                                 ),
                                 subtitle: Text(
-                                  slotSpec.path == null ? '未设置图片' : '已设置独立背景图',
+                                  slotSpec.path == null
+                                      ? 'Chưa đặt hình ảnh'
+                                      : 'Đã đặt hình nền riêng',
                                 ),
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: _picking || _saving
@@ -1382,8 +1388,8 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                         runSpacing: 6,
                         children: [
                           for (final entry in const <(String, String)>[
-                            ('home', '首页'),
-                            ('drama', '短剧'),
+                            ('home', 'Trang chủ'),
+                            ('drama', 'Phim ngắn'),
                             ('shelf', 'Kệ sách'),
                             ('profile', 'Của tôi'),
                           ])

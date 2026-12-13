@@ -355,7 +355,8 @@ class LibraryBackup {
     for (final value in _list(raw['watched'])) {
       final record = _map(value);
       final id = _id(record['id']);
-      if (watched.containsKey(id)) throw const FormatException('备份中有重复的已看记录');
+      if (watched.containsKey(id))
+        throw const FormatException('Bản sao lưu có bản ghi đã xem bị trùng');
       final episodes = _map(record['episodes']);
       count += episodes.length;
       if (count > _maxEpisodes)
@@ -611,7 +612,8 @@ class LibraryBackup {
   }
 
   static Map<String, dynamic> _common(Map<String, dynamic> raw) {
-    if (!_kinds.contains(raw['kind'])) throw const FormatException('备份含未知作品类型');
+    if (!_kinds.contains(raw['kind']))
+      throw const FormatException('Bản sao lưu chứa loại tác phẩm không rõ');
     final clean = <String, dynamic>{'id': _id(raw['id']), 'kind': raw['kind']};
     for (final key in ['title', 'cover', 'author', 'badge', 'ep']) {
       final value = raw[key] ?? '';

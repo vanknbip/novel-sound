@@ -114,7 +114,7 @@ class _PlayletMorePanelState extends State<PlayletMorePanel> {
                     // 倍速入口行（官方行序倍速在最前）：只在宿主没有底栏
                     // 当前档可点时出现（feed 长按面板）。
                     if (widget.onOpenRate != null)
-                      _actionRow('rate', '倍速', 'rate', () {
+                      _actionRow('rate', 'Tốc độ', 'rate', () {
                         Navigator.pop(context);
                         widget.onOpenRate!();
                       }, value: widget.rateLabel),

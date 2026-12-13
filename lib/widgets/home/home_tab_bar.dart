@@ -11,12 +11,12 @@ class HomeCategory {
 }
 
 const homeCategories = [
-  HomeCategory('推荐'),
-  HomeCategory('小说'),
-  HomeCategory('短剧'),
-  HomeCategory('漫剧'),
-  HomeCategory('漫画'),
-  HomeCategory('听书'),
+  HomeCategory('Đề xuất'),
+  HomeCategory('Truyện'),
+  HomeCategory('Phim ngắn'),
+  HomeCategory('Truyện tranh động'),
+  HomeCategory('Truyện tranh'),
+  HomeCategory('Nghe sách'),
   HomeCategory('Truyện ngắn'),
 ];
 

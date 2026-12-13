@@ -60,7 +60,7 @@ class ClassicSearchResultRow extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     [
-                      if (isShuqiItem(item)) '书旗',
+                      if (isShuqiItem(item)) 'Shuqi',
                       searchMediaMeta(item),
                     ].join(' · '),
                     maxLines: 1,
@@ -99,7 +99,7 @@ class ClassicSearchResultRow extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 [
-                  if (isShuqiItem(item)) '书旗',
+                  if (isShuqiItem(item)) 'Shuqi',
                   searchMediaMeta(item),
                 ].join(' · '),
                 maxLines: 1,

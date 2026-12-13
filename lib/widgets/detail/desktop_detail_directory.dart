@@ -247,7 +247,7 @@ class _DesktopDetailDirectoryState extends State<DesktopDetailDirectory> {
     }
     if (widget.chapters.isEmpty) return _message(palette, 'Chưa có mục lục');
     final indexes = _visibleIndexes;
-    if (indexes.isEmpty) return _message(palette, '没有匹配的章节');
+    if (indexes.isEmpty) return _message(palette, 'Không có chương phù hợp');
     final currentIndex = widget.currentIndex;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -174,7 +174,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                     const SizedBox(height: 3),
                     Text(
                       hasCompleteEpisodeCatalogue(widget.chapters)
-                          ? '共 ${widget.chapters.length} ${widget.chapterUnit}'
+                          ? 'Tổng ${widget.chapters.length} ${widget.chapterUnit}'
                           : 'Mục lục đầy đủ tạm thời không khả dụng',
                       style: TextStyle(color: palette.muted, fontSize: 12),
                     ),
@@ -187,7 +187,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                       textInputAction: TextInputAction.search,
                       style: TextStyle(color: palette.ink, fontSize: 14),
                       decoration: InputDecoration(
-                        hintText: '搜索章节名称或序号',
+                        hintText: 'Tìm tên chương hoặc số thứ tự',
                         hintStyle: TextStyle(color: palette.muted),
                         filled: true,
                         fillColor:

@@ -327,9 +327,13 @@ class ReaderParagraphMenu extends StatelessWidget {
           LucideIcons.replace,
           'replace',
         ),
-        ReaderParagraphAction.search => ('搜索', LucideIcons.search, 'search'),
+        ReaderParagraphAction.search => (
+          'Tìm kiếm',
+          LucideIcons.search,
+          'search',
+        ),
         ReaderParagraphAction.aiPurify => (
-          'AI 校对',
+          'Hiệu đính AI',
           LucideIcons.sparkles,
           'ai-purify',
         ),

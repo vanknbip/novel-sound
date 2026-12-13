@@ -743,7 +743,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('关闭'),
+          child: const Text('Đóng'),
         ),
       ],
     ),
@@ -919,7 +919,9 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
                       focusNode: _searchFocus,
                       style: TextStyle(fontSize: 14, color: palette.ink),
                       decoration: InputDecoration(
-                        hintText: _tabs.index == 1 ? '搜索书签' : '搜索章节、卷名或章序',
+                        hintText: _tabs.index == 1
+                            ? 'Tìm dấu trang'
+                            : 'Tìm chương, tên quyển hoặc thứ tự chương',
                         border: InputBorder.none,
                         isDense: true,
                         contentPadding: EdgeInsets.zero,
@@ -944,7 +946,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
                   ),
           ),
           IconButton(
-            tooltip: _searchOpen ? 'Đóng tìm kiếm' : '搜索',
+            tooltip: _searchOpen ? 'Đóng tìm kiếm' : 'Tìm kiếm',
             onPressed: _toggleSearch,
             style: IconButton.styleFrom(
               foregroundColor: palette.ink,
@@ -1188,7 +1190,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
     final number = _currentIndex < 0 ? 0 : _currentIndex + 1;
     final progress = _chapters.isEmpty ? 0.0 : number / _chapters.length * 100;
     final label = bookmarkTab
-        ? '${_query.isEmpty ? 'Tổng' : 'Tìm thấy'} ${_filteredBookmarks.length} 个书签'
+        ? '${_query.isEmpty ? 'Tổng' : 'Tìm thấy'} ${_filteredBookmarks.length} dấu trang'
         : _query.isNotEmpty
         ? 'Tìm thấy $_chapterRowCount chương'
         : 'Đã đọc $number / ${_chapters.length} chương · ${progress.toStringAsFixed(1)}%';
@@ -1287,7 +1289,10 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
 
   Widget _chapterPage(_TocPalette palette) {
     if (_rows.isEmpty) {
-      return _empty(palette, _chapters.isEmpty ? 'Chưa có chương' : '没有匹配的章节');
+      return _empty(
+        palette,
+        _chapters.isEmpty ? 'Chưa có chương' : 'Không có chương phù hợp',
+      );
     }
     return ReaderDirectoryFastScroll(
       controller: _chapterScroll,
@@ -1503,7 +1508,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
                       Padding(
                         padding: const EdgeInsets.only(left: 6),
                         child: Tooltip(
-                          message: '未缓存',
+                          message: 'Chưa cache',
                           child: Icon(
                             palette.style == AppThemeStyle.classic
                                 ? Icons.cloud_outlined
@@ -1795,7 +1800,9 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
       );
       _message('Đã xuất dấu trang: ${target.path}');
     } on ExportWriteException catch (error) {
-      _message(error.cancelled ? '已取消导出' : 'Xuất thất bại: ${error.message}');
+      _message(
+        error.cancelled ? 'Đã hủy xuất' : 'Xuất thất bại: ${error.message}',
+      );
     } catch (error) {
       _message('Xuất thất bại: $error');
     } finally {

@@ -66,7 +66,7 @@ class AudioTopBar extends StatelessWidget {
                   child:
                       center ??
                       Text(
-                        '听书',
+                        'Nghe sách',
                         style: TextStyle(
                           color: colors.ink,
                           fontSize: 17,
@@ -1047,7 +1047,7 @@ class AudioToneSection extends StatelessWidget {
 
   const AudioToneSection({
     super.key,
-    this.title = '智能朗读',
+    this.title = 'Đọc thông minh',
     required this.tones,
     required this.selectedId,
     required this.currentChapterTitle,
@@ -1263,7 +1263,7 @@ class AudioModeSwitch extends StatelessWidget {
         children: [
           _tab(
             key: const Key('audio_mode_tts'),
-            label: '智能朗读',
+            label: 'Đọc thông minh',
             selected: !realSelected,
             theme: theme,
             onTap: onSelectTts,
@@ -1276,7 +1276,7 @@ class AudioModeSwitch extends StatelessWidget {
           ),
           _tab(
             key: const Key('audio_mode_narrator'),
-            label: '真人讲书',
+            label: 'Người thật kể sách',
             selected: realSelected,
             theme: theme,
             onTap: onSelectNarrator,

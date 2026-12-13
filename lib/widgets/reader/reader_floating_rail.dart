@@ -219,7 +219,7 @@ class _ReaderFloatingRailState extends State<ReaderFloatingRail> {
     ),
     ReaderFloatingTool.theme => _choices(
       'Chủ đề giao diện đọc',
-      const {'follow': 'Theo hệ thống', 'day': 'Ban ngày', 'night': '夜间'},
+      const {'follow': 'Theo hệ thống', 'day': 'Ban ngày', 'night': 'Ban đêm'},
       widget.settings.text('readThemeMode.v1'),
       widget.onThemeSelected,
     ),

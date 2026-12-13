@@ -296,7 +296,8 @@ class BackupSnapshotStore {
         break;
       }
     }
-    if (meta == null) throw StateError('找不到指定的快照记录');
+    if (meta == null)
+      throw StateError('Không tìm thấy bản ghi snapshot đã chỉ định');
     final file = _payloadFile(dir, snapshotId);
     if (!await file.exists()) throw StateError('Tệp snapshot đã mất');
 

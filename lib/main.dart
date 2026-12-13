@@ -819,7 +819,7 @@ class _AppBootstrapState extends State<AppBootstrap> {
                       children: [
                         OutlinedButton(
                           onPressed: _retry,
-                          child: const Text('重试'),
+                          child: const Text('Thử lại'),
                         ),
                         TextButton(
                           onPressed: _copyDiagnostics,
@@ -1548,7 +1548,7 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
                 const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: _startBackend,
-                  child: const Text('重试'),
+                  child: const Text('Thử lại'),
                 ),
                 TextButton.icon(
                   onPressed: () => Navigator.push(

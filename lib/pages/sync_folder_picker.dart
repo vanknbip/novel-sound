@@ -244,7 +244,10 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
                           padding: const EdgeInsets.all(16),
                           child: Text(error!, textAlign: TextAlign.center),
                         ),
-                        TextButton(onPressed: load, child: const Text('重试')),
+                        TextButton(
+                          onPressed: load,
+                          child: const Text('Thử lại'),
+                        ),
                       ],
                     ),
                   )

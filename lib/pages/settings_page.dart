@@ -123,7 +123,7 @@ class _SettingsPageState extends State<SettingsPage> {
           _themeModeItem(),
           SettingsItem(
             icon: CupertinoIcons.paintbrush,
-            title: '主题风格',
+            title: 'Phong cách chủ đề',
             subtitle: 'Chủ đề giao diện tích hợp sẵn, phối màu tùy chỉnh và thư viện chủ đề giao diện',
             trailingBuilder: (_) => ListenableBuilder(
               listenable: AppThemeStyleStore.instance,
@@ -222,7 +222,7 @@ class _SettingsPageState extends State<SettingsPage> {
       if (!isLinuxDesktop && DramaFeaturePreferences.visible)
         SettingsCategory(
           icon: SettingsCategoryIcons.drama,
-          title: '短剧设置',
+          title: 'Cài đặt phim ngắn',
           subtitle: 'Phát',
           items: [
             _muteWhenColdStartItem(),
@@ -635,12 +635,12 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _defaultVoiceItem() => SettingsItem(
     icon: CupertinoIcons.headphones,
-    title: '默认音色',
+    title: 'Giọng mặc định',
     rowBuilder: (context) => ValueListenableBuilder<DefaultListeningVoice>(
       valueListenable: AudioPreferences.instance.defaultVoice,
       builder: (context, value, _) => GlassSettingMenu<DefaultListeningVoice>(
         icon: CupertinoIcons.headphones,
-        label: '默认音色',
+        label: 'Giọng mặc định',
         value: value,
         options: {
           for (final voice in DefaultListeningVoice.values) voice: voice.label,

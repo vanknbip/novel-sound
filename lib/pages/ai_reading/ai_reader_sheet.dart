@@ -186,7 +186,12 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
       return;
     }
     final edits = result.formal?.edits.length ?? 0;
-    showAiTopToast(context, edits == 0 ? '校对完成，本章无需修改' : '校对完成，已保存 $edits 处修改');
+    showAiTopToast(
+      context,
+      edits == 0
+          ? 'Hiệu đính xong, chương này không cần sửa'
+          : 'Hiệu đính xong, đã lưu $edits chỗ sửa',
+    );
   }
 
   bool get _running =>
@@ -202,19 +207,19 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
     if (_running) {
       if (_stopping) return 'Đang dừng…';
       final progress = _progress;
-      if (progress == null) return '准备中…';
-      final attempt = progress.attempt > 1 ? '第 ${progress.attempt} 次 · ' : '';
+      if (progress == null) return 'Đang chuẩn bị…';
+      final attempt = progress.attempt > 1 ? 'Lần ${progress.attempt} · ' : '';
       final prefix = progress.exact ? '' : '~';
       return '$attempt$prefix${_formatTokens(progress.estimatedTokens)} tokens';
     }
-    return hasFormal ? '重新校对' : 'Hiệu đính ngay';
+    return hasFormal ? 'Hiệu đính lại' : 'Hiệu đính ngay';
   }
 
   String _statusText() {
     if (_stopping) return 'Đang dừng…';
     if (_running) {
       final progress = _progress;
-      if (progress == null) return '正在连接…';
+      if (progress == null) return 'Đang kết nối…';
       if (progress.notice != null) return progress.notice!;
       if (progress.contentChars == 0 && progress.reasoningChars > 0) {
         return 'Đang suy nghĩ…';
@@ -268,7 +273,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'AI 校对',
+                      'Hiệu đính AI',
                       style: TextStyle(
                         color: preset.textColor,
                         fontSize: 17,
@@ -277,7 +282,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
                     ),
                   ),
                   IconButton(
-                    tooltip: '关闭',
+                    tooltip: 'Đóng',
                     onPressed: () => Navigator.pop(context),
                     icon: Icon(LucideIcons.x, color: preset.mutedTextColor),
                   ),
@@ -582,7 +587,7 @@ class _EditTile extends StatelessWidget {
                 ),
                 if (span.approved)
                   Text(
-                    '认可改法',
+                    'Cách sửa đã chấp nhận',
                     style: TextStyle(
                       color: preset.mutedTextColor,
                       fontSize: 11,
@@ -642,7 +647,9 @@ class _BlockedTile extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  blocked.keepOriginal ? '已锁定原文' : '已锁定认可改法',
+                  blocked.keepOriginal
+                      ? 'Đã khóa văn bản gốc'
+                      : 'Đã khóa cách sửa đã chấp nhận',
                   style: TextStyle(
                     color: preset.mutedTextColor,
                     fontSize: 12,

@@ -20,7 +20,8 @@ class ThemeContrastIssue {
   final String textLabel;
   final double ratio;
 
-  String get brightnessLabel => brightness == Brightness.light ? '白天' : '夜间';
+  String get brightnessLabel =>
+      brightness == Brightness.light ? 'Ban ngày' : 'Ban đêm';
 
   String get description =>
       '$brightnessLabel · $surfaceLabel và $textLabel ${ratio.toStringAsFixed(2)}:1';
@@ -127,7 +128,7 @@ class ThemePackage {
         ('Thẻ', entry.$2.card),
       ])
         for (final text in [
-          ('正文', entry.$2.text),
+          ('Nội dung chính', entry.$2.text),
           ('Văn bản phụ', entry.$2.muted),
         ])
           if (ThemeColors.contrast(surface.$2, text.$2) < 4.5)

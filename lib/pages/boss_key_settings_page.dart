@@ -75,7 +75,7 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
         SnackBar(
           content: Text(
             result.ok
-                ? '已恢复默认快捷键 ${BossKeyShortcut.defaultShortcut.formatLabel()}'
+                ? 'Đã khôi phục phím tắt mặc định ${BossKeyShortcut.defaultShortcut.formatLabel()}'
                 : (result.errorMessage ??
                       'Khôi phục phím tắt mặc định thất bại'),
           ),
@@ -257,7 +257,7 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
     } else if (enabled && status.registered) {
       headline = 'Lắng nghe toàn cục đã có hiệu lực ($shortcutLabel)';
       body = BossKeyPreferences.instance.pauseWhenHidden.value
-          ? '隐藏时暂停${supportsSystemTts ? 'Phim ngắn, nghe sách và đọc hệ thống' : 'Phim ngắn và nghe sách'}；再次按下 $shortcutLabel 恢复窗口并聚焦，播放不会自动恢复。'
+          ? 'Khi ẩn sẽ tạm dừng ${supportsSystemTts ? 'Phim ngắn, nghe sách và đọc hệ thống' : 'Phim ngắn và nghe sách'}; nhấn lại $shortcutLabel để khôi phục cửa sổ và lấy tiêu điểm, phát sẽ không tự khôi phục.'
           : 'Khi ẩn vẫn tiếp tục phát nền; nhấn lại $shortcutLabel để khôi phục cửa sổ và lấy tiêu điểm.';
       icon = LucideIcons.shield_check;
       iconColor = palette.accentText;

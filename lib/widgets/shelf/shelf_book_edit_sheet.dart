@@ -542,7 +542,7 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                     children: [
                       ChoiceChip(
                         key: const Key('book-edit-group-_unfiled'),
-                        label: const Text('未分类'),
+                        label: const Text('Chưa phân loại'),
                         selected: _groupId == ShelfCategory.unfiled,
                         onSelected: (_) =>
                             setState(() => _groupId = ShelfCategory.unfiled),

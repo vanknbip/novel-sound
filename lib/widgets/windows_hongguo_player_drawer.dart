@@ -83,7 +83,7 @@ class _WindowsHongguoPlayerDrawerState
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
               child: Text(
                 c.episodeLabel.isEmpty
-                    ? '共 ${c.episodes.length} 集'
+                    ? 'Tổng ${c.episodes.length} tập'
                     : c.episodeLabel,
                 style: const TextStyle(fontSize: 12, color: Colors.white54),
               ),
@@ -109,7 +109,9 @@ class _WindowsHongguoPlayerDrawerState
                         child: Text(
                           [
                             'Chọn tập',
-                            c.commentCount > 0 ? '评论 ${c.commentCount}' : '评论',
+                            c.commentCount > 0
+                                ? 'Bình luận ${c.commentCount}'
+                                : 'Bình luận',
                             'Bình luận chạy',
                           ][i],
                           textAlign: TextAlign.center,
@@ -161,7 +163,7 @@ class _WindowsHongguoPlayerDrawerState
                   if (c.onOpenOfflineCache != null)
                     TextButton(
                       onPressed: c.onOpenOfflineCache,
-                      child: const Text('下载'),
+                      child: const Text('Tải xuống'),
                     ),
                   if (c.onOpenListenMode != null)
                     TextButton(

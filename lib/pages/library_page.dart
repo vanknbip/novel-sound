@@ -175,8 +175,8 @@ class LibraryPage extends StatefulWidget {
 /// library_shelf_views.dart）都 `on` 这个 mixin，从而共用同一份状态。
 mixin _LibraryPageStateBase on State<LibraryPage>, WidgetsBindingObserver {
   List<String> get _tabTitles => DramaFeaturePreferences.visible
-      ? const ['Kệ sách', 'Lịch sử duyệt', 'Yêu thích', '已缓存']
-      : const ['Kệ sách', 'Lịch sử duyệt', '已缓存'];
+      ? const ['Kệ sách', 'Lịch sử duyệt', 'Yêu thích', 'Đã cache']
+      : const ['Kệ sách', 'Lịch sử duyệt', 'Đã cache'];
 
   int get _cachedTabIndex => _tabTitles.length - 1;
   late final CachedLibrary _cachedLibrary =

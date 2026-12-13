@@ -18,10 +18,10 @@ class SettingsPresentation extends InheritedWidget {
 
 IconData settingsPresentationIcon(String title, IconData fallback) =>
     switch (title) {
-      'Cài đặt giao diện' || '主题风格' => LucideIcons.palette,
+      'Cài đặt giao diện' || 'Phong cách chủ đề' => LucideIcons.palette,
       'Cài đặt đọc' => LucideIcons.book_open,
       'Cài đặt nghe sách' => LucideIcons.headphones,
-      '短剧设置' => LucideIcons.film,
+      'Cài đặt phim ngắn' => LucideIcons.film,
       'Cài đặt mạng' || 'Dịch vụ giao diện' => LucideIcons.wifi,
       'Cài đặt tính năng' => LucideIcons.sliders_horizontal,
       'Quản lý dữ liệu' => LucideIcons.folder,
@@ -31,7 +31,7 @@ IconData settingsPresentationIcon(String title, IconData fallback) =>
       'Khôi phục lõi tích hợp' => LucideIcons.rotate_ccw,
       'Hiệu ứng chuyển chủ đề giao diện' => LucideIcons.droplet,
       'Chế độ máy tính bảng' => LucideIcons.tablet,
-      '默认音色' => LucideIcons.headphones,
+      'Giọng mặc định' => LucideIcons.headphones,
       'Tốc độ mặc định' => LucideIcons.gauge,
       'Phản hồi rung' => LucideIcons.vibrate,
       'Cài đặt proxy' => LucideIcons.arrow_right_left,

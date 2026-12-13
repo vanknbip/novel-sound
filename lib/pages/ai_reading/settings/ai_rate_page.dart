@@ -62,7 +62,7 @@ class _AiRatePageState extends State<AiRatePage> {
       title: 'Đơn giá chi phí',
       actions: [
         IconButton(
-          tooltip: '新增费率',
+          tooltip: 'Thêm biểu giá',
           onPressed: () => _edit(),
           icon: const Icon(LucideIcons.plus),
         ),
@@ -251,7 +251,7 @@ class _RateEditorState extends State<_RateEditor> {
     final models = provider?.models ?? const <String>[];
     return AlertDialog(
       backgroundColor: palette.surface,
-      title: Text(widget.initial == null ? '新增费率' : '编辑费率'),
+      title: Text(widget.initial == null ? 'Thêm biểu giá' : 'Sửa biểu giá'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -269,7 +269,11 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
                         ? null
                         : () => _start(fromCurrent: false),
                     icon: const Icon(LucideIcons.book_open_check, size: 18),
-                    label: Text((runner?.done ?? 0) == 0 ? '开始全本校对' : '重新校对'),
+                    label: Text(
+                      (runner?.done ?? 0) == 0
+                          ? 'Bắt đầu hiệu đính toàn bộ sách'
+                          : 'Hiệu đính lại',
+                    ),
                   ),
                   if (_currentIndex > 0)
                     OutlinedButton.icon(

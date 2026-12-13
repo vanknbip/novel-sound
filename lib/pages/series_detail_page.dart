@@ -298,7 +298,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
         : _episodes.length;
     return switch (_detail.status) {
       SeriesStatus.finished =>
-        count > 0 ? 'Đã hoàn thành Tổng $count tập' : '已完结',
+        count > 0 ? 'Đã hoàn thành Tổng $count tập' : 'Đã hoàn thành',
       SeriesStatus.updating =>
         count > 0 ? 'Cập nhật đến tập $count' : 'Đang cập nhật',
       SeriesStatus.updateToday => 'Cập nhật hôm nay',
@@ -316,7 +316,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
     if (_episodes[_currentIndex].disabled) return 'Tạm thời không phát được';
     if (!_hasProgress) return 'Phát ngay';
     return _episodes[_currentIndex].hasKnownIndex
-        ? '继续播放 · 第${_currentIndex + 1}集'
+        ? 'Tiếp tục phát · Tập ${_currentIndex + 1}'
         : 'Tiếp tục phát · Video hiện tại';
   }
 
@@ -337,7 +337,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
   String _statusLine() {
     final parts = <String>[];
     if (_detail.episodeLabel.isNotEmpty) parts.add(_detail.episodeLabel);
-    if (_detail.playCount > 0) parts.add('${_detail.playLabel}次播放');
+    if (_detail.playCount > 0) parts.add('${_detail.playLabel} lượt phát');
     return parts.join(' · ');
   }
 
@@ -490,7 +490,9 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
     }
     final palette = HomePalette.of(context);
     final cardShell = AppUiScope.isClassic(context);
-    final topTitle = widget.kind == 'manju' ? '漫剧详情' : '短剧详情';
+    final topTitle = widget.kind == 'manju'
+        ? 'Chi tiết truyện tranh động'
+        : 'Chi tiết phim ngắn';
     final detailCustomized =
         ThemeContainerSurface.activeSpecOf(context, 'detail') != null;
     return Scaffold(
@@ -661,7 +663,9 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
           title: _titleText,
           cover: _coverText,
           author: '',
-          badge: isWindowsDesktop && widget.kind == 'manju' ? '漫剧' : '短剧',
+          badge: isWindowsDesktop && widget.kind == 'manju'
+              ? 'Truyện tranh động'
+              : 'Phim ngắn',
           ep: _detail.episodeLabel,
           kind: isWindowsDesktop ? widget.kind : 'video',
         ),

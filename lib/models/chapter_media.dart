@@ -50,7 +50,7 @@ class ComicImage {
   final Map<String, String> headers;
 }
 
-const defaultAudioVoices = [AudioVoice(id: '0', label: '默认音色')];
+const defaultAudioVoices = [AudioVoice(id: '0', label: 'Giọng mặc định')];
 
 /// Parses the official playinfo response (GET /reading/reader/audio/playinfo):
 /// a flat array of streams with top-level `main_url` plus a nested
@@ -276,7 +276,7 @@ List<AudioVoice> parseAudioVoices(Map<String, dynamic> payload) {
   }
   return List.unmodifiable([
     for (final id in ids)
-      AudioVoice(id: id, label: id == '0' ? '默认音色' : '音色 $id'),
+      AudioVoice(id: id, label: id == '0' ? 'Giọng mặc định' : 'Giọng đọc $id'),
   ]);
 }
 

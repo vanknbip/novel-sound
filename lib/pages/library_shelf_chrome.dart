@@ -20,7 +20,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
       GlassIconButton(
         key: const Key('library-search-button'),
         icon: CupertinoIcons.search,
-        label: '搜索',
+        label: 'Tìm kiếm',
         onPressed: _openSearch,
       ),
       GlassIconButton(
@@ -302,7 +302,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
         Expanded(
           child: Center(
             child: AppText(
-              '已选择 ${_selected.length} ${_tab == 2 ? 'bộ' : 'cuốn'}',
+              'Đã chọn ${_selected.length} ${_tab == 2 ? 'bộ' : 'cuốn'}',
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
           ),

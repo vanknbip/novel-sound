@@ -599,8 +599,8 @@ class _MinimalHeatmapCardState extends State<MinimalHeatmapCard> {
 }
 
 String _minimalDayLabel(DateTime day, DateTime today) {
-  if (day == today) return '今天';
-  if (day == DateTime(today.year, today.month, today.day - 1)) return '昨天';
+  if (day == today) return 'Hôm nay';
+  if (day == DateTime(today.year, today.month, today.day - 1)) return 'Hôm qua';
   return 'Tháng ${day.month}, ngày ${day.day}';
 }
 
@@ -646,7 +646,7 @@ class MinimalTopBooksCard extends StatelessWidget {
                     onTap: () =>
                         showClassicMineRankSheet(context, rank, onOpen),
                     child: Text(
-                      '全部',
+                      'Tất cả',
                       style: TextStyle(fontSize: 12.5, color: palette.muted),
                     ),
                   ),

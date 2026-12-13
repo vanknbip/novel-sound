@@ -471,12 +471,12 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                           if (c.onComments != null)
                             TextButton(
                               onPressed: c.onComments,
-                              child: Text('评论 ${c.commentCount}'),
+                              child: Text('Bình luận ${c.commentCount}'),
                             ),
                           if (c.onOpenOfflineCache != null)
                             TextButton(
                               onPressed: c.onOpenOfflineCache,
-                              child: const Text('下载'),
+                              child: const Text('Tải xuống'),
                             ),
                           if (c.onOpenListenMode != null)
                             TextButton(
@@ -739,7 +739,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                 ),
                               ),
                             _DesktopPlayerMenu(
-                              label: '倍速',
+                              label: 'Tốc độ',
                               items: [
                                 for (final rate
                                     in PlayerPreferences.playbackRates)
@@ -925,7 +925,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       onPressed: () => _openDrawer(1, canDock),
-                      child: const Text('评论'),
+                      child: const Text('Bình luận'),
                     ),
                     TextButton(
                       style: TextButton.styleFrom(
@@ -1022,7 +1022,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
               borderRadius: BorderRadius.circular(16),
             ),
             child: Text(
-              '第${c.currentIndex + 1}集',
+              'Tập ${c.currentIndex + 1}',
               style: const TextStyle(fontSize: 12),
             ),
           ),
@@ -1091,7 +1091,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
 
   Widget _buildMiniPlayer(BuildContext context, Widget pictureContent) {
     final seriesName = c.seriesTitle.isNotEmpty ? c.seriesTitle : c.title;
-    final episodeTag = c.episodes.isNotEmpty ? '第${c.currentIndex + 1}集' : '';
+    final episodeTag = c.episodes.isNotEmpty ? 'Tập ${c.currentIndex + 1}' : '';
     final headerTitle = episodeTag.isEmpty
         ? seriesName
         : seriesName.contains(episodeTag)
@@ -1195,7 +1195,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                           ),
                           _MiniIconButton(
                             key: const ValueKey('desktop-player-mini-close'),
-                            tooltip: '关闭',
+                            tooltip: 'Đóng',
                             icon: LucideIcons.x,
                             color: Colors.white,
                             hoverBackground: const Color(0xFFC42B1C),
@@ -1471,7 +1471,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                     duration: c.duration,
                                     playbackRate: _rate,
                                     currentIndex: c.currentIndex,
-                                    episodeLabel: '第${c.currentIndex + 1}集',
+                                    episodeLabel: 'Tập ${c.currentIndex + 1}',
                                     active: widget.routeVisible,
                                     loadSample: c.loadSample,
                                     displaySize: pictureConstraints.biggest,
@@ -1646,7 +1646,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         icon: const Icon(Icons.query_stats),
                                       ),
                                       _DesktopPlayerMenu(
-                                        label: '倍速',
+                                        label: 'Tốc độ',
                                         items: [
                                           for (final rate
                                               in PlayerPreferences

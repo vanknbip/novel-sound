@@ -113,7 +113,8 @@ class WebDavSyncTransport implements SyncTransport {
         ),
       ),
     );
-    if (r.status != 207) throw SyncFailure('WebDAV 列表失败（HTTP ${r.status}）');
+    if (r.status != 207)
+      throw SyncFailure('Liệt kê WebDAV thất bại (HTTP ${r.status})');
     try {
       final xml = XmlDocument.parse(utf8.decode(r.bytes));
       final names = <String>{};
@@ -140,7 +141,8 @@ class WebDavSyncTransport implements SyncTransport {
     checkSlotName(name);
     final r = await request('GET', root.resolve(name));
     if (r.status == 404) return null;
-    if (r.status != 200) throw SyncFailure('WebDAV 读取失败（HTTP ${r.status}）');
+    if (r.status != 200)
+      throw SyncFailure('Đọc WebDAV thất bại (HTTP ${r.status})');
     return r.bytes;
   }
 

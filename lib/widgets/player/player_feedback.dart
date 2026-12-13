@@ -115,7 +115,7 @@ class _PlayerLoadingFeedbackState extends State<PlayerLoadingFeedback>
     );
     if (_slow) {
       return _FeedbackCard(
-        title: widget.label == null ? '缓冲较慢' : '加载较慢',
+        title: widget.label == null ? 'Đệm tải chậm' : 'Tải chậm',
         message: 'Mạng hoặc video phản hồi chậm, bạn có thể tiếp tục chờ hoặc kiểm tra mạng rồi thử lại.',
         leading: progress,
         onRetry: widget.onRetry,
@@ -173,7 +173,7 @@ class _FeedbackCard extends StatelessWidget {
                 side: const BorderSide(color: Colors.white54),
               ),
               onPressed: onRetry,
-              child: const Text('重试'),
+              child: const Text('Thử lại'),
             );
       final actions = [
         ?retryButton,

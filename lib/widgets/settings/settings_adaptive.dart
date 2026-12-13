@@ -551,7 +551,7 @@ class SettingsNotice extends StatelessWidget {
       icon: icon,
       title: title,
       message: message,
-      actionLabel: actionLabel ?? '重试',
+      actionLabel: actionLabel ?? 'Thử lại',
       onRetry: onAction,
     );
   }

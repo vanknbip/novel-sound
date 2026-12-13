@@ -365,7 +365,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                 children: [
                   FilledButton.tonal(
                     onPressed: () => _loadChannel(_selectedChannel),
-                    child: const Text('重试'),
+                    child: const Text('Thử lại'),
                   ),
                   OutlinedButton(
                     onPressed: () =>
@@ -475,7 +475,9 @@ class _LegadoSearchPageState extends State<LegadoSearchPage> {
 
     for (final src in targets) {
       if (!src.supportsSearch) {
-        _degradedSources.add('${src.bookSourceName}：未配置搜索规则');
+        _degradedSources.add(
+          '${src.bookSourceName}: Chưa cấu hình quy tắc tìm kiếm',
+        );
         continue;
       }
       try {
@@ -504,7 +506,7 @@ class _LegadoSearchPageState extends State<LegadoSearchPage> {
   @override
   Widget build(BuildContext context) {
     final title = widget.initialSource != null
-        ? '${widget.initialSource!.bookSourceName} · 搜索'
+        ? '${widget.initialSource!.bookSourceName} · Tìm kiếm'
         : 'Tìm kiếm tổng hợp Legado';
 
     return Scaffold(
@@ -532,7 +534,7 @@ class _LegadoSearchPageState extends State<LegadoSearchPage> {
                 const SizedBox(width: 8),
                 FilledButton(
                   onPressed: _searching ? null : _doSearch,
-                  child: const Text('搜索'),
+                  child: const Text('Tìm kiếm'),
                 ),
               ],
             ),
@@ -723,7 +725,7 @@ class _LegadoBookDetailPageState extends State<LegadoBookDetailPage> {
                     const SizedBox(height: 12),
                     FilledButton.tonal(
                       onPressed: _load,
-                      child: const Text('重试'),
+                      child: const Text('Thử lại'),
                     ),
                   ],
                 ),
@@ -768,7 +770,7 @@ class _LegadoBookDetailPageState extends State<LegadoBookDetailPage> {
                             FilledButton.icon(
                               onPressed: () => _openChapter(0),
                               icon: const Icon(Icons.menu_book),
-                              label: const Text('开始阅读'),
+                              label: const Text('Bắt đầu đọc'),
                             ),
                           OutlinedButton.icon(
                             onPressed: _toggleShelf,

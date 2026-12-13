@@ -385,7 +385,10 @@ class ChapterContent {
         }
       } else if (raw['type'] == 'image' && raw['url'] is String) {
         final url = _chapterImageUrl(raw['url'] as String);
-        if (url == null) throw const FormatException('章节插图地址无效');
+        if (url == null)
+          throw const FormatException(
+            'Địa chỉ ảnh minh họa chương không hợp lệ',
+          );
         blocks.add(
           ChapterImage(
             url: url,

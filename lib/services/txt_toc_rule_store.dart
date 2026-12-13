@@ -95,7 +95,8 @@ class TxtTocRuleStore extends ChangeNotifier {
       final ids = <String>{};
       for (final rule in immutable) {
         rule.validateStructure();
-        if (!ids.add(rule.id)) throw const FormatException('规则 ID 重复');
+        if (!ids.add(rule.id))
+          throw const FormatException('ID quy tắc bị trùng');
         await TxtTocSplitter.validatePattern(rule.rule);
       }
       final prefs = await SharedPreferences.getInstance();

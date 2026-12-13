@@ -134,7 +134,9 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
         rows.add((group.hits[index], index));
       }
       if (group.truncated) {
-        rows.add('本章显示 ${group.hits.length}/${group.count} 处，请细化关键词查看其余结果');
+        rows.add(
+          'Chương này hiển thị ${group.hits.length}/${group.count} vị trí, hãy thu hẹp từ khóa để xem các kết quả còn lại',
+        );
       }
     }
     final height = MediaQuery.sizeOf(context).height;

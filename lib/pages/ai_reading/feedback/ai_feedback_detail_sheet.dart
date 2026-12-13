@@ -103,7 +103,8 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
   String? get _editBlockedReason {
     if (!_versionMatches)
       return 'Phiên bản nguyên văn đã thay đổi, tạm thời không thể chỉnh sửa nội dung';
-    if (_case.status != AiFeedbackStatus.active) return '先恢复这条反馈才能编辑';
+    if (_case.status != AiFeedbackStatus.active)
+      return 'Hãy khôi phục phản hồi này trước mới sửa được';
     return null;
   }
 
@@ -468,7 +469,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
     final title = _chapterTitle;
     if (title != null) return title;
     final index = _chapterIndex;
-    if (index != null) return '第${index + 1}章';
+    if (index != null) return 'Chương ${index + 1}';
     return _case.chapterId;
   }
 
@@ -561,7 +562,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
             _kindPicker(palette),
             if (_case.kind == AiFeedbackKind.good)
               _FieldRow(
-                title: '认可改法',
+                title: 'Cách sửa đã chấp nhận',
                 value: approved.isEmpty ? 'Chưa ghi lại' : approved,
               )
             else if (_case.kind == AiFeedbackKind.shouldNotChange)
@@ -869,7 +870,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
             'Đoạn ${_case.anchor.paragraphIndex + 1}',
       ),
       ('Hash nội dung', _case.canonicalHash),
-      if (protection != null) ('保护 ID', protection.protectionId),
+      if (protection != null) ('ID bảo vệ', protection.protectionId),
       if (protection?.approvedEdit?.sourceEditIndex != null)
         (
           'Số thứ tự edit nguồn bảo vệ',

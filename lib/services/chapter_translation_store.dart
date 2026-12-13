@@ -38,8 +38,21 @@ class ChapterTranslationStore {
       .convert(utf8.encode([title, ...paragraphs].join('\u0000')))
       .toString();
 
-  String _key(String bookId, String chapterId, String sourceHash) =>
-      jsonEncode([bookId, chapterId, sourceHash, 'vi', engineVersion]);
+  String _key(
+    String bookId,
+    String chapterId,
+    String sourceHash, {
+    TranslationEngine engine = TranslationEngine.google,
+  }) => jsonEncode([
+    bookId,
+    chapterId,
+    sourceHash,
+    'vi',
+    engineVersion,
+    // Google giữ định dạng khóa cũ để không mất cache đã có; engine
+    // khác thêm phần tử phân biệt.
+    if (engine != TranslationEngine.google) engine.storageKey,
+  ]);
 
   List<String>? _keyParts(dynamic key) {
     if (key is! String) return null;
@@ -106,10 +119,11 @@ class ChapterTranslationStore {
     required String bookId,
     required String chapterId,
     required String sourceHash,
+    TranslationEngine engine = TranslationEngine.google,
   }) async {
     try {
       final box = await _box();
-      final key = _key(bookId, chapterId, sourceHash);
+      final key = _key(bookId, chapterId, sourceHash, engine: engine);
       final raw = box.get(key);
       if (raw is! Map ||
           raw['title'] is! String ||
@@ -140,6 +154,7 @@ class ChapterTranslationStore {
       return ChapterTranslation(
         title: raw['title'] as String,
         paragraphs: paragraphs,
+        engineUsed: engine,
       );
     } catch (_) {
       return null;
@@ -156,7 +171,12 @@ class ChapterTranslationStore {
   }) => _enqueue(() async {
     try {
       final box = await _box();
-      final key = _key(bookId, chapterId, sourceHash);
+      final key = _key(
+        bookId,
+        chapterId,
+        sourceHash,
+        engine: translation.engineUsed,
+      );
       final now = DateTime.now().millisecondsSinceEpoch;
       var bytes = utf8.encode(translation.title).length;
       for (final paragraph in translation.paragraphs) {
@@ -174,6 +194,59 @@ class ChapterTranslationStore {
       await _trim(box, keepKey: key);
     } catch (_) {
       // Mất cache thì lần sau dịch lại; không để lỗi lưu trữ chặn reader.
+    }
+  });
+
+  /// Cache một lô văn bản ngắn của trang chi tiết (tên truyện + giới
+  /// thiệu, hoặc toàn bộ tiêu đề chương), khóa theo [scope] và hash nội
+  /// dung gốc; dùng chung box/LRU với cache chương.
+  Future<List<String>?> getTexts({
+    required String bookId,
+    required String scope,
+    required String sourceHash,
+    TranslationEngine engine = TranslationEngine.google,
+  }) async {
+    try {
+      final box = await _box();
+      final raw = box.get(_key(bookId, scope, sourceHash, engine: engine));
+      if (raw is! Map || raw['texts'] is! List) return null;
+      final texts = <String>[];
+      for (final text in raw['texts'] as List) {
+        if (text is! String) return null;
+        texts.add(text);
+      }
+      return texts;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> putTexts({
+    required String bookId,
+    required String scope,
+    required String sourceHash,
+    required List<String> texts,
+    TranslationEngine engine = TranslationEngine.google,
+  }) => _enqueue(() async {
+    try {
+      final box = await _box();
+      final key = _key(bookId, scope, sourceHash, engine: engine);
+      final now = DateTime.now().millisecondsSinceEpoch;
+      var bytes = 0;
+      for (final text in texts) {
+        bytes += utf8.encode(text).length;
+      }
+      await box.put(key, {
+        'bookId': bookId,
+        'chapterId': scope,
+        'texts': texts,
+        'createdAt': now,
+        'accessedAt': now,
+        'bytes': bytes,
+      });
+      await _trim(box, keepKey: key);
+    } catch (_) {
+      // Mất cache thì lần sau dịch lại.
     }
   });
 

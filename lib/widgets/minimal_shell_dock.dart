@@ -22,8 +22,8 @@ class MinimalShellDock extends StatelessWidget {
   static const _barHeight = 56.0;
 
   static const _allItems = [
-    (LucideIcons.house, '首页'),
-    (LucideIcons.clapperboard, '短剧'),
+    (LucideIcons.house, 'Trang chủ'),
+    (LucideIcons.clapperboard, 'Phim ngắn'),
     (LucideIcons.library_big, 'Kệ sách'),
     (LucideIcons.circle_user_round, 'Của tôi'),
   ];

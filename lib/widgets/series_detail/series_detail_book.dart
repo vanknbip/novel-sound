@@ -133,8 +133,8 @@ class SeriesDetailBookSection extends StatelessWidget {
   /// `creation_status`：书籍语义 0=完结、1=连载；外加字数。
   String _meta() {
     final status = switch (book.status.trim()) {
-      '0' => '完结',
-      '1' => '连载',
+      '0' => 'Hoàn thành',
+      '1' => 'Đang ra',
       final other => other,
     };
     final words = formatWordCount(book.wordCount);

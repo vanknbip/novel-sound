@@ -73,7 +73,7 @@ class ShelfToolbar extends StatelessWidget {
     final countLabel = loading
         ? const InlineSkeleton(width: 38, height: 18)
         : AppText(
-            '${activeFilters == 0 ? '' : 'Lọc · '}$count 本',
+            '${activeFilters == 0 ? '' : 'Lọc · '}$count cuốn',
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -145,7 +145,9 @@ class ShelfToolbar extends StatelessWidget {
                   if (showFilter) ...[
                     const SizedBox(width: 8),
                     Semantics(
-                      value: activeFilters == 0 ? '未筛选' : '$activeFilters 项筛选',
+                      value: activeFilters == 0
+                          ? 'Chưa lọc'
+                          : '$activeFilters mục lọc',
                       child: GlassIconButton(
                         key: filterKey,
                         icon: CupertinoIcons.line_horizontal_3_decrease,

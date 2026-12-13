@@ -977,7 +977,7 @@ extension _ReaderPageBuild on _ReaderPageState {
                       key: const ValueKey('reader-header-listen'),
                       icon: CupertinoIcons.headphones,
                       label: _supportsReaderListening
-                          ? '听书'
+                          ? 'Nghe sách'
                           : windowsSystemTtsUnavailableMessage,
                       onPressed:
                           !_supportsReaderListening ||
@@ -1246,8 +1246,8 @@ extension _ReaderPageBuild on _ReaderPageState {
                             },
                       onAi: _showAiPanel,
                       aiLabel: _currentAiView?.hasCache == true
-                          ? 'AI 已校对'
-                          : 'AI 校对',
+                          ? 'AI đã hiệu đính'
+                          : 'Hiệu đính AI',
                     ),
                   ),
                 ),
@@ -1297,7 +1297,9 @@ extension _ReaderPageBuild on _ReaderPageState {
                 menuSettings: _menuSettings,
                 onToolSelected: (tool) => unawaited(_selectReaderTool(tool)),
                 onAi: _showAiPanel,
-                aiLabel: _currentAiView?.hasCache == true ? 'AI 已校对' : 'AI 校对',
+                aiLabel: _currentAiView?.hasCache == true
+                    ? 'AI đã hiệu đính'
+                    : 'Hiệu đính AI',
               ),
       ),
     ],
@@ -1319,7 +1321,7 @@ extension _ReaderPageBuild on _ReaderPageState {
           const SizedBox(height: 12),
           OutlinedButton(
             onPressed: () => _load(startAtEnd: _requestedStartAtEnd),
-            child: const Text('重试'),
+            child: const Text('Thử lại'),
           ),
           // 空版权页和暂不可用章节不应把整本书困在重试页。
           Wrap(
@@ -1528,7 +1530,7 @@ class _ReaderMiniWindowBar extends StatelessWidget {
               ),
               _ReaderMiniBarButton(
                 key: const Key('reader-mini-close'),
-                tooltip: '关闭',
+                tooltip: 'Đóng',
                 icon: LucideIcons.x,
                 color: muted,
                 hoverBackground: eink ? Colors.black : const Color(0xFFC42B1C),

@@ -270,7 +270,9 @@ class ChapterDownload extends ValueNotifier<ChapterDownloadState> {
       final remaining = incompleteImages();
       value = snapshot(
         message: retryMissing
-            ? (remaining == 0 ? '缺图补下载完成' : '补下载结束，还有 $remaining 章缺图')
+            ? (remaining == 0
+                  ? 'Tải bổ sung ảnh thiếu hoàn tất'
+                  : 'Tải bổ sung kết thúc, còn $remaining chương thiếu ảnh')
             : offline != null
             ? (remaining == 0
                   ? 'Nội dung và ảnh minh họa đã tải xuống, có thể đọc offline'

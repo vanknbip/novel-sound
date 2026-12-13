@@ -35,8 +35,8 @@ class AuthorWork {
   bool get finished => creationStatus == 0;
 
   String get statusLabel => switch (creationStatus) {
-    0 => '完结',
-    1 => '连载中',
+    0 => 'Hoàn thành',
+    1 => 'Đang ra',
     4 => 'Ngừng cập nhật',
     _ => '',
   };
@@ -110,7 +110,9 @@ class AuthorProfile {
   String get followerLabel {
     if (followerCount <= 0) return '';
     final formatted = formatCounter('$followerCount');
-    return formatted.isEmpty || formatted == '0' ? '' : '$formatted粉丝';
+    return formatted.isEmpty || formatted == '0'
+        ? ''
+        : '$formatted người theo dõi';
   }
 
   String get workCountLabel => workCount > 0 ? '$workCount tác phẩm' : '';

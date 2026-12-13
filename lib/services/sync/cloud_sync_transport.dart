@@ -97,7 +97,8 @@ class AndroidCloudSyncTransport implements SyncTransport {
       'password': config['password'],
       'forceRefresh': config['forceRefresh'] == 'true',
     });
-    if (opened == null) throw const SyncFailure('未能创建网盘会话');
+    if (opened == null)
+      throw const SyncFailure('Không thể tạo phiên ổ đĩa mạng');
     session = opened['session'] as String;
     // Persist a rotated token before any folder operation can fail.
     final credentials = opened['credentials'] as String;
@@ -297,7 +298,8 @@ class WeiyunSyncTransport implements SyncTransport {
         'params': {'name': 'weiyun.$name', 'arguments': arguments},
       },
     );
-    if (result['error'] != null) throw const SyncFailure('微云授权或接口请求失败');
+    if (result['error'] != null)
+      throw const SyncFailure('Ủy quyền Weiyun hoặc yêu cầu API thất bại');
     final envelope = result['result'] as Map;
     if (envelope['isError'] == true) {
       throw const SyncFailure(
@@ -412,7 +414,8 @@ class WeiyunSyncTransport implements SyncTransport {
       item['https_download_url'] as String,
       headers: {'Cookie': item['cookie'] as String? ?? ''},
     );
-    if (response.status != 200) throw const SyncFailure('微云快照下载失败');
+    if (response.status != 200)
+      throw const SyncFailure('Tải snapshot Weiyun thất bại');
     return response.bytes;
   }
 
@@ -516,7 +519,10 @@ class AliSyncTransport implements SyncTransport {
       headers: headers,
       body: body,
     );
-    if (result['code'] != null) throw const SyncFailure('阿里云盘接口拒绝请求，请重新登录');
+    if (result['code'] != null)
+      throw const SyncFailure(
+        'API Aliyun Drive từ chối yêu cầu, hãy đăng nhập lại',
+      );
     return result;
   }
 
@@ -639,7 +645,7 @@ class AliSyncTransport implements SyncTransport {
           .firstMatch(diagnostic)
           ?.group(1);
       throw SyncFailure(
-        '阿里快照下载失败（HTTP ${r.status}${code == null ? '' : '，$code'}）',
+        'Tải snapshot Ali thất bại (HTTP ${r.status}${code == null ? '' : ', $code'})',
       );
     }
     return r.bytes;
@@ -672,7 +678,10 @@ class AliSyncTransport implements SyncTransport {
     });
     if (created['rapid_upload'] != true) {
       final parts = created['part_info_list'] as List;
-      if (parts.length != 1) throw const SyncFailure('阿里返回了不支持的上传分片');
+      if (parts.length != 1)
+        throw const SyncFailure(
+          'Ali trả về phân mảnh tải lên không được hỗ trợ',
+        );
       final r = await http.send(
         'PUT',
         parts.single['upload_url'] as String,

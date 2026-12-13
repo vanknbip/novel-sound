@@ -109,7 +109,11 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     if (_nativeEpub && !await _awaitEpubReady(scene.chapterId)) return;
     if (!mounted || generation != _readerNavigationGeneration) return;
     if (_chapter.itemId != scene.chapterId || _error != null) {
-      _showMessage(_error != null ? '目标章节加载失败：$_error' : '插图章节暂时无法打开，请重试');
+      _showMessage(
+        _error != null
+            ? 'Tải chương đích thất bại: $_error'
+            : 'Chương minh họa tạm thời không mở được, vui lòng thử lại',
+      );
       return;
     }
     if (ReaderAiFeaturesStore.instance

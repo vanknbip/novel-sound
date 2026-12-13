@@ -262,7 +262,7 @@ mixin _LibraryClassicViews on _LibraryClassicChrome {
     }
     final filtered = _classicHasFiltersForTab(tab);
     final groupEmptyTitle = groupEmpty
-        ? '「${ShelfGroupStore.instance.nameOf(category)}」暂无书籍'
+        ? '「${ShelfGroupStore.instance.nameOf(category)}」chưa có sách'
         : null;
     return _ClassicEmptyNotice(
       icon: LucideIcons.search_x,

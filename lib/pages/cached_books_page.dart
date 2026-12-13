@@ -174,7 +174,9 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
   Future<void> _clear([CachedBook? book]) async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: book == null ? '清空全部章节缓存' : '删除这本书的缓存',
+      title: book == null
+          ? 'Xóa toàn bộ cache chương'
+          : 'Xóa cache của cuốn sách này',
       message: 'Dọn nội dung, hình minh họa và mục lục trong cache. Lịch sử đọc và cài đặt trình bày sẽ được giữ lại.',
       confirmLabel: 'Xóa',
       destructive: true,
@@ -355,7 +357,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
   }
 
   String _sourceLabel(CachedBook book) =>
-      book.id.startsWith('shuqi:') ? '书旗' : '番茄';
+      book.id.startsWith('shuqi:') ? 'Shuqi' : 'Fanqie';
 
   String _cacheSizes(int textBytes, int? imageBytes) {
     final images = imageBytes == null
@@ -622,7 +624,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
             alignment: Alignment.centerLeft,
             child: GlassTextButton(
               onPressed: _reload,
-              child: const AppText('重试'),
+              child: const AppText('Thử lại'),
             ),
           ),
         ],

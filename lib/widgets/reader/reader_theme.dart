@@ -65,7 +65,7 @@ extension ReaderThemeColors on ReaderThemePreset {
     ReaderThemePreset.light => 'Trắng gạo',
     ReaderThemePreset.eyeCare => 'Xanh ngọc',
     ReaderThemePreset.parchment => 'Giấy',
-    ReaderThemePreset.dark => '夜间',
+    ReaderThemePreset.dark => 'Ban đêm',
     ReaderThemePreset.eink => 'Màn hình mực điện tử',
     ReaderThemePreset.mistBlue => 'Xanh sương',
   };

@@ -601,24 +601,24 @@ class AiBudgetService {
   }) {
     final checks = <String>[];
     if (daily.tokenSum + incomingTokens >= effective.dailyTokenLimit) {
-      checks.add('今日 Token 已达上限');
+      checks.add('Token hôm nay đã đạt giới hạn');
     }
     if (book.tokenSum + incomingTokens >= effective.bookTokenLimit) {
-      checks.add('本书今日 Token 已达上限');
+      checks.add('Token của sách này hôm nay đã đạt giới hạn');
     }
     if (daily.totalRequestCount + 1 > effective.dailyRequestLimit) {
-      checks.add('今日请求次数已达上限');
+      checks.add('Số yêu cầu hôm nay đã đạt giới hạn');
     }
     if (book.totalRequestCount + 1 > effective.bookRequestLimit) {
-      checks.add('本书今日请求次数已达上限');
+      checks.add('Số yêu cầu của sách này hôm nay đã đạt giới hạn');
     }
     if (effective.dailyCostLimit != null &&
         daily.costFor(displayCurrency) / 1000000 >= effective.dailyCostLimit!) {
-      checks.add('今日费用已达上限');
+      checks.add('Chi phí hôm nay đã đạt giới hạn');
     }
     if (effective.bookCostLimit != null &&
         book.costFor(displayCurrency) / 1000000 >= effective.bookCostLimit!) {
-      checks.add('本书今日费用已达上限');
+      checks.add('Chi phí hôm nay của sách này đã đạt giới hạn');
     }
     if (checks.isEmpty) {
       final ratio = [

@@ -278,7 +278,9 @@ String _report(String title, ExportTarget target, int completed, int failed) {
   final where = target.isPublic
       ? target.path
       : '${target.path} (thư mục riêng của ứng dụng)';
-  final missing = failed == 0 ? '' : '，$failed 章取文失败，已保留标题';
+  final missing = failed == 0
+      ? ''
+      : ', $failed chương lấy nội dung thất bại, đã giữ lại tiêu đề';
   return 'Đã xuất 《$title》$completed chương$missing\n$where';
 }
 

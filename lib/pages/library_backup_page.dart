@@ -119,7 +119,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
                   error.message ?? 'Thao tác tệp thất bại, vui lòng thử lại',
                 MissingPluginException() =>
                   'Môi trường chạy hiện tại không hỗ trợ bộ chọn tệp hệ thống',
-                _ => 'Không thể hoàn thành thao tác, vui lòng xác nhận dữ liệu trên máy đã tải, dung lượng lưu trữ đủ rồi thử lại',
+                _ =>
+                  'Không thể hoàn thành thao tác, vui lòng xác nhận dữ liệu trên máy đã tải, dung lượng lưu trữ đủ rồi thử lại',
               };
       });
     } finally {
@@ -199,7 +200,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
                   '${_service.lastReadingMarksExportNote == null ? '' : '\n${_service.lastReadingMarksExportNote}'}'
                   '${backup.excludedLocalRecords > 0 ? '\nĐã loại ${backup.excludedLocalRecords} bản ghi liên quan sách local.' : ''}'
                   '${groupsReady ? '' : '\nBản sao lưu này không gồm nhóm kệ sách.'}'
-            : '已取消导出';
+            : 'Đã hủy xuất';
       });
     });
   }
@@ -226,7 +227,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
     final selected = await showAiChoiceDialog(
       context,
       title: 'Xuất tài nguyên AI theo sách',
-      message: 'Mỗi cuốn một file sao lưu; file vẫn chứa kệ sách và tiến độ, khi nhập chỉ cần khôi phục theo thứ tự.',
+      message:
+          'Mỗi cuốn một file sao lưu; file vẫn chứa kệ sách và tiến độ, khi nhập chỉ cần khôi phục theo thứ tự.',
       options: [
         for (final id in sorted)
           (
@@ -246,8 +248,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       if (!mounted) return;
       setState(() {
         _message = saved
-            ? '已按书导出：$selected。${_service.lastAiExportNote == null ? '' : '\n${_service.lastAiExportNote}'}'
-            : '已取消导出';
+            ? 'Đã xuất theo sách: $selected.${_service.lastAiExportNote == null ? '' : '\n${_service.lastAiExportNote}'}'
+            : 'Đã hủy xuất';
       });
     });
   }
@@ -279,7 +281,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       setState(() {
         _preview = null;
         final groups = backup.groupsIncluded
-            ? '、${result.groups} 个分组（${result.assignments} 条分类归属）'
+            ? ', ${result.groups} nhóm (${result.assignments} mục phân loại)'
             : '';
         final ai = _service.lastAiRestore;
         final marks = _service.lastReadingMarksRestore;
@@ -289,9 +291,12 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
         final themesAdded = _service.lastThemesRestore;
         final settingsAdded = _service.lastSettingsRestore;
         final extras = <String>[
-          if (statsAdded != null && statsAdded > 0) '阅读统计 $statsAdded 天次',
-          if (rulesAdded != null && rulesAdded > 0) '替换规则 $rulesAdded 条',
-          if (themesAdded != null && themesAdded > 0) '主题配置 $themesAdded 项',
+          if (statsAdded != null && statsAdded > 0)
+            'Thống kê đọc $statsAdded lượt ngày',
+          if (rulesAdded != null && rulesAdded > 0)
+            'Quy tắc thay thế $rulesAdded mục',
+          if (themesAdded != null && themesAdded > 0)
+            'Cấu hình chủ đề $themesAdded mục',
           if (settingsAdded != null && settingsAdded > 0)
             'Cài đặt di động $settingsAdded mục',
         ];
@@ -369,7 +374,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             icon: CupertinoIcons.tray_arrow_down,
             classicIcon: LucideIcons.download,
             title: 'Xuất bản sao lưu',
-            subtitle: 'Lưu mục yêu thích, tiến độ, thống kê, nhóm, dấu trang và gạch chân, quy tắc thay thế, chủ đề giao diện và cài đặt di động',
+            subtitle:
+                'Lưu mục yêu thích, tiến độ, thống kê, nhóm, dấu trang và gạch chân, quy tắc thay thế, chủ đề giao diện và cài đặt di động',
             enabled: enabled,
             onPressed: _export,
           ),
@@ -378,7 +384,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             icon: CupertinoIcons.doc_on_doc,
             classicIcon: LucideIcons.files,
             title: 'Xuất tài nguyên AI theo sách',
-            subtitle: 'Sử dụng khi một bản sao lưu vẫn vượt quá 16 MB; mỗi cuốn sách một tệp',
+            subtitle:
+                'Sử dụng khi một bản sao lưu vẫn vượt quá 16 MB; mỗi cuốn sách một tệp',
             enabled: enabled,
             onPressed: _exportBook,
           ),
@@ -427,7 +434,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
                 key: const ValueKey('backup-webdav'),
                 icon: LucideIcons.cloud,
                 title: 'Đồng bộ WebDAV',
-                subtitle: 'Nâng cấp bảo mật phiên bản cũ, xem trước trước rồi mới bật đồng bộ đa thiết bị',
+                subtitle:
+                    'Nâng cấp bảo mật phiên bản cũ, xem trước trước rồi mới bật đồng bộ đa thiết bị',
                 enabled: enabled,
                 onTap: () => Navigator.push(
                   context,
@@ -463,7 +471,9 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
         key: const ValueKey('backup-fanqie'),
         icon: LucideIcons.book_open,
         title: 'Nhập kệ sách Fanqie',
-        subtitle: isLinuxDesktop ? 'Chỉ hỗ trợ tệp JSON lịch sử Fanqie đã lưu' : 'Đăng nhập web, dữ liệu thu thập gần đây và tệp lịch sử phiên bản cũ',
+        subtitle: isLinuxDesktop
+            ? 'Chỉ hỗ trợ tệp JSON lịch sử Fanqie đã lưu'
+            : 'Đăng nhập web, dữ liệu thu thập gần đây và tệp lịch sử phiên bản cũ',
         enabled: enabled,
         onTap: () => Navigator.push(
           context,
@@ -598,7 +608,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             icon: CupertinoIcons.clock,
             classicIcon: LucideIcons.clock,
             title: 'Snapshot trước khôi phục và khôi phục',
-            subtitle: 'Tự tạo snapshot nén local trước khi khôi phục hoặc đồng bộ đám mây, hỗ trợ khôi phục một chạm',
+            subtitle:
+                'Tự tạo snapshot nén local trước khi khôi phục hoặc đồng bộ đám mây, hỗ trợ khôi phục một chạm',
             enabled: enabled,
             onPressed: () {
               Navigator.push(

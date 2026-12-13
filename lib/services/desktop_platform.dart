@@ -1600,7 +1600,7 @@ class DesktopPlatform with WindowListener {
     final file = await openFile(
       acceptedTypeGroups: [
         _openTypeGroup(
-          label: '本地书籍',
+          label: 'Sách local',
           extensions: ['txt', 'epub'],
           iosTypes: ['public.plain-text', 'org.idpf.epub-container'],
         ),
@@ -1614,7 +1614,7 @@ class DesktopPlatform with WindowListener {
     final files = await openFiles(
       acceptedTypeGroups: [
         _openTypeGroup(
-          label: '本地书籍',
+          label: 'Sách local',
           extensions: ['txt', 'epub'],
           iosTypes: ['public.plain-text', 'org.idpf.epub-container'],
         ),
@@ -1783,7 +1783,8 @@ Future<String> decodeLinuxText(Uint8List bytes) async {
     await process.stdin.close();
     final text = await output;
     await errors;
-    if (await process.exitCode != 0) throw const FormatException('无法解码本地书籍');
+    if (await process.exitCode != 0)
+      throw const FormatException('Không thể giải mã sách local');
     return text;
   }
 }
@@ -1831,7 +1832,8 @@ String _decodeGb18030Windows(Uint8List bytes) {
   Pointer<Uint16> output = nullptr;
   try {
     final length = convert(54936, 0, input, bytes.length, nullptr, 0);
-    if (length == 0) throw const FormatException('无法识别 TXT 编码');
+    if (length == 0)
+      throw const FormatException('Không thể nhận diện mã hóa TXT');
     output = calloc<Uint16>(length);
     if (convert(54936, 0, input, bytes.length, output, length) == 0) {
       throw const FormatException('Không thể đọc TXT');
@@ -1883,7 +1885,7 @@ Pointer<Int32> Function() _errnoAccessor(DynamicLibrary libc) {
       continue;
     }
   }
-  throw const FormatException('无法识别 TXT 编码');
+  throw const FormatException('Không thể nhận diện mã hóa TXT');
 }
 
 /// GB18030 → UTF-8,走系统 libiconv。
@@ -1921,7 +1923,7 @@ String _decodeGb18030Iconv(Uint8List bytes) {
     calloc.free(target);
   }
   if (descriptor == nullptr || descriptor.address == _iconvInvalid) {
-    throw const FormatException('无法识别 TXT 编码');
+    throw const FormatException('Không thể nhận diện mã hóa TXT');
   }
   final input = calloc<Uint8>(bytes.length);
   input.asTypedList(bytes.length).setAll(0, bytes);
@@ -1945,7 +1947,7 @@ String _decodeGb18030Iconv(Uint8List bytes) {
       // 失败必须看 errno:只有 E2BIG(输出写满)才续下一轮。EILSEQ/EINVAL
       // 说明这段字节不是 GB18030,已经产出的半截文本不能当成导入成功。
       if (errno().value == e2big && produced > 0) continue;
-      throw const FormatException('无法识别 TXT 编码');
+      throw const FormatException('Không thể nhận diện mã hóa TXT');
     }
   } finally {
     close(descriptor);

@@ -141,7 +141,8 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
         error,
       );
       _throwOnError(api, error, 'store');
-      if (ok == 0) throw const LinuxKeyringException('密钥写入被拒绝');
+      if (ok == 0)
+        throw const LinuxKeyringException('Việc ghi khóa bị từ chối');
     } finally {
       malloc.free(label);
       malloc.free(password);
@@ -156,7 +157,8 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
     try {
       final ok = api.clearv(schema.pointer, attributes, nullptr, error);
       _throwOnError(api, error, 'clear');
-      if (ok == 0) throw const LinuxKeyringException('密钥删除被拒绝');
+      if (ok == 0)
+        throw const LinuxKeyringException('Việc xóa khóa bị từ chối');
     } finally {
       api.hashTableDestroy(attributes);
       calloc.free(error);

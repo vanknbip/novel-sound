@@ -13,7 +13,7 @@ class LegacyEncryptedHiveMigration {
 
   static Future<void> run({SecureKeyProvider? keys}) async {
     final homePath = (Hive as dynamic).homePath as String?;
-    if (homePath == null) throw StateError('Hive 尚未初始化');
+    if (homePath == null) throw StateError('Hive chưa được khởi tạo');
     final home = Directory(homePath);
     final names = <String>{};
     final pattern = RegExp(r'^(.+)_enc\.(hive|hivec|lock)$');

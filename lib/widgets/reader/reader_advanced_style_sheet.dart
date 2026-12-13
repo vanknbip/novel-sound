@@ -140,7 +140,7 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
                           ),
                           OutlinedButton(
                             onPressed: _load,
-                            child: const Text('重试'),
+                            child: const Text('Thử lại'),
                           ),
                         ])
                       : ListenableBuilder(
@@ -260,7 +260,7 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
         'Màu chữ thông tin (dùng chung cho đầu trang và chân trang)',
         style.values['tipColor'],
         (value) => _apply({'tipColor': value ?? 0}, tips: true),
-        fallbackLabel: '跟随正文',
+        fallbackLabel: 'Theo nội dung chính',
         sentinelDefaults: true,
       ),
       _colorTile(
@@ -309,12 +309,16 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
       ),
       for (final dimension in ['Width', 'Height'])
         ListTile(
-          title: Text(dimension == 'Width' ? '图片原始宽度' : '图片原始高度'),
+          title: Text(
+            dimension == 'Width'
+                ? 'Chiều rộng gốc của ảnh'
+                : 'Chiều cao gốc của ảnh',
+          ),
           subtitle: Text('${style.integer('${area}Image$dimension')} px'),
           onTap: () async {
             final value = await _numberDialog(
               context,
-              '图片${dimension == 'Width' ? 'Chiều rộng' : 'Chiều cao'}',
+              '${dimension == 'Width' ? 'Chiều rộng' : 'Chiều cao'} ảnh',
               style.number('${area}Image$dimension'),
               min: 0,
               max: 32768,
@@ -749,7 +753,7 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
     String label,
     Object? color,
     ValueChanged<int?> onChanged, {
-    String fallbackLabel = '跟随正文',
+    String fallbackLabel = 'Theo nội dung chính',
     bool sentinelDefaults = false,
   }) => _readerColorTile(
     context,
@@ -824,7 +828,7 @@ class _RuleEditorState extends State<_RuleEditor> {
               ),
               TextButton(onPressed: _save, child: const Text('Lưu')),
               IconButton(
-                tooltip: '关闭',
+                tooltip: 'Đóng',
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close),
               ),
@@ -878,7 +882,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                 const Divider(),
                 _choice('Chỉnh sửa phối màu', _night ? 1 : 0, const {
                   0: 'Ban ngày',
-                  1: '夜间',
+                  1: 'Ban đêm',
                 }, (value) => setState(() => _night = value == 1)),
                 if (_night)
                   SwitchListTile(
@@ -897,7 +901,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                       _rule.nightColorMode(key),
                       const {
                         0: 'Theo chế độ ban ngày',
-                        1: '自定义',
+                        1: 'Tùy chỉnh',
                         2: 'Không cài đặt',
                       },
                       (value) => _setNightColorMode(key, value),
@@ -1218,7 +1222,7 @@ Widget _readerColorTile(
   String label,
   Object? raw,
   ValueChanged<int?> onChanged, {
-  String fallbackLabel = '跟随正文',
+  String fallbackLabel = 'Theo nội dung chính',
   bool sentinelDefaults = false,
 }) {
   final color = readerRuleColor(raw, Theme.of(context).colorScheme.onSurface);

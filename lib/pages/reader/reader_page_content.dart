@@ -76,7 +76,7 @@ extension _ReaderPageContent on _ReaderPageState {
             const Text('Nội dung chương này đã bị quy tắc thay thế xóa sạch'),
             TextButton(
               onPressed: _showTextReplacement,
-              child: const Text('编辑规则'),
+              child: const Text('Sửa quy tắc'),
             ),
             TextButton(
               onPressed: () async {

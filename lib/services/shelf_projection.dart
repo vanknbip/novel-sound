@@ -145,10 +145,10 @@ abstract final class ShelfProjection {
     final sourceLabel = local
         ? 'Cục bộ'
         : row.source == 'shuqi'
-        ? '书旗'
-        : '番茄';
+        ? 'Shuqi'
+        : 'Fanqie';
     final kindLabel = bookshelfKindLabel(row.kind);
-    final normalizedGroup = groupName != null && groupName != '全部书籍'
+    final normalizedGroup = groupName != null && groupName != 'Tất cả sách'
         ? groupName
         : '';
     final haystack = [

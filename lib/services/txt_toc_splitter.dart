@@ -158,7 +158,7 @@ TxtSplitOutcome splitTxtChaptersSync(
       // A title-only TXT has no readable body under the primary rule; never
       // let an unrelated rule swallow it as plain body text.
       if (rule.id == TxtTocRule.legacyDefaultId &&
-          error.message == 'TXT 中没有可导入的正文') {
+          error.message == 'Trong TXT không có nội dung chính có thể nhập') {
         rethrow;
       }
     } catch (_) {
@@ -167,7 +167,7 @@ TxtSplitOutcome splitTxtChaptersSync(
   }
   if (best != null && best.chapters.isNotEmpty) return best;
   return TxtSplitOutcome(
-    chapters: [SplitTxtChapter(title: '正文', text: normalized)],
+    chapters: [SplitTxtChapter(title: 'Nội dung chính', text: normalized)],
     ruleId: TxtTocRule.autoRuleId,
     ruleName: 'Nội dung một chương',
   );
@@ -200,7 +200,7 @@ List<SplitTxtChapter> _splitWithPattern(
     if (headings.first > 0) {
       final preface = lines.sublist(0, headings.first).join('\n').trim();
       if (preface.isNotEmpty && preface != '前言') {
-        chapters.add(SplitTxtChapter(title: '前言', text: preface));
+        chapters.add(SplitTxtChapter(title: 'Lời mở đầu', text: preface));
       }
     }
     for (var index = 0; index < headings.length; index++) {
@@ -222,12 +222,17 @@ List<SplitTxtChapter> _splitWithPattern(
       );
     }
   } else {
-    final chapterTitle = headings.isEmpty ? '正文' : lines[headings.first].trim();
+    final chapterTitle = headings.isEmpty
+        ? 'Nội dung chính'
+        : lines[headings.first].trim();
     if (normalized != chapterTitle) {
       chapters.add(SplitTxtChapter(title: chapterTitle, text: normalized));
     }
   }
-  if (chapters.isEmpty) throw const FormatException('TXT 中没有可导入的正文');
+  if (chapters.isEmpty)
+    throw const FormatException(
+      'Trong TXT không có nội dung chính có thể nhập',
+    );
   return chapters;
 }
 

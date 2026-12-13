@@ -1204,7 +1204,8 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
   }
   final normalizedOpfPath = _resolveArchiveHref('', opfPath);
   final opfBytes = resources[normalizedOpfPath];
-  if (opfBytes == null) throw const FormatException('EPUB 目录文件不存在');
+  if (opfBytes == null)
+    throw const FormatException('File mục lục EPUB không tồn tại');
   final opf = XmlDocument.parse(_decodeXmlBytes(opfBytes));
   final elements = opf.rootElement.descendants.whereType<XmlElement>().toList();
   final title = elements
@@ -1237,7 +1238,10 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
   for (var spineIndex = 0; spineIndex < spine.length; spineIndex++) {
     final idref = spine[spineIndex].getAttribute('idref');
     final item = idref == null ? null : manifest[idref];
-    if (item == null) throw const FormatException('EPUB脊柱引用的资源不存在');
+    if (item == null)
+      throw const FormatException(
+        'Tài nguyên được spine EPUB tham chiếu không tồn tại',
+      );
     if (!(item.mediaType.contains('xhtml') ||
         item.mediaType.contains('html') ||
         item.mediaType == 'image/svg+xml')) {
@@ -1255,7 +1259,8 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
     final source = _decodeXmlBytes(contentBytes);
     final document = html_parser.parse(source, generateSpans: true);
     final body = document.body;
-    if (body == null) throw const FormatException('EPUB章节缺少正文文档');
+    if (body == null)
+      throw const FormatException('Chương EPUB thiếu tài liệu nội dung chính');
     final heading =
         body.querySelector('h1, h2, h3, h4, h5, h6')?.text.trim() ?? '';
     // Filter canonical navigation text without changing the retained DOM bytes.
@@ -1268,7 +1273,9 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
       parsedBody: body,
       imageUrlResolver: (raw) => readerEpubImageUrl(path, raw),
     );
-    final chapterTitle = heading.isEmpty ? '第${chapters.length + 1}章' : heading;
+    final chapterTitle = heading.isEmpty
+        ? 'Chương ${chapters.length + 1}'
+        : heading;
     final cache = content.toCacheText();
     // Every supported spine occurrence owns a chapter, even an image-only or
     // zero-text DOM page. Historical omitted pages cannot be guessed back in.

@@ -196,7 +196,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
 
   Widget _commentButton() => Semantics(
     button: true,
-    label: '评论',
+    label: 'Bình luận',
     child: GestureDetector(
       key: const ValueKey('player-comment-button'),
       onTap: widget.onComments,
@@ -605,7 +605,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                     !_completeCatalogue
                         ? ' · Mục lục đầy đủ tạm thời không khả dụng'
                         : widget.seriesStatus == null
-                        ? ' · 全${widget.episodes.length}集'
+                        ? ' · Toàn bộ ${widget.episodes.length} tập'
                         : ' · ${widget.seriesStatus} · Tổng ${widget.episodes.length} tập',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -1283,7 +1283,7 @@ class _PortraitControlsLayout extends MultiChildLayoutDelegate {
 
 /// 官方倍速文案（`SingleVideoHolder.java:1155-1171`）：1.0 显示「倍速」，
 /// 其余 `数值x`（如 `1.5x`）。
-String _rateText(double rate) => rate == 1 ? '倍速' : '${_rateLabel(rate)}x';
+String _rateText(double rate) => rate == 1 ? 'Tốc độ' : '${_rateLabel(rate)}x';
 
 /// 官方档位 chip 文案（`ShortSeriesMorePanelDialogV2.java:873-892`）：
 /// `0.75x / 1x / 1.25x / 1.5x / 1.75x / 2x`。

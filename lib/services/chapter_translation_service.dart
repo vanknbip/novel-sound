@@ -1,18 +1,44 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 
+import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/text_replacement_rule.dart';
 import 'chapter_text_formatter.dart';
 import 'text_replacement_engine.dart';
 
+/// Engine dịch Trung→Việt: Google online (miễn phí, cần mạng lần đầu,
+/// dự phòng Edge) hoặc ML Kit offline trên máy (model tải một lần
+/// khoảng 30 MB, sau đó dịch không cần mạng, không cần khóa API).
+enum TranslationEngine {
+  google('google'),
+  offline('offline');
+
+  const TranslationEngine(this.storageKey);
+
+  /// Giá trị lưu trong cấu hình/cache.
+  final String storageKey;
+
+  static TranslationEngine fromStorageKey(String? key) =>
+      key == offline.storageKey ? offline : google;
+}
+
 /// Bản dịch một chương: tiêu đề + các đoạn khớp 1-1 với đoạn đầu vào.
 class ChapterTranslation {
-  const ChapterTranslation({required this.title, required this.paragraphs});
+  const ChapterTranslation({
+    required this.title,
+    required this.paragraphs,
+    this.engineUsed = TranslationEngine.google,
+  });
 
   final String title;
   final List<String> paragraphs;
+
+  /// Engine thực tế đã tạo bản dịch (offline lỗi thì fallback Google và
+  /// trường này là google, để cache không ghi nhầm engine).
+  final TranslationEngine engineUsed;
 }
 
 /// Dịch chương tiếng Trung sang tiếng Việt qua endpoint Google Translate
@@ -60,7 +86,13 @@ class ChapterTranslationService {
   Future<ChapterTranslation?> translate({
     required String title,
     required List<String> paragraphs,
+    TranslationEngine engine = TranslationEngine.google,
   }) async {
+    if (engine == TranslationEngine.offline) {
+      final offline = await _translateOffline(title, paragraphs);
+      if (offline != null) return offline;
+      // Offline chưa có model/lỗi: rơi xuống Google online bên dưới.
+    }
     // Mỗi việc dịch là một mảnh văn bản thuộc về tiêu đề (index -1) hoặc
     // một đoạn; đoạn dài hơn giới hạn request bị cắt theo câu thành nhiều
     // mảnh rồi ghép lại sau.
@@ -137,8 +169,9 @@ class ChapterTranslationService {
 
   /// Cắt văn bản dài thành các mảnh không quá [_maxRequestChars] ký tự,
   /// ưu tiên cắt tại cuối câu (。！？… hoặc xuống dòng).
-  static List<String> _splitLong(String text) {
-    if (text.length <= _maxRequestChars) return [text];
+  static List<String> _splitLong(String text, {int? limit}) {
+    final maxChars = limit ?? _maxRequestChars;
+    if (text.length <= maxChars) return [text];
     final sentences = <String>[];
     final buffer = StringBuffer();
     for (var i = 0; i < text.length; i++) {
@@ -165,17 +198,17 @@ class ChapterTranslationService {
     }
 
     for (final sentence in sentences) {
-      if (sentence.length > _maxRequestChars) {
+      if (sentence.length > maxChars) {
         flush();
-        for (var i = 0; i < sentence.length; i += _maxRequestChars) {
-          final end = i + _maxRequestChars > sentence.length
+        for (var i = 0; i < sentence.length; i += maxChars) {
+          final end = i + maxChars > sentence.length
               ? sentence.length
-              : i + _maxRequestChars;
+              : i + maxChars;
           chunks.add(sentence.substring(i, end));
         }
         continue;
       }
-      if (current.length + sentence.length > _maxRequestChars) flush();
+      if (current.length + sentence.length > maxChars) flush();
       current.write(sentence);
     }
     flush();
@@ -324,6 +357,165 @@ class ChapterTranslationService {
     } on http.ClientException {
       return null;
     }
+  }
+
+  // ---------------------------------------------------------------------
+  // Engine offline ML Kit (zh→vi) trên máy.
+  // ---------------------------------------------------------------------
+
+  /// ML Kit chỉ có trên Android/iOS; nền tảng khác tự fallback Google.
+  static bool get offlineSupported => Platform.isAndroid || Platform.isIOS;
+
+  OnDeviceTranslator? _offlineTranslator;
+  Future<bool>? _offlineReadyFuture;
+
+  OnDeviceTranslator get _translator =>
+      _offlineTranslator ??= OnDeviceTranslator(
+        sourceLanguage: TranslateLanguage.chinese,
+        targetLanguage: TranslateLanguage.vietnamese,
+      );
+
+  /// Đã tải đủ model zh + vi trên máy chưa.
+  Future<bool> offlineModelsReady() async {
+    if (!offlineSupported) return false;
+    try {
+      final manager = OnDeviceTranslatorModelManager();
+      final zh = await manager.isModelDownloaded(
+        TranslateLanguage.chinese.bcpCode,
+      );
+      final vi = await manager.isModelDownloaded(
+        TranslateLanguage.vietnamese.bcpCode,
+      );
+      return zh && vi;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Tải model zh + vi (mỗi model khoảng 30 MB) một lần; [onStatus] nhận
+  /// thông báo tiếng Việt để hiển thị. Trả về true khi sẵn sàng dịch
+  /// offline. Cho phép tải qua mạng di động (người dùng chủ động bấm tải).
+  Future<bool> downloadOfflineModels({void Function(String status)? onStatus}) {
+    return _offlineReadyFuture ??= () async {
+      try {
+        if (!offlineSupported) {
+          onStatus?.call(
+            'Dịch offline chỉ hỗ trợ Android/iOS, sẽ dùng Google online',
+          );
+          return false;
+        }
+        final manager = OnDeviceTranslatorModelManager();
+        for (final (language, label) in [
+          (TranslateLanguage.chinese, 'tiếng Trung'),
+          (TranslateLanguage.vietnamese, 'tiếng Việt'),
+        ]) {
+          if (await manager.isModelDownloaded(language.bcpCode)) continue;
+          onStatus?.call('Đang tải model dịch $label (khoảng 30 MB)…');
+          final ok = await manager.downloadModel(
+            language.bcpCode,
+            isWifiRequired: false,
+          );
+          if (!ok) {
+            onStatus?.call(
+              'Tải model dịch $label thất bại, sẽ dùng Google online',
+            );
+            return false;
+          }
+        }
+        onStatus?.call('Đã sẵn sàng dịch offline trên máy');
+        return true;
+      } catch (_) {
+        onStatus?.call(
+          'Tải model dịch offline thất bại, sẽ dùng Google online',
+        );
+        return false;
+      } finally {
+        _offlineReadyFuture = null;
+      }
+    }();
+  }
+
+  /// Dịch offline tiêu đề + các đoạn, giữ nguyên số đoạn/thứ tự; đoạn
+  /// không có chữ Hán giữ nguyên. Model chưa tải thì thử tải một lần
+  /// (cần mạng); mọi lỗi trả về null để nơi gọi fallback Google/bản gốc.
+  Future<ChapterTranslation?> _translateOffline(
+    String title,
+    List<String> paragraphs,
+  ) async {
+    if (!offlineSupported) return null;
+    try {
+      if (!await offlineModelsReady()) {
+        if (!await downloadOfflineModels()) return null;
+      }
+      final outTitle = hasHan(title)
+          ? await _translateOfflineText(title)
+          : title;
+      if (outTitle == null) return null;
+      final out = <String>[];
+      for (final paragraph in paragraphs) {
+        if (!hasHan(paragraph)) {
+          out.add(paragraph);
+          continue;
+        }
+        final translated = await _translateOfflineText(paragraph);
+        if (translated == null) return null;
+        out.add(translated);
+      }
+      return ChapterTranslation(
+        title: outTitle,
+        paragraphs: out,
+        engineUsed: TranslationEngine.offline,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Một đoạn qua ML Kit; đoạn dài cắt theo câu thành mảnh tối đa
+  /// [_offlineChunkChars] ký tự rồi ghép lại.
+  static const _offlineChunkChars = 1000;
+
+  Future<String?> _translateOfflineText(String text) async {
+    final chunks = _splitLong(text, limit: _offlineChunkChars);
+    final parts = <String>[];
+    for (final chunk in chunks) {
+      if (!hasHan(chunk)) {
+        parts.add(chunk.trim());
+        continue;
+      }
+      final translated = await _translator
+          .translateText(chunk)
+          .timeout(const Duration(seconds: 30));
+      if (translated.trim().isEmpty) return null;
+      parts.add(translated.trim());
+    }
+    return parts.join(' ');
+  }
+
+  /// Dịch một lô văn bản ngắn (tên truyện, giới thiệu, tiêu đề chương)
+  /// giữ nguyên số lượng/thứ tự; văn bản không có chữ Hán giữ nguyên.
+  /// Trả về null khi thất bại hẳn (offline lỗi sẽ thử Google trước).
+  /// `engineUsed` là engine thực tế đã tạo bản dịch, để cache ghi đúng
+  /// khóa engine (offline fallback Google thì ghi khóa google).
+  Future<({List<String> texts, TranslationEngine engineUsed})?> translateTexts(
+    List<String> texts, {
+    TranslationEngine engine = TranslationEngine.google,
+  }) async {
+    if (texts.isEmpty) {
+      return (texts: const <String>[], engineUsed: engine);
+    }
+    if (!texts.any(hasHan)) {
+      return (texts: List.of(texts), engineUsed: engine);
+    }
+    if (engine == TranslationEngine.offline) {
+      final offline = await _translateOffline('', texts);
+      if (offline != null) {
+        return (texts: offline.paragraphs, engineUsed: offline.engineUsed);
+      }
+    }
+    final online = await translate(title: '', paragraphs: texts);
+    if (online == null) return null;
+    return (texts: online.paragraphs, engineUsed: online.engineUsed);
   }
 }
 

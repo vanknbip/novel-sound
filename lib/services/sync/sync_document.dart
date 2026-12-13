@@ -276,7 +276,8 @@ class SyncSlot {
       sequence,
       SyncDocument.fromJson(Map<String, dynamic>.from(body['document'] as Map)),
     );
-    if (filename != slot.filename) throw const FormatException('同步文件身份不匹配');
+    if (filename != slot.filename)
+      throw const FormatException('Danh tính file đồng bộ không khớp');
     return slot;
   }
 }

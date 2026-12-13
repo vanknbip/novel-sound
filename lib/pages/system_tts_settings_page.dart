@@ -205,7 +205,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
     if (voice == null || voice.isEmpty) {
       if (_loadingVoices) return 'Giọng đọc mặc định của engine (đang tải…)';
       return _voices.isEmpty
-          ? '引擎默认音色'
+          ? 'Giọng mặc định của engine'
           : 'Giọng đọc mặc định của động cơ (tổng ${_voices.length} giọng có thể chọn)';
     }
     for (final v in _voices) {
@@ -248,7 +248,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                         classicIcon: LucideIcons.circle_alert,
                         title: 'Không thể đọc công cụ đọc thành tiếng',
                         message: error,
-                        actionLabel: '重试',
+                        actionLabel: 'Thử lại',
                         onAction: _load,
                       )
                     else ...[
@@ -340,7 +340,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
   Widget _enginePicker(bool selectedMissing, String? defaultLabel) {
     final missingEngine = selectedMissing ? _prefs.engine : null;
     final options = <String, String>{
-      '': '系统默认${defaultLabel == null ? '' : ' · $defaultLabel'}',
+      '': 'Mặc định hệ thống${defaultLabel == null ? '' : ' · $defaultLabel'}',
       for (final engine in _engines) engine.package: engine.label,
       ?missingEngine: 'Đã không khả dụng · $missingEngine',
     };

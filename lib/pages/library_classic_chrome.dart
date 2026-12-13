@@ -114,7 +114,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         if (!(isWindowsDesktop && DesktopShellScope.hasFrameOf(context))) ...[
           IconButton(
             key: const Key('library-search-button'),
-            tooltip: '搜索',
+            tooltip: 'Tìm kiếm',
             onPressed: _openSearch,
             style: IconButton.styleFrom(
               foregroundColor: palette.ink,
@@ -235,9 +235,9 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
               runSpacing: 8,
               children: [
                 for (final (value, label) in const [
-                  (null, '全部'),
-                  ('video', '短剧'),
-                  ('manju', '漫剧'),
+                  (null, 'Tất cả'),
+                  ('video', 'Phim ngắn'),
+                  ('manju', 'Truyện tranh động'),
                 ])
                   HomeChip(
                     key: Key('library-collection-filter-${value ?? 'all'}'),
@@ -332,9 +332,9 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         _classicTodayText(palette),
       ] else
         for (final (value, label) in const [
-          (null, '全部'),
-          ('video', '短剧'),
-          ('manju', '漫剧'),
+          (null, 'Tất cả'),
+          ('video', 'Phim ngắn'),
+          ('manju', 'Truyện tranh động'),
         ])
           HomeChip(
             key: Key('library-collection-filter-${value ?? 'all'}'),
@@ -429,7 +429,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
             const SizedBox(width: 5),
             Expanded(
               child: Text(
-                '已筛选${_categoryForTab(tab) == ShelfCategory.all ? '' : ' · ${ShelfGroupStore.instance.nameOf(_categoryForTab(tab))}'}',
+                'Đã lọc${_categoryForTab(tab) == ShelfCategory.all ? '' : ' · ${ShelfGroupStore.instance.nameOf(_categoryForTab(tab))}'}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -470,7 +470,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         Expanded(
           child: Center(
             child: Text(
-              '已选择 ${_selected.length} ${_tab == 2 ? 'bộ' : 'cuốn'}',
+              'Đã chọn ${_selected.length} ${_tab == 2 ? 'bộ' : 'cuốn'}',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,

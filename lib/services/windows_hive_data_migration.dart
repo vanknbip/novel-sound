@@ -113,7 +113,8 @@ class WindowsHiveDataMigration {
         final json = jsonDecode(
           await File(p.join(target.path, _markerName)).readAsString(),
         ) as Map<String, dynamic>;
-        if (json['version'] != 1) throw const FormatException('未知的数据目录版本');
+        if (json['version'] != 1)
+          throw const FormatException('Phiên bản thư mục dữ liệu không rõ');
         final manifest = Map<String, String>.from(json['files'] as Map);
         if (manifest.keys.any((name) => !_isOwnedName(name))) {
           throw const FormatException(

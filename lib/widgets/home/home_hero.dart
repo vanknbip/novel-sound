@@ -39,7 +39,7 @@ class HomeHero extends StatefulWidget {
   static const String searchHint = 'Hãy nhập tên sách hoặc tên tác giả';
 
   /// 官方 `@string/gl`。
-  static const String categoryLabel = '分类';
+  static const String categoryLabel = 'Thể loại';
 
   final VoidCallback onSearch;
 

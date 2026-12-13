@@ -39,7 +39,7 @@ class ReaderBookNotes extends StatefulWidget {
 }
 
 enum _NotesFilter {
-  all('全部'),
+  all('Tất cả'),
   bookmarks('Dấu trang'),
   underlines('Gạch chân');
 
@@ -261,7 +261,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
         rows.add((
           note.chapterId,
           chapter?.title ?? 'Chương ngoài mục lục',
-          chapter == null ? '章节编号：${note.chapterId}' : chapter.volumeName,
+          chapter == null ? 'Mã chương: ${note.chapterId}' : chapter.volumeName,
         ));
         previous = note.chapterId;
       }

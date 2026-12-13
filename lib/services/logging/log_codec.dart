@@ -197,5 +197,5 @@ String formatLogLines(List<LogEntry> entries, {int? maxLines}) {
       .skip(omitted)
       .map((entry) => LogCodec.sanitizeText(entry.format()));
   final text = lines.join('\n');
-  return omitted == 0 ? text : '... 省略 $omitted 条 ...\n$text';
+  return omitted == 0 ? text : '... lược bỏ $omitted mục ...\n$text';
 }

@@ -95,7 +95,8 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
       return 'Vùng chọn vượt quá nội dung chương này';
     }
     final paragraph = snapshot.paragraphIndexAt(widget.sourceStart);
-    if (paragraph == null) return '选区不在正文段落里';
+    if (paragraph == null)
+      return 'Vùng chọn không nằm trong đoạn nội dung chính';
     if (widget.sourceEnd > snapshot.paragraphEnd(paragraph)) {
       return '“Sót chưa sửa” chỉ có thể đánh dấu trong cùng một đoạn';
     }
@@ -103,7 +104,7 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
       widget.sourceEnd,
       endBias: true,
     );
-    if (endParagraph != paragraph) return '选区跨了两个段落';
+    if (endParagraph != paragraph) return 'Vùng chọnbắc qua hai đoạn';
     return null;
   }
 

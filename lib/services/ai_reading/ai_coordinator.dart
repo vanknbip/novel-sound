@@ -605,7 +605,7 @@ class AiCoordinator {
               ok: false,
               runId: runId,
               snapshot: snapshot,
-              error: '这次结果已被更新的刷新取代',
+              error: 'Kết quả lần này đã bị lần làm mới mới hơn thay thế',
               errorCodes: const ['STALE_GENERATION'],
               requestCount: requestCount,
               rawResponse: lastRawResponse,
@@ -645,7 +645,9 @@ class AiCoordinator {
                 runId: runId,
                 snapshot: snapshot,
                 formal: current,
-                error: current == null ? '这次结果已被更新的刷新取代' : null,
+                error: current == null
+                    ? 'Kết quả lần này đã bị lần làm mới mới hơn thay thế'
+                    : null,
                 errorCodes: const ['STALE_GENERATION'],
                 requestCount: requestCount,
                 rawResponse: lastRawResponse,

@@ -85,6 +85,19 @@ extension _DetailPageClassic on _DetailPageState {
       ),
     ),
     actions: [
+      if (_isBook)
+        IconButton(
+          key: const Key('detail_action_translate_vi'),
+          tooltip: _translateVi ? 'Dịch Việt: Bật' : 'Dịch Việt',
+          onPressed: () => unawaited(_toggleTranslateVi()),
+          icon: Icon(
+            LucideIcons.globe,
+            size: 20,
+            color: _translateVi
+                ? Theme.of(context).colorScheme.primary
+                : palette.ink,
+          ),
+        ),
       if (_isBook && _allChapters.isNotEmpty)
         IconButton(
           key: const Key('detail_action_ai'),

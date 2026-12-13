@@ -66,7 +66,7 @@ class ReadingNow {
         seriesId: entry['seriesId']?.toString(),
         episodeId: entry['episodeId']?.toString(),
       ),
-      verb: audio ? '继续收听' : '继续阅读',
+      verb: audio ? 'Nghe tiếp' : 'Đọc tiếp',
       detail: detail,
       progress: value,
       detailIsProgress: chapter.isEmpty && value > 0,

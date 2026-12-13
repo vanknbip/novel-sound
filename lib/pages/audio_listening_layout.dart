@@ -270,7 +270,7 @@ extension _AudioListeningLayout on _AudioPageState {
       ready: c._ready,
       sleepLabel: c.sleepAtChapterEnd
           ? 'Phần còn lại của chương này'
-          : (c._sleepRemaining == null ? null : '剩余播放'),
+          : (c._sleepRemaining == null ? null : 'Phát còn lại'),
       real: true,
       bare: bare,
     ),
@@ -423,7 +423,7 @@ extension _AudioListeningLayout on _AudioPageState {
       icon: real ? LucideIcons.gauge : LucideIcons.timer,
       label: '${_AudioPageState._rateLabel(c._rate)}x',
       semanticLabel: AudioPreferences.instance.rateLocked
-          ? '播放速度 ${_AudioPageState._rateLabel(c._rate)} 倍，已锁定'
+          ? 'Tốc độ phát ${_AudioPageState._rateLabel(c._rate)}x, đã khóa'
           : 'Tốc độ phát ${_AudioPageState._rateLabel(c._rate)} lần',
       // 锁定后点击不再弹面板，只提示；长按才是锁定/解锁开关（官方 `a4g`）。
       onTap: c._ready
@@ -444,7 +444,7 @@ extension _AudioListeningLayout on _AudioPageState {
     AudioIconAction(
       key: 'audio_download',
       icon: real ? LucideIcons.download : LucideIcons.list_end,
-      label: '下载',
+      label: 'Tải xuống',
       onTap: _showDownload,
     ),
     AudioIconAction(
@@ -469,7 +469,7 @@ extension _AudioListeningLayout on _AudioPageState {
     }
     final localVoice = c._restoredLocalVoice;
     if (localVoice != null && localVoice.id == id) return localVoice.label;
-    return '默认音色';
+    return 'Giọng mặc định';
   }
 
   void _showRateLockedHint() {

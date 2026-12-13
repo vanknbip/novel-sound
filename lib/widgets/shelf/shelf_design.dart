@@ -151,11 +151,11 @@ enum BookshelfLayout {
 }
 
 const _kindLabels = {
-  'book': '小说',
-  'video': '短剧',
-  'manju': '漫剧',
-  'manga': '漫画',
-  'audio': '听书',
+  'book': 'Truyện',
+  'video': 'Phim ngắn',
+  'manju': 'Truyện tranh động',
+  'manga': 'Truyện tranh',
+  'audio': 'Nghe sách',
 };
 
 /// 内容类型色。用于双列卡片的类型小标签（12% 透明度底色）与无封面占位，

@@ -102,8 +102,8 @@ class TabletNavigation extends StatelessWidget {
         ? palette.ink
         : navAccent;
     const destinations = [
-      (LucideIcons.house, '首页'),
-      (LucideIcons.clapperboard, '短剧'),
+      (LucideIcons.house, 'Trang chủ'),
+      (LucideIcons.clapperboard, 'Phim ngắn'),
       (LucideIcons.library_big, 'Kệ sách'),
       (LucideIcons.circle_user_round, 'Của tôi'),
     ];

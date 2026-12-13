@@ -52,7 +52,7 @@ class _ReaderNumericControlState extends State<ReaderNumericControl> {
     onLongPressEnd: (_) => _stop(),
     onLongPressCancel: _stop,
     child: IconButton(
-      tooltip: direction < 0 ? '减少${widget.label}' : 'Thêm ${widget.label}',
+      tooltip: direction < 0 ? 'Giảm ${widget.label}' : 'Thêm ${widget.label}',
       onPressed: () => _change(direction),
       icon: Icon(direction < 0 ? Icons.remove : Icons.add),
       visualDensity: VisualDensity.compact,

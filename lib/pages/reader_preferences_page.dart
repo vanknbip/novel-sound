@@ -322,7 +322,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                         setState(() => _loading = true);
                         unawaited(_load());
                       },
-                      child: const Text('重试'),
+                      child: const Text('Thử lại'),
                     ),
                   ],
                 ),
@@ -363,8 +363,14 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
               _choiceRow(
                 label: 'Cách đọc',
                 choices: [
-                  _Choice('上下滚动', _value.pageMode == ReaderPageMode.scroll),
-                  _Choice('左右翻页', _value.pageMode == ReaderPageMode.paged),
+                  _Choice(
+                    'Cuộn lên xuống',
+                    _value.pageMode == ReaderPageMode.scroll,
+                  ),
+                  _Choice(
+                    'Lật trang trái phải',
+                    _value.pageMode == ReaderPageMode.paged,
+                  ),
                 ],
                 onSelected: (index) => _apply(
                   (value) => value.copyWith(
@@ -481,12 +487,12 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                   label: 'Cuộn qua chương',
                   choices: [
                     _Choice(
-                      '分割线拼接',
+                      'Ghép bằng đường phân cách',
                       _value.scrollChapterMode ==
                           ReaderScrollChapterMode.joined,
                     ),
                     _Choice(
-                      '直接切换',
+                      'Chuyển trực tiếp',
                       _value.scrollChapterMode ==
                           ReaderScrollChapterMode.replace,
                     ),

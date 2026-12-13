@@ -148,7 +148,7 @@ class PlayerPage extends StatefulWidget {
 class _DramaDisabledPlayerState extends State<PlayerPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('短剧')),
+    appBar: AppBar(title: const Text('Phim ngắn')),
     body: const Center(
       child: Text(
         'Tính năng phim ngắn đã tắt, có thể bật trong cài đặt giao diện.',
@@ -1525,7 +1525,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
             key: ValueKey('player-loading-$generation'),
             label: waiting
                 ? widget.eps[_index].hasKnownIndex
-                      ? '正在加载第 ${_index + 1} 集'
+                      ? 'Đang tải tập ${_index + 1}'
                       : 'Đang tải video hiện tại'
                 : null,
             onRetry: retry,

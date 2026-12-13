@@ -262,7 +262,7 @@ class DetailArchiveIdentity extends StatelessWidget {
     final eink = WenkuTheme.isEinkOf(context);
     final readLabel = readers.isEmpty
         ? ''
-        : (readers.endsWith('在读') ? readers : '$readers人在读');
+        : (readers.endsWith('在读') ? readers : '$readers người đang đọc');
     return Row(
       key: const Key('detail_rating_line'),
       mainAxisSize: MainAxisSize.min,
@@ -596,7 +596,7 @@ class DetailArchiveContentsHeading extends StatelessWidget {
                 key: const Key('detail_directory_button'),
                 compact: true,
                 onPressed: onOpenSheet,
-                child: const AppText('全部'),
+                child: const AppText('Tất cả'),
               ),
             const SizedBox(width: 4),
             GlassTextButton(
@@ -668,7 +668,7 @@ class DetailArchiveVolumeRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     AppText(
-                      '$chapterCount 章${cacheLabel == null ? '' : ' · $cacheLabel'}',
+                      '$chapterCount chương${cacheLabel == null ? '' : ' · $cacheLabel'}',
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.5,
@@ -678,7 +678,7 @@ class DetailArchiveVolumeRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (cacheLabel == '已缓存') ...[
+              if (cacheLabel == 'Đã cache') ...[
                 const SizedBox(width: 12),
                 ArchiveIcon(
                   CupertinoIcons.check_mark,

@@ -666,7 +666,7 @@ class BossKeyService {
     final prefs = PlaybackHotkeyPreferences.instance;
     await prefs.load();
     return prefs.enabled.value && prefs.shortcut.value == shortcut
-        ? '快捷键 ${shortcut.formatLabel()} 已用于全局播放/暂停，请选择其他组合键'
+        ? 'Phím tắt ${shortcut.formatLabel()} đã dùng cho phát/tạm dừng toàn cục, hãy chọn tổ hợp phím khác'
         : null;
   }
 

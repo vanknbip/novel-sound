@@ -40,8 +40,9 @@ class CombinedLogExportSnapshot {
   final DateTime time;
 
   bool get isEmpty => appEntries.isEmpty && (rustEntries?.isEmpty ?? true);
-  String get coreSummary =>
-      rustEntries == null ? '未获取（文件不存在或读取失败）' : '${rustEntries!.length} 条';
+  String get coreSummary => rustEntries == null
+      ? 'Chưa lấy được (file không tồn tại hoặc đọc thất bại)'
+      : '${rustEntries!.length} mục';
   String get fileName => 'fqapp-all-logs-${time.microsecondsSinceEpoch}.txt';
 
   String get text =>
@@ -50,8 +51,8 @@ class CombinedLogExportSnapshot {
       'Phạm vi: tất cả nhật ký khả dụng của ứng dụng và lõi, không bị ảnh hưởng bởi bộ lọc\n'
       'Nhật ký ứng dụng: ${appEntries.length} mục\n'
       'Nhật ký lõi: $coreSummary\n\n'
-      '===== 应用日志 =====\n'
+      '===== Nhật ký ứng dụng =====\n'
       '${formatLogLines(appEntries)}\n\n'
-      '===== 核心日志 =====\n'
+      '===== Nhật ký lõi =====\n'
       '${rustEntries == null ? coreSummary : formatLogLines(rustEntries!)}\n';
 }

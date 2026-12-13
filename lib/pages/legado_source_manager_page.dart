@@ -37,7 +37,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
   final _store = LegadoSourceStore.instance;
   final _searchCtrl = TextEditingController();
 
-  String _selectedGroup = '全部';
+  String _selectedGroup = 'Tất cả';
   bool _checking = false;
   int _checkedCount = 0;
   int _checkTotal = 0;
@@ -66,11 +66,11 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
     final q = _searchCtrl.text.trim().toLowerCase();
     return _store.sources
         .where((s) {
-          if (_selectedGroup == '已启用' && !s.enabled) return false;
-          if (_selectedGroup == '已禁用' && s.enabled) return false;
-          if (_selectedGroup != '全部' &&
-              _selectedGroup != '已启用' &&
-              _selectedGroup != '已禁用' &&
+          if (_selectedGroup == 'Đã bật' && !s.enabled) return false;
+          if (_selectedGroup == 'Đã tắt' && s.enabled) return false;
+          if (_selectedGroup != 'Tất cả' &&
+              _selectedGroup != 'Đã bật' &&
+              _selectedGroup != 'Đã tắt' &&
               !s.groups.contains(_selectedGroup)) {
             return false;
           }
@@ -254,7 +254,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('关闭'),
+            child: const Text('Đóng'),
           ),
         ],
       ),
@@ -329,9 +329,9 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final items = _filteredSources;
-    final groups = <String>['全部', '已启用', '已禁用', ..._store.allGroups];
+    final groups = <String>['Tất cả', 'Đã bật', 'Đã tắt', ..._store.allGroups];
     if (!groups.contains(_selectedGroup)) {
-      _selectedGroup = '全部';
+      _selectedGroup = 'Tất cả';
     }
 
     return Scaffold(
@@ -453,7 +453,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                   ),
                 TextButton(
                   onPressed: () => setState(() => _statusBanner = null),
-                  child: const Text('关闭'),
+                  child: const Text('Đóng'),
                 ),
               ],
             ),
@@ -580,7 +580,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                                         label: Text(
                                           check.ok
                                               ? 'Khả dụng ${check.elapsedMs}ms'
-                                              : '失效',
+                                              : 'Không hợp lệ',
                                           style: TextStyle(
                                             fontSize: 11,
                                             color: check.ok

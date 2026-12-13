@@ -71,7 +71,7 @@ class ReaderStatusBar extends StatelessWidget {
               _progressText(
                 Text(
                   'Chương ${chapterIndex + 1} / $chapterCount · '
-                  '本章 ${pageIndex == null ? '—' : pageIndex! + 1} / ${pageCount ?? '—'} 页',
+                  'Chương này: trang ${pageIndex == null ? '—' : pageIndex! + 1} / ${pageCount ?? '—'}',
                   key: const ValueKey('reader-page-number'),
                   textAlign: TextAlign.center,
                   style: textStyle,

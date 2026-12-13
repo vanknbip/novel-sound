@@ -136,7 +136,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                   style: TextStyle(color: palette.muted, fontSize: 13),
                 ),
                 const SizedBox(height: 14),
-                FilledButton(onPressed: _load, child: const Text('重试')),
+                FilledButton(onPressed: _load, child: const Text('Thử lại')),
               ],
             ),
           ),
@@ -219,9 +219,9 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
           label: book.status.isEmpty ? 'Số chữ' : book.status,
         )
       else if (book.status.isNotEmpty)
-        (value: book.status, label: '状态'),
-      if (book.kind.isNotEmpty) (value: book.kind, label: '分类'),
-      (value: '书旗', label: 'Nguồn'),
+        (value: book.status, label: 'Trạng thái'),
+      if (book.kind.isNotEmpty) (value: book.kind, label: 'Thể loại'),
+      (value: 'Shuqi', label: 'Nguồn'),
     ];
     final borderWidth = palette.eink ? 1.0 : 0.6;
     return Padding(
@@ -392,7 +392,9 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          toc == null ? '目录未加载' : '共 ${chapters.length} 章',
+                          toc == null
+                              ? 'Mục lục chưa tải'
+                              : 'Tổng cộng ${chapters.length} chương',
                           key: const Key('shuqi-toc-count'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -415,7 +417,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                       ],
                       const Spacer(),
                       Text(
-                        '书旗',
+                        'Shuqi',
                         style: TextStyle(color: palette.muted, fontSize: 12),
                       ),
                     ],
@@ -458,7 +460,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                   palette,
                   minimumSize: const Size(110, 40),
                 ),
-                child: const Text('重试'),
+                child: const Text('Thử lại'),
               ),
             ],
           ),

@@ -11,7 +11,7 @@ import '../shelf/shelf_design.dart';
 /// 下载状态的中文标签（管理页与任务行共用）。
 String dramaTaskLabel(DramaDownloadStatus status) => switch (status) {
   DramaDownloadStatus.waiting => 'Đang xếp hàng',
-  DramaDownloadStatus.downloading => '下载中',
+  DramaDownloadStatus.downloading => 'Đang tải xuống',
   DramaDownloadStatus.paused => 'Đã tạm dừng',
   DramaDownloadStatus.completed => 'Đã hoàn thành',
   DramaDownloadStatus.failed => 'Thất bại',
@@ -45,7 +45,7 @@ class TaskTrailing extends StatelessWidget {
         children: [
           Text('Thất bại', style: TextStyle(color: _deleteColor(palette))),
           IconButton(
-            tooltip: '重试',
+            tooltip: 'Thử lại',
             onPressed: onRetry,
             icon: Icon(LucideIcons.rotate_cw, size: 20, color: palette.ink),
           ),

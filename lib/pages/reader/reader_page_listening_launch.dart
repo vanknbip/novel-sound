@@ -494,13 +494,13 @@ class _ListeningSourceSheet extends StatelessWidget {
   Widget build(BuildContext context) => ReaderSettingsSheetFrame(
     preset: preset,
     title: 'Cách nghe sách',
-    closeTooltip: '关闭',
+    closeTooltip: 'Đóng',
     scrollKey: const ValueKey('reader-listening-source-scroll'),
     children: [
       _row(
         context,
         icon: LucideIcons.headphones,
-        title: '智能朗读',
+        title: 'Đọc thông minh',
         subtitle: 'Tác phẩm có sẵn âm thanh đọc thành tiếng, có thể đổi giọng đọc, cần kết nối mạng',
         value: 0,
       ),

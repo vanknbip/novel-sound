@@ -26,7 +26,9 @@ Future<String> illustrationDiagnostics({
           TimeoutException() => 'Tải xuống quá thời gian',
           HttpExceptionWithStatus(:final statusCode) =>
             'Tải xuống (HTTP $statusCode)',
-          ClientException() || SocketException() || HttpException() => '下载',
+          ClientException() ||
+          SocketException() ||
+          HttpException() => 'Tải xuống',
           FileSystemException() => 'Đọc tệp hình ảnh',
           _ => 'Tải hoặc giải mã',
         };
@@ -52,7 +54,8 @@ Future<String> illustrationDiagnostics({
       ? ['Cache: do trình cung cấp ảnh quản lý']
       : await Future.wait([
           _cacheEntry(cache, url, 'Cache hình gốc'),
-          if (resizedKey != null) _cacheEntry(cache, resizedKey, '缩放缓存'),
+          if (resizedKey != null)
+            _cacheEntry(cache, resizedKey, 'Cache thu phóng'),
         ]);
   return [
     'Chẩn đoán minh họa Thập Cẩm Phô',
@@ -87,7 +90,7 @@ Future<String> _describeCacheEntry(
   String label,
 ) async {
   final entry = await cache.getFileFromCache(key);
-  if (entry == null) return '$label：无';
+  if (entry == null) return '$label: không có';
   final length = await entry.file.length();
   final file = await entry.file.open();
   try {

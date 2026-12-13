@@ -305,7 +305,8 @@ class ReaderHighlightRuleStore extends ChangeNotifier {
           _pendingAssets.add('font:$font')) {
         try {
           final family = await ReaderFonts.load(font);
-          if (family == null) throw const FormatException('字体文件不可读取');
+          if (family == null)
+            throw const FormatException('File phông chữ không đọc được');
           _fonts[font] = family;
           _assetErrors.remove('font:$font');
         } catch (error) {

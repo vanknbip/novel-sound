@@ -15,7 +15,7 @@ class SeriesSectionHeader extends StatelessWidget {
   final Widget? action;
 
   static String _codeFor(String title) {
-    if (title.startsWith('剧评')) return '03 / REVIEWS';
+    if (title.startsWith('Bình luận phim')) return '03 / REVIEWS';
     return switch (title) {
       'Giới thiệu' => '01 / SYNOPSIS',
       'Chọn tập' => '02 / EPISODES',
@@ -104,7 +104,7 @@ class SeriesRetryInline extends StatelessWidget {
     super.key,
     required this.message,
     required this.onRetry,
-    this.action = '重试',
+    this.action = 'Thử lại',
     this.actionKey,
   });
 

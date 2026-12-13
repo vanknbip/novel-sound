@@ -145,7 +145,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-rate',
                         icon: 'more_rate',
-                        label: '倍速',
+                        label: 'Tốc độ',
                         trailing: rateLabel,
                         onTap: () {
                           Navigator.pop(context);

@@ -196,7 +196,7 @@ class _WindowsHongguoHomeState extends ConsumerState<WindowsHongguoHome> {
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: '分类',
+                                  tooltip: 'Thể loại',
                                   onPressed: widget.onCategory,
                                   icon: const Icon(
                                     Icons.grid_view,
@@ -292,7 +292,9 @@ class _WindowsHongguoHomeState extends ConsumerState<WindowsHongguoHome> {
                         .load(manualRefresh: true),
                   ),
                   child: Text(
-                    state.error != null ? '加载失败 · 重试' : '暂无内容 · 刷新',
+                    state.error != null
+                        ? 'Tải thất bại · Thử lại'
+                        : 'Chưa có nội dung · Làm mới',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: wing == 0 ? Colors.black45 : Colors.white54,

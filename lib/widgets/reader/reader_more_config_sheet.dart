@@ -236,7 +236,7 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
             _choice('Chủ đề giao diện đọc', 'readThemeMode.v1', const {
               'follow': 'Theo hệ thống',
               'day': 'Ban ngày',
-              'night': '夜间',
+              'night': 'Ban đêm',
             }),
             _flag('Nội dung kéo dài đến thanh trạng thái', 'readBodyToLh'),
             _flag('Tránh tai thỏ và lỗ camera', 'paddingDisplayCutouts'),

@@ -1181,8 +1181,9 @@ class _CharacterCandidateEditorState extends State<_CharacterCandidateEditor> {
           TextFormField(
             controller: _name,
             decoration: const InputDecoration(labelText: 'Họ tên'),
-            validator: (value) =>
-                value?.trim().isNotEmpty == true ? null : '请填写人物姓名',
+            validator: (value) => value?.trim().isNotEmpty == true
+                ? null
+                : 'Vui lòng nhập tên nhân vật',
           ),
           TextFormField(
             controller: _aliases,

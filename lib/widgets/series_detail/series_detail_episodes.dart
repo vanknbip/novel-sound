@@ -384,7 +384,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
         : (cardMode && !palette.eink ? palette.soft : palette.surface);
     return Semantics(
       key: ValueKey('series-episode-$index'),
-      label: episode.hasKnownIndex ? '第 ${index + 1} 集' : 'Video hiện tại',
+      label: episode.hasKnownIndex ? 'Tập ${index + 1}' : 'Video hiện tại',
       button: true,
       selected: isCurrent,
       enabled: !episode.disabled,

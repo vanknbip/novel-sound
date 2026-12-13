@@ -180,7 +180,9 @@ class _LogViewerPageState extends State<LogViewerPage>
       );
       if (snapshot.isEmpty) {
         _message(
-          rustEntries == null ? '应用暂无日志，核心日志未获取（文件不存在或读取失败）' : '暂无可导出的应用或核心日志',
+          rustEntries == null
+              ? 'Ứng dụng chưa có nhật ký, chưa lấy được nhật ký lõi (tệp không tồn tại hoặc đọc thất bại)'
+              : 'Chưa có nhật ký ứng dụng hoặc lõi để xuất',
         );
         return;
       }
@@ -212,7 +214,11 @@ class _LogViewerPageState extends State<LogViewerPage>
       title: 'Nhật ký ${source.label}',
       text: text,
     );
-    _message(outcome == ShareLaunchOutcome.launched ? '已调起分享' : '没有可用的分享应用');
+    _message(
+      outcome == ShareLaunchOutcome.launched
+          ? 'Đã mở chia sẻ'
+          : 'Không có ứng dụng chia sẻ khả dụng',
+    );
   }
 
   Future<void> _showActions() async {
@@ -271,7 +277,9 @@ class _LogViewerPageState extends State<LogViewerPage>
           _LogAction.clear,
           LucideIcons.trash,
           'Xóa sạch chế độ xem hiện tại',
-          source == LogSource.app ? '保留已保存的日志文件' : '核心日志由服务维护，不支持清空',
+          source == LogSource.app
+              ? 'Giữ lại tệp nhật ký đã lưu'
+              : 'Nhật ký lõi do dịch vụ quản lý, không hỗ trợ xóa',
           enabled: source == LogSource.app && all.isNotEmpty,
         ),
       ],

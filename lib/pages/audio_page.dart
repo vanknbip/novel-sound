@@ -695,7 +695,7 @@ class _AudioPageState extends State<AudioPage> {
   Widget build(BuildContext context) {
     if (_session == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('听书')),
+        appBar: AppBar(title: const Text('Nghe sách')),
         body: Center(
           child: _attachFailed
               ? TextButton(
@@ -711,7 +711,7 @@ class _AudioPageState extends State<AudioPage> {
     }
     if (c._closed) {
       return Scaffold(
-        appBar: AppBar(title: const Text('听书')),
+        appBar: AppBar(title: const Text('Nghe sách')),
         body: const Center(child: Text('Lần phát này đã tắt')),
       );
     }
@@ -723,7 +723,7 @@ class _AudioPageState extends State<AudioPage> {
         appBar: AppBar(
           backgroundColor: palette.canvas,
           surfaceTintColor: Colors.transparent,
-          title: const Text('听书'),
+          title: const Text('Nghe sách'),
         ),
         body: Center(
           child: Text(
@@ -819,7 +819,9 @@ class _AudioPageState extends State<AudioPage> {
                             AudioIconRow(actions: _iconActions()),
                             const SizedBox(height: 24),
                             AudioToneSection(
-                              title: c._mode == 'narrator' ? '真人讲书' : '智能朗读',
+                              title: c._mode == 'narrator'
+                                  ? 'Người thật kể sách'
+                                  : 'Đọc thông minh',
                               tones: tones,
                               selectedId: c._hasFixedTone
                                   ? c._bookId
@@ -1248,7 +1250,7 @@ class _AudioPageState extends State<AudioPage> {
               backgroundColor: HomePalette.accentOf(context),
             ),
             icon: const Icon(LucideIcons.refresh_cw, size: 16),
-            label: const Text('重试'),
+            label: const Text('Thử lại'),
           ),
         ],
       );
@@ -1458,7 +1460,11 @@ class _AudioPageState extends State<AudioPage> {
                     SleepTimerChoice.minutes(minutes),
                     !current.endOfChapter && current.minutes == minutes,
                   ),
-                tile('关闭定时', const SleepTimerChoice.off(), current.isOff),
+                tile(
+                  'Tắt hẹn giờ',
+                  const SleepTimerChoice.off(),
+                  current.isOff,
+                ),
               ],
             );
           },
@@ -1573,7 +1579,7 @@ class _AudioPageState extends State<AudioPage> {
                           ),
                         ),
                         subtitle: Text(
-                          '共 ${c._chapters.length} ${c._mode == 'narrator' ? 'tập' : 'chương'}',
+                          'Tổng ${c._chapters.length} ${c._mode == 'narrator' ? 'tập' : 'chương'}',
                           style: TextStyle(
                             fontSize: 12.5,
                             color: palette.muted,
@@ -2088,9 +2094,12 @@ class _AudioCatalogState extends State<_AudioCatalog> {
   );
   String _query = '';
 
-  String get _hintLabel => widget.unit == '集' ? '搜索集名或序号' : '搜索章节名称或序号';
+  String get _hintLabel => widget.unit == '集'
+      ? 'Tìm tên tập hoặc số thứ tự'
+      : 'Tìm tên chương hoặc số thứ tự';
 
-  String get _emptyLabel => widget.unit == '集' ? '没有匹配的集' : '没有匹配的章节';
+  String get _emptyLabel =>
+      widget.unit == '集' ? 'Không có tập phù hợp' : 'Không có chương phù hợp';
 
   @override
   void dispose() {

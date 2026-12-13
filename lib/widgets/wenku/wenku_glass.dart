@@ -1097,7 +1097,7 @@ class ContentNotice extends StatelessWidget {
     required this.title,
     this.message,
     this.onRetry,
-    this.actionLabel = '重试',
+    this.actionLabel = 'Thử lại',
     this.secondaryAction,
   });
 

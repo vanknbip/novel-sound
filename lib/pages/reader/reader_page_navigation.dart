@@ -250,7 +250,12 @@ extension _ReaderPageNavigation on _ReaderPageState {
   Future<void> _addCurrentBookmark() async {
     try {
       final mark = await _addBookmark();
-      if (mounted) _showMessage(mark == null ? '正文尚未就绪，请稍后添加书签' : '已添加书签');
+      if (mounted)
+        _showMessage(
+          mark == null
+              ? 'Nội dung chưa sẵn sàng, vui lòng thêm dấu trang sau'
+              : 'Đã thêm dấu trang',
+        );
     } catch (_) {
       if (mounted) _showMessage('Lưu dấu trang thất bại, vui lòng thử lại');
     }

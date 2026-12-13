@@ -32,6 +32,8 @@ dependencies:
     sdk: flutter
 
   http: ^1.6.0
+  # Dịch offline trên máy (ML Kit zh→vi); model tải một lần trong app.
+  google_mlkit_translation: ^1.0.3
   crypto: 3.0.8
   characters: ^1.4.1
   path: ^1.9.1

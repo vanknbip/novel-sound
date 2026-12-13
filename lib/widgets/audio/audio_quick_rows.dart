@@ -116,7 +116,7 @@ String sleepTimerLabel({
   required Duration? remaining,
 }) {
   if (atChapterEnd) return 'Phần còn lại của chương này';
-  if (remaining == null) return '未开启';
+  if (remaining == null) return 'Chưa bật';
   final total = remaining.inSeconds;
   final minutes = total ~/ 60;
   final seconds = total % 60;

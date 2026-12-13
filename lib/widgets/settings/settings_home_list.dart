@@ -762,7 +762,7 @@ class SettingsCategoryRow extends StatelessWidget {
     'Cài đặt giao diện' => const Color(0xFF009688),
     'Cài đặt đọc' => const Color(0xFFFF5722),
     'Cài đặt nghe sách' => const Color(0xFF2979A8),
-    '短剧设置' => const Color(0xFFE05279),
+    'Cài đặt phim ngắn' => const Color(0xFFE05279),
     'Cài đặt mạng' => const Color(0xFF607D8B),
     'Cài đặt tính năng' => const Color(0xFF673AB7),
     'Quản lý dữ liệu' => const Color(0xFF795548),

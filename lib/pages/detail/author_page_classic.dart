@@ -86,7 +86,7 @@ extension _AuthorPageClassic on _AuthorPageState {
                 minimumSize: const Size(110, 48),
               ),
               icon: const Icon(LucideIcons.refresh_cw, size: 16),
-              label: const Text('重试'),
+              label: const Text('Thử lại'),
             ),
           ),
         ],

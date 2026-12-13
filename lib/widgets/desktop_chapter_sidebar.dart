@@ -12,7 +12,7 @@ class DesktopChapterSidebar extends StatefulWidget {
     required this.currentIndex,
     required this.onSelected,
     this.width = 248,
-    this.chapterUnit = '章',
+    this.chapterUnit = 'chương',
     this.backgroundColor,
     this.borderColor,
     this.textColor,
@@ -178,7 +178,7 @@ class _DesktopChapterSidebarState extends State<DesktopChapterSidebar> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          '共 ${widget.chapters.length} ${widget.chapterUnit}',
+                          'Tổng ${widget.chapters.length} ${widget.chapterUnit}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(fontSize: 11.5, color: muted),

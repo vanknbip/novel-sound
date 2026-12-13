@@ -103,7 +103,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
         background: const Color(0xFF141414),
         builder: (panelContext) => PlayerSidePanelOptionList<double>(
           key: const ValueKey('player-side-rates'),
-          title: '倍速',
+          title: 'Tốc độ',
           panelKey: 'player-side-rates',
           isSelected: (rate) => rate == _rate,
           onBack: () => Navigator.pop(panelContext),
@@ -413,7 +413,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
                           child: Row(
                             children: [
                               const Text(
-                                '倍速',
+                                'Tốc độ',
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Color(0xFF1B1B1B),

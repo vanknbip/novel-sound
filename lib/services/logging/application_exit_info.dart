@@ -132,14 +132,17 @@ class _ExitRecord {
           'Bộ nhớ là mẫu gần nhất trước khi hệ thống thoát, không phải giá trị tại thời điểm thoát\n'
           'Mức quan trọng của tiến trình: ${_importance(importance)} (importance=$importance);'
           'status=${values['status']}；pid=${values['pid']}；'
-          '进程：${values['processName'] ?? 'Không rõ'}\n'
-          '系统说明：${values['description'] ?? 'Không có'}',
+          'Tiến trình: ${values['processName'] ?? 'Không rõ'}\\n'
+          'Mô tả hệ thống: ${values['description'] ?? 'Không có'}',
     );
   }
 
   static String _reason(int code, int status) => switch (code) {
     0 => 'Nguyên nhân không xác định',
-    1 => status == 0 ? '进程自行退出（正常退出）' : '进程自行退出（非零退出状态）',
+    1 =>
+      status == 0
+          ? 'Tiến trình tự thoát (thoát bình thường)'
+          : 'Tiến trình tự thoát (trạng thái thoát khác 0)',
     2 => 'Tiến trình bị tín hiệu kết thúc (tín hiệu cụ thể xem status)',
     3 => 'Hệ thống đã tắt tiến trình do bộ nhớ thấp',
     4 => 'Sập do ngoại lệ Java/Kotlin chưa xử lý',

@@ -13,11 +13,11 @@ import 'home_design.dart';
 import '../shelf/shelf_cover_image.dart' show applyThemeCoverStyle;
 
 String homeKindLabel(String kind) => switch (kind) {
-  'video' => '短剧',
-  'manju' => '漫剧',
-  'manga' => '漫画',
-  'audio' => '听书',
-  _ => '小说',
+  'video' => 'Phim ngắn',
+  'manju' => 'Truyện tranh động',
+  'manga' => 'Truyện tranh',
+  'audio' => 'Nghe sách',
+  _ => 'Truyện',
 };
 
 IconData homeKindIcon(String kind) => switch (kind) {
@@ -30,7 +30,7 @@ IconData homeKindIcon(String kind) => switch (kind) {
 
 /// 评分文案：整数不带小数位（`9.3分` / `9分`）。
 String homeScoreText(double score) => score == score.roundToDouble()
-    ? '${score.toStringAsFixed(0)}分'
+    ? '${score.toStringAsFixed(0)} điểm'
     : '${score.toStringAsFixed(1)} điểm';
 
 class StoryCover extends StatelessWidget {

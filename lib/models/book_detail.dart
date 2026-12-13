@@ -11,6 +11,8 @@
 /// against live responses.
 library;
 
+import '../services/zh_vi_labels.dart';
+
 /// One entry of the book's rank history (`book_rank_info`).
 class BookRankInfo {
   const BookRankInfo({required this.text, this.url = ''});
@@ -132,6 +134,28 @@ class BookDetail {
   final List<BookRankInfo> rank;
   final String source;
 
+  BookDetail copyWith({String? title, String? abstract}) => BookDetail(
+    bookId: bookId,
+    title: title ?? this.title,
+    author: author,
+    abstract: abstract ?? this.abstract,
+    cover: cover,
+    category: category,
+    creationStatus: creationStatus,
+    wordNumber: wordNumber,
+    serialCount: serialCount,
+    readCount: readCount,
+    readCountAll: readCountAll,
+    score: score,
+    tags: tags,
+    original: original,
+    subInfo: subInfo,
+    lastChapterTitle: lastChapterTitle,
+    rankTitle: rankTitle,
+    rank: rank,
+    source: source,
+  );
+
   bool get isEmpty => bookId.isEmpty && title.isEmpty;
 
   /// Whether any of the extra metadata the redesigned hero shows is present.
@@ -144,8 +168,8 @@ class BookDetail {
   bool get finished => creationStatus == 0;
 
   String get statusLabel => switch (creationStatus) {
-    0 => '完结',
-    1 => '连载中',
+    0 => 'Hoàn thành',
+    1 => 'Đang ra',
     4 => 'Ngừng cập nhật',
     _ => '',
   };
@@ -185,7 +209,7 @@ class BookDetail {
 
   /// Category · status · word count, in the order the official page shows.
   List<String> get metaParts => [
-    if (category.isNotEmpty) category,
+    if (category.isNotEmpty) zhViLabel(category),
     if (statusLabel.isNotEmpty) statusLabel,
     if (wordLabel.isNotEmpty) wordLabel,
   ];
@@ -204,8 +228,9 @@ class BookDetail {
           ? _fallbackAuthor(data)
           : BookAuthor.fromRaw(data['author_info']),
       abstract: _string(data['abstract']),
-      cover: _string(data['detail_page_thumb_url'])
-          .ifEmpty(_string(data['thumb_url'])),
+      cover: _string(
+        data['detail_page_thumb_url'],
+      ).ifEmpty(_string(data['thumb_url'])),
       category: category.isEmpty && tags.isNotEmpty ? tags.first : category,
       creationStatus: _int(data['creation_status'], fallback: -1),
       wordNumber: _int(data['word_number']),
@@ -277,7 +302,10 @@ String formatCounter(String raw) {
 /// One decimal place, dropping a trailing `.0` so `31.0万` prints as `31万`.
 String _trim(double value) {
   final text = value.toStringAsFixed(1);
-  return text.endsWith('.0') ? text.substring(0, text.length - 2) : text;
+  final trimmed = text.endsWith('.0')
+      ? text.substring(0, text.length - 2)
+      : text;
+  return trimmed.replaceAll('.', ',');
 }
 
 List<String> _splitTags(dynamic raw) {

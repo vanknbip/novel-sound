@@ -90,14 +90,14 @@ class AudioSkipPointsRows extends StatelessWidget {
         ),
       ),
       subtitle: Text(
-        seconds == 0 ? '不跳过' : '$title $seconds 秒',
+        seconds == 0 ? 'Không bỏ qua' : '$title $seconds giây',
         style: TextStyle(fontSize: 12.5, color: palette.muted),
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            seconds == 0 ? '关闭' : '$seconds 秒',
+            seconds == 0 ? 'Đóng' : '$seconds giây',
             style: TextStyle(fontSize: 13, color: palette.muted),
           ),
           const SizedBox(width: 2),
@@ -125,7 +125,9 @@ class AudioSkipPointsRows extends StatelessWidget {
               ListTile(title: Text(title)),
               for (final value in options)
                 ListTile(
-                  title: Text(value == 0 ? '关闭（不跳过）' : '$value 秒'),
+                  title: Text(
+                    value == 0 ? 'Đóng (không bỏ qua)' : '$value giây',
+                  ),
                   trailing: value == current
                       ? Icon(
                           LucideIcons.check,
@@ -136,7 +138,9 @@ class AudioSkipPointsRows extends StatelessWidget {
                 ),
               ListTile(
                 title: const Text('Số giây tùy chỉnh'),
-                subtitle: options.contains(current) ? null : Text('$current 秒'),
+                subtitle: options.contains(current)
+                    ? null
+                    : Text('$current giây'),
                 trailing: options.contains(current)
                     ? null
                     : Icon(

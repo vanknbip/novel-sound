@@ -249,7 +249,7 @@ class HomeFeedError extends StatelessWidget {
           FilledButton.icon(
             onPressed: onRetry,
             icon: const Icon(LucideIcons.rotate_ccw, size: 16),
-            label: const Text('重试'),
+            label: const Text('Thử lại'),
             style: FilledButton.styleFrom(
               foregroundColor: Colors.white,
               backgroundColor: HomePalette.accentStrongOf(context),

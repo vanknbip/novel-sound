@@ -237,8 +237,9 @@ class AiSandboxField extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: TextButtonTheme(
                     data: TextButtonThemeData(
-                      style: AiSandboxStyle(context)
-                          .textButton(muted: true, size: 12),
+                      style: AiSandboxStyle(
+                        context,
+                      ).textButton(muted: true, size: 12),
                     ),
                     child: action!,
                   ),
@@ -400,7 +401,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
         TextSpan(
           text: span.isDeletion ? '│' : span.replacement,
           semanticsLabel: span.isDeletion
-              ? '删除：${span.original}'
+              ? 'Xóa: ${span.original}'
               : span.replacement,
           style: TextStyle(
             backgroundColor: AiSandboxStyle(context).highlight,
@@ -590,7 +591,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
               runSpacing: 4,
               children: [
                 if (valid) Text('${validation!.spans.length} chỗ sửa'),
-                if (result.requests != null) Text('${result.requests} 次请求'),
+                if (result.requests != null) Text('${result.requests} yêu cầu'),
                 if (result.usage != null) Text(_usage(result.usage!)),
               ],
             ),
@@ -599,23 +600,26 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
         if (result.message != null)
           _error(
             context,
-            result.request == null ? '请检查响应内容' : '请求未完成',
+            result.request == null
+                ? 'Hãy kiểm tra nội dung phản hồi'
+                : 'Yêu cầu chưa hoàn thành',
             result.message!,
           ),
         if (validation != null && !valid)
           for (final issue in validation.errors)
             _error(
               context,
-              '请检查响应内容',
+              'Hãy kiểm tra nội dung phản hồi',
               [
                 if (issue.path != null) issue.path!,
-                if (issue.editIndex != null) '第 ${issue.editIndex! + 1} 条修改',
+                if (issue.editIndex != null)
+                  'Chỗ sửa thứ ${issue.editIndex! + 1}',
                 if (issue.editIndices.isNotEmpty)
                   'Chỉnh sửa ${issue.editIndices.map((i) => i + 1).join('、')}',
                 if (issue.start != null)
-                  '位置 ${issue.start! + 1}${issue.end == null ? '' : '–${issue.end}'}',
+                  'Vị trí ${issue.start! + 1}${issue.end == null ? '' : '–${issue.end}'}',
                 if (issue.detailKey != null) issue.detailKey!,
-                if (issue.occurrences != null) '匹配 ${issue.occurrences} 处',
+                if (issue.occurrences != null) 'Khớp ${issue.occurrences} chỗ',
               ].join(' · '),
               code: issue.code,
             ),

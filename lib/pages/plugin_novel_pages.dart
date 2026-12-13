@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../models/media_item.dart';
 import '../services/library_store.dart';
 import '../services/plugin_manager.dart';
+import '../services/detail_translation.dart';
 import '../services/plugin_media_router.dart';
 import '../services/shelf_store.dart';
+import '../services/zh_vi_labels.dart';
 import '../widgets/home/home_design.dart';
 import '../widgets/home/home_media_card.dart';
 import '../widgets/home/home_shelf.dart';
@@ -14,15 +18,15 @@ import 'reader_page.dart';
 String _formatWordCount(int words) {
   if (words <= 0) return '';
   if (words >= 10000) {
-    return '${(words / 10000).toStringAsFixed(1)} vạn chữ';
+    return '${(words / 10000).toStringAsFixed(1).replaceAll('.', ',')} vạn chữ';
   }
   return '$words chữ';
 }
 
 String _statusLabel(String raw) {
   final s = raw.trim().toLowerCase();
-  if (s == 'completed' || s == '完结' || s == '已完结') return '已完结';
-  if (s == 'ongoing' || s == '连载' || s == '连载中') return '连载中';
+  if (s == 'completed' || s == '完结' || s == '已完结') return 'Đã hoàn thành';
+  if (s == 'ongoing' || s == '连载' || s == '连载中') return 'Đang ra';
   return '';
 }
 
@@ -128,7 +132,7 @@ class _PluginNovelSearchPageState extends State<PluginNovelSearchPage> {
                 const SizedBox(width: 8),
                 FilledButton(
                   onPressed: _loading ? null : _doSearch,
-                  child: const Text('搜索'),
+                  child: const Text('Tìm kiếm'),
                 ),
               ],
             ),
@@ -346,6 +350,11 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
   bool _expandIntro = false;
   bool _reverseOrder = false;
   String? _error;
+  bool _translateVi = false;
+  bool _translating = false;
+  String? _viTitle;
+  String? _viIntro;
+  Map<String, String> _viChapterTitles = const {};
 
   String get _scopedBookId =>
       historyStorageKeyFor(widget.bookId, 'book', source: widget.plugin.id);
@@ -407,18 +416,74 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                     widget.bookId,
                   )
                 : const <PluginChapterItem>[]);
+      await DetailTranslator.ensureLoaded();
       if (!mounted) return;
       setState(() {
         _detail = d;
         _chapters = ch;
         _loading = false;
+        _translateVi = DetailTranslator.enabledFor(_scopedBookId);
       });
+      if (_translateVi) unawaited(_translateDetail());
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _error = e.toString();
         _loading = false;
       });
+    }
+  }
+
+  /// Dịch tên truyện + giới thiệu + tiêu đề chương theo engine đã chọn;
+  /// hiển thị bản gốc trước, xong mới thay, lỗi giữ nguyên văn.
+  Future<void> _translateDetail() async {
+    if (_translating) return;
+    _translating = true;
+    final d = _detail;
+    final init = widget.initialItem;
+    final originalTitle = (d != null && d.title.isNotEmpty)
+        ? d.title
+        : widget.initialTitle;
+    final title = originalTitle;
+    final originalIntro = (d != null && d.intro.isNotEmpty)
+        ? d.intro
+        : (init?.intro ?? '');
+    final intro = originalIntro;
+    final result = await DetailTranslator.translate(
+      bookId: _scopedBookId,
+      title: title,
+      intro: intro,
+      chapters: [for (final c in _chapters) (id: c.chapterId, title: c.title)],
+    );
+    _translating = false;
+    if (!mounted || result == null || !_translateVi) return;
+    setState(() {
+      _viTitle = result.title;
+      _viIntro = result.intro;
+      _viChapterTitles = result.chapterTitles;
+    });
+  }
+
+  Future<void> _toggleTranslateVi() async {
+    final next = !_translateVi;
+    await DetailTranslator.setEnabled(_scopedBookId, next);
+    if (!mounted) return;
+    setState(() {
+      _translateVi = next;
+      if (!next) {
+        _viTitle = null;
+        _viIntro = null;
+        _viChapterTitles = const {};
+      }
+    });
+    if (next) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Đang dịch tên truyện, giới thiệu và mục lục…'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+      unawaited(_translateDetail());
     }
   }
 
@@ -481,7 +546,7 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
     'audio' => 'Nghe sách ngay',
     'video' || 'manju' => 'Xem ngay',
     'manga' => 'Bắt đầu xem truyện tranh',
-    _ => '开始阅读',
+    _ => 'Bắt đầu đọc',
   };
 
   @override
@@ -534,7 +599,7 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                     const SizedBox(height: 12),
                     FilledButton.tonal(
                       onPressed: _load,
-                      child: const Text('重试'),
+                      child: const Text('Thử lại'),
                     ),
                   ],
                 ),
@@ -611,11 +676,13 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                       runSpacing: 6,
                                       children: [
                                         for (final pill in [
-                                          if (category.isNotEmpty) category,
+                                          if (category.isNotEmpty)
+                                            zhViLabel(category),
                                           if (status.isNotEmpty) status,
                                           if (words.isNotEmpty) words,
-                                          if (score.isNotEmpty) score,
-                                          widget.plugin.name,
+                                          if (score.isNotEmpty)
+                                            zhViCountText(score),
+                                          zhViLabel(widget.plugin.name),
                                         ])
                                           Container(
                                             padding: const EdgeInsets.symmetric(
@@ -648,12 +715,12 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                         children: [
                                           for (final tag in tags.take(4))
                                             Text(
-                                              '#$tag',
+                                              '#${zhViLabel(tag)}',
                                               style: TextStyle(
                                                 fontSize: 11.5,
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .primary,
+                                                color: Theme.of(
+                                                  context,
+                                                ).colorScheme.primary,
                                               ),
                                             ),
                                         ],
@@ -737,7 +804,19 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                 Icons.comment_outlined,
                                 size: 18,
                               ),
-                              label: const Text('评论'),
+                              label: const Text('Bình luận'),
+                            ),
+                            OutlinedButton.icon(
+                              onPressed: _toggleTranslateVi,
+                              icon: Icon(
+                                _translateVi
+                                    ? Icons.translate
+                                    : Icons.translate_outlined,
+                                size: 18,
+                              ),
+                              label: Text(
+                                _translateVi ? 'Dịch Việt: Bật' : 'Dịch Việt',
+                              ),
                             ),
                           ],
                         ),
@@ -844,7 +923,7 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                           horizontal: homeGutter,
                         ),
                         title: Text(
-                          ch.title,
+                          _viChapterTitles[ch.chapterId] ?? ch.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(color: palette.ink, fontSize: 14),

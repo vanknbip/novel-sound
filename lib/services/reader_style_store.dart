@@ -259,7 +259,8 @@ class ReaderStyleStore extends ChangeNotifier {
     required ReaderPreferences current,
   }) async {
     await load();
-    if (!_presets.any((p) => p.id == id)) throw ArgumentError('预设不存在');
+    if (!_presets.any((p) => p.id == id))
+      throw ArgumentError('Preset không tồn tại');
     readStyleSelect = id;
     await _save();
     return resolve(bookId, current);

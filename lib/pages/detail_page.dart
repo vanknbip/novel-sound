@@ -25,6 +25,7 @@ import '../services/chapter_cache_store.dart';
 import '../services/chapter_download.dart';
 import '../services/reader_chapter_order.dart';
 import '../services/connectivity_status.dart';
+import '../services/detail_translation.dart';
 import '../services/legado_reader_bridge.dart';
 import '../services/library_store.dart';
 import '../services/media_history_store.dart';
@@ -200,6 +201,14 @@ class _DetailPageState extends State<DetailPage> {
   bool _synopsisExpanded = false;
   String _synopsisOwner = '';
 
+  /// Dịch Việt trang chi tiết (tên truyện/giới thiệu/mục lục), dùng chung
+  /// cờ theo sách với reader.
+  bool _translateVi = false;
+  bool _translatingDetail = false;
+  String? _viTitle;
+
+  String get _displayTitle => _viTitle ?? widget.item.title;
+
   /// Keeps the visible content across 经典 ⇄ 档案: the two layouts are different
   /// widget trees, so the ScrollPosition is recreated and would otherwise
   /// restart at the top. The index resolver lets a row that the incoming
@@ -241,23 +250,25 @@ class _DetailPageState extends State<DetailPage> {
   bool get _isBook => widget.item.kind == 'book';
   String get _contentId => widget.item.seriesId ?? widget.item.id;
   String get _chapterUnit => _isVideo
-      ? '集'
+      ? 'tập'
       : _isManga
       ? 'Tập'
-      : '章';
+      : 'chương';
 
   /// Archives header title per content kind; follows the kind labels (小说详情,
   /// 短剧详情, etc.).
-  String get _pageTitle => '${kindLabels[widget.item.kind] ?? 'Truyện'}详情';
+  String get _pageTitle =>
+      'Chi tiết ${kindLabels[widget.item.kind] ?? 'Truyện'}';
 
   /// Source label on the identity block: the fqapp catalogue is 番茄's, and
   /// short dramas/manju/comics are not "小说".
-  String get _sourceLabel => '番茄${kindLabels[widget.item.kind] ?? 'Truyện'}';
+  String get _sourceLabel =>
+      'Fanqie ${kindLabels[widget.item.kind] ?? 'Truyện'}';
 
   String get _readLabel => switch (widget.item.kind) {
-    'video' || 'manju' => _resumeIndex == null ? '开始观看' : '继续观看',
-    'audio' => _resumeIndex == null ? '开始收听' : '继续收听',
-    _ => _resumeIndex == null ? '开始阅读' : '继续阅读',
+    'video' || 'manju' => _resumeIndex == null ? 'Bắt đầu xem' : 'Xem tiếp',
+    'audio' => _resumeIndex == null ? 'Bắt đầu nghe' : 'Nghe tiếp',
+    _ => _resumeIndex == null ? 'Bắt đầu đọc' : 'Đọc tiếp',
   };
 
   /// The primary pill names what it will open, e.g. `继续阅读 · 第205章`;
@@ -273,8 +284,9 @@ class _DetailPageState extends State<DetailPage> {
 
   /// `第205章 风起` → `第205章`; the mockup CTA carries the number only.
   static String _chapterNumber(String title) {
-    final match = RegExp(r'^第\s*[0-9０-９一二三四五六七八九十百千零两]+\s*[章节回集话]')
-        .firstMatch(title.trim());
+    final match = RegExp(
+      r'^第\s*[0-9０-９一二三四五六七八九十百千零两]+\s*[章节回集话]',
+    ).firstMatch(title.trim());
     return match?.group(0)?.replaceAll(RegExp(r'\s+'), '') ?? title;
   }
 
@@ -542,6 +554,12 @@ class _DetailPageState extends State<DetailPage> {
     unawaited(_loadCachedChapterIds(generation));
     unawaited(_refreshResume());
     unawaited(_maybeAutoOpenReader());
+    await DetailTranslator.ensureLoaded();
+    if (!mounted || generation != _loadGeneration) return;
+    setState(
+      () => _translateVi = _isBook && DetailTranslator.enabledFor(_contentId),
+    );
+    if (_translateVi) unawaited(_translateDetail(generation));
 
     await _applyExtras(extrasFuture, generation);
     if (!mounted || generation != _loadGeneration) return;
@@ -552,6 +570,71 @@ class _DetailPageState extends State<DetailPage> {
     if (series.value case final SeriesDetail loaded) {
       setState(() => _series = loaded);
     }
+  }
+
+  /// Dịch tên truyện + giới thiệu + tiêu đề chương; bản gốc hiển thị
+  /// trước, dịch xong mới thay, lỗi giữ nguyên văn.
+  Future<void> _translateDetail(int generation) async {
+    if (_translatingDetail || !_isBook) return;
+    _translatingDetail = true;
+    final detail = _bookDetail;
+    final title = detail?.title.isNotEmpty == true
+        ? detail!.title
+        : widget.item.title;
+    final result = await DetailTranslator.translate(
+      bookId: _contentId,
+      title: title,
+      intro: _synopsisText,
+      chapters: [for (final c in _allChapters) (id: c.itemId, title: c.title)],
+    );
+    _translatingDetail = false;
+    if (!mounted ||
+        generation != _loadGeneration ||
+        result == null ||
+        !_translateVi) {
+      return;
+    }
+    setState(() {
+      _viTitle = result.title;
+      if (_bookDetail != null) {
+        _bookDetail = _bookDetail!.copyWith(
+          title: result.title,
+          abstract: result.intro,
+        );
+      }
+      if (result.chapterTitles.isNotEmpty) {
+        _allChapters = [
+          for (final c in _allChapters)
+            result.chapterTitles.containsKey(c.itemId)
+                ? c.copyWith(title: result.chapterTitles[c.itemId])
+                : c,
+        ];
+        _volumes = detailArchiveVolumes(_allChapters);
+      }
+    });
+  }
+
+  Future<void> _toggleTranslateVi() async {
+    final next = !_translateVi;
+    await DetailTranslator.setEnabled(_contentId, next);
+    if (!mounted) return;
+    if (!next) {
+      // Tắt: tải lại trang để khôi phục nguyên văn.
+      setState(() {
+        _translateVi = false;
+        _viTitle = null;
+      });
+      unawaited(_load());
+      return;
+    }
+    setState(() => _translateVi = true);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Đang dịch tên truyện, giới thiệu và mục lục…'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+    unawaited(_translateDetail(_loadGeneration));
   }
 
   /// Applies the review payload or records its own section error.
@@ -733,9 +816,7 @@ class _DetailPageState extends State<DetailPage> {
         value: overlay,
         child: Scaffold(
           backgroundColor: palette.canvas,
-          appBar: isWindowsDesktop
-              ? null
-              : AppBar(title: Text(widget.item.title)),
+          appBar: isWindowsDesktop ? null : AppBar(title: Text(_displayTitle)),
           body: ThemeBackdrop(
             child: ThemeContainerSurface(
               slot: 'detail',
@@ -789,6 +870,13 @@ class _DetailPageState extends State<DetailPage> {
         ),
       ),
       actions: [
+        if (_isBook)
+          GlassIconButton(
+            key: const Key('detail_action_translate_vi'),
+            icon: CupertinoIcons.globe,
+            label: _translateVi ? 'Dịch Việt: Bật' : 'Dịch Việt',
+            onPressed: () => unawaited(_toggleTranslateVi()),
+          ),
         if (_isBook && _allChapters.isNotEmpty && constraints.maxWidth >= 360)
           GlassIconButton(
             key: const Key('detail_action_ai'),
@@ -809,7 +897,7 @@ class _DetailPageState extends State<DetailPage> {
           GlassIconButton(
             key: const Key('detail_action_听书'),
             icon: CupertinoIcons.headphones,
-            label: '听书',
+            label: 'Nghe sách',
             onPressed: _openListening,
           ),
         if (_isBook)
@@ -964,7 +1052,7 @@ class _DetailPageState extends State<DetailPage> {
         KeyedSubtree(
           key: contentAnchorKey('hero'),
           child: DetailArchiveIdentity(
-            item: widget.item,
+            item: widget.item.copyWith(title: _displayTitle),
             detail: _bookDetail,
             onOpenAuthor: _openAuthorAction,
             lastChapterTitle: _latestChapterTitle,
@@ -1193,7 +1281,7 @@ class _DetailPageState extends State<DetailPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           DetailHero(
-            item: widget.item,
+            item: widget.item.copyWith(title: _displayTitle),
             detail: _bookDetail,
             onOpenAuthor: _openAuthorAction,
             lastChapterTitle: _latestChapterTitle,
@@ -1239,7 +1327,7 @@ class _DetailPageState extends State<DetailPage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          index == null ? '尚未开始' : '接着上次读到的地方',
+          index == null ? 'Chưa bắt đầu' : 'Đọc tiếp chỗ lần trước',
           style: TextStyle(
             color: palette.muted,
             fontSize: 11,
@@ -1275,7 +1363,7 @@ class _DetailPageState extends State<DetailPage> {
           minimumSize: const Size(108, 44),
         ),
         icon: const Icon(LucideIcons.headphones, size: 16),
-        label: const Text('听书'),
+        label: const Text('Nghe sách'),
       );
 
   Widget _desktopWorkspaceDownloadButton(
@@ -1285,7 +1373,7 @@ class _DetailPageState extends State<DetailPage> {
     onPressed: _loading || _allChapters.isEmpty ? null : _startDesktopDownload,
     style: detailOutlineButtonStyle(palette, minimumSize: const Size(108, 44)),
     icon: const Icon(LucideIcons.download, size: 16),
-    label: Text(_downloadProgress == null ? '下载' : '下载中'),
+    label: Text(_downloadProgress == null ? 'Tải xuống' : 'Đang tải xuống'),
   );
 
   Widget _desktopWorkspaceActions(
@@ -1577,7 +1665,7 @@ class _DetailPageState extends State<DetailPage> {
             ),
             const SizedBox(height: 4),
             DetailHero(
-              item: widget.item,
+              item: widget.item.copyWith(title: _displayTitle),
               detail: _bookDetail,
               onOpenAuthor: _openAuthorAction,
               lastChapterTitle: _latestChapterTitle,
@@ -1616,7 +1704,7 @@ class _DetailPageState extends State<DetailPage> {
                         minimumSize: const Size.fromHeight(44),
                       ),
                       icon: const Icon(LucideIcons.headphones, size: 16),
-                      label: const Text('听书'),
+                      label: const Text('Nghe sách'),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -1631,7 +1719,11 @@ class _DetailPageState extends State<DetailPage> {
                         minimumSize: const Size.fromHeight(44),
                       ),
                       icon: const Icon(LucideIcons.download, size: 16),
-                      label: Text(_downloadProgress == null ? '下载' : '下载中'),
+                      label: Text(
+                        _downloadProgress == null
+                            ? 'Tải xuống'
+                            : 'Đang tải xuống',
+                      ),
                     ),
                   ),
                 ],
@@ -1760,7 +1852,7 @@ class _DetailPageState extends State<DetailPage> {
         _comments.comments.isNotEmpty || _comments.totalCount > 0;
     // 分节栏右侧只放正文没有的读数;章节总数由目录列自己给出。
     final summary = _desktopSection == 2 && _comments.totalCount > 0
-        ? '共 ${_comments.totalCount} 条书评'
+        ? 'Tổng cộng ${_comments.totalCount} bình luận sách'
         : '';
     // 只有长列表的目录节把面板撑到窗口底边;简介是一段话,面板随内容收边,
     // 免得留一张半空的卡。
@@ -1974,7 +2066,7 @@ class _DetailPageState extends State<DetailPage> {
   ];
 
   Widget _desktopSectionTabs(HomePalette palette) {
-    const labels = ['Giới thiệu', 'Mục lục', '评论'];
+    const labels = ['Giới thiệu', 'Mục lục', 'Bình luận'];
     return Row(
       children: [
         for (var i = 0; i < labels.length; i++)
@@ -2297,7 +2389,7 @@ class _DetailPageState extends State<DetailPage> {
                   icon: LucideIcons.download,
                   title: 'Tải xuống toàn bộ cuốn sách',
                   subtitle: progress != null
-                      ? '下载中 ${progress.completed}/${progress.total}'
+                      ? 'Đang tải xuống ${progress.completed}/${progress.total}'
                       : (_allChapters.isEmpty
                             ? 'Đang tải mục lục'
                             : 'Cache tất cả ${_allChapters.length}$_chapterUnit'),
@@ -2388,8 +2480,9 @@ class _DetailPageState extends State<DetailPage> {
 
   void _snack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<Map<String, dynamic>?> _readSavedRecord() async {
@@ -2510,8 +2603,10 @@ class _DetailPageState extends State<DetailPage> {
           (index) => _cachedChapterIds.contains(_allChapters[index].itemId),
         )
         .length;
-    if (count == 0) return '未缓存';
-    return count == list.length ? '已缓存' : '已缓存 $count / ${list.length}';
+    if (count == 0) return 'Chưa cache';
+    return count == list.length
+        ? 'Đã cache'
+        : 'Đã cache $count / ${list.length}';
   }
 
   /// Flips the inline catalogue and persists the choice, like upstream's
@@ -2771,7 +2866,7 @@ Future<void> openBookDetail(
           : (item.creationStatus == 1 ? 'ongoing' : 'unknown'),
       tags: item.categories,
       coverUrl: item.cover,
-      hot: item.score != null ? '${item.score}分' : item.readCount,
+      hot: item.score != null ? '${item.score} điểm' : item.readCount,
       wordCount: item.wordNumber,
     );
     if (plugin == null) {

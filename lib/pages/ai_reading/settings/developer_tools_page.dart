@@ -64,7 +64,9 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
     return AiSandboxRequest(
       source: snapshot.requestText,
       behavior: _customBehavior ?? _globalBehavior,
-      behaviorSource: _customBehavior == null ? '全局提示词' : '本次自定义提示词',
+      behaviorSource: _customBehavior == null
+          ? 'Prompt toàn cục'
+          : 'Prompt tùy chỉnh lần này',
       restore: _restore,
       settings: effective,
       provider: _settings.provider(effective.providerId),
@@ -374,7 +376,9 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
                                 maxWidth: (constraints.maxWidth - 44) / 2,
                               ),
                               child: Text(
-                                _customBehavior == null ? '全局' : '本次自定义',
+                                _customBehavior == null
+                                    ? 'Toàn cục'
+                                    : 'Tùy chỉnh lần này',
                                 textAlign: TextAlign.end,
                                 style: TextStyle(
                                   fontSize: 13,
@@ -410,7 +414,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
                       onPressed: _running ? null : _run,
                       child: Text(
                         _running
-                            ? '$_stage${progress == null ? '…' : ' ${progress.exact ? '' : '约 '}${progress.estimatedTokens} tokens'}'
+                            ? '$_stage${progress == null ? '…' : ' ${progress.exact ? '' : 'khoảng '}${progress.estimatedTokens} tokens'}'
                             : 'Bắt đầu kiểm tra',
                       ),
                     );

@@ -197,7 +197,7 @@ class _AuthorPageState extends State<AuthorPage> {
           secondaryAction: GlassTextButton(
             key: const Key('author_retry'),
             onPressed: _load,
-            child: const AppText('重试'),
+            child: const AppText('Thử lại'),
           ),
         ),
       );

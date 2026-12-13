@@ -204,7 +204,7 @@ class _ShelfEntry implements ShelfProjectable {
       return '${_hasUpdate ? 'Cập nhật · ' : ''}Chương ${chapter + 1} · Tổng $total chương';
     }
     final parts = <String>[];
-    if (chapter != null && chapter >= 0) parts.add('第${chapter + 1}章');
+    if (chapter != null && chapter >= 0) parts.add('Chương ${chapter + 1}');
     final value = progress;
     if (value != null && value > 0) {
       parts.add('${(value * 100).round()}%');

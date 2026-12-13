@@ -46,13 +46,15 @@ class SeriesDetailReviews extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SeriesSectionHeader(
-            title: total > 0 ? '剧评 · ${formatCounter('$total')}' : '剧评',
+            title: total > 0
+                ? 'Bình luận phim · ${formatCounter('$total')}'
+                : 'Bình luận phim',
             action: comments.isEmpty
                 ? null
                 : HomeBlockMore(
                     key: const ValueKey('series-detail-comments-all'),
                     onTap: onShowAll,
-                    label: '全部',
+                    label: 'Tất cả',
                   ),
           ),
           _body(context, palette),

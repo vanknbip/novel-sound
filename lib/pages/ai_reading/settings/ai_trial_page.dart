@@ -199,7 +199,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
       builder: (context) => AlertDialog(
         title: const Text('Chạy thử nghiệm toàn bộ chương?'),
         content: Text(
-          '将用${_selectedCandidateId == null ? 'Prompt của sách này' : 'Prompt ứng viên đã chọn'}，'
+          'Sẽ dùng ${_selectedCandidateId == null ? 'Prompt của sách này' : 'Prompt ứng viên đã chọn'},'
           'Gửi yêu cầu nguyên văn đầy đủ cho ${_trialChapters.length} chương,'
           'Và chấm điểm theo ${_trialCases.length} phản hồi. Có thể phát sinh phí API, kết quả sẽ không ghi vào bộ nhớ đệm chính thức.',
         ),
@@ -293,7 +293,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
               ),
             ),
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: _load, child: const Text('重试')),
+            OutlinedButton(onPressed: _load, child: const Text('Thử lại')),
           ],
         ),
       ),
@@ -311,7 +311,9 @@ class _AiTrialPageState extends State<AiTrialPage> {
           children: [
             SettingsRow(
               title: 'Prompt thử nghiệm',
-              value: _selectedCandidateId == null ? '当前生效' : '候选',
+              value: _selectedCandidateId == null
+                  ? 'Đang có hiệu lực'
+                  : 'Ứng viên',
               onTap: _candidates.isEmpty
                   ? null
                   : () async {
@@ -379,7 +381,9 @@ class _AiTrialPageState extends State<AiTrialPage> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : Text(
-                  _selectedCandidateId == null ? '用当前提示词运行试验' : '用候选提示词运行试验',
+                  _selectedCandidateId == null
+                      ? 'Chạy thử nghiệm bằng prompt hiện tại'
+                      : 'Chạy thử nghiệm bằng prompt ứng viên',
                 ),
         ),
       ],
@@ -439,7 +443,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
     final costText = requestCount == 0 || (costUnknown && costMicros == 0)
         ? 'Không xác định'
         : costUnknown
-        ? '${aiFormatCostMicros(costMicros, currency)}，部分未知'
+        ? '${aiFormatCostMicros(costMicros, currency)}, một phần chưa rõ'
         : aiFormatCostMicros(costMicros, currency);
     final verdictText = verdicts.isEmpty
         ? 'Chưa đánh giá từng mục'
@@ -578,7 +582,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
       (feedback) => feedback.feedbackId == feedbackId,
     );
     if (index < 0) return 'Phản hồi';
-    return '反馈 ${index + 1} · ${_trialCases[index].kind.label}';
+    return 'Phản hồi ${index + 1} · ${_trialCases[index].kind.label}';
   }
 
   static String _validationLabel(String status) => switch (status) {

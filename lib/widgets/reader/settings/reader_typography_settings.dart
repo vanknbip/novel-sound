@@ -190,7 +190,7 @@ class ReaderTypographySettings extends StatelessWidget {
                 ),
                 trailing: IconButton(
                   icon: const Icon(Icons.restore),
-                  tooltip: '跟随正文',
+                  tooltip: 'Theo nội dung chính',
                   onPressed: () => _apply(
                     (p) => p.copyWith(
                       style: p.style.update({

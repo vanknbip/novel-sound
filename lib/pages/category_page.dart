@@ -300,7 +300,7 @@ class _CategoryPageState extends State<CategoryPage> {
                     key: const Key('category_retry'),
                     icon: LucideIcons.cloud_off,
                     title: _error!,
-                    actionLabel: '重试',
+                    actionLabel: 'Thử lại',
                     actionIcon: LucideIcons.refresh_cw,
                     onAction: () => _load(),
                   ),
@@ -428,7 +428,7 @@ class _TopBar extends StatelessWidget {
             IconButton(
               key: const Key('category_search'),
               icon: Icon(LucideIcons.search, size: 20, color: palette.ink),
-              tooltip: '搜索',
+              tooltip: 'Tìm kiếm',
               onPressed: onSearch,
             ),
         ],

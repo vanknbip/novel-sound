@@ -484,7 +484,7 @@ class ShelfBookGridFailure extends StatelessWidget {
             ),
             child: const Center(
               child: AppText(
-                '重试',
+                'Thử lại',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 12, height: 1.4),

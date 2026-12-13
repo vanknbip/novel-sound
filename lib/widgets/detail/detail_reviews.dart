@@ -119,7 +119,7 @@ class DetailReviews extends StatelessWidget {
                             dimension: 14,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const AppText('全部'),
+                        : const AppText('Tất cả'),
                   ),
               ],
             ),
@@ -226,7 +226,7 @@ class DetailReviews extends StatelessWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    '全部',
+                                    'Tất cả',
                                     style: TextStyle(
                                       color: palette.muted,
                                       fontSize: 12.5,
@@ -300,7 +300,7 @@ class _ClassicReviewsHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     final action = this.action;
-    final label = action == null ? countLabel : '$countLabel · 全部 ›';
+    final label = action == null ? countLabel : '$countLabel · Tất cả ›';
     final style = TextStyle(color: palette.muted, fontSize: 12);
     return DetailSectionHeader(
       key: const Key('detail_reviews_header'),

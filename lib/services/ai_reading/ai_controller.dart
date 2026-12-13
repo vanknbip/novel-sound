@@ -268,15 +268,19 @@ class AiReadingController extends ChangeNotifier {
     if (_settings.device.deviceDisabled) return 'Máy này đã tắt yêu cầu AI';
     if (!_settings.device.cloudConsent)
       return 'Cần đồng ý truyền nội dung lên đám mây';
-    if (status.running) return '校对中';
-    if (status.error != null) return '失败，显示原文';
+    if (status.running) return 'Đang hiệu đính';
+    if (status.error != null) return 'Thất bại, hiển thị bản gốc';
     if (config.effectiveMode == AiDisplayMode.original) {
       final count = composition.formal?.edits.length ?? 0;
-      return count == 0 ? '显示原文' : '显示原文，已缓存 $count 处修改';
+      return count == 0
+          ? 'Hiển thị bản gốc'
+          : 'Hiển thị bản gốc, đã cache $count chỗ sửa';
     }
     if (config.effectiveMode == AiDisplayMode.customOnly) {
       final count = composition.formal?.edits.length ?? 0;
-      return count == 0 ? '仅自定义替换' : '显示自定义替换，已缓存 $count 处 AI 修改';
+      return count == 0
+          ? 'Chỉ thay thế tùy chỉnh'
+          : 'Hiển thị thay thế tùy chỉnh, đã cache $count chỗ sửa AI';
     }
     if (composition.formal != null) {
       if (composition.formal!.edits.isEmpty) return 'Chương này không cần sửa';

@@ -36,7 +36,7 @@ class AiFeedbackManagePage extends StatefulWidget {
 }
 
 enum _StatusFilter {
-  all('全部'),
+  all('Tất cả'),
   active('Đang có hiệu lực'),
   archived('Đã lưu trữ'),
   relocated('Chờ định vị lại'),
@@ -224,7 +224,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
     final title = _chapterTitles[chapterId];
     if (title != null && title.isNotEmpty) return title;
     final index = _chapterOrder[chapterId];
-    if (index != null) return '第${index + 1}章';
+    if (index != null) return 'Chương ${index + 1}';
     return _loadingChapters ? 'Đang đọc chương…' : 'Chương $chapterId';
   }
 
@@ -390,7 +390,9 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     return SettingsScaffold(
-      title: _selecting ? '已选 ${_selected.length} 条' : 'Phản hồi hiệu đính',
+      title: _selecting
+          ? 'Đã chọn ${_selected.length} mục'
+          : 'Phản hồi hiệu đính',
       actions: [
         TextButton(
           onPressed: _busy
@@ -441,7 +443,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
               icon: LucideIcons.triangle_alert,
               title: 'Đọc thất bại',
               message: _error,
-              actionLabel: '重试',
+              actionLabel: 'Thử lại',
               onAction: () => unawaited(_load()),
             )
           : Column(
@@ -745,7 +747,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
     return switch (feedback.kind) {
       AiFeedbackKind.good =>
         replacement is String && replacement.isNotEmpty
-            ? '改法：${_compactChange(feedback.anchor.sourceText, replacement)}'
+            ? 'Cách sửa: ${_compactChange(feedback.anchor.sourceText, replacement)}'
             : 'Đã chấp nhận cách sửa của AI',
       AiFeedbackKind.shouldNotChange =>
         replacement is String && replacement.isNotEmpty

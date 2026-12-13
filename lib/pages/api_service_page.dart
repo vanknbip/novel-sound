@@ -175,7 +175,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
     }
     if (!mounted) return;
     setState(() {
-      _status = ok ? '运行中' : 'Đã dừng';
+      _status = ok ? 'Đang chạy' : 'Đã dừng';
       _devices = devices;
       _checking = false;
     });
@@ -198,13 +198,13 @@ class _ApiServicePageState extends State<ApiServicePage> {
         timeout: const Duration(seconds: 5),
       );
       ok = response.statusCode == 200;
-      result = ok ? '通了 · HTTP 200' : 'Trả về HTTP ${response.statusCode}';
+      result = ok ? 'Thông · HTTP 200' : 'Trả về HTTP ${response.statusCode}';
       if (ok) {
         try {
           final decoded = jsonDecode(utf8.decode(response.body));
           if (decoded is Map && decoded['devices'] is num) {
             result =
-                '通了 · HTTP 200 · ${(decoded['devices'] as num).toInt()} 个设备';
+                'Thông · HTTP 200 · ${(decoded['devices'] as num).toInt()} thiết bị';
           }
         } catch (_) {}
       }
@@ -261,10 +261,18 @@ class _ApiServicePageState extends State<ApiServicePage> {
 
   /// Endpoint reference: name, relative path, one-line purpose.
   static const _endpoints = <(String, String, String)>[
-    ('搜索', '/api/v1/search/fanqie?query=', 'Thay thế bằng từ khóa'),
-    ('详情', '/api/v1/books/{book_id}', 'Tên sách, tác giả, giới thiệu, bìa'),
+    ('Tìm kiếm', '/api/v1/search/fanqie?query=', 'Thay thế bằng từ khóa'),
+    (
+      'Chi tiết',
+      '/api/v1/books/{book_id}',
+      'Tên sách, tác giả, giới thiệu, bìa',
+    ),
     ('Mục lục', '/api/v1/books/{book_id}/directory', 'Danh sách chương'),
-    ('正文', '/api/v1/chapters/{item_id}', 'Nội dung chương và hình minh họa'),
+    (
+      'Nội dung chính',
+      '/api/v1/chapters/{item_id}',
+      'Nội dung chương và hình minh họa',
+    ),
   ];
 
   @override
@@ -282,7 +290,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
   /// Classic body: the f329399 console (画布列表 + 设置卡片 + Material 按钮).
   Widget _buildClassic(BuildContext context) {
     final palette = HomePalette.of(context);
-    final healthy = _status == '运行中';
+    final healthy = _status == 'Đang chạy';
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -312,7 +320,9 @@ class _ApiServicePageState extends State<ApiServicePage> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        _devices == null ? _status : '$_status · $_devices 个设备',
+                        _devices == null
+                            ? _status
+                            : '$_status · $_devices thiết bị',
                         style: TextStyle(
                           color: palette.ink,
                           fontWeight: FontWeight.w600,
@@ -534,7 +544,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
   /// Archive body: the ported Wenku8 console from #291.
   Widget _buildArchive(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final healthy = _status == '运行中';
+    final healthy = _status == 'Đang chạy';
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -565,7 +575,9 @@ class _ApiServicePageState extends State<ApiServicePage> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: AppText(
-                        _devices == null ? _status : '$_status · $_devices 个设备',
+                        _devices == null
+                            ? _status
+                            : '$_status · $_devices thiết bị',
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),

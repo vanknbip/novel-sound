@@ -319,14 +319,16 @@ class AiChatCompletionsClient {
     if (content is! String || content.trim().isEmpty) {
       throw AiNetworkException(
         'RESPONSE_EMPTY',
-        finishReason == 'length' ? '模型输出被长度限制截断' : '模型返回了空内容',
+        finishReason == 'length'
+            ? 'Đầu ra của mô hình bị cắt do giới hạn độ dài'
+            : 'Mô hình trả về nội dung trống',
         usage: usage,
       );
     }
     if (finishReason == 'length') {
       throw AiNetworkException(
         'FINISH_REASON_LENGTH',
-        '模型输出被长度限制截断',
+        'Đầu ra của mô hình bị cắt do giới hạn độ dài',
         usage: usage,
       );
     }
@@ -535,7 +537,9 @@ class AiChatCompletionsClient {
     if (text.trim().isEmpty) {
       throw AiNetworkException(
         'RESPONSE_EMPTY',
-        finishReason == 'length' ? '模型输出被长度限制截断' : '模型返回了空内容',
+        finishReason == 'length'
+            ? 'Đầu ra của mô hình bị cắt do giới hạn độ dài'
+            : 'Mô hình trả về nội dung trống',
         usage: usage,
         rawContent: content.toString(),
       );
@@ -543,7 +547,7 @@ class AiChatCompletionsClient {
     if (finishReason == 'length') {
       throw AiNetworkException(
         'FINISH_REASON_LENGTH',
-        '模型输出被长度限制截断',
+        'Đầu ra của mô hình bị cắt do giới hạn độ dài',
         usage: usage,
         rawContent: content.toString(),
       );
@@ -695,7 +699,7 @@ class AiChatCompletionsClient {
       }
     } catch (_) {}
     return text.trim().isEmpty
-        ? '服务商请求失败'
+        ? 'Yêu cầu tới nhà cung cấp dịch vụ thất bại'
         : 'Yêu cầu nhà cung cấp thất bại (${text.length} byte)';
   }
 

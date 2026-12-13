@@ -19,8 +19,9 @@ class SearchScoreFilter extends StatelessWidget {
     required this.onChanged,
   });
 
-  static String labelFor(double value) =>
-      value == 0 ? '评分不限' : '${value.toStringAsFixed(0)} 分以上';
+  static String labelFor(double value) => value == 0
+      ? 'Không giới hạn điểm'
+      : 'Từ ${value.toStringAsFixed(0)} điểm trở lên';
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,7 @@ class SearchScoreFilter extends StatelessWidget {
       container: true,
       label: 'Lọc theo điểm đánh giá',
       value: labelFor(value),
-      hint: enabled ? '切换为${labelFor(next)}' : null,
+      hint: enabled ? 'Chuyển sang ${labelFor(next)}' : null,
       child: GlassTextButton(
         key: const Key('search-minimum-score'),
         compact: true,

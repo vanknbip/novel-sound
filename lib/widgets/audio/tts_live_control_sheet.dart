@@ -67,7 +67,7 @@ Future<String?> showSystemTtsVoiceSheet(
                             : LucideIcons.audio_lines,
                         size: 18,
                       ),
-                      title: const Text('引擎默认音色'),
+                      title: const Text('Giọng mặc định của engine'),
                       subtitle: const Text(
                         'Theo hệ thống hoặc giọng tiếng Trung mặc định đã chọn trong engine',
                       ),
@@ -171,7 +171,7 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
   static const _ratePresets = <double>[0.8, 1.0, 1.2, 1.5, 2.0];
   static const _timerPresets =
       <({String key, String label, SleepTimerChoice choice})>[
-        (key: 'off', label: '关闭', choice: SleepTimerChoice.off()),
+        (key: 'off', label: 'Đóng', choice: SleepTimerChoice.off()),
         (
           key: 'chapter',
           label: 'Nghe hết chương này',
@@ -214,7 +214,8 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
   }
 
   String _voiceLabel(String? currentVoice) {
-    if (currentVoice == null || currentVoice.isEmpty) return '引擎默认音色';
+    if (currentVoice == null || currentVoice.isEmpty)
+      return 'Giọng mặc định của engine';
     for (final v in _voices) {
       if (v.name == currentVoice) return v.displayLabel;
     }

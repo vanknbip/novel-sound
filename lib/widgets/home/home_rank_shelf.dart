@@ -11,6 +11,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import '../../models/book_detail.dart' show formatCounter;
 import '../../models/media_item.dart';
 import '../../services/app_style_tokens.dart';
+import '../../services/zh_vi_labels.dart';
 import '../../services/poster_cache.dart';
 import 'home_archive.dart';
 import 'home_design.dart';
@@ -738,7 +739,7 @@ String _readLabel(MediaItem book) {
   final raw = book.readCount.trim();
   if (raw.isEmpty) return '';
   final text = formatCounter(raw);
-  return text.endsWith('在读') ? text : '$text人在读';
+  return text.endsWith('在读') ? zhViCountText(text) : '$text người đang đọc';
 }
 
 /// 整个信息区都是打开入口；预留两行标题，换书时不推动下面的内容。
@@ -755,8 +756,8 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     final status = switch (book.creationStatus) {
-      0 => '完结',
-      1 => '连载中',
+      0 => 'Hoàn thành',
+      1 => 'Đang ra',
       4 => 'Ngừng cập nhật',
       _ => '',
     };

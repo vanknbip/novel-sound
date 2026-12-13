@@ -22,7 +22,7 @@ class ReaderBookPanel extends StatefulWidget {
     required this.onNight,
     required this.onSettings,
     this.onAi,
-    this.aiLabel = 'AI 校对',
+    this.aiLabel = 'Hiệu đính AI',
   });
 
   final MediaItem book;
@@ -338,7 +338,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                         Row(
                           children: [
                             for (final (index, label) in const [
-                              '详情',
+                              'Chi tiết',
                               'Mục lục',
                               'Ghi chú',
                             ].indexed)
@@ -415,7 +415,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                                   key: const ValueKey('reader-book-ai'),
                                 ),
                               _bottom(
-                                preset.isDark ? 'Ban ngày' : '夜间',
+                                preset.isDark ? 'Ban ngày' : 'Ban đêm',
                                 preset.isDark
                                     ? LucideIcons.sun
                                     : LucideIcons.moon,
@@ -486,7 +486,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                 onPressed: () => setState(() {
                   _detail = widget.loadDetail();
                 }),
-                child: const Text('重试'),
+                child: const Text('Thử lại'),
               ),
             ],
           ),

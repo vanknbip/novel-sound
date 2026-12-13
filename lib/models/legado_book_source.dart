@@ -105,7 +105,7 @@ class LegadoBookSource {
 
   String get typeLabel => switch (bookSourceType) {
     1 => 'Âm thanh',
-    2 => '漫画',
+    2 => 'Truyện tranh',
     3 => 'Tệp',
     _ => 'Văn bản',
   };

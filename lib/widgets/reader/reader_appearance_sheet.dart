@@ -1075,12 +1075,14 @@ class _ReaderAppearanceSheetState
       'turn',
       'Lật trang',
       CupertinoIcons.arrow_left_right,
-      value.pageMode == ReaderPageMode.scroll ? '滚动 · 跨章设置' : '翻页动画 · 页面模式',
+      value.pageMode == ReaderPageMode.scroll
+          ? 'Cuộn · Cài đặt xuyên chương'
+          : 'Hiệu ứng lật trang · Chế độ trang',
     ),
     if (widget.initialSection != ReaderSettingsSection.appearance) ...[
       const ReaderSettingsCategory(
         'listening',
-        '听书',
+        'Nghe sách',
         CupertinoIcons.headphones,
         'Theo lật trang · Tô sáng khi đọc thành tiếng',
       ),

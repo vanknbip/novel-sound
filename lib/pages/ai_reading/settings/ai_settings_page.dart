@@ -201,7 +201,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
   /// The stored value has three shapes - `off`, `solid` and anything else for
   /// the dotted default - and the row shows the same words the picker offers.
   static String _markStyleLabel(String style) => switch (style) {
-    'off' => '关闭',
+    'off' => 'Đóng',
     'solid' => 'Nét liền',
     _ => 'Đường chấm tương phản thấp',
   };
@@ -216,7 +216,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
     const options = [
       (key: 'dotted', label: 'Đường chấm tương phản thấp'),
       (key: 'solid', label: 'Nét liền'),
-      (key: 'off', label: '关闭'),
+      (key: 'off', label: 'Đóng'),
     ];
     final choice = await showAiChoiceDialog(
       context,
@@ -243,7 +243,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
         for (final count in const [1, 2, 3])
           (
             key: '$count',
-            label: '$count 章',
+            label: '$count chương',
             selected: count == current.clamp(1, 3),
           ),
       ],
@@ -340,7 +340,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
       aiShowSnack(
         context,
         capability.ok
-            ? '连接通过'
+            ? 'Kết nối đạt'
             : 'Kết nối thất bại: ${capability.detail ?? 'Nguyên nhân không rõ'}',
       );
       await _reloadBudget();
@@ -633,7 +633,7 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
         SettingsRow(
           icon: Icons.text_fields,
           title: 'Đến từ bị chặn',
-          subtitle: '根据上下文补全屏蔽词和谐音替换词',
+          subtitle: 'Bổ sung từ bị che và từ thay thế đồng âm theo ngữ cảnh',
           trailing: SettingsSwitch(
             value: global.restoreCensoredWords,
             onChanged: (value) => _saveGlobal(
@@ -645,7 +645,9 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
         SettingsRow(
           icon: Icons.article_outlined,
           title: 'Prompt',
-          value: global.behaviorPrompt == null ? '默认（保守校对）' : '自定义',
+          value: global.behaviorPrompt == null
+              ? 'Mặc định (hiệu đính thận trọng)'
+              : 'Tùy chỉnh',
           onTap: _editPrompt,
         ),
       ],

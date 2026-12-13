@@ -57,7 +57,9 @@ AiStatusTone aiFeedbackStatusTone(
 
 /// 两类持久保护的固定文案，和阅读器里的提示保持一致。
 String aiFeedbackPolicyLabel(AiProtectionPolicy policy) =>
-    policy == AiProtectionPolicy.keepApprovedEdit ? '已锁定认可改法' : '已锁定原文';
+    policy == AiProtectionPolicy.keepApprovedEdit
+    ? 'Đã khóa cách sửa đã chấp nhận'
+    : 'Đã khóa văn bản gốc';
 
 String aiFeedbackPolicyEffect(AiProtectionPolicy policy) =>
     policy == AiProtectionPolicy.keepApprovedEdit
@@ -72,10 +74,12 @@ bool aiFeedbackProtects(AiFeedbackCase feedback) =>
 /// 卡片上的一句话保护说明。
 String aiFeedbackProtectionSummary(AiFeedbackCase feedback) {
   if (feedback.kind == AiFeedbackKind.good) {
-    return feedback.protectionEnabled ? '已锁定认可改法' : 'Bảo vệ đã tắt';
+    return feedback.protectionEnabled
+        ? 'Đã khóa cách sửa đã chấp nhận'
+        : 'Bảo vệ đã tắt';
   }
   if (feedback.kind == AiFeedbackKind.shouldNotChange) {
-    return feedback.protectionEnabled ? '已锁定原文' : 'Bảo vệ đã tắt';
+    return feedback.protectionEnabled ? 'Đã khóa văn bản gốc' : 'Bảo vệ đã tắt';
   }
   if (feedback.kind == AiFeedbackKind.wrongChange) {
     return 'Không tạo bảo vệ hiển thị, giữ làm ví dụ ngược của cách sửa sai';

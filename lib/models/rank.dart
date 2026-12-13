@@ -91,8 +91,8 @@ class RankEntry {
   bool get isEmpty => id.isEmpty && title.isEmpty;
 
   String get statusLabel => switch (creationStatus) {
-    0 => '完结',
-    1 => '连载中',
+    0 => 'Hoàn thành',
+    1 => 'Đang ra',
     4 => 'Ngừng cập nhật',
     _ => '',
   };

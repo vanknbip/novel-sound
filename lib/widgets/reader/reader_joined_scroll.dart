@@ -498,7 +498,11 @@ class ReaderJoinedScrollState extends State<ReaderJoinedScroll> {
           _errors.remove(index);
           unawaited(_load(index));
         },
-        child: Text(_errors.contains(index) ? '章节加载失败，点击重试' : '加载相邻章节'),
+        child: Text(
+          _errors.contains(index)
+              ? 'Tải chương thất bại, nhấn để thử lại'
+              : 'Tải chương kề',
+        ),
       ),
     );
   }

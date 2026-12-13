@@ -474,7 +474,7 @@ class _SelectionActionsEditor extends StatelessWidget {
     'copy': 'Sao chép',
     'highlight': 'Gạch chân',
     'read_aloud': 'Đọc thành tiếng',
-    'search': '搜索',
+    'search': 'Tìm kiếm',
     'ai_purify': 'Làm sạch AI',
     'scene_illustration': 'Hình minh họa cảnh',
     'character_card': 'Thẻ nhân vật',

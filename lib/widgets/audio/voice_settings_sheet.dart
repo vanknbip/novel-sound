@@ -93,7 +93,7 @@ class VoiceSettingsSheet extends StatelessWidget {
                 TextButton(
                   key: const Key('voice_discovery_retry'),
                   onPressed: onRetry,
-                  child: const Text('重试'),
+                  child: const Text('Thử lại'),
                 ),
               ],
             ),
@@ -125,7 +125,7 @@ class VoiceSettingsSheet extends StatelessWidget {
             ),
           ),
         if (narrators.isNotEmpty) ...[
-          const _SectionTitle('真人讲书'),
+          const _SectionTitle('Người thật kể sách'),
           const SizedBox(height: 12),
           for (final voice in narrators) ...[
             _NarratorRow(
@@ -138,7 +138,7 @@ class VoiceSettingsSheet extends StatelessWidget {
           const SizedBox(height: 10),
         ],
         if (online.isNotEmpty) ...[
-          const _SectionTitle('智能朗读'),
+          const _SectionTitle('Đọc thông minh'),
           const SizedBox(height: 12),
           _VoiceGrid(
             voices: online,

@@ -337,7 +337,10 @@ class _ReaderPageState extends State<ReaderPage>
       _needsRestore = true;
       _progressReady = false;
     });
-    if (result.error != null) _showMessage('本章替换失败，已显示原文：${result.error}');
+    if (result.error != null)
+      _showMessage(
+        'Thay thế chương này thất bại, đã hiển thị văn bản gốc: ${result.error}',
+      );
   }
 
   /// 10Hz 跟随轮询，只在有本书的听书会话且前台时运行。见 [_followPollTick]。

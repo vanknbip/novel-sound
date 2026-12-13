@@ -369,7 +369,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
             alignment: Alignment.centerLeft,
             child: GlassTextButton(
               onPressed: _reload,
-              child: const AppText('重试'),
+              child: const AppText('Thử lại'),
             ),
           ),
         ],

@@ -854,7 +854,7 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
             items: const [
               DropdownMenuItem(value: 'underline', child: Text('Gạch chân')),
               DropdownMenuItem(value: 'bold', child: Text('Kiểu chữ')),
-              DropdownMenuItem(value: 'off', child: Text('关闭')),
+              DropdownMenuItem(value: 'off', child: Text('Đóng')),
             ],
             onChanged: (value) {
               if (value != null) _change({'mode': value});
@@ -937,7 +937,7 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
                       value: 0,
                       child: Text('Theo chế độ ban ngày'),
                     ),
-                    DropdownMenuItem(value: 1, child: Text('自定义')),
+                    DropdownMenuItem(value: 1, child: Text('Tùy chỉnh')),
                     DropdownMenuItem(value: 2, child: Text('Không cài đặt')),
                   ],
                   onChanged: (value) {
@@ -1073,7 +1073,7 @@ Future<void> _openPortrait(BuildContext context, String uri) =>
               right: 0,
               top: 0,
               child: IconButton(
-                tooltip: '关闭',
+                tooltip: 'Đóng',
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close),
               ),

@@ -724,7 +724,9 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                 icon: direct
                     ? CupertinoIcons.play_fill
                     : CupertinoIcons.arrow_up_right,
-                label: direct ? (read ? '继续阅读' : '开始阅读') : 'Xem chi tiết',
+                label: direct
+                    ? (read ? 'Đọc tiếp' : 'Bắt đầu đọc')
+                    : 'Xem chi tiết',
                 onPressed: () => _open(_pose.focus.round()),
               ),
             ),

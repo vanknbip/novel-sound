@@ -129,7 +129,7 @@ class _ReaderTapZoneEditorState extends State<_ReaderTapZoneEditor> {
                   ),
                   GlassIconButton(
                     icon: CupertinoIcons.xmark,
-                    label: '关闭',
+                    label: 'Đóng',
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],

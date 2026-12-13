@@ -139,8 +139,8 @@ class CategoryFront {
     // 官方顺序在尾部补齐，点击仍走同一端点。上游对 5/6 暂不响应时，页面
     // 落到错误重试态——入口与形态先对齐官方。
     const officialTail = [
-      CategoryTab(name: '短剧', value: '6'),
-      CategoryTab(name: '漫画', value: '5'),
+      CategoryTab(name: 'Phim ngắn', value: '6'),
+      CategoryTab(name: 'Truyện tranh', value: '5'),
     ];
     final values = tabs.map((t) => t.value).toSet();
     tabs.addAll(officialTail.where((t) => !values.contains(t.value)));

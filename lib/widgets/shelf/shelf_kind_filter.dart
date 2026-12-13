@@ -19,12 +19,12 @@ class ShelfKindFilter extends StatelessWidget {
   final bool includeHiddenKinds;
 
   static const labels = <String?, String>{
-    null: '全部',
-    'book': '小说',
-    'manga': '漫画',
-    'video': '短剧',
-    'manju': '漫剧',
-    'audio': '听书',
+    null: 'Tất cả',
+    'book': 'Truyện',
+    'manga': 'Truyện tranh',
+    'video': 'Phim ngắn',
+    'manju': 'Truyện tranh động',
+    'audio': 'Nghe sách',
   };
 
   @override

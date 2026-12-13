@@ -232,7 +232,7 @@ class PlayletCommentPage {
 
   /// 官方入口计数：0 时「抢首评」/「评论」（`SeriesCommentView.java:182-188`）。
   static String entryLabel(int count) {
-    if (count <= 0) return '评论';
+    if (count <= 0) return 'Bình luận';
     return formatCount(count);
   }
 

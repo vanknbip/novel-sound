@@ -33,7 +33,7 @@ class ReaderControls extends StatelessWidget {
     required this.onFind,
     required this.onNight,
     this.onAi,
-    this.aiLabel = 'AI 校对',
+    this.aiLabel = 'Hiệu đính AI',
     this.onSearch,
     this.onAutoTurn,
     this.onReplace,
@@ -216,7 +216,7 @@ class ReaderControls extends StatelessWidget {
                                       'reader-full-search-entry',
                                     ),
                                     icon: CupertinoIcons.search,
-                                    label: '搜索',
+                                    label: 'Tìm kiếm',
                                     onPressed: onSearch ?? onFind,
                                   ),
                                   _DockAction(

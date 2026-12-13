@@ -63,7 +63,7 @@ enum AiReasoningEffort {
 
   String get label => switch (this) {
     AiReasoningEffort.auto => 'Tự động',
-    AiReasoningEffort.off => '关闭',
+    AiReasoningEffort.off => 'Đóng',
     AiReasoningEffort.low => 'Thấp',
     AiReasoningEffort.medium => 'Giữa',
     AiReasoningEffort.high => 'Cao',

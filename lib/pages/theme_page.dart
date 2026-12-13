@@ -225,7 +225,7 @@ class _ThemePageState extends State<ThemePage> {
         title: Text('Xóa 「${package.name}」?'),
         content: Text(
           _store.selectedId == package.id
-              ? '删除后将切回${package.baseStyle.label}。'
+              ? 'Sau khi xóa sẽ chuyển về ${package.baseStyle.label}.'
               : 'Sau khi xóa không thể khôi phục.',
         ),
         actions: [
@@ -422,7 +422,7 @@ class _ThemeBody extends StatelessWidget {
                   key: const ValueKey('theme-create'),
                   onPressed: einkModeNotifier.value ? null : () => onEdit(null),
                   icon: const Icon(Icons.add, size: 18),
-                  label: const Text('新建主题'),
+                  label: const Text('Chủ đề mới'),
                 ),
               ],
             ),
@@ -545,7 +545,7 @@ class _CurrentThemeCard extends StatelessWidget {
           );
     final title = selectedPackage?.name ?? selectedStyle.label;
     final subtitle = selectedPackage != null
-        ? '自定义主题 · 基于${selectedPackage!.baseStyle.label}'
+        ? 'Chủ đề tùy chỉnh · Dựa trên ${selectedPackage!.baseStyle.label}'
         : 'Chủ đề giao diện tích hợp sẵn · ${selectedStyle.description}';
     return Material(
       key: const ValueKey('theme-current-card'),

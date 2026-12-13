@@ -142,7 +142,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
               ),
             ),
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: _load, child: const Text('重试')),
+            OutlinedButton(onPressed: _load, child: const Text('Thử lại')),
           ],
         ),
       ),
@@ -171,7 +171,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
     final costText = estimatedCost == 0 && unknownRequests > 0
         ? 'Không xác định'
         : unknownRequests > 0
-        ? '${aiFormatCostMicros(estimatedCost, currency)}，另有 $unknownRequests 次未知'
+        ? '${aiFormatCostMicros(estimatedCost, currency)}, còn $unknownRequests lần chưa rõ'
         : aiFormatCostMicros(estimatedCost, currency);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -201,12 +201,12 @@ class _AiUsagePageState extends State<AiUsagePage> {
             SettingsRow(
               icon: Icons.cloud_upload_outlined,
               title: 'Yêu cầu API',
-              value: '${summary?['requestCount'] ?? 0} 次',
+              value: '${summary?['requestCount'] ?? 0} lần',
             ),
             SettingsRow(
               icon: Icons.task_alt,
               title: 'Tác vụ hiệu đính',
-              value: '${summary?['runCount'] ?? 0} 个',
+              value: '${summary?['runCount'] ?? 0} cái',
             ),
             SettingsRow(
               icon: Icons.data_usage_outlined,
@@ -219,7 +219,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
             SettingsRow(
               icon: Icons.help_outline,
               title: 'Mức dùng không xác định',
-              value: '${summary?['unknownUsageCount'] ?? 0} 次',
+              value: '${summary?['unknownUsageCount'] ?? 0} lần',
             ),
             SettingsRow(
               icon: Icons.payments_outlined,
@@ -432,7 +432,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
     final usedText = unknown && used == 0
         ? 'Không xác định'
         : unknown
-        ? '${aiFormatCostMicros(used, currency)}，部分未知'
+        ? '${aiFormatCostMicros(used, currency)}, một phần chưa rõ'
         : aiFormatCostMicros(used, currency);
     final limitText = limit == null
         ? 'Chưa cấu hình giới hạn'
@@ -487,7 +487,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
     }
     final minutes = milliseconds ~/ 60000;
     final seconds = (milliseconds % 60000) ~/ 1000;
-    return seconds == 0 ? '$minutes 分' : '$minutes 分 $seconds 秒';
+    return seconds == 0 ? '$minutes phút' : '$minutes phút $seconds giây';
   }
 
   String _purposeLabel(AiRequestRecord request) {
@@ -495,7 +495,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
     if (kind != null) {
       return switch (kind) {
         AiRunKind.formalFirst => 'Hiệu đính chính thức',
-        AiRunKind.formalRefresh => '重新校对',
+        AiRunKind.formalRefresh => 'Hiệu đính lại',
         AiRunKind.formalPrefetch => 'Hiệu đính trước',
         AiRunKind.trial => 'Thử nghiệm prompt',
         AiRunKind.promptOptimize => 'Tối ưu prompt',

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../models/book_detail.dart';
 import '../../models/media_item.dart';
+import '../../services/zh_vi_labels.dart';
 import '../copyable_text.dart';
 import '../home/home_design.dart';
 import '../settings/settings_widgets.dart';
@@ -183,7 +184,7 @@ class DetailHero extends StatelessWidget {
             palette: palette,
             author: detail?.author,
             fallbackAuthor: item.author,
-            parts: category.isEmpty ? const [] : [category],
+            parts: category.isEmpty ? const [] : [zhViLabel(category)],
             onOpenAuthor: onOpenAuthor,
             centered: false,
           ),
@@ -271,13 +272,13 @@ class DetailHero extends StatelessWidget {
     final words = detail?.wordLabel ?? '';
     final status = detail?.statusLabel ?? '';
     if (score.isNotEmpty) {
-      result.add((value: score, label: '评分', starred: true));
+      result.add((value: score, label: 'Điểm đánh giá', starred: true));
     }
     if (readers.isNotEmpty) {
       final clean = readers.replaceAll('人在读', '').replaceAll('在读', '').trim();
       result.add((
-        value: clean.isEmpty ? readers : clean,
-        label: '人在读',
+        value: zhViCountText(clean.isEmpty ? readers : clean),
+        label: 'Người đang đọc',
         starred: false,
       ));
     }
@@ -288,7 +289,7 @@ class DetailHero extends StatelessWidget {
         starred: false,
       ));
     } else if (status.isNotEmpty) {
-      result.add((value: status, label: '状态', starred: false));
+      result.add((value: status, label: 'Trạng thái', starred: false));
     }
     return result;
   }
@@ -468,7 +469,7 @@ class _HeroTags extends StatelessWidget {
         border: palette.eink ? Border.all(color: palette.line) : null,
       ),
       child: Text(
-        tag,
+        zhViLabel(tag),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(color: palette.muted, fontSize: 11.5, height: 1.4),
@@ -598,7 +599,9 @@ class _RatingLine extends StatelessWidget {
     if (score.isEmpty && readers.isEmpty) return const SizedBox.shrink();
     final readLabel = readers.isEmpty
         ? ''
-        : (readers.endsWith('在读') ? readers : '$readers人在读');
+        : (readers.endsWith('在读')
+              ? zhViCountText(readers)
+              : '$readers người đang đọc');
     return Padding(
       padding: EdgeInsets.zero,
       child: Row(

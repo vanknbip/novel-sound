@@ -408,7 +408,8 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                           ),
                         ],
                       ),
-                    if (provider == 'smb') field(domain, '域（可留空）'),
+                    if (provider == 'smb')
+                      field(domain, 'Miền (có thể để trống)'),
                     if (provider == 'ftps')
                       SettingsGroupCard(
                         children: [
@@ -607,7 +608,11 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                   if (webDavSettings != null)
                     OutlinedButton(
                       onPressed: busy ? null : previewTarget,
-                      child: Text(preview == null ? '预览同步结果' : '重新预览'),
+                      child: Text(
+                        preview == null
+                            ? 'Xem trước kết quả đồng bộ'
+                            : 'Xem trước lại',
+                      ),
                     ),
                   FilledButton(
                     onPressed:

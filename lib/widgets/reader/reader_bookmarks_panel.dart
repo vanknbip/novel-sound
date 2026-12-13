@@ -255,7 +255,9 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 16, 6),
               child: Text(
-                records == null ? '本地书签' : '本书 ${records.length} 条记录',
+                records == null
+                    ? 'Dấu trang local'
+                    : 'Sách này: ${records.length} bản ghi',
                 key: const ValueKey('reader-bookmarks-status'),
                 style: TextStyle(
                   fontSize: 12,
@@ -354,7 +356,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
             style: TextButton.styleFrom(
               foregroundColor: preset.paletteOf(context).accentColor,
             ),
-            child: const Text('重试'),
+            child: const Text('Thử lại'),
           ),
       ],
     ),
@@ -507,7 +509,9 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         AppText(
-                          records == null ? '本地书签' : '本书 ${records.length} 条记录',
+                          records == null
+                              ? 'Dấu trang local'
+                              : 'Sách này: ${records.length} bản ghi',
                           style: TextStyle(
                             fontSize: 12,
                             color: Theme.of(context)
@@ -598,7 +602,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
                                             ),
                                             const SizedBox(height: 2),
                                             AppText(
-                                              '本地书签',
+                                              'Dấu trang local',
                                               style: TextStyle(
                                                 fontSize: 11,
                                                 color: Theme.of(context)
@@ -668,7 +672,11 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
         message,
         style: TextStyle(color: Theme.of(context).colorScheme.error),
       ),
-      GlassTextButton(key: key, onPressed: retry, child: const AppText('重试')),
+      GlassTextButton(
+        key: key,
+        onPressed: retry,
+        child: const AppText('Thử lại'),
+      ),
     ],
   );
 

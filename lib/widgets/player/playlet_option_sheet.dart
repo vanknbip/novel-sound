@@ -21,7 +21,7 @@ Future<double?> showPlayletRateSheet(
   dark: dark,
   child: PlayletOptionSheet<double>(
     sheetKey: 'player-rate-sheet',
-    title: '倍速',
+    title: 'Tốc độ',
     dark: dark,
     isSelected: (value) => value == rate,
     options: [

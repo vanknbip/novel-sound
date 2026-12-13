@@ -179,7 +179,7 @@ class _PlayletReplyPanelState extends State<PlayletReplyPanel> {
             ),
             if (!widget.embedded)
               IconButton(
-                tooltip: '关闭',
+                tooltip: 'Đóng',
                 key: const ValueKey('playlet-replies-close'),
                 onPressed: () => Navigator.pop(context),
                 icon: Icon(Icons.close_rounded, color: palette.muted),

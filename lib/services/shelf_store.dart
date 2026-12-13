@@ -235,7 +235,7 @@ class ShelfStore {
   /// Persists edits to an existing shelf record while keeping its identity key.
   Future<void> updateRecord(ShelfRecord record) async {
     final box = _openBox;
-    if (box == null) throw StateError('书架尚未初始化');
+    if (box == null) throw StateError('Kệ sách chưa được khởi tạo');
     final key = keyOf(record.item);
     await box.put(key, _recordOfRecord(record));
     _revision.value++;
@@ -299,7 +299,7 @@ class ShelfStore {
   /// Replaces the entire local shelf box atomically (used for snapshot rollback).
   Future<void> replaceAllForRollback(Iterable<ShelfRecord> records) async {
     final box = _openBox;
-    if (box == null) throw StateError('书架尚未初始化');
+    if (box == null) throw StateError('Kệ sách chưa được khởi tạo');
     await box.clear();
     final writes = {
       for (final record in records) keyOf(record.item): _recordOfRecord(record),
@@ -313,7 +313,7 @@ class ShelfStore {
   /// shelf action cannot slip between the check and Hive's in-memory update.
   Future<int> mergeBackup(Iterable<ShelfRecord> records) async {
     final box = _openBox;
-    if (box == null) throw StateError('书架尚未初始化');
+    if (box == null) throw StateError('Kệ sách chưa được khởi tạo');
     final missing = {
       for (final record in records)
         if (box.get(keyOf(record.item)) is! Map)
@@ -338,7 +338,7 @@ class ShelfStore {
   /// preserving the user's local shelf ordering and collection membership.
   Future<int> mergeFanqie(Iterable<ShelfRecord> records) async {
     final box = _openBox;
-    if (box == null) throw StateError('书架尚未初始化');
+    if (box == null) throw StateError('Kệ sách chưa được khởi tạo');
     var changed = 0;
     try {
       for (final record in records) {
@@ -387,7 +387,7 @@ class ShelfStore {
     required bool Function(List<ShelfRecord>) acceptsCurrent,
   }) async {
     final box = _openBox;
-    if (box == null) throw StateError('书架尚未初始化');
+    if (box == null) throw StateError('Kệ sách chưa được khởi tạo');
     final current = records();
     if (!acceptsCurrent(current)) return false;
     final writes = <String, dynamic>{

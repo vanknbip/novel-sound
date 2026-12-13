@@ -15,9 +15,9 @@ library;
 enum DefaultListeningVoice {
   automatic('Tự động'),
   dialogueUpgraded('Bản nâng cấp đối thoại đa nhân vật'),
-  dialogueClassic('多角色对话经典版'),
+  dialogueClassic('Đối thoại đa nhân vật bản kinh điển'),
   matureUpgraded('Bản nâng cấp chú trưởng thành'),
-  matureClassic('成熟大叔');
+  matureClassic('Chú trưởng thành');
 
   const DefaultListeningVoice(this.label);
   final String label;
@@ -131,7 +131,11 @@ class AudioToneSet {
   ]) {
     const groups = [
       {'Bản nâng cấp đối thoại đa nhân vật', 'Nâng cấp đối thoại đa nhân vật'},
-      {'多角色对话经典版', 'Đối thoại đa nhân vật kinh điển', '多角色对话'},
+      {
+        'Đối thoại đa nhân vật bản kinh điển',
+        'Đối thoại đa nhân vật kinh điển',
+        '多角色对话',
+      },
       {
         'Bản nâng cấp chú trưởng thành',
         'Bản nâng cấp giọng chú trưởng thành',
@@ -147,7 +151,7 @@ class AudioToneSet {
         if (title == '升级版' || (title == '多角色对话' && upgraded)) {
           return 'Bản nâng cấp đối thoại đa nhân vật';
         }
-        if (title == '经典版') return '多角色对话经典版';
+        if (title == '经典版') return 'Đối thoại đa nhân vật bản kinh điển';
       }
       if (upgraded && const {'成熟大叔', '成熟大叔音'}.contains(title)) {
         return 'Bản nâng cấp chú trưởng thành';

@@ -89,7 +89,7 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
     _savedHistory,
   );
 
-  String get _readLabel => _resumeIndex == null ? '开始阅读' : '继续阅读';
+  String get _readLabel => _resumeIndex == null ? 'Bắt đầu đọc' : 'Đọc tiếp';
 
   /// Both layouts read the same chapter list, so one controller serves the
   /// classic and the archive body.
@@ -278,7 +278,7 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
 
   String get _title => _book?.name.isNotEmpty == true
       ? _book!.name
-      : (widget.initialTitle.isEmpty ? '书旗' : widget.initialTitle);
+      : (widget.initialTitle.isEmpty ? 'Shuqi' : widget.initialTitle);
 
   @override
   Widget build(BuildContext context) {
@@ -565,7 +565,9 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
           child: ArchiveSection(
             title: 'Mục lục',
             code: '02 / CONTENTS',
-            subtitle: toc == null ? '目录未加载' : '共 ${chapters.length} 章',
+            subtitle: toc == null
+                ? 'Mục lục chưa tải'
+                : 'Tổng cộng ${chapters.length} chương',
           ),
         ),
         if (toc != null && !toc.hasRealTitles)

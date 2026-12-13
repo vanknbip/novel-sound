@@ -240,7 +240,7 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
                     : () => unawaited(_startDownload()),
                 child: Text(
                   pending.isEmpty
-                      ? '本音色已全部下载'
+                      ? 'Giọng đọc này đã tải xuống toàn bộ'
                       : 'Tải xuống ${pending.length} chương âm thanh còn lại',
                 ),
               ),

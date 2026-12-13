@@ -387,7 +387,10 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    OutlinedButton(onPressed: _load, child: const Text('重试')),
+                    OutlinedButton(
+                      onPressed: _load,
+                      child: const Text('Thử lại'),
+                    ),
                   ],
                 ),
               ),

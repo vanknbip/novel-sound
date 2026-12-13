@@ -710,7 +710,7 @@ class _VideoPlayerChromeState extends State<VideoPlayerChrome>
   String get _episodeNumberLabel =>
       widget.episodes.isNotEmpty &&
           widget.episodes[widget.currentIndex].hasKnownIndex
-      ? '第${widget.currentIndex + 1}集'
+      ? 'Tập ${widget.currentIndex + 1}'
       : 'Video hiện tại';
 
   bool get _completeCatalogue => hasCompleteEpisodeCatalogue(widget.episodes);

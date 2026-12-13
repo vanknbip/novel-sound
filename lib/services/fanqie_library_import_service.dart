@@ -73,7 +73,8 @@ class FanqieLibraryImportService {
           'readFanqieCapturePart',
           {'name': name},
         );
-        if (bytes == null) throw const FormatException('原始分卷缺失，未导入');
+        if (bytes == null)
+          throw const FormatException('Tập gốc bị thiếu, chưa nhập');
         totalBytes += bytes.length;
         if (totalBytes > 128 * 1024 * 1024) {
           throw const FormatException(
@@ -164,7 +165,7 @@ class FanqieLibraryImportService {
   Future<({int shelf, int history})> merge(FanqieImportPreview preview) async {
     final shelfRecords = preview.shelfRecords;
     if (shelfRecords.isNotEmpty && !ShelfStore.instance.isReady) {
-      throw StateError('书架尚未初始化');
+      throw StateError('Kệ sách chưa được khởi tạo');
     }
     final history = await LibraryStore.instance.mergeFanqie(preview.records);
     final shelf = shelfRecords.isEmpty

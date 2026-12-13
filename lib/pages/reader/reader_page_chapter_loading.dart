@@ -155,12 +155,17 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
             ? originalParagraphs
             : baseParagraphs,
       );
-      final key = '${widget.bookId}|$chapterId|$sourceHash';
+      final translateEngine = TranslationEngine.fromStorageKey(
+        ReaderContentConfig.global.text('translateEngine', 'google'),
+      );
+      final key =
+          '${widget.bookId}|$chapterId|$sourceHash|${translateEngine.storageKey}';
       final engine = widget.replacementEngine ?? TextReplacementEngine.instance;
       final cached = await ChapterTranslationStore.instance.get(
         bookId: widget.bookId,
         chapterId: chapterId,
         sourceHash: sourceHash,
+        engine: translateEngine,
       );
       if (cached != null && cached.paragraphs.length == baseParagraphs.length) {
         final result = await applyReplacementAfterTranslation(
@@ -195,6 +200,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
           paragraphs: baseParagraphs,
           sourceHash: sourceHash,
           key: key,
+          engine: translateEngine,
         );
       }
       final result = await applyReplacementAfterTranslation(
@@ -226,6 +232,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     required List<String> paragraphs,
     required String sourceHash,
     required String key,
+    required TranslationEngine engine,
   }) {
     if (!_translationInFlight.add(key)) return;
     unawaited(() async {
@@ -233,6 +240,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         final translated = await ChapterTranslationService.instance.translate(
           title: title,
           paragraphs: paragraphs,
+          engine: engine,
         );
         if (translated == null ||
             translated.paragraphs.length != paragraphs.length) {
@@ -361,15 +369,19 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         if (block is ChapterParagraph) block.text,
     ];
     final sourceHash = ChapterTranslationStore.sourceHash(title, paragraphs);
+    final engine = TranslationEngine.fromStorageKey(
+      ReaderContentConfig.global.text('translateEngine', 'google'),
+    );
     final cached = await ChapterTranslationStore.instance.get(
       bookId: widget.bookId,
       chapterId: chapterId,
       sourceHash: sourceHash,
+      engine: engine,
     );
     if (cached == null || !mounted) return;
     await _onTranslationReady(
       chapterId,
-      '${widget.bookId}|$chapterId|$sourceHash',
+      '${widget.bookId}|$chapterId|$sourceHash|${engine.storageKey}',
     );
   }
 
@@ -557,7 +569,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     final liveStatus = controller.statusFor(widget.bookId, _chapter.itemId);
     final view = _currentAiView;
     final needsStatusRefresh =
-        (liveStatus.running && view?.status != '校对中') ||
+        (liveStatus.running && view?.status != 'Đang hiệu đính') ||
         (liveStatus.error != null && view?.lastError != liveStatus.error);
     final known = controller.knownDisplayRevision(
       widget.bookId,
@@ -637,7 +649,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
       _narrationRange = null;
     });
     if (result.error != null) {
-      _showMessage('本章替换失败，已显示原文：${result.error}');
+      _showMessage(
+        'Thay thế chương này thất bại, đã hiển thị văn bản gốc: ${result.error}',
+      );
     }
     _aiDeferredForListening = false;
     _scheduleJoinedAiRefresh();
@@ -868,9 +882,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
       );
       if (cached != null &&
           cached.trim().isNotEmpty &&
-          !ChapterContent.fromCacheText(cached)
-              .withoutLeadingTitle(chapter.title)
-              .isEmpty) {
+          !ChapterContent.fromCacheText(
+            cached,
+          ).withoutLeadingTitle(chapter.title).isEmpty) {
         return cached;
       }
     } catch (_) {

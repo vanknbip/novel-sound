@@ -329,7 +329,7 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
                   color: palette.muted,
                 ),
                 title: Text(
-                  smart ? '智能朗读' : 'Đọc thành tiếng (hệ thống)',
+                  smart ? 'Đọc thông minh' : 'Đọc thành tiếng (hệ thống)',
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
@@ -361,7 +361,9 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
     if (!mounted) return;
     _toast(
       resumed
-          ? (picked == ListenEngine.smart ? '播放引擎：智能朗读' : '播放引擎：系统朗读')
+          ? (picked == ListenEngine.smart
+                ? 'Động cơ phát: Đọc thông minh'
+                : 'Động cơ phát: Đọc hệ thống')
           : (picked == ListenEngine.smart
                 ? 'Đã chuyển sang đọc thành tiếng thông minh, nhấn 「Nghe sách」 để tiếp tục'
                 : 'Đã chuyển sang đọc thành tiếng hệ thống, quay lại trang sách nhấn 「Nghe sách」 để tiếp tục'),

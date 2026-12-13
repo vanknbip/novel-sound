@@ -1141,7 +1141,8 @@ Uint8List _normalizeThemeBackground(Uint8List bytes) {
       );
     }
     final decoded = decoder!.decodeFrame(0);
-    if (decoded == null) throw const FormatException('背景图片损坏或无法解码');
+    if (decoded == null)
+      throw const FormatException('Ảnh nền bị hỏng hoặc không giải mã được');
     final oriented = img.bakeOrientation(decoded);
     final wide = oriented.width >= oriented.height;
     final normalized =

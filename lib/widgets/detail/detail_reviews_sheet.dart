@@ -208,7 +208,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
                   ),
                 ),
                 IconButton(
-                  tooltip: '关闭',
+                  tooltip: 'Đóng',
                   onPressed: () => Navigator.pop(context),
                   icon: Icon(LucideIcons.x, color: palette.muted, size: 20),
                 ),
@@ -223,7 +223,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
                     key: const Key('detail_reviews_state'),
                     icon: LucideIcons.message_square,
                     title: _error ?? 'Chưa có bình luận sách',
-                    actionLabel: _error != null ? '重试' : null,
+                    actionLabel: _error != null ? 'Thử lại' : null,
                     actionIcon: _error != null ? LucideIcons.refresh_cw : null,
                     onAction: _error != null ? _loadMore : null,
                     scrollable: true,
@@ -266,7 +266,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
           constraints: const BoxConstraints(minHeight: 44),
           child: Center(
             child: Text(
-              '加载更多',
+              'Tải thêm',
               style: TextStyle(fontSize: 12, height: 1.2, color: palette.muted),
             ),
           ),

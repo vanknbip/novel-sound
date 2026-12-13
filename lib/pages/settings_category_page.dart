@@ -85,7 +85,7 @@ String settingsCategoryCode(String title) => switch (title) {
   'Cài đặt giao diện' => 'SYSTEM / APPEARANCE',
   'Cài đặt đọc' => 'SYSTEM / READING',
   'Cài đặt nghe sách' => 'SYSTEM / LISTENING',
-  '短剧设置' => 'SYSTEM / DRAMA',
+  'Cài đặt phim ngắn' => 'SYSTEM / DRAMA',
   'Cài đặt mạng' => 'SYSTEM / NETWORK',
   'Cài đặt tính năng' => 'SYSTEM / FEATURES',
   'Thư viện lõi' => 'SYSTEM / CORE LIBRARY',
@@ -189,7 +189,7 @@ class _SettingsCategoryPageState extends State<SettingsCategoryPage> {
 
   Widget _buildPage(BuildContext context, bool dramaEnabled) {
     _anchor.track(AppStyleTokens.of(context).style);
-    if (!dramaEnabled && widget.title == '短剧设置') {
+    if (!dramaEnabled && widget.title == 'Cài đặt phim ngắn') {
       return SettingsScaffold(
         title: widget.title,
         showBack: Navigator.of(context).canPop(),
@@ -317,7 +317,7 @@ class _SettingsCategoryPageState extends State<SettingsCategoryPage> {
             : settingsPresentationIcon(item.title, item.icon),
         iconTile: AppStyleTokens.of(context).isClassic,
         title: item.title,
-        subtitle: !isWindowsDesktop && item.title == '主题风格'
+        subtitle: !isWindowsDesktop && item.title == 'Phong cách chủ đề'
             ? null
             : item.subtitle,
         trailing: trailing,

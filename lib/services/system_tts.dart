@@ -364,7 +364,8 @@ class SystemTtsBook {
     if (chapter.itemId == initialChapterId) return initialContent;
     final loader = textLoader;
     if (localOnly) {
-      if (loader == null) throw StateError('本地书籍正文不可用');
+      if (loader == null)
+        throw StateError('Nội dung chính của sách local không khả dụng');
       return ChapterContent.fromCacheText(await loader(chapter));
     }
     try {

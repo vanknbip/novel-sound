@@ -114,7 +114,8 @@ extension _ReaderBookPanel on _ReaderPageState {
         await _bookmarkStore.remove(record.key);
       }
       await _refreshPageBookmarks();
-      if (mounted && chapterId == _chapter.itemId) _showMessage('删除书签成功');
+      if (mounted && chapterId == _chapter.itemId)
+        _showMessage('Xóa dấu trang thành công');
     } catch (_) {
       await _refreshPageBookmarks();
       if (mounted) _showMessage('Xóa dấu trang thất bại, vui lòng thử lại');

@@ -354,7 +354,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       aiShowSnack(
         context,
         capability.ok
-            ? '连接通过，已记录能力'
+            ? 'Kết nối đạt, đã ghi nhận khả năng'
             : 'Kết nối thất bại: ${capability.detail ?? 'Nguyên nhân không rõ'}',
       );
     } catch (error) {
@@ -573,7 +573,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
                   ? 'Kiểm tra kết nối đạt'
                   : 'Kiểm tra kết nối thất bại',
               body: testResult.ok
-                  ? '已记录 ${testResult.modelId} 的 ${testResult.outputMode.wire} 能力。'
+                  ? 'Đã ghi nhận khả năng ${testResult.outputMode.wire} của ${testResult.modelId}.'
                   : testResult.detail ?? 'Nguyên nhân không xác định',
               tone: testResult.ok ? AiStatusTone.ok : AiStatusTone.error,
               icon: testResult.ok

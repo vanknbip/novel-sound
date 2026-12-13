@@ -417,7 +417,10 @@ extension _ReaderPageEpub on _ReaderPageState {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('Ánh xạ nội dung sách gốc thất bại: ${snapshot.error}'),
-                  TextButton(onPressed: _retryEpub, child: const Text('重试')),
+                  TextButton(
+                    onPressed: _retryEpub,
+                    child: const Text('Thử lại'),
+                  ),
                   TextButton(
                     onPressed: _fallbackEpub,
                     child: const Text('Tiếp tục đọc nội dung đã lưu'),

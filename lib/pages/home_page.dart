@@ -506,7 +506,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 color: palette.ink,
                               ),
                               label: const Text(
-                                '分类',
+                                'Thể loại',
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
@@ -1024,7 +1024,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   String _gridTitle(HomeState state) {
-    if (state.tabIndex == 0) return '为你推荐';
+    if (state.tabIndex == 0) return 'Đề xuất cho bạn';
     return ref.read(homeProvider.notifier).identityOf(state.tabIndex).name;
   }
 
@@ -1103,9 +1103,9 @@ class _HomePageState extends ConsumerState<HomePage> {
         context,
         MaterialPageRoute<void>(
           builder: (routeCtx) => Scaffold(
-            appBar: AppBar(title: const Text('分类')),
+            appBar: AppBar(title: const Text('Thể loại')),
             body: PluginSourceUnavailableView(
-              featureLabel: '分类',
+              featureLabel: 'Thể loại',
               onRecovered: (plugin) {
                 Navigator.pushReplacement<void, void>(
                   routeCtx,
@@ -1160,9 +1160,9 @@ class _HomePageState extends ConsumerState<HomePage> {
         context,
         MaterialPageRoute<void>(
           builder: (routeCtx) => Scaffold(
-            appBar: AppBar(title: const Text('榜单')),
+            appBar: AppBar(title: const Text('Bảng xếp hạng')),
             body: PluginSourceUnavailableView(
-              featureLabel: '榜单',
+              featureLabel: 'Bảng xếp hạng',
               onRecovered: (plugin) {
                 Navigator.pushReplacement<void, void>(
                   routeCtx,

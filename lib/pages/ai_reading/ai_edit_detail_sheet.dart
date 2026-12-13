@@ -149,7 +149,7 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
                   ),
                 ),
                 IconButton(
-                  tooltip: '关闭',
+                  tooltip: 'Đóng',
                   onPressed: () => Navigator.pop(context),
                   icon: Icon(LucideIcons.x, color: preset.mutedTextColor),
                 ),
@@ -161,7 +161,10 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
                 AiStatusPill(label: span.category),
                 if (span.approved && span.category != '认可改法') ...[
                   const SizedBox(width: 8),
-                  const AiStatusPill(label: '认可改法', tone: AiStatusTone.ok),
+                  const AiStatusPill(
+                    label: 'Cách sửa đã chấp nhận',
+                    tone: AiStatusTone.ok,
+                  ),
                 ],
               ],
             ),

@@ -33,7 +33,8 @@ String? audioPlayErrorMessage(Object error, {bool switchedTone = false}) {
     'REVIEWING',
   ];
   for (final marker in reviewMarkers) {
-    if (message.contains(marker)) return '本章正在审核中，请先看其他章节';
+    if (message.contains(marker))
+      return 'Chương này đang được kiểm duyệt, hãy xem chương khác trước';
   }
   return null;
 }

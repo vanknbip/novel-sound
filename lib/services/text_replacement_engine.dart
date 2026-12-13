@@ -155,7 +155,8 @@ class TextReplacementEngine {
     final ids = <String>{};
     for (final rule in rules) {
       rule.validateStructure();
-      if (!ids.add(rule.id)) throw const FormatException('规则标识重复');
+      if (!ids.add(rule.id))
+        throw const FormatException('Mã định danh quy tắc bị trùng');
     }
     if (!rules.any((rule) => rule.isRegex)) return;
     final budget = _validationBudget(rules);
@@ -454,7 +455,8 @@ String _expandTemplate(
       continue;
     }
     final digit = int.tryParse(template[i]);
-    if (digit == null) throw const FormatException(r'替换模板仅支持 $0…$99 和 $$');
+    if (digit == null)
+      throw const FormatException(r'Mẫu thay thế chỉ hỗ trợ $0…$99 và $$');
     var number = digit;
     final next = i + 1 < template.length ? int.tryParse(template[i + 1]) : null;
     if (next != null) {

@@ -29,12 +29,12 @@ const List<BundledOfficialPlugin> kBundledOfficialPlugins = [
   BundledOfficialPlugin(
     id: 'org.fqapp.novel_official',
     assetPath: 'assets/plugins/novel_official.zip',
-    bundledVersion: '1.2.3',
+    bundledVersion: '1.2.4',
   ),
   BundledOfficialPlugin(
     id: 'org.fqapp.short_drama_discover',
     assetPath: 'assets/plugins/short_drama_discover.zip',
-    bundledVersion: '1.1.0',
+    bundledVersion: '1.1.1',
   ),
 ];
 
@@ -200,17 +200,17 @@ class InstalledPlugin {
 
   List<String> get capabilityLabels {
     final labels = <String>[];
-    if (supportsHome) labels.add('首页');
-    if (supportsSearch) labels.add('搜索');
-    if (supportsCategories) labels.add('分类');
-    if (supportsRankings) labels.add('榜单');
-    if (supportsDetail) labels.add('详情');
-    if (supportsChapters && supportsContent) labels.add('正文');
-    if (supportsBookReviews) labels.add('评论');
-    if (hasCapability('audio')) labels.add('听书');
-    if (hasCapability('drama')) labels.add('短剧');
-    if (hasCapability('motion_comic')) labels.add('漫剧');
-    if (hasCapability('comic')) labels.add('漫画');
+    if (supportsHome) labels.add('Trang chủ');
+    if (supportsSearch) labels.add('Tìm kiếm');
+    if (supportsCategories) labels.add('Thể loại');
+    if (supportsRankings) labels.add('Bảng xếp hạng');
+    if (supportsDetail) labels.add('Chi tiết');
+    if (supportsChapters && supportsContent) labels.add('Nội dung chính');
+    if (supportsBookReviews) labels.add('Bình luận');
+    if (hasCapability('audio')) labels.add('Nghe sách');
+    if (hasCapability('drama')) labels.add('Phim ngắn');
+    if (hasCapability('motion_comic')) labels.add('Truyện tranh động');
+    if (hasCapability('comic')) labels.add('Truyện tranh');
     return labels;
   }
 
@@ -1160,14 +1160,14 @@ class PluginManager extends ChangeNotifier {
 
   Future<PluginDiscoverResult> discover(
     InstalledPlugin plugin, {
-    String genre = '全部',
+    String genre = 'Tất cả',
     int limit = 20,
   }) async {
     final res = await _invokeRaw(plugin, 'discover', {
       'channel': 'short_drama',
       'category': 'all',
       'filters': {
-        'genre': genre == '全部' ? '0' : genre,
+        'genre': genre == 'Tất cả' ? '0' : genre,
         'region': '0',
         'year': '0',
         'status': '0',

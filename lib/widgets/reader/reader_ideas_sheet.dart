@@ -300,7 +300,7 @@ class _ReaderIdeasSheetState extends State<ReaderIdeasSheet> {
             ),
             TextButton(
               onPressed: _load,
-              child: Text('重试', style: TextStyle(color: _textColor)),
+              child: Text('Thử lại', style: TextStyle(color: _textColor)),
             ),
           ],
         ),
@@ -372,7 +372,10 @@ class _ReaderIdeasSheetState extends State<ReaderIdeasSheet> {
       return Center(
         child: TextButton(
           onPressed: () => unawaited(_fetchNextPage()),
-          child: Text('加载失败，点击重试', style: TextStyle(color: _textColor)),
+          child: Text(
+            'Tải thất bại, nhấn để thử lại',
+            style: TextStyle(color: _textColor),
+          ),
         ),
       );
     }

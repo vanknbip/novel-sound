@@ -120,7 +120,7 @@ class AiModeSelector extends StatelessWidget {
     final palette = HomePalette.of(context);
     const labels = {
       AiDisplayMode.original: 'Văn bản gốc',
-      AiDisplayMode.customOnly: '仅自定义替换',
+      AiDisplayMode.customOnly: 'Chỉ thay thế tùy chỉnh',
       AiDisplayMode.aiOptimized: 'Tối ưu AI',
     };
     return Container(

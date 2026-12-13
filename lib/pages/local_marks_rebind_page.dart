@@ -163,7 +163,7 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
-                                  '推荐',
+                                  'Đề xuất',
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: palette.accentText,
@@ -207,7 +207,7 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
       );
       if (!mounted) return;
       final skippedNote = result.skipped > 0
-          ? '（跳过 ${result.skipped} 条章节不匹配记录）'
+          ? '(Bỏ qua ${result.skipped} bản ghi chương không khớp)'
           : '';
       _snack(
         'Đã liên kết: thêm ${result.bookmarks} dấu trang, ${result.underlines} gạch chân$skippedNote',
@@ -303,7 +303,10 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                       style: TextStyle(fontSize: 12.5, color: palette.muted),
                     ),
                     const SizedBox(height: 12),
-                    OutlinedButton(onPressed: _load, child: const Text('重试')),
+                    OutlinedButton(
+                      onPressed: _load,
+                      child: const Text('Thử lại'),
+                    ),
                   ],
                 ),
               ),
