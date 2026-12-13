@@ -393,8 +393,8 @@ jobs:
         # Keep pub enabled to regenerate the release plugin registrant after tests.
         env:
           FQAPP_BUILD_CHANNEL: ${{ github.ref_type == 'tag' && 'release' || (github.event_name == 'push' && github.ref == 'refs/heads/master' && 'preview') || 'ci' }}
+        # Fork Việt hoá: ML Kit dịch offline không hỗ trợ armv7 nên chỉ build arm64.
         run: >-
-          # Fork Việt hoá: ML Kit dịch offline không hỗ trợ armv7 nên chỉ build arm64.
           flutter build apk --release --target-platform android-arm64 --split-per-abi
           --dart-define="FQAPP_BUILD_CHANNEL=$FQAPP_BUILD_CHANNEL"
           --dart-define="FQAPP_BUILD_SHA=$GITHUB_SHA"
