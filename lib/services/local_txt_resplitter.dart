@@ -48,7 +48,9 @@ class LocalTxtResplitter {
     final store = bookStore ?? ImportedBookStore.instance;
     final existing = await store.book(bookId);
     if (existing == null || existing.format != 'txt') {
-      throw const FormatException('Chỉ hỗ trợ chia lại mục lục cho sách TXT trên máy');
+      throw const FormatException(
+        'Chỉ hỗ trợ chia lại mục lục cho sách TXT trên máy',
+      );
     }
 
     // Read old chapter texts before mutating files so offsets can be mapped.

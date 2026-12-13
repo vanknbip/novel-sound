@@ -114,7 +114,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('player-clear-screen')));
     await tester.pump();
-    expect(find.text('恢复'), findsOneWidget);
+    expect(find.text('Khôi phục'), findsOneWidget);
     update(() => reverse = true);
     await tester.pump();
     expect(find.byKey(const ValueKey('player-catalog-bar')), findsOneWidget);
@@ -439,10 +439,10 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: _chrome(player)));
     await tester.pumpAndSettle();
     await _enterLandscape(tester);
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('清屏播放'));
+    await tester.tap(find.text('Phát ẩn giao diện'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     // 清屏已进：横屏底条随 showChrome 一起隐藏。
@@ -570,7 +570,7 @@ void main() {
       await tester.tap(lock);
       await tester.pump(const Duration(seconds: 6));
       expect(tester.getRect(find.byKey(const ValueKey('video-frame'))), frame);
-      expect(find.text('左右滑动可调整进度'), findsNothing);
+      expect(find.text('Vuốt trái/phải có thể chỉnh tiến độ'), findsNothing);
       expect(lock.hitTestable(), findsNothing);
       await tester.tapAt(position);
       await tester.pump(const Duration(milliseconds: 400));
@@ -636,7 +636,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const ValueKey('landscape-lock')), findsOneWidget);
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const ValueKey('landscape-lock')), findsNothing);
@@ -667,8 +667,8 @@ void main() {
       await tester.pump();
       // o.W7：旧底栏（含 pad 分支）进页即清屏，栏内项直接亮「还原」；
       // 点「还原」回正常画面。
-      expect(find.text('还原'), findsOneWidget);
-      await tester.tap(find.text('还原'));
+      expect(find.text('Khôi phục'), findsOneWidget);
+      await tester.tap(find.text('Khôi phục'));
       await tester.pump();
       expect(find.byKey(const ValueKey('player-catalog-bar')), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());

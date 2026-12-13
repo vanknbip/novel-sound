@@ -32,15 +32,23 @@ class CoreLibraryImportException implements Exception {
   final CoreLibraryImportFailure failure;
 
   String get message => switch (failure) {
-    CoreLibraryImportFailure.unsupportedPlatform => 'Nền tảng hiện tại không hỗ trợ nhập thư viện lõi',
-    CoreLibraryImportFailure.formatMismatch => 'Định dạng thư viện lõi không khớp với nền tảng hiện tại',
-    CoreLibraryImportFailure.architectureMismatch => 'Kiến trúc thư viện lõi không khớp với máy này',
-    CoreLibraryImportFailure.incompleteFile => 'Tệp thư viện lõi không đầy đủ hoặc phần đầu bị hỏng',
-    CoreLibraryImportFailure.loadRejected => 'Hệ thống không thể tải thư viện lõi này',
-    CoreLibraryImportFailure.incompatible => 'API lõi không tương thích với App hiện tại',
+    CoreLibraryImportFailure.unsupportedPlatform =>
+      'Nền tảng hiện tại không hỗ trợ nhập thư viện lõi',
+    CoreLibraryImportFailure.formatMismatch =>
+      'Định dạng thư viện lõi không khớp với nền tảng hiện tại',
+    CoreLibraryImportFailure.architectureMismatch =>
+      'Kiến trúc thư viện lõi không khớp với máy này',
+    CoreLibraryImportFailure.incompleteFile =>
+      'Tệp thư viện lõi không đầy đủ hoặc phần đầu bị hỏng',
+    CoreLibraryImportFailure.loadRejected =>
+      'Hệ thống không thể tải thư viện lõi này',
+    CoreLibraryImportFailure.incompatible =>
+      'API lõi không tương thích với App hiện tại',
     CoreLibraryImportFailure.macOSPolicy => 'Chính sách hệ thống macOS từ chối tải thư viện lõi này; chưa thay đổi cài đặt chữ ký hệ thống',
-    CoreLibraryImportFailure.fileAccess => 'Không thể đọc hoặc sao chép tệp thư viện lõi',
-    CoreLibraryImportFailure.permission => 'Không thể đặt thư viện lõi thành chỉ đọc',
+    CoreLibraryImportFailure.fileAccess =>
+      'Không thể đọc hoặc sao chép tệp thư viện lõi',
+    CoreLibraryImportFailure.permission =>
+      'Không thể đặt thư viện lõi thành chỉ đọc',
   };
 
   @override
@@ -390,9 +398,8 @@ class CoreLibraryManager {
         final validActiveFile =
             activeFile == null ||
             (activeFile is String &&
-                RegExp(
-                  r'^[A-Za-z0-9_-]+\.(so|dll|dylib)$',
-                ).hasMatch(activeFile));
+                RegExp(r'^[A-Za-z0-9_-]+\.(so|dll|dylib)$')
+                    .hasMatch(activeFile));
         return <String, dynamic>{
           'selected': decoded['selected'] == true && validName,
           'attempting': decoded['attempting'] == true,

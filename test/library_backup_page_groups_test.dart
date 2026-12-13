@@ -104,10 +104,14 @@ void main() {
     mockChannel(tester, open: _groupedBackupBytes());
     await pumpPage(tester);
 
-    await tapAndWait(tester, find.text('从备份文件恢复'), find.text('分组'));
+    await tapAndWait(
+      tester,
+      find.text('Khôi phục từ tệp sao lưu'),
+      find.text('Nhóm'),
+    );
 
-    expect(find.text('分组'), findsOneWidget);
-    expect(find.text('归属'), findsOneWidget);
+    expect(find.text('Nhóm'), findsOneWidget);
+    expect(find.text('Thuộc về'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
     expect(find.text('3'), findsOneWidget);
     expect(find.textContaining('只补充缺失的收藏、进度与分组'), findsOneWidget);
@@ -177,7 +181,7 @@ void main() {
     );
     mockChannel(tester, open: backup.encode());
     await pumpPage(tester);
-    final openBackup = find.text('从备份文件恢复');
+    final openBackup = find.text('Khôi phục từ tệp sao lưu');
     final estimate = find.textContaining('预计新增 1 个书签、2 条划线');
     await tapAndWait(tester, openBackup, estimate);
     expect(estimate, findsOneWidget);
@@ -189,7 +193,11 @@ void main() {
     });
 
     final completed = find.textContaining('恢复完成：');
-    await tapAndWait(tester, find.text('确认恢复到本机'), completed);
+    await tapAndWait(
+      tester,
+      find.text('Xác nhận khôi phục về thiết bị này'),
+      completed,
+    );
     expect(find.textContaining('新增 1 个书签、2 条划线。'), findsOneWidget);
 
     await tester.ensureVisible(openBackup);
@@ -204,8 +212,16 @@ void main() {
     mockChannel(tester, open: _groupedBackupBytes());
     await pumpPage(tester);
 
-    await tapAndWait(tester, find.text('从备份文件恢复'), find.text('分组'));
-    await tapAndWait(tester, find.text('确认恢复到本机'), find.textContaining('个分组（'));
+    await tapAndWait(
+      tester,
+      find.text('Khôi phục từ tệp sao lưu'),
+      find.text('Nhóm'),
+    );
+    await tapAndWait(
+      tester,
+      find.text('Xác nhận khôi phục về thiết bị này'),
+      find.textContaining('个分组（'),
+    );
 
     expect(find.textContaining('2 个分组（3 条分类归属）'), findsOneWidget);
   });
@@ -216,12 +232,12 @@ void main() {
 
     // The help card sits below the fold; the list builds lazily.
     await tester.scrollUntilVisible(
-      find.text('备份包含哪些内容？'),
+      find.text('Bản sao lưu gồm những nội dung nào?'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('备份包含哪些内容？'));
+    await tester.tap(find.text('Bản sao lưu gồm những nội dung nào?'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('书架分组'), findsOneWidget);
@@ -233,19 +249,21 @@ void main() {
     await tester.runAsync(() async {
       // Missing secure keys no longer disable plaintext AI storage. Block the
       // actual box file to retain coverage of the unavailable-storage state.
-      await Directory(
-        '${directory.path}/${AiStore.formalBoxName}.hive',
-      ).create();
+      await Directory('${directory.path}/${AiStore.formalBoxName}.hive')
+          .create();
       await AiStore.instance.init();
     });
     expect(AiStore.instance.isAvailable, isFalse);
     await pumpPage(tester);
-    await tester.ensureVisible(find.text('按书导出 AI 资产'));
-    await tester.tap(find.text('按书导出 AI 资产'));
+    await tester.ensureVisible(find.text('Xuất tài nguyên AI theo sách'));
+    await tester.tap(find.text('Xuất tài nguyên AI theo sách'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining(AiStore.instance.status!), findsOneWidget);
-    expect(find.text('本机还没有可导出的 AI 资产'), findsNothing);
+    expect(
+      find.text('Máy này chưa có tài nguyên AI nào có thể xuất'),
+      findsNothing,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -261,7 +279,7 @@ void main() {
 
     await tapAndWait(
       tester,
-      find.text('导出备份'),
+      find.text('Xuất bản sao lưu'),
       find.textContaining('本次备份不含书架分组'),
     );
 

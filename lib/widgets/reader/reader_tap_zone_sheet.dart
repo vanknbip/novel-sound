@@ -160,7 +160,9 @@ class _ReaderTapZoneEditorState extends State<_ReaderTapZoneEditor> {
               _PresetButtons(onApplyPreset: _applyPreset),
               const SizedBox(height: 8),
               Text(
-                hasMenu ? 'Nhấn lưới 3x3 để đổi hành động; giữ lại ít nhất một vùng menu' : 'Không có vùng menu, khi hoàn tất vùng giữa sẽ tự khôi phục thành menu',
+                hasMenu
+                    ? 'Nhấn lưới 3x3 để đổi hành động; giữ lại ít nhất một vùng menu'
+                    : 'Không có vùng menu, khi hoàn tất vùng giữa sẽ tự khôi phục thành menu',
                 style: TextStyle(
                   color: preset.paletteOf(context).mutedTextColor,
                   fontSize: 13,

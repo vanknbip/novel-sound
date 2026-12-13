@@ -68,14 +68,20 @@ void main() {
           home: Scaffold(body: Center(child: BookSourceSwitcherChip())),
         ),
       );
-      expect(find.text('默认书源'), findsOneWidget);
+      expect(find.text('Nguồn truyện mặc định'), findsOneWidget);
 
-      await tester.tap(find.text('默认书源'));
+      await tester.tap(find.text('Nguồn truyện mặc định'));
       await tester.pumpAndSettle();
 
-      expect(find.text('内置默认（番茄）'), findsOneWidget);
-      expect(find.text('Legado JSON 书源（社区规则）'), findsOneWidget);
-      expect(find.text('WASM 书源插件（并列切换）'), findsOneWidget);
+      expect(find.text('Mặc định tích hợp sẵn (Fanqie)'), findsOneWidget);
+      expect(
+        find.text('Nguồn truyện Legado JSON (quy tắc cộng đồng)'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Plugin nguồn truyện WASM (chuyển đổi song song)'),
+        findsOneWidget,
+      );
       expect(find.text('纯搜索社区源'), findsOneWidget);
 
       await tester.tap(find.text('纯搜索社区源'));
@@ -96,9 +102,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('当前 Legado 书源未配置「发现」频道'), findsOneWidget);
-      expect(find.text('搜索本书源'), findsWidgets);
-      expect(find.text('切回默认书源'), findsOneWidget);
+      expect(
+        find.text('Nguồn truyện Legado hiện tại chưa cấu hình kênh «Khám phá»'),
+        findsOneWidget,
+      );
+      expect(find.text('Tìm kiếm nguồn truyện này'), findsWidgets);
+      expect(find.text('Chuyển về nguồn truyện mặc định'), findsOneWidget);
     },
   );
 }

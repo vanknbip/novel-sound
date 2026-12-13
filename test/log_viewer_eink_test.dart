@@ -20,7 +20,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
     await tester.pump();
 
-    final badge = tester.widget<Text>(find.text('警告'));
+    final badge = tester.widget<Text>(find.text('Cảnh báo'));
     expect(badge.style?.color, Colors.black, reason: 'e-ink warning is black');
     final field = tester.widget<TextField>(find.byType(TextField));
     final border = field.decoration?.enabledBorder;
@@ -40,11 +40,11 @@ void main() {
 
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
     await tester.pump();
-    await tester.tap(find.byTooltip('筛选日志'));
+    await tester.tap(find.byTooltip('Lọc nhật ký'));
     await tester.pumpAndSettle();
 
     final selected = _chipSurface(tester, '全部级别');
-    final unselected = _chipSurface(tester, '调试');
+    final unselected = _chipSurface(tester, 'Gỡ lỗi');
     expect(selected.color, Colors.black);
     expect((selected.shape as StadiumBorder).side, BorderSide.none);
     expect(unselected.color, Colors.white);

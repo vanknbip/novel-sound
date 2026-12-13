@@ -117,29 +117,26 @@ void main() {
     },
   );
 
-  test(
-    'app-wide store swallows a read failure and keeps the classic default',
-    () async {
-      final original = SharedPreferencesStorePlatform.instance;
-      SharedPreferencesStorePlatform.instance = _FailFirstRead({
-        'flutter.${AppThemeStyleStore.storageKey}': 'archive',
-      });
-      addTearDown(() {
-        SharedPreferences.resetStatic();
-        SharedPreferencesStorePlatform.instance = original;
-      });
+  test('app-wide store swallows a read failure and keeps the classic default', () async {
+    final original = SharedPreferencesStorePlatform.instance;
+    SharedPreferencesStorePlatform.instance = _FailFirstRead({
+      'flutter.${AppThemeStyleStore.storageKey}': 'archive',
+    });
+    addTearDown(() {
+      SharedPreferences.resetStatic();
+      SharedPreferencesStorePlatform.instance = original;
+    });
 
-      // The startup gate awaits this singleton, so a failed read has to fall back
-      // to the app's first-frame appearance instead of failing the whole chain
-      // (#421).
-      await AppThemeStyleStore.instance.load();
-      expect(AppThemeStyleStore.instance.value, AppThemeStyle.classic);
+    // The startup gate awaits this singleton, so a failed read has to fall back
+    // to the app's first-frame appearance instead of failing the whole chain
+    // (#421).
+    await AppThemeStyleStore.instance.load();
+    expect(AppThemeStyleStore.instance.value, AppThemeStyle.classic);
 
-      // A failed read must not latch: the next attempt still reads from disk.
-      await AppThemeStyleStore.instance.load();
-      expect(AppThemeStyleStore.instance.value, AppThemeStyle.archive);
-    },
-  );
+    // A failed read must not latch: the next attempt still reads from disk.
+    await AppThemeStyleStore.instance.load();
+    expect(AppThemeStyleStore.instance.value, AppThemeStyle.archive);
+  });
 
   test(
     'theme changes never write brightness, reader or shelf preferences',

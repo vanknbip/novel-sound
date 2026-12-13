@@ -266,7 +266,8 @@ class AiReadingController extends ChangeNotifier {
   }) {
     if (!effective.enabled) return 'Tối ưu đọc AI đã tắt';
     if (_settings.device.deviceDisabled) return 'Máy này đã tắt yêu cầu AI';
-    if (!_settings.device.cloudConsent) return 'Cần đồng ý truyền nội dung lên đám mây';
+    if (!_settings.device.cloudConsent)
+      return 'Cần đồng ý truyền nội dung lên đám mây';
     if (status.running) return '校对中';
     if (status.error != null) return '失败，显示原文';
     if (config.effectiveMode == AiDisplayMode.original) {

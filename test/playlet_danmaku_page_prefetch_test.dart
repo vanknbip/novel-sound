@@ -326,7 +326,7 @@ void main() {
     expect(fetch.requests, isEmpty);
 
     // 更多面板重新打开弹幕：立即按当前集取数。
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('player-more-danmaku-switch')));
     await tester.pumpAndSettle();

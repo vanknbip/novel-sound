@@ -242,7 +242,7 @@ void main() {
     await tester.tapAt(tester.getRect(_surface).center);
     await tester.pump(const Duration(milliseconds: 400));
     await pumpReaderAndSettle(tester);
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await pumpReaderAndSettle(tester);
     expect(_lastBlock(tester), _sentence, reason: '应已切到第二章');
     // 收起工具条：底部面板盖住了半屏，得点上方那块正文才有反应。

@@ -172,9 +172,8 @@ class _RelatedSeriesBlockState extends State<RelatedSeriesBlock> {
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
               widget.title,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: dark ? Colors.white : palette.ink,
-              ),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: dark ? Colors.white : palette.ink),
             ),
           ),
         GridView.builder(
@@ -246,9 +245,8 @@ class _RelatedSeriesBlockState extends State<RelatedSeriesBlock> {
               item.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: dark ? Colors.white : palette.ink,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: dark ? Colors.white : palette.ink),
             ),
             Text(
               item.unavailable
@@ -256,9 +254,8 @@ class _RelatedSeriesBlockState extends State<RelatedSeriesBlock> {
                   : item.episodeCount > 0
                   ? '共 ${item.episodeCount} 集'
                   : 'Xem tập phim',
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: _mutedColor(palette)),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: _mutedColor(palette)),
             ),
           ],
         ),

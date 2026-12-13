@@ -33,8 +33,8 @@ void main() {
     );
     await pumpReaderAndSettle(tester);
     expect(find.byType(ArchiveFeaturePage), findsOneWidget);
-    expect(find.text('小说离线缓存'), findsOneWidget);
-    expect(find.text('暂无缓存章节'), findsOneWidget);
+    expect(find.text('Bộ nhớ đệm offline truyện'), findsOneWidget);
+    expect(find.text('Chưa có chương đã cache'), findsOneWidget);
     expect(find.byType(ArchiveSection), findsOneWidget);
     expect(find.byType(SettingsSectionHeader), findsNothing);
   });
@@ -246,9 +246,9 @@ void main() {
       await pumpReaderAndSettle(tester);
       await tester.tap(find.byTooltip('删除《离线测试书》缓存'));
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.widgetWithText(FilledButton, '删除'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Xóa'));
       await pumpReaderAndSettle(tester);
-      expect(find.textContaining('暂无缓存章节'), findsOneWidget);
+      expect(find.textContaining('Chưa có chương đã cache'), findsOneWidget);
       expect(history.entry?['chapterId'], '1');
       expect(await cache.cachedChapterIds('cached'), isEmpty);
       await pumpReaderWidget(tester, const SizedBox.shrink());
@@ -265,7 +265,7 @@ void main() {
     expect(find.text('已缓存 1 本 · 共 1 章'), findsOneWidget);
     expect(find.textContaining('占用空间：'), findsOneWidget);
     expect(find.byType(ArchiveSection), findsNothing);
-    expect(find.byTooltip('清空全部缓存'), findsOneWidget);
+    expect(find.byTooltip('Xóa sạch toàn bộ cache'), findsOneWidget);
     expect(find.byKey(const Key('cached_book_export_cached')), findsOneWidget);
     expect(find.byTooltip('删除《离线测试书》缓存'), findsOneWidget);
   });
@@ -314,12 +314,12 @@ void main() {
 
     await tester.tap(find.byTooltip('删除《离线测试书》缓存'));
     await pumpReaderAndSettle(tester);
-    await tester.tap(find.widgetWithText(FilledButton, '删除'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Xóa'));
     await pumpReaderAndSettle(tester);
 
     expect(await cache.cachedChapterIds('cached'), isEmpty);
     expect(find.byType(CacheEmptyState), findsOneWidget);
-    expect(find.textContaining('暂无缓存章节'), findsOneWidget);
+    expect(find.textContaining('Chưa có chương đã cache'), findsOneWidget);
     expect(find.byType(CacheSummaryCard), findsNothing);
   });
 

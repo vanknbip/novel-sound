@@ -65,8 +65,11 @@ void main() {
     await _pumpSheet(tester, load: (_, _) async => const BookCommentPage());
 
     expect(find.byKey(const Key('reader-ideas-empty')), findsOneWidget);
-    expect(find.text('这里缺个灵魂评论'), findsOneWidget);
-    expect(find.text('发条评论，和大家一起讨论'), findsOneWidget);
+    expect(find.text('Nơi này thiếu một bình luận có hồn'), findsOneWidget);
+    expect(
+      find.text('Gửi một bình luận, cùng thảo luận với mọi người'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('长列表无轨道和输入框，评论行恢复全幅宽度', (tester) async {

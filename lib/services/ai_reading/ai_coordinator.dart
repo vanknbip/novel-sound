@@ -424,9 +424,8 @@ class AiCoordinator {
           runId: runId,
           attemptNo: attemptNo,
           providerId: provider.id,
-          endpoint: AiChatCompletionsClient.endpoint(
-            provider.baseUrl,
-          ).toString(),
+          endpoint: AiChatCompletionsClient.endpoint(provider.baseUrl)
+              .toString(),
           model: model,
           mode: outputMode,
           usage: usage,
@@ -483,7 +482,9 @@ class AiCoordinator {
             requestProfile = provider.copyWith(
               reasoningEffort: AiReasoningEffort.off,
             );
-            onNotice?.call('Lần suy luận này đã dùng hết đầu ra, đã chuyển sang tắt suy luận và thử lại');
+            onNotice?.call(
+              'Lần suy luận này đã dùng hết đầu ra, đã chuyển sang tắt suy luận và thử lại',
+            );
             debugPrint(
               '[AI] thinking exhausted output; retrying with thinking disabled',
             );
@@ -502,7 +503,8 @@ class AiCoordinator {
                   attemptCount: requestCount,
                   finishedAt: DateTime.now(),
                   errorCodes: const ['REQUEST_ABORTED'],
-                  detail: 'Người dùng đã dừng hoặc dịch vụ tiền cảnh đã kết thúc',
+                  detail:
+                      'Người dùng đã dừng hoặc dịch vụ tiền cảnh đã kết thúc',
                 ),
               );
               onState?.call(AiRunState.cancelled);
@@ -716,7 +718,8 @@ class AiCoordinator {
             runId: runId,
             snapshot: snapshot,
             validation: lastValidation,
-            error: 'Kết quả hiệu đính không qua kiểm tra, đã hiển thị nguyên văn',
+            error:
+                'Kết quả hiệu đính không qua kiểm tra, đã hiển thị nguyên văn',
             errorCodes: codes,
             requestCount: requestCount,
             rawResponse: lastRawResponse,
@@ -792,7 +795,10 @@ class AiCoordinator {
       return const _Gate('DEVICE_DISABLED', 'Máy này đã tắt yêu cầu AI');
     }
     if (!_settings.device.cloudConsent) {
-      return const _Gate('CONSENT_REQUIRED', 'Chưa đồng ý gửi nội dung chương cho bên thứ ba');
+      return const _Gate(
+        'CONSENT_REQUIRED',
+        'Chưa đồng ý gửi nội dung chương cho bên thứ ba',
+      );
     }
     final decision = await _budget.check(bookId: bookId, automatic: automatic);
     if (!decision.allowed) {

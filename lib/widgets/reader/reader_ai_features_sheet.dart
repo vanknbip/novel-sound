@@ -136,9 +136,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
   }
 
   Future<void> _openSettings() async {
-    await Navigator.of(
-      context,
-    ).push<void>(MaterialPageRoute(builder: (_) => const AiSettingsPage()));
+    await Navigator.of(context)
+        .push<void>(MaterialPageRoute(builder: (_) => const AiSettingsPage()));
     if (mounted) setState(() {});
   }
 
@@ -147,7 +146,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       await _store.saveRoute(_feature, value);
       if (mounted) setState(() => _error = null);
     } catch (error) {
-      if (mounted) setState(() => _error = 'Lưu cấu hình tính năng thất bại: $error');
+      if (mounted)
+        setState(() => _error = 'Lưu cấu hình tính năng thất bại: $error');
     }
   }
 
@@ -157,13 +157,19 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       widget.onChanged();
       if (mounted) setState(() => _error = null);
     } catch (error) {
-      if (mounted) setState(() => _error = 'Lưu cài đặt ảnh minh họa của cuốn này thất bại: $error');
+      if (mounted)
+        setState(
+          () =>
+              _error = 'Lưu cài đặt ảnh minh họa của cuốn này thất bại: $error',
+        );
     }
   }
 
   Future<bool> _consent(ReaderAiFeature feature) async {
     if (_settings.device.deviceDisabled) {
-      setState(() => _error = 'Máy này đã tắt yêu cầu AI, vui lòng khôi phục trong cài đặt AI rồi thử lại');
+      setState(
+        () => _error = 'Máy này đã tắt yêu cầu AI, vui lòng khôi phục trong cài đặt AI rồi thử lại',
+      );
       return false;
     }
     final selected = _store.route(feature);
@@ -241,7 +247,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                 setState(() {
                   _candidates = candidates.toList();
                   _page = _Page.characters;
-                  _message = 'Đã tạo ${candidates.length} ứng viên nhân vật, vui lòng xem xét từng mục rồi lưu';
+                  _message =
+                      'Đã tạo ${candidates.length} ứng viên nhân vật, vui lòng xem xét từng mục rồi lưu';
                 });
               }
             case ReaderAiFeature.scene:
@@ -277,7 +284,10 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
               );
               _audioPath = path;
               if (mounted) await _playSavedAudio();
-              if (mounted) setState(() => _message = 'Giọng nói đã lưu, có thể phát lại trong bảng này mà không cần tạo lại');
+              if (mounted)
+                setState(
+                  () => _message = 'Giọng nói đã lưu, có thể phát lại trong bảng này mà không cần tạo lại',
+                );
           }
           break;
         } on AiNetworkException catch (error) {
@@ -503,7 +513,10 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('Đọc thành tiếng AI · ${_narration.title}'),
-            Text('Tiếp tục phát sau khi đóng bảng', style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              'Tiếp tục phát sau khi đóng bảng',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             Slider(
               value: position.toDouble(),
               max: duration > 0 ? duration.toDouble() : 1,
@@ -590,7 +603,9 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
   }
 
   List<Widget> _characterCandidates() => [
-    const Text('Chỉ ghi vào thư viện nhân vật sau khi xem xét từng mục. Dữ liệu không trống của thẻ hiện có đã được giữ lại, bạn có thể sửa rõ ràng ở trang chỉnh sửa.'),
+    const Text(
+      'Chỉ ghi vào thư viện nhân vật sau khi xem xét từng mục. Dữ liệu không trống của thẻ hiện có đã được giữ lại, bạn có thể sửa rõ ràng ở trang chỉnh sửa.',
+    ),
     if (_candidates.isEmpty)
       const Padding(
         padding: EdgeInsets.symmetric(vertical: 24),
@@ -635,7 +650,9 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
         title: const Text('Sử dụng tham chiếu ảnh đại diện nhân vật'),
-        subtitle: const Text('Khớp ảnh đại diện nhân vật của đoạn này; nhà cung cấp cần hỗ trợ giao diện chỉnh sửa hình ảnh'),
+        subtitle: const Text(
+          'Khớp ảnh đại diện nhân vật của đoạn này; nhà cung cấp cần hỗ trợ giao diện chỉnh sửa hình ảnh',
+        ),
         value: value.avatarReference,
         onChanged: _busy
             ? null
@@ -684,13 +701,17 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
         title: const Text('Đơn giản hóa quy trình tạo'),
-        subtitle: const Text('Khi tạo thủ công dùng trực tiếp nội dung đã chọn, bỏ qua chỉnh sửa đoạn'),
+        subtitle: const Text(
+          'Khi tạo thủ công dùng trực tiếp nội dung đã chọn, bỏ qua chỉnh sửa đoạn',
+        ),
         value: value.simple,
         onChanged: _busy
             ? null
             : (enabled) => _saveScene(value.copyWith(simple: enabled)),
       ),
-      _heading('Giới hạn chiều cao ảnh nội dung · ${value.heightLimitPercent}%'),
+      _heading(
+        'Giới hạn chiều cao ảnh nội dung · ${value.heightLimitPercent}%',
+      ),
       Slider(
         value: value.heightLimitPercent.toDouble(),
         min: 30,
@@ -711,7 +732,11 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
             : (enabled) =>
                   _saveScene(value.copyWith(hideSavedInText: !enabled)),
       ),
-      _link('Thư viện ảnh minh họa của cuốn này', 'Xem trước và xóa tranh minh họa đã lưu', () => setState(() => _page = _Page.gallery)),
+      _link(
+        'Thư viện ảnh minh họa của cuốn này',
+        'Xem trước và xóa tranh minh họa đã lưu',
+        () => setState(() => _page = _Page.gallery),
+      ),
       FilledButton.icon(
         onPressed: _busy ? null : _generateScene,
         icon: const Icon(Icons.image_outlined),
@@ -814,7 +839,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                 child: Center(
                   child: Image.file(
                     File(image.path),
-                    errorBuilder: (_, error, stack) => const Text('Tệp ảnh không khả dụng'),
+                    errorBuilder: (_, error, stack) =>
+                        const Text('Tệp ảnh không khả dụng'),
                   ),
                 ),
               ),
@@ -830,7 +856,9 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Xóa hình minh họa cảnh này?'),
-        content: Text('Sẽ xóa hình minh họa này của 《${image.chapterTitle}》 khỏi thư viện ảnh và nội dung cuốn này.'),
+        content: Text(
+          'Sẽ xóa hình minh họa này của 《${image.chapterTitle}》 khỏi thư viện ảnh và nội dung cuốn này.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -861,10 +889,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       _heading('Toàn cục · ${_feature.label}'),
       Text(switch (_feature) {
         ReaderAiFeature.purify => 'Sử dụng quy trình hiệu đính nội dung hiện có; có thể chọn riêng mô hình chat cho việc làm sạch.',
-        ReaderAiFeature.characters =>
-          'Sử dụng chat/completions để trích xuất ứng viên nhân vật, xem xét từng mục và lưu vào thư viện nhân vật của sách này.',
-        ReaderAiFeature.scene =>
-          'Sử dụng images/generations; khi bật tham chiếu ảnh đại diện và có ảnh đại diện khớp thì sử dụng images/edits. Cần mô hình hình ảnh.',
+        ReaderAiFeature.characters => 'Sử dụng chat/completions để trích xuất ứng viên nhân vật, xem xét từng mục và lưu vào thư viện nhân vật của sách này.',
+        ReaderAiFeature.scene => 'Sử dụng images/generations; khi bật tham chiếu ảnh đại diện và có ảnh đại diện khớp thì sử dụng images/edits. Cần mô hình hình ảnh.',
         ReaderAiFeature.readAloud => 'Sử dụng audio/speech để tạo MP3. Cần mô hình hỗ trợ tổng hợp giọng nói.',
       }),
       const SizedBox(height: 14),
@@ -889,7 +915,9 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       if (providers.isEmpty)
         const Padding(
           padding: EdgeInsets.only(top: 10),
-          child: Text('Hãy thêm nhà cung cấp và API Key trong Cài đặt AI trước'),
+          child: Text(
+            'Hãy thêm nhà cung cấp và API Key trong Cài đặt AI trước',
+          ),
         ),
       _link(
         'Mô hình',
@@ -1144,7 +1172,9 @@ class _CharacterCandidateEditorState extends State<_CharacterCandidateEditor> {
         ),
         children: [
           Text(
-            widget.candidate.id > 0 ? 'Xem xét cập nhật thẻ hiện có' : 'Xem xét thẻ nhân vật mới',
+            widget.candidate.id > 0
+                ? 'Xem xét cập nhật thẻ hiện có'
+                : 'Xem xét thẻ nhân vật mới',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 12),
@@ -1156,7 +1186,9 @@ class _CharacterCandidateEditorState extends State<_CharacterCandidateEditor> {
           ),
           TextFormField(
             controller: _aliases,
-            decoration: const InputDecoration(labelText: 'Bí danh, ngăn cách bằng dấu liệt kê hoặc dấu phẩy'),
+            decoration: const InputDecoration(
+              labelText: 'Bí danh, ngăn cách bằng dấu liệt kê hoặc dấu phẩy',
+            ),
           ),
           DropdownButtonFormField<String>(
             initialValue: _gender,
@@ -1177,8 +1209,14 @@ class _CharacterCandidateEditorState extends State<_CharacterCandidateEditor> {
               DropdownMenuItem(value: 'unknown', child: Text('Không xác định')),
               DropdownMenuItem(value: 'male_lead', child: Text('Nam chính')),
               DropdownMenuItem(value: 'female_lead', child: Text('Nữ chính')),
-              DropdownMenuItem(value: 'important_support', child: Text('Nhân vật phụ quan trọng')),
-              DropdownMenuItem(value: 'general_support', child: Text('Nhân vật phụ thông thường')),
+              DropdownMenuItem(
+                value: 'important_support',
+                child: Text('Nhân vật phụ quan trọng'),
+              ),
+              DropdownMenuItem(
+                value: 'general_support',
+                child: Text('Nhân vật phụ thông thường'),
+              ),
             ],
             onChanged: (value) {
               if (value != null) setState(() => _role = value);

@@ -39,7 +39,8 @@ final _volumeLinePattern = RegExp(
 /// leading inline flags `(?i)/(?m)/(?s)/(?u)` and Java horizontal-space `\h`.
 RegExp compileTxtTocPattern(String raw) {
   var source = raw.trim();
-  if (source.isEmpty) throw const FormatException('Biểu thức chính quy mục lục không được trống');
+  if (source.isEmpty)
+    throw const FormatException('Biểu thức chính quy mục lục không được trống');
   var caseSensitive = true;
   var multiLine = false;
   var dotAll = false;
@@ -53,7 +54,8 @@ RegExp compileTxtTocPattern(String raw) {
   }
   // Translate Java `\h` horizontal whitespace to Dart character class.
   source = source.replaceAll(r'\h', r'[ \t\u00A0\u3000]');
-  if (source.isEmpty) throw const FormatException('Biểu thức chính quy mục lục không được trống');
+  if (source.isEmpty)
+    throw const FormatException('Biểu thức chính quy mục lục không được trống');
   return RegExp(
     source,
     unicode: true,
@@ -256,15 +258,13 @@ class TxtTocSplitter {
     List<TxtTocRule> enabledRules = TxtTocRule.builtInRules,
     Duration timeout = defaultTimeout,
   }) async {
-    final raw =
-        await _runInIsolate((
-              mode: 'split',
-              source: source,
-              rule: explicitRule,
-              customPattern: customPattern,
-              enabledRules: enabledRules,
-            ), timeout: timeout)
-            as TxtSplitOutcome;
+    final raw = await _runInIsolate((
+      mode: 'split',
+      source: source,
+      rule: explicitRule,
+      customPattern: customPattern,
+      enabledRules: enabledRules,
+    ), timeout: timeout) as TxtSplitOutcome;
     return raw;
   }
 
@@ -291,7 +291,11 @@ class TxtTocSplitter {
     final sub = port.listen((message) {
       if (completer.isCompleted) return;
       if (message is Map && message['ready'] == true) {
-        timer = Timer(timeout, () => fail(const FormatException('Quy tắc mục lục chạy quá thời gian')));
+        timer = Timer(
+          timeout,
+          () =>
+              fail(const FormatException('Quy tắc mục lục chạy quá thời gian')),
+        );
       } else if (message is Map && message['error'] is String) {
         fail(FormatException(message['error'] as String));
       } else if (message is Map && message.containsKey('result')) {
@@ -349,7 +353,9 @@ void _workerMain(
     port.send({'result': outcome});
   } catch (error) {
     port.send({
-      'error': error is FormatException ? error.message : 'Biểu thức chính quy mục lục không hợp lệ: $error',
+      'error': error is FormatException
+          ? error.message
+          : 'Biểu thức chính quy mục lục không hợp lệ: $error',
     });
   }
 }

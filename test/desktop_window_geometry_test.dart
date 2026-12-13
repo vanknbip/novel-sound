@@ -264,67 +264,58 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     });
 
-    test(
-      'mini-window lowers minimum size before bounds, pins after bounds, and restores normal bounds on exit',
-      () async {
-        mockBounds = const Rect.fromLTWH(180, 90, 1180, 740);
-        await DesktopPlatform.instance.enterMiniWindow(
-          DesktopMiniWindowMode.player,
-          aspectRatio: 9 / 16,
-        );
+    test('mini-window lowers minimum size before bounds, pins after bounds, and restores normal bounds on exit', () async {
+      mockBounds = const Rect.fromLTWH(180, 90, 1180, 740);
+      await DesktopPlatform.instance.enterMiniWindow(
+        DesktopMiniWindowMode.player,
+        aspectRatio: 9 / 16,
+      );
 
-        expect(
-          DesktopPlatform.miniWindowMode.value,
-          DesktopMiniWindowMode.player,
-        );
-        expect(DesktopPlatform.alwaysOnTop.value, isTrue);
-        expect(mockAlwaysOnTop, isTrue);
-        expect(mockMinSize, const Size(220, 220));
-        expect(mockBounds.width, lessThan(400));
+      expect(
+        DesktopPlatform.miniWindowMode.value,
+        DesktopMiniWindowMode.player,
+      );
+      expect(DesktopPlatform.alwaysOnTop.value, isTrue);
+      expect(mockAlwaysOnTop, isTrue);
+      expect(mockMinSize, const Size(220, 220));
+      expect(mockBounds.width, lessThan(400));
 
-        // Ordering check: setMinimumSize -> setBounds -> setAlwaysOnTop(true)
-        final minIdx = windowCalls.indexWhere(
-          (c) => c.method == 'setMinimumSize',
-        );
-        final boundsIdx = windowCalls.indexWhere(
-          (c) => c.method == 'setBounds',
-        );
-        final topIdx = windowCalls.indexWhere(
-          (c) => c.method == 'setAlwaysOnTop',
-        );
-        expect(minIdx, lessThan(boundsIdx));
-        expect(boundsIdx, lessThan(topIdx));
+      // Ordering check: setMinimumSize -> setBounds -> setAlwaysOnTop(true)
+      final minIdx = windowCalls.indexWhere(
+        (c) => c.method == 'setMinimumSize',
+      );
+      final boundsIdx = windowCalls.indexWhere((c) => c.method == 'setBounds');
+      final topIdx = windowCalls.indexWhere(
+        (c) => c.method == 'setAlwaysOnTop',
+      );
+      expect(minIdx, lessThan(boundsIdx));
+      expect(boundsIdx, lessThan(topIdx));
 
-        // Simulate user dragging & resizing the mini-window.
-        mockBounds = const Rect.fromLTWH(1420, 380, 320, 560);
-        await DesktopPlatform.instance.exitMiniWindow();
+      // Simulate user dragging & resizing the mini-window.
+      mockBounds = const Rect.fromLTWH(1420, 380, 320, 560);
+      await DesktopPlatform.instance.exitMiniWindow();
 
-        expect(
-          DesktopPlatform.miniWindowMode.value,
-          DesktopMiniWindowMode.none,
-        );
-        expect(DesktopPlatform.alwaysOnTop.value, isFalse);
-        expect(mockAlwaysOnTop, isFalse);
-        expect(mockMinSize, const Size(800, 440));
-        expect(mockBounds, const Rect.fromLTWH(180, 90, 1180, 740));
+      expect(DesktopPlatform.miniWindowMode.value, DesktopMiniWindowMode.none);
+      expect(DesktopPlatform.alwaysOnTop.value, isFalse);
+      expect(mockAlwaysOnTop, isFalse);
+      expect(mockMinSize, const Size(800, 440));
+      expect(mockBounds, const Rect.fromLTWH(180, 90, 1180, 740));
 
-        // Normal bounds were preserved and dragged mini bounds were persisted.
-        final savedNormal = await DesktopWindowBoundsStore.instance
-            .loadNormal();
-        final savedMini = await DesktopWindowBoundsStore.instance.loadMini(
-          DesktopMiniWindowMode.player,
-        );
-        expect(savedNormal?.rect, const Rect.fromLTWH(180, 90, 1180, 740));
-        expect(savedMini?.rect, const Rect.fromLTWH(1420, 380, 320, 560));
+      // Normal bounds were preserved and dragged mini bounds were persisted.
+      final savedNormal = await DesktopWindowBoundsStore.instance.loadNormal();
+      final savedMini = await DesktopWindowBoundsStore.instance.loadMini(
+        DesktopMiniWindowMode.player,
+      );
+      expect(savedNormal?.rect, const Rect.fromLTWH(180, 90, 1180, 740));
+      expect(savedMini?.rect, const Rect.fromLTWH(1420, 380, 320, 560));
 
-        // Re-entering mini-window reuses the remembered dragged rect!
-        await DesktopPlatform.instance.enterMiniWindow(
-          DesktopMiniWindowMode.player,
-          aspectRatio: 9 / 16,
-        );
-        expect(mockBounds, const Rect.fromLTWH(1420, 380, 320, 560));
-      },
-    );
+      // Re-entering mini-window reuses the remembered dragged rect!
+      await DesktopPlatform.instance.enterMiniWindow(
+        DesktopMiniWindowMode.player,
+        aspectRatio: 9 / 16,
+      );
+      expect(mockBounds, const Rect.fromLTWH(1420, 380, 320, 560));
+    });
 
     test(
       'entering reader mini-window from maximized restores maximized on exit',

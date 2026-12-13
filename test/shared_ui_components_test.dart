@@ -265,7 +265,7 @@ void main() {
                 onPressed: () => showHomeSheet<void>(
                   context: context,
                   title: '选择一项',
-                  children: const [Text('内容')],
+                  children: const [Text('Nội dung')],
                 ),
                 child: const Text('打开'),
               ),
@@ -285,10 +285,10 @@ void main() {
       const BorderRadius.vertical(top: Radius.circular(HomeSheetFrame.radius)),
     );
     expect(find.text('选择一项'), findsOneWidget);
-    expect(find.text('内容'), findsOneWidget);
+    expect(find.text('Nội dung'), findsOneWidget);
     await tester.tap(find.byTooltip('关闭'));
     await tester.pumpAndSettle();
-    expect(find.text('内容'), findsNothing);
+    expect(find.text('Nội dung'), findsNothing);
   });
 
   testWidgets('自定义包圆角优先应用到首页与目录底部弹层', (tester) async {
@@ -323,7 +323,7 @@ void main() {
                   onPressed: () => showHomeSheet<void>(
                     context: context,
                     title: '首页弹层',
-                    children: const [Text('内容')],
+                    children: const [Text('Nội dung')],
                   ),
                   child: const Text('打开首页弹层'),
                 ),
@@ -364,7 +364,7 @@ void main() {
       sheetRadius(),
       const BorderRadius.vertical(top: Radius.circular(14)),
     );
-    expect(find.text('目录'), findsOneWidget);
+    expect(find.text('Mục lục'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -432,7 +432,7 @@ void main() {
           width: 360,
           child: SettingsGroupCard(
             children: [
-              const SettingsRow(key: Key('row-plain'), title: '仅标题'),
+              const SettingsRow(key: Key('row-plain'), title: 'Chỉ tiêu đề'),
               const SettingsRow(
                 key: Key('row-sub'),
                 title: '带副标题',
@@ -451,7 +451,7 @@ void main() {
       tester.getSize(find.byKey(const Key('row-sub'))).height,
       greaterThanOrEqualTo(SettingsRow.minHeightWithSubtitle),
     );
-    expect(tester.widget<Text>(find.text('仅标题')).style!.fontSize, 15);
+    expect(tester.widget<Text>(find.text('Chỉ tiêu đề')).style!.fontSize, 15);
     final subtitle = tester.widget<Text>(find.text('说明文字'));
     expect(subtitle.style!.fontSize, 12.5);
     expect(subtitle.style!.color, const HomePalette(false).muted);
@@ -460,7 +460,7 @@ void main() {
   testWidgets('SettingsScaffold 画布与 AppBar 同色且无 elevation', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: SettingsScaffold(title: '设置', body: Text('内容')),
+        home: SettingsScaffold(title: 'Cài đặt', body: Text('Nội dung')),
       ),
     );
     const palette = HomePalette(false);
@@ -471,18 +471,18 @@ void main() {
     expect(appBar.elevation, 0);
     expect(appBar.scrolledUnderElevation, 0);
     expect(appBar.surfaceTintColor, Colors.transparent);
-    expect(find.byTooltip('返回'), findsOneWidget);
+    expect(find.byTooltip('Quay lại'), findsOneWidget);
   });
 
   testWidgets('HomeBackButton 使用 Lucide chevron_left 且 tooltip 为返回', (
     tester,
   ) async {
     await tester.pumpWidget(_app(const HomeBackButton()));
-    expect(find.byTooltip('返回'), findsOneWidget);
+    expect(find.byTooltip('Quay lại'), findsOneWidget);
     final icon = tester.widget<Icon>(find.byIcon(LucideIcons.chevron_left));
     expect(icon.size, 20);
     final button = tester.widget<IconButton>(find.byType(IconButton));
-    expect(button.tooltip, '返回');
+    expect(button.tooltip, 'Quay lại');
   });
 
   testWidgets('HomeStateView 紧凑态显示图标砖、标题、说明与动作', (tester) async {
@@ -520,9 +520,9 @@ void main() {
                 onPressed: () async {
                   confirmed = await showSettingsConfirmDialog(
                     context: context,
-                    title: '删除',
+                    title: 'Xóa',
                     message: '无法撤销',
-                    confirmLabel: '删除',
+                    confirmLabel: 'Xóa',
                     destructive: true,
                   );
                 },
@@ -537,13 +537,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('无法撤销'), findsOneWidget);
     final confirmButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, '删除'),
+      find.widgetWithText(FilledButton, 'Xóa'),
     );
     expect(
       confirmButton.style!.foregroundColor!.resolve(const {}),
       ShelfTokens.deleteRed,
     );
-    await tester.tap(find.widgetWithText(FilledButton, '删除'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Xóa'));
     await tester.pumpAndSettle();
     expect(confirmed, isTrue);
   });
@@ -559,8 +559,8 @@ void main() {
               child: TextButton(
                 onPressed: () => showSettingsConfirmDialog(
                   context: context,
-                  title: '删除',
-                  confirmLabel: '删除',
+                  title: 'Xóa',
+                  confirmLabel: 'Xóa',
                   destructive: true,
                 ),
                 child: const Text('执行'),
@@ -574,7 +574,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final confirmButton = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, '删除'),
+      find.widgetWithText(FilledButton, 'Xóa'),
     );
     final style = confirmButton.style!;
     // 破坏红不进入墨屏主题：前景纯黑。

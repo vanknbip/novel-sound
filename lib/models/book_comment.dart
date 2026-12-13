@@ -164,7 +164,8 @@ class BookCommentPage {
   bool get isEmpty => comments.isEmpty;
 
   /// Header label: `书评 · 24364`, or just `书评` when the count is unknown.
-  String get headerLabel => totalCount > 0 ? 'Bình luận sách · $totalCount' : 'Bình luận sách';
+  String get headerLabel =>
+      totalCount > 0 ? 'Bình luận sách · $totalCount' : 'Bình luận sách';
 
   /// Reviews labelled with the ready-made upstream string when present.
   String get scoreLabel {

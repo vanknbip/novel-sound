@@ -118,64 +118,60 @@ void main() {
     });
   });
 
-  test(
-    'an imported core health failure retries the bundled core in this launch',
-    () async {
-      final healthPollScheduled = Completer<void>();
-      await _withControlledTimers(
-        (clock) async {
-          final backendDir = Directory('${directory.path}/backend');
-          await backendDir.create(recursive: true);
-          await File(
-            '${backendDir.path}/imported-core.dll',
-          ).writeAsString('candidate');
-          await File('${backendDir.path}/core_library.json').writeAsString(
-            jsonEncode({
-              'selected': true,
-              'attempting': false,
-              'importedFile': 'imported-core.dll',
-            }),
-          );
-          final manager = CoreLibraryManager(
-            supportDirectory: () async => directory,
-          );
-          await manager.prepareForStartup();
-          CoreLibraryManager.setInstanceForTest(manager);
-          addTearDown(() => CoreLibraryManager.setInstanceForTest(null));
+  test('an imported core health failure retries the bundled core in this launch', () async {
+    final healthPollScheduled = Completer<void>();
+    await _withControlledTimers(
+      (clock) async {
+        final backendDir = Directory('${directory.path}/backend');
+        await backendDir.create(recursive: true);
+        await File('${backendDir.path}/imported-core.dll')
+            .writeAsString('candidate');
+        await File('${backendDir.path}/core_library.json').writeAsString(
+          jsonEncode({
+            'selected': true,
+            'attempting': false,
+            'importedFile': 'imported-core.dll',
+          }),
+        );
+        final manager = CoreLibraryManager(
+          supportDirectory: () async => directory,
+        );
+        await manager.prepareForStartup();
+        CoreLibraryManager.setInstanceForTest(manager);
+        addTearDown(() => CoreLibraryManager.setInstanceForTest(null));
 
-          final transport = _FakeRustTransport(healthy: false)
-            ..recoverWhenBundled = true;
-          final backend = createBackend(
-            transport: transport,
-            timeout: const Duration(seconds: 2),
-            createStopwatch: clock.getClock(DateTime(2026)).stopwatch,
-          );
+        final transport = _FakeRustTransport(healthy: false)
+          ..recoverWhenBundled = true;
+        final backend = createBackend(
+          transport: transport,
+          timeout: const Duration(seconds: 2),
+          createStopwatch: clock.getClock(DateTime(2026)).stopwatch,
+        );
 
-          final starting = backend.start();
-          // Disk work stays real. Expire the imported health budget only after
-          // its failed request has scheduled a retry, leaving time for fallback.
-          await transport.healthEntered.future;
-          await healthPollScheduled.future;
-          clock.elapse(const Duration(seconds: 1));
-          await starting;
+        final starting = backend.start();
+        // Disk work stays real. Expire the imported health budget only after
+        // its failed request has scheduled a retry, leaving time for fallback.
+        await transport.healthEntered.future;
+        await healthPollScheduled.future;
+        clock.elapse(const Duration(seconds: 1));
+        await starting;
 
-          expect(transport.fallbackCalls, 1);
-          expect(transport.initCalls, 2);
-          expect(transport.stopCalls, 1);
-          expect(backend.isRunning, isTrue);
-          expect(manager.currentState.source, CoreLibrarySource.bundled);
-          expect(manager.currentState.recoveryNotice, isTrue);
-          await backend.stop();
-        },
-        onTimer: (duration) {
-          if (duration == const Duration(milliseconds: 300) &&
-              !healthPollScheduled.isCompleted) {
-            healthPollScheduled.complete();
-          }
-        },
-      );
-    },
-  );
+        expect(transport.fallbackCalls, 1);
+        expect(transport.initCalls, 2);
+        expect(transport.stopCalls, 1);
+        expect(backend.isRunning, isTrue);
+        expect(manager.currentState.source, CoreLibrarySource.bundled);
+        expect(manager.currentState.recoveryNotice, isTrue);
+        await backend.stop();
+      },
+      onTimer: (duration) {
+        if (duration == const Duration(milliseconds: 300) &&
+            !healthPollScheduled.isCompleted) {
+          healthPollScheduled.complete();
+        }
+      },
+    );
+  });
 
   test(
     'a hung core initialization fails by the startup timeout and retries',
@@ -255,40 +251,37 @@ void main() {
     expect(backend.isRunning, isFalse);
   });
 
-  test(
-    'refreshes nested filters and preserves the device pool and retired files',
-    () async {
-      final transport = _FakeRustTransport();
-      final backend = createBackend(transport: transport);
-      await backend.start();
+  test('refreshes nested filters and preserves the device pool and retired files', () async {
+    final transport = _FakeRustTransport();
+    final backend = createBackend(transport: transport);
+    await backend.start();
 
-      for (final path in _BackendAssets.runtimeAssets) {
-        final file = File(
-          '${directory.path}/backend/${path.substring('assets/'.length)}',
-        );
-        expect(await file.readAsString(), '{}', reason: path);
-      }
+    for (final path in _BackendAssets.runtimeAssets) {
+      final file = File(
+        '${directory.path}/backend/${path.substring('assets/'.length)}',
+      );
+      expect(await file.readAsString(), '{}', reason: path);
+    }
 
-      final pluginPage = File('${directory.path}/backend/plugins/player.html');
-      expect(await pluginPage.exists(), isFalse);
-      final filter = File('${directory.path}/backend/filters/nested/book.js');
-      await filter.writeAsString('outdated filter');
+    final pluginPage = File('${directory.path}/backend/plugins/player.html');
+    expect(await pluginPage.exists(), isFalse);
+    final filter = File('${directory.path}/backend/filters/nested/book.js');
+    await filter.writeAsString('outdated filter');
 
-      // Retired files from an old installation are neither deployed nor deleted.
-      await pluginPage.parent.create(recursive: true);
-      await pluginPage.writeAsString('old plugin page');
-      // The pool holds real device credentials: a restart must not overwrite it.
-      final pool = File('${directory.path}/backend/config/device_pool.json');
-      await pool.writeAsString('registered-device');
-      await backend.stop();
+    // Retired files from an old installation are neither deployed nor deleted.
+    await pluginPage.parent.create(recursive: true);
+    await pluginPage.writeAsString('old plugin page');
+    // The pool holds real device credentials: a restart must not overwrite it.
+    final pool = File('${directory.path}/backend/config/device_pool.json');
+    await pool.writeAsString('registered-device');
+    await backend.stop();
 
-      await backend.start();
-      expect(await pool.readAsString(), 'registered-device');
-      expect(await filter.readAsString(), '{}');
-      expect(await pluginPage.readAsString(), 'old plugin page');
-      await backend.stop();
-    },
-  );
+    await backend.start();
+    expect(await pool.readAsString(), 'registered-device');
+    expect(await filter.readAsString(), '{}');
+    expect(await pluginPage.readAsString(), 'old plugin page');
+    await backend.stop();
+  });
 
   test('the core is initialized with the deployed runtime paths', () async {
     final transport = _FakeRustTransport();
@@ -313,34 +306,31 @@ void main() {
     await backend.stop();
   });
 
-  test(
-    'startup and restart apply the platform routing policy without losing config',
-    () async {
-      final backend = createBackend();
-      await backend.start();
-      final file = File('${directory.path}/backend/config/config.json');
-      Map<String, dynamic> deployed() =>
-          jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+  test('startup and restart apply the platform routing policy without losing config', () async {
+    final backend = createBackend();
+    await backend.start();
+    final file = File('${directory.path}/backend/config/config.json');
+    Map<String, dynamic> deployed() =>
+        jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    expect(deployed()['network_proxy'], {'enabled': false, 'url': ''});
+    await NetworkProxyPreferences.instance.save(
+      const NetworkProxyConfig(enabled: true, url: 'http://127.0.0.1:7890'),
+    );
+    await backend.restartForConfiguration();
+    if (Platform.isWindows || Platform.isLinux) {
+      expect(deployed()['network_proxy'], {
+        'enabled': true,
+        'url': 'http://127.0.0.1:7890',
+      });
+    } else {
+      // Mobile hosts keep their existing routing behavior.
       expect(deployed()['network_proxy'], {'enabled': false, 'url': ''});
-      await NetworkProxyPreferences.instance.save(
-        const NetworkProxyConfig(enabled: true, url: 'http://127.0.0.1:7890'),
-      );
-      await backend.restartForConfiguration();
-      if (Platform.isWindows || Platform.isLinux) {
-        expect(deployed()['network_proxy'], {
-          'enabled': true,
-          'url': 'http://127.0.0.1:7890',
-        });
-      } else {
-        // Mobile hosts keep their existing routing behavior.
-        expect(deployed()['network_proxy'], {'enabled': false, 'url': ''});
-      }
-      expect(deployed()['port'], 18921);
-      await NetworkProxyPreferences.instance.save(const NetworkProxyConfig());
-      await backend.restartForConfiguration();
-      expect(deployed()['network_proxy'], {'enabled': false, 'url': ''});
-    },
-  );
+    }
+    expect(deployed()['port'], 18921);
+    await NetworkProxyPreferences.instance.save(const NetworkProxyConfig());
+    await backend.restartForConfiguration();
+    expect(deployed()['network_proxy'], {'enabled': false, 'url': ''});
+  });
 
   test('a config.json without a usable port leaves the core default', () async {
     final transport = _FakeRustTransport();

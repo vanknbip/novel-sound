@@ -142,7 +142,7 @@ void main() {
       );
 
       await scrollTo(tester, find.byKey(const ValueKey('backup-help')));
-      await tester.tap(find.text('备份包含哪些内容？'));
+      await tester.tap(find.text('Bản sao lưu gồm những nội dung nào?'));
       await tester.pumpAndSettle();
       expect(find.textContaining('书架分组'), findsOneWidget);
       expect(expandedFlag(tester), isTrue);
@@ -204,7 +204,7 @@ void main() {
         tester,
         find.byKey(const ValueKey('fanqie-capture-details')),
       );
-      await tester.tap(find.text('采集详情与文件'));
+      await tester.tap(find.text('Chi tiết và tệp thu thập'));
       await tester.pumpAndSettle();
       expect(find.textContaining('响应数量不是书籍数量'), findsOneWidget);
       expect(expandedFlag(tester), isTrue);
@@ -275,7 +275,7 @@ void main() {
       // Expanding the help block keeps enough content below 本机数据 in *both*
       // presentations, so the anchor is reachable in each of them.
       await scrollTo(tester, find.byKey(const ValueKey('backup-help')));
-      await tester.tap(find.text('备份包含哪些内容？'));
+      await tester.tap(find.text('Bản sao lưu gồm những nội dung nào?'));
       await tester.pumpAndSettle();
       // The local section is above the expanded help, outside the lazy cache.
       await tester.scrollUntilVisible(
@@ -300,7 +300,7 @@ void main() {
         size: const Size(400, 500),
       );
       // A history file produces the preview section and makes the list long.
-      await tester.tap(find.text('从历史文件导入'));
+      await tester.tap(find.text('Nhập từ tệp lịch sử'));
       await tester.pumpAndSettle();
       expect(find.textContaining('导入预览'), findsOneWidget);
       // The import scrolled the list to the preview; return to the top section
@@ -356,7 +356,7 @@ void main() {
         const ApiServicePage(),
         size: const Size(400, 500),
       );
-      await tester.tap(find.text('查看可用接口'));
+      await tester.tap(find.text('Xem API khả dụng'));
       await tester.pumpAndSettle();
       await scrollTo(tester, find.byKey(const ValueKey('api-network-card')));
       await expectAnchored(
@@ -374,7 +374,7 @@ void main() {
         const FanqieHistoryImportPage(),
         size: const Size(400, 360),
       );
-      await tester.tap(find.text('从历史文件导入'));
+      await tester.tap(find.text('Nhập từ tệp lịch sử'));
       await tester.pumpAndSettle();
       expect(find.textContaining('导入预览'), findsOneWidget);
 
@@ -431,7 +431,7 @@ void main() {
           const ApiServicePage(),
           size: const Size(400, 500),
         );
-        await tester.tap(find.text('查看可用接口'));
+        await tester.tap(find.text('Xem API khả dụng'));
         await tester.pumpAndSettle();
         final section = find.byKey(const ValueKey('api-network-card'));
         await Scrollable.ensureVisible(tester.element(section), alignment: 0);
@@ -504,7 +504,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('新引擎').last);
     await tester.pumpAndSettle();
-    expect(find.text('设置保存失败，请重试'), findsOneWidget);
+    expect(find.text('Lưu cài đặt thất bại, vui lòng thử lại'), findsOneWidget);
     expect(dropdown().value, 'engine.old');
 
     // Retry succeeds and becomes the committed engine.
@@ -544,7 +544,7 @@ void main() {
 
     double height() => tester.getSize(find.byType(SettingsDisclosure)).height;
     final closed = height();
-    await tester.tap(find.text('备份包含哪些内容？'));
+    await tester.tap(find.text('Bản sao lưu gồm những nội dung nào?'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 90));
     final mid = height();
@@ -555,7 +555,7 @@ void main() {
     expect(mid, lessThan(open), reason: '中间帧必须是动画高度，不能瞬间跳变');
 
     // Reduced motion: the block is fully open on the next frame.
-    await tester.tap(find.text('备份包含哪些内容？'));
+    await tester.tap(find.text('Bản sao lưu gồm những nội dung nào?'));
     await tester.pumpAndSettle();
     expect(height(), closed);
     final store = AppThemeStyleStore()..value = AppThemeStyle.archive;
@@ -575,7 +575,7 @@ void main() {
     await tester.pumpAndSettle();
     await scrollTo(tester, find.byKey(const ValueKey('backup-help')));
     final reducedClosed = height();
-    await tester.tap(find.text('备份包含哪些内容？'));
+    await tester.tap(find.text('Bản sao lưu gồm những nội dung nào?'));
     await tester.pump();
     expect(height(), greaterThan(reducedClosed + 40));
   });
@@ -590,13 +590,14 @@ void main() {
     );
     await scrollTo(tester, find.byKey(const ValueKey('backup-help')));
 
-    await tester.tap(find.text('备份包含哪些内容？'));
+    await tester.tap(find.text('Bản sao lưu gồm những nội dung nào?'));
     await tester.pumpAndSettle();
     expect(expandedFlag(tester), isTrue);
 
     // A pointer tap does not move focus; give the header focus like a keyboard
     // user tabbing to it, then activate with Enter / Space.
-    Focus.of(tester.element(find.text('备份包含哪些内容？'))).requestFocus();
+    Focus.of(tester.element(find.text('Bản sao lưu gồm những nội dung nào?')))
+        .requestFocus();
     await tester.pumpAndSettle();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
@@ -631,12 +632,12 @@ void main() {
         );
         expect(find.text(AppBuildInfo.label), findsOneWidget);
         await tester.scrollUntilVisible(
-          find.text('微信赞赏'),
+          find.text('Ủng hộ qua WeChat'),
           200,
           scrollable: find.byType(Scrollable).first,
         );
-        expect(find.text('开源许可'), findsOneWidget);
-        expect(find.text('微信赞赏'), findsOneWidget);
+        expect(find.text('Giấy phép mã nguồn mở'), findsOneWidget);
+        expect(find.text('Ủng hộ qua WeChat'), findsOneWidget);
         store.dispose();
         await tester.pumpWidget(const SizedBox.shrink());
       }
@@ -652,10 +653,10 @@ void main() {
     );
     expect(find.byType(SettingsGroupCard), findsOneWidget);
     expect(find.text(AppBuildInfo.label), findsOneWidget);
-    expect(find.text('支持作者'), findsOneWidget);
+    expect(find.text('Ủng hộ tác giả'), findsOneWidget);
     store.value = AppThemeStyle.archive;
     await tester.pumpAndSettle();
-    expect(find.text('支持作者'), findsOneWidget);
+    expect(find.text('Ủng hộ tác giả'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

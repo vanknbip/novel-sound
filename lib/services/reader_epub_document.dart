@@ -137,13 +137,17 @@ class ReaderEpubDocument {
   Future<String> readSection(String chapterId) async {
     final section = sections.where((s) => s.chapterId == chapterId).firstOrNull;
     if (section == null || !isReaderEpubResourcePath(section.path)) {
-      throw const FormatException('Chương EPUB không có tài liệu sách gốc tương ứng');
+      throw const FormatException(
+        'Chương EPUB không có tài liệu sách gốc tương ứng',
+      );
     }
     final bytes = await File(
       '$directory${Platform.pathSeparator}${section.path.replaceAll('/', Platform.pathSeparator)}',
     ).readAsBytes();
     if (readerEpubSourceHash(bytes) != section.sourceHash) {
-      throw const FormatException('Tài nguyên chương EPUB đã thay đổi, vui lòng mở lại cuốn này');
+      throw const FormatException(
+        'Tài nguyên chương EPUB đã thay đổi, vui lòng mở lại cuốn này',
+      );
     }
     return decodeReaderEpubText(bytes);
   }
@@ -251,7 +255,9 @@ class ReaderEpubDocumentStore {
         );
     if (parsed.sourceHash != sourceHash ||
         parsed.sections.length != chapters.length) {
-      throw const FormatException('Chương nhập cũ không thể tương ứng một-một với mục lục sách gốc, vui lòng nhập lại để dùng trình bày sách gốc; văn bản gốc vẫn đọc được');
+      throw const FormatException(
+        'Chương nhập cũ không thể tương ứng một-một với mục lục sách gốc, vui lòng nhập lại để dùng trình bày sách gốc; văn bản gốc vẫn đọc được',
+      );
     }
     final current = List.generate(
       hashes.length,
@@ -262,7 +268,9 @@ class ReaderEpubDocumentStore {
       (i) => hashes[i] == parsed.sections[i].legacyCanonicalHash,
     ).every((same) => same);
     if (!current && !legacy) {
-      throw const FormatException('Cache chương cũ và nội dung sách gốc không thể giữ ánh xạ vị trí gốc, trình bày sách gốc không dùng được; văn bản gốc vẫn đọc được');
+      throw const FormatException(
+        'Cache chương cũ và nội dung sách gốc không thể giữ ánh xạ vị trí gốc, trình bày sách gốc không dùng được; văn bản gốc vẫn đọc được',
+      );
     }
     final sections = [
       for (var i = 0; i < chapters.length; i++)
@@ -295,17 +303,16 @@ class ReaderEpubDocumentStore {
         await file.parent.create(recursive: true);
         await file.writeAsBytes(entry.value, flush: true);
       }
-      await File(
-        '${temporary.path}${Platform.pathSeparator}publication.json',
-      ).writeAsString(
-        jsonEncode({
-          'version': _version,
-          'sourceHash': sourceHash,
-          'resources': parsed.resources.keys.toList()..sort(),
-          'sections': sections.map((section) => section.toJson()).toList(),
-        }),
-        flush: true,
-      );
+      await File('${temporary.path}${Platform.pathSeparator}publication.json')
+          .writeAsString(
+            jsonEncode({
+              'version': _version,
+              'sourceHash': sourceHash,
+              'resources': parsed.resources.keys.toList()..sort(),
+              'sections': sections.map((section) => section.toJson()).toList(),
+            }),
+            flush: true,
+          );
       if (await directory.exists()) await directory.rename(backup.path);
       try {
         await temporary.rename(directory.path);

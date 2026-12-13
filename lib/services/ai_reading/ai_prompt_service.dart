@@ -100,17 +100,26 @@ class AiPromptService {
       throw const AiNetworkException('AI_DISABLED', 'Tối ưu đọc AI chưa bật');
     }
     if (_settings.device.deviceDisabled) {
-      throw const AiNetworkException('DEVICE_DISABLED', 'Máy này đã tắt yêu cầu AI');
+      throw const AiNetworkException(
+        'DEVICE_DISABLED',
+        'Máy này đã tắt yêu cầu AI',
+      );
     }
     if (!_settings.device.cloudConsent) {
-      throw const AiNetworkException('NO_CONSENT', 'Chưa đồng ý truyền nội dung lên đám mây');
+      throw const AiNetworkException(
+        'NO_CONSENT',
+        'Chưa đồng ý truyền nội dung lên đám mây',
+      );
     }
     final budget = await AiBudgetService.instance.check(
       bookId: bookId,
       automatic: false,
     );
     if (budget.needsConfirmation) {
-      throw AiNetworkException('BUDGET_EXCEEDED', budget.reason ?? 'Yêu cầu lần này sẽ vượt ngân sách');
+      throw AiNetworkException(
+        'BUDGET_EXCEEDED',
+        budget.reason ?? 'Yêu cầu lần này sẽ vượt ngân sách',
+      );
     }
     if (!budget.allowed) {
       throw AiNetworkException(
@@ -121,7 +130,10 @@ class AiPromptService {
     final provider = _settings.provider(effective.providerId);
     final model = effective.modelId;
     if (provider == null || model == null) {
-      throw const AiNetworkException('PROVIDER_MISSING', 'Chưa chọn nhà cung cấp và mô hình');
+      throw const AiNetworkException(
+        'PROVIDER_MISSING',
+        'Chưa chọn nhà cung cấp và mô hình',
+      );
     }
     final key = await _credentials.read(provider.credentialRef);
     if (key == null) {
@@ -227,9 +239,8 @@ class AiPromptService {
           runId: runId,
           attemptNo: 1,
           providerId: provider.id,
-          endpoint: AiChatCompletionsClient.endpoint(
-            provider.baseUrl,
-          ).toString(),
+          endpoint: AiChatCompletionsClient.endpoint(provider.baseUrl)
+              .toString(),
           model: model,
           mode: AiOutputMode.jsonObject,
           usage: usage,
@@ -306,7 +317,10 @@ class AiPromptService {
       );
       final body = response.content.trim();
       if (body.isEmpty) {
-        throw const AiNetworkException('RESPONSE_EMPTY', 'Prompt ứng viên trống');
+        throw const AiNetworkException(
+          'RESPONSE_EMPTY',
+          'Prompt ứng viên trống',
+        );
       }
       final candidate = await createDraft(
         bookId: bookId,
@@ -367,10 +381,16 @@ class AiPromptService {
       return const AiNetworkException('AI_DISABLED', 'Tối ưu đọc AI chưa bật');
     }
     if (_settings.device.deviceDisabled) {
-      return const AiNetworkException('DEVICE_DISABLED', 'Máy này đã tắt yêu cầu AI');
+      return const AiNetworkException(
+        'DEVICE_DISABLED',
+        'Máy này đã tắt yêu cầu AI',
+      );
     }
     if (!_settings.device.cloudConsent) {
-      return const AiNetworkException('NO_CONSENT', 'Chưa đồng ý truyền nội dung lên đám mây');
+      return const AiNetworkException(
+        'NO_CONSENT',
+        'Chưa đồng ý truyền nội dung lên đám mây',
+      );
     }
     return null;
   }

@@ -47,7 +47,9 @@ class _ThemePageState extends State<ThemePage> {
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.code_outlined),
                   title: Text('Định dạng riêng (.json)'),
-                  subtitle: Text('Giữ đầy đủ mọi cấp độ màu, phần mở rộng, tài nguyên hình ảnh và phông chữ tùy chỉnh'),
+                  subtitle: Text(
+                    'Giữ đầy đủ mọi cấp độ màu, phần mở rộng, tài nguyên hình ảnh và phông chữ tùy chỉnh',
+                  ),
                 ),
               ),
               SimpleDialogOption(
@@ -57,7 +59,9 @@ class _ThemePageState extends State<ThemePage> {
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.folder_zip_outlined),
                   title: Text('Định dạng tương thích legado_NG (.zip)'),
-                  subtitle: Text('Tạo gói chủ đề manifest.json, hỗ trợ tương thông và nhập hai chiều'),
+                  subtitle: Text(
+                    'Tạo gói chủ đề manifest.json, hỗ trợ tương thông và nhập hai chiều',
+                  ),
                 ),
               ),
             ],
@@ -91,7 +95,9 @@ class _ThemePageState extends State<ThemePage> {
         final saved = await _store.savePackage(imported, select: true);
         if (!saved) {
           await _discardImages(imported);
-          throw const FormatException('Không lưu được chủ đề giao diện đã nhập, vui lòng thử lại.');
+          throw const FormatException(
+            'Không lưu được chủ đề giao diện đã nhập, vui lòng thử lại.',
+          );
         }
         if (mounted) {
           if (outcome.ignoredCategories.isNotEmpty) {
@@ -99,13 +105,17 @@ class _ThemePageState extends State<ThemePage> {
               context: context,
               builder: (context) => AlertDialog(
                 key: const ValueKey('theme-import-ignored-dialog'),
-                title: const Text('Gói chủ đề giao diện đã được nhập và đang sử dụng'),
+                title: const Text(
+                  'Gói chủ đề giao diện đã được nhập và đang sử dụng',
+                ),
                 content: SingleChildScrollView(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Đã nhập 「${imported.name}」. Các mục chủ đề giao diện bên ngoài sau đây phiên bản hiện tại tạm thời không hỗ trợ, đã bỏ qua:'),
+                      Text(
+                        'Đã nhập 「${imported.name}」. Các mục chủ đề giao diện bên ngoài sau đây phiên bản hiện tại tạm thời không hỗ trợ, đã bỏ qua:',
+                      ),
                       const SizedBox(height: 10),
                       for (final item in outcome.ignoredCategories)
                         Padding(
@@ -124,9 +134,13 @@ class _ThemePageState extends State<ThemePage> {
               ),
             );
           } else {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Gói chủ đề giao diện đã được nhập dưới dạng bản sao và đang sử dụng.')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Gói chủ đề giao diện đã được nhập dưới dạng bản sao và đang sử dụng.',
+                ),
+              ),
+            );
           }
         }
       }
@@ -165,9 +179,13 @@ class _ThemePageState extends State<ThemePage> {
     final selection = ++_selection;
     final saved = await _store.select(style);
     if (!mounted || selection != _selection || saved) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Đã chuyển chủ đề giao diện nhưng không lưu được. Vui lòng thử lại.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Đã chuyển chủ đề giao diện nhưng không lưu được. Vui lòng thử lại.',
+        ),
+      ),
+    );
   }
 
   Future<void> _edit([ThemePackage? package]) async {
@@ -231,16 +249,20 @@ class _ThemePageState extends State<ThemePage> {
         await _discardImages(package);
       } catch (_) {
         if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('Đã xóa chủ đề giao diện, việc dọn ảnh tạm chưa hoàn thành.')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Đã xóa chủ đề giao diện, việc dọn ảnh tạm chưa hoàn thành.',
+              ),
+            ),
+          );
         }
       }
     }
     if (!saved && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Xóa không thể lưu, vui lòng thử lại.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Xóa không thể lưu, vui lòng thử lại.')),
+      );
     }
   }
 
@@ -407,7 +429,9 @@ class _ThemeBody extends StatelessWidget {
             if (einkModeNotifier.value) ...[
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
-                child: Text('Chế độ màn hình mực điện tử không dùng chủ đề giao diện tùy chỉnh. Sau khi thoát màn hình mực điện tử có thể tạo mới, chỉnh sửa và chọn.'),
+                child: Text(
+                  'Chế độ màn hình mực điện tử không dùng chủ đề giao diện tùy chỉnh. Sau khi thoát màn hình mực điện tử có thể tạo mới, chỉnh sửa và chọn.',
+                ),
               ),
             ],
             Align(
@@ -417,7 +441,11 @@ class _ThemeBody extends StatelessWidget {
                     ? null
                     : onImport,
                 icon: const Icon(Icons.file_open_outlined),
-                label: Text(transferring ? 'Đang xử lý tệp chủ đề giao diện…' : 'Nhập gói chủ đề giao diện'),
+                label: Text(
+                  transferring
+                      ? 'Đang xử lý tệp chủ đề giao diện…'
+                      : 'Nhập gói chủ đề giao diện',
+                ),
               ),
             ),
             if (store.themes.isEmpty)
@@ -437,7 +465,11 @@ class _ThemeBody extends StatelessWidget {
                   final saved = await store.selectPackage(package.id);
                   if (!saved && context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Đã chuyển chủ đề giao diện nhưng không lưu được. Vui lòng thử lại.')),
+                      const SnackBar(
+                        content: Text(
+                          'Đã chuyển chủ đề giao diện nhưng không lưu được. Vui lòng thử lại.',
+                        ),
+                      ),
                     );
                   }
                 },
@@ -461,7 +493,11 @@ class _ThemeBody extends StatelessWidget {
                 TextButton(
                   key: const ValueKey('theme-builtin-preview-toggle'),
                   onPressed: onToggleBuiltInPreviews,
-                  child: Text(showBuiltInPreviews ? 'Thu gọn xem trước' : 'Mở rộng xem trước'),
+                  child: Text(
+                    showBuiltInPreviews
+                        ? 'Thu gọn xem trước'
+                        : 'Mở rộng xem trước',
+                  ),
                 ),
               ],
             ),

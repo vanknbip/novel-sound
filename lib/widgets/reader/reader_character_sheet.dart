@@ -82,9 +82,8 @@ class _CharacterSheetState extends State<_CharacterSheet> {
 
   void _message(Object error) {
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('$error')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('$error')));
     }
   }
 
@@ -165,7 +164,9 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text('Tổng cộng ${characters.length} nhân vật'),
+                                    child: Text(
+                                      'Tổng cộng ${characters.length} nhân vật',
+                                    ),
                                   ),
                                   TextButton(
                                     onPressed: _import,
@@ -258,7 +259,9 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                             children: [
                               if (profile != null) ...[
                                 SwitchListTile(
-                                  title: const Text('Bật nhân vật của tác phẩm này'),
+                                  title: const Text(
+                                    'Bật nhân vật của tác phẩm này',
+                                  ),
                                   value: profile.enabled,
                                   onChanged: (value) => _store.upsertProfile(
                                     profile.copyWith({'enabled': value}),
@@ -321,7 +324,8 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                                   onTap: () =>
                                       setState(() => _workKey = item.workKey),
                                   trailing: IconButton(
-                                    tooltip: 'Xóa tất cả nhân vật của tác phẩm này',
+                                    tooltip:
+                                        'Xóa tất cả nhân vật của tác phẩm này',
                                     icon: const Icon(Icons.delete_outline),
                                     onPressed: () async {
                                       if (!await _confirm(
@@ -352,7 +356,12 @@ class _CharacterSheetState extends State<_CharacterSheet> {
   );
 
   Future<void> _import() async {
-    final value = await _input(context, 'Nhập mảng JSON nhân vật', '', multiline: true);
+    final value = await _input(
+      context,
+      'Nhập mảng JSON nhân vật',
+      '',
+      multiline: true,
+    );
     if (value == null) return;
     try {
       final raw = jsonDecode(value);
@@ -458,7 +467,10 @@ class _CharacterCard extends StatelessWidget {
                 ),
               ),
             if (current.portraits.isNotEmpty) ...[
-              const Text('Album chân dung', style: TextStyle(fontWeight: FontWeight.w600)),
+              const Text(
+                'Album chân dung',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -514,7 +526,9 @@ class _CharacterEditorState extends State<_CharacterEditor> {
         Row(
           children: [
             const SizedBox(width: 16),
-            const Expanded(child: Text('Chỉnh sửa nhân vật', style: TextStyle(fontSize: 18))),
+            const Expanded(
+              child: Text('Chỉnh sửa nhân vật', style: TextStyle(fontSize: 18)),
+            ),
             TextButton(
               onPressed: () {
                 if (_character.name.trim().isEmpty) {
@@ -547,7 +561,8 @@ class _CharacterEditorState extends State<_CharacterEditor> {
                 child: TextFormField(
                   initialValue: _character.aliases.join('、'),
                   decoration: const InputDecoration(
-                    labelText: 'Bí danh (ngăn cách bằng dấu phẩy hoặc dấu liệt kê)',
+                    labelText:
+                        'Bí danh (ngăn cách bằng dấu phẩy hoặc dấu liệt kê)',
                     border: OutlineInputBorder(),
                   ),
                   onChanged: (value) => _change(
@@ -594,8 +609,15 @@ class _CharacterEditorState extends State<_CharacterEditor> {
               _asset('Ảnh đại diện', 'avatarUri'),
               _asset('Chân dung chính', 'portraitUri'),
               _field('Tiêu đề chân dung ban đầu', 'initialPortraitTitle'),
-              _field('Mô tả chân dung ban đầu', 'initialPortraitDescription', multiline: true),
-              _field('ID phong cách chân dung đề xuất', 'suggestedPortraitStyleId'),
+              _field(
+                'Mô tả chân dung ban đầu',
+                'initialPortraitDescription',
+                multiline: true,
+              ),
+              _field(
+                'ID phong cách chân dung đề xuất',
+                'suggestedPortraitStyleId',
+              ),
               _field('Prompt chân dung', 'imagePrompt', multiline: true),
               Row(
                 children: [
@@ -756,7 +778,11 @@ class _CharacterEditorState extends State<_CharacterEditor> {
         overflow: TextOverflow.ellipsis,
       ),
       onTap: () async {
-        final title = await _input(context, 'Tiêu đề chân dung', '${image['title'] ?? ''}');
+        final title = await _input(
+          context,
+          'Tiêu đề chân dung',
+          '${image['title'] ?? ''}',
+        );
         if (title == null || !mounted) return;
         final description = await _input(
           context,
@@ -781,7 +807,10 @@ class _CharacterEditorState extends State<_CharacterEditor> {
           }
         },
         itemBuilder: (_) => const [
-          PopupMenuItem(value: 'main', child: Text('Đặt làm hình đại diện chính')),
+          PopupMenuItem(
+            value: 'main',
+            child: Text('Đặt làm hình đại diện chính'),
+          ),
           PopupMenuItem(value: 'avatar', child: Text('Đặt làm ảnh đại diện')),
           PopupMenuItem(value: 'remove', child: Text('Gỡ chân dung')),
         ],
@@ -804,9 +833,8 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
       await widget.store.saveMarks(widget.store.marks.copyWith(changes));
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('$error')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$error')));
       }
     }
   }
@@ -905,7 +933,10 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
                 trailing: DropdownButton<int>(
                   value: appearance.nightColorMode(key),
                   items: const [
-                    DropdownMenuItem(value: 0, child: Text('Theo chế độ ban ngày')),
+                    DropdownMenuItem(
+                      value: 0,
+                      child: Text('Theo chế độ ban ngày'),
+                    ),
                     DropdownMenuItem(value: 1, child: Text('自定义')),
                     DropdownMenuItem(value: 2, child: Text('Không cài đặt')),
                   ],
@@ -947,9 +978,8 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
                     '${_colorLabel(key)} · RGB / ARGB',
                     '',
                     validate: (source) =>
-                        RegExp(
-                          r'^#?(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$',
-                        ).hasMatch(source.trim())
+                        RegExp(r'^#?(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$')
+                            .hasMatch(source.trim())
                         ? null
                         : 'Hãy nhập màu thập lục phân 6 hoặc 8 ký tự',
                   );
@@ -970,8 +1000,11 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
     );
   }
 
-  String _colorLabel(String key) =>
-      {'underlineColor': 'Màu gạch chân', 'textColor': 'Màu chữ', 'bgColor': 'Màu nền'}[key]!;
+  String _colorLabel(String key) => {
+    'underlineColor': 'Màu gạch chân',
+    'textColor': 'Màu chữ',
+    'bgColor': 'Màu nền',
+  }[key]!;
   Widget _markSlider(
     String label,
     String key,

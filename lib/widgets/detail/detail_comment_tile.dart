@@ -170,7 +170,11 @@ class _DetailCommentTileState extends State<DetailCommentTile> {
                 _bodyExpanded = !_bodyExpanded;
                 if (!_bodyExpanded) _resetReplies();
               }),
-              child: Text(bodyVisible ? 'Thu gọn bình luận' : 'Mở rộng bình luận đã thu gọn'),
+              child: Text(
+                bodyVisible
+                    ? 'Thu gọn bình luận'
+                    : 'Mở rộng bình luận đã thu gọn',
+              ),
             ),
           if (bodyVisible && readLabel.isNotEmpty) ...[
             const SizedBox(height: 6),

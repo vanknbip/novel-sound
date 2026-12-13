@@ -169,11 +169,11 @@ void main() {
       for (final (code, name) in [
         (1, '正常退出'),
         (3, '低内存'),
-        (5, '原生代码崩溃'),
+        (5, 'Mã gốc bị sập'),
         (6, 'ANR'),
         (10, '用户请求终止'),
         (13, '系统其他原因'),
-        (999, '未知原因'),
+        (999, 'Nguyên nhân không xác định'),
       ]) {
         final entries = await collector.collect(
           directory: directory,

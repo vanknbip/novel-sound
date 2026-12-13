@@ -36,10 +36,9 @@ class GlassAppearance extends InheritedWidget {
       const GlassAppearance(child: SizedBox.shrink());
 
   static Color tintOf(BuildContext context, {required double opacity}) =>
-      Theme.of(context).extension<WenkuTonalColors>()?.tint(
-        Theme.of(context).brightness,
-        opacity,
-      ) ??
+      Theme.of(context)
+          .extension<WenkuTonalColors>()
+          ?.tint(Theme.of(context).brightness, opacity) ??
       ArchiveDesign.glassTint(Theme.of(context).brightness, opacity: opacity);
 
   @override
@@ -674,9 +673,8 @@ class _PaintedIconActionState extends State<_PaintedIconAction> {
                         : states.contains(WidgetState.hovered)
                         ? .04
                         : 0.0;
-                    return Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withValues(alpha: alpha);
+                    return Theme.of(context).colorScheme.onSurface
+                        .withValues(alpha: alpha);
                   }),
                 ),
           ),
@@ -896,9 +894,9 @@ class GlassTextButton extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                     color:
                         ((selected == true
-                                    ? Theme.of(
-                                        context,
-                                      ).extension<WenkuTonalColors>()?.action
+                                    ? Theme.of(context)
+                                          .extension<WenkuTonalColors>()
+                                          ?.action
                                     : null) ??
                                 Theme.of(context).colorScheme.onSurface)
                             .withValues(alpha: onPressed == null ? .45 : 1),

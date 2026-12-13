@@ -26,6 +26,7 @@ import 'package:fqapp/widgets/desktop_settings_body.dart';
 import 'package:fqapp/widgets/desktop_shell_scope.dart';
 import 'package:fqapp/widgets/home/home_back_button.dart';
 import 'package:fqapp/widgets/wenku/wenku_ui.dart';
+
 import 'support/app_ui_host.dart';
 import 'support/controlled_player.dart';
 import 'support/fakes.dart';
@@ -90,7 +91,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byKey(const Key('home_search_button')), findsNothing);
       expect(find.byKey(const Key('home_category_button')), findsOneWidget);
-      expect(find.text('什锦铺'), findsOneWidget);
+      expect(find.text('Thập Cẩm Phô'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
     } finally {
       await tester.binding.setSurfaceSize(null);
@@ -149,7 +150,7 @@ void main() {
     );
     await tester.pump();
 
-    await tester.tap(find.byTooltip('收起目录'));
+    await tester.tap(find.byTooltip('Thu gọn mục lục'));
     await tester.pump();
     expect(collapsed, isTrue);
 
@@ -300,7 +301,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DesktopChapterSidebar), findsOneWidget);
-      await tester.tap(find.byTooltip('收起目录'));
+      await tester.tap(find.byTooltip('Thu gọn mục lục'));
       await tester.pumpAndSettle();
       expect(find.byType(DesktopChapterSidebar), findsNothing);
       expect(
@@ -400,8 +401,12 @@ void main() {
         );
         expect(find.byKey(const Key('windows-hongguo-home')), findsOneWidget);
         expect(requestedOffsets, isEmpty);
-        await tester.ensureVisible(find.text('浏览全部短剧与漫剧'));
-        await tester.tap(find.text('浏览全部短剧与漫剧'));
+        await tester.ensureVisible(
+          find.text('Duyệt tất cả phim ngắn và truyện tranh động'),
+        );
+        await tester.tap(
+          find.text('Duyệt tất cả phim ngắn và truyện tranh động'),
+        );
         for (
           var attempt = 0;
           attempt < 30 &&

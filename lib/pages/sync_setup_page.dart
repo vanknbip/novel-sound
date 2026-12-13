@@ -13,9 +13,9 @@ import '../widgets/settings/settings_widgets.dart';
 import 'sync_folder_picker.dart';
 
 typedef CloudSyncLogin = Future<String?> Function(String provider);
-Future<String?> loginCloudSync(String provider) => const AppMethodChannel(
-  'fqapp/cloud_login',
-).invokeMethod<String>('login', {'provider': provider});
+Future<String?> loginCloudSync(String provider) =>
+    const AppMethodChannel('fqapp/cloud_login')
+        .invokeMethod<String>('login', {'provider': provider});
 
 class SyncSetupPage extends StatefulWidget {
   const SyncSetupPage({
@@ -175,9 +175,7 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
     } catch (failure) {
       if (mounted) {
         setState(
-          () => error = failure is SyncFailure
-              ? failure.message
-              : 'Thao tác chưa hoàn thành, hãy kiểm tra kết nối hoặc đăng nhập lại',
+          () => error = failure is SyncFailure ? failure.message : 'Thao tác chưa hoàn thành, hãy kiểm tra kết nối hoặc đăng nhập lại',
         );
       }
     } finally {
@@ -209,7 +207,9 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
         mode: LaunchMode.externalApplication,
       );
       if (!opened) {
-        throw const SyncFailure('Không thể mở trang chính thức Weiyun, vui lòng truy cập $_weiyunAuthorizationUrl trong trình duyệt');
+        throw const SyncFailure(
+          'Không thể mở trang chính thức Weiyun, vui lòng truy cập $_weiyunAuthorizationUrl trong trình duyệt',
+        );
       }
     });
   }
@@ -218,7 +218,9 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
     final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text?.trim();
     if (!mounted) return;
     if (text == null || text.isEmpty) {
-      throw const SyncFailure('Hãy sao chép API Key từ trang web chính thức của Weiyun trước');
+      throw const SyncFailure(
+        'Hãy sao chép API Key từ trang web chính thức của Weiyun trước',
+      );
     }
     weiyunToken.text = text;
   });
@@ -283,7 +285,10 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
         .where((folder) => folder.name == folderName.text.trim())
         .toList();
     SyncFolder selected;
-    if (matches.length > 1) throw const SyncFailure('Có thư mục trùng tên, vui lòng quay lại sửa tên thư mục');
+    if (matches.length > 1)
+      throw const SyncFailure(
+        'Có thư mục trùng tên, vui lòng quay lại sửa tên thư mục',
+      );
     if (matches.isNotEmpty) {
       selected = matches.single;
     } else {
@@ -291,7 +296,8 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
       final confirmed = await showSettingsConfirmDialog(
         context: context,
         title: 'Tạo thư mục đồng bộ mới',
-        message: 'Không tìm thấy “${folderName.text.trim()}”, có tạo mới thư mục này không?',
+        message:
+            'Không tìm thấy “${folderName.text.trim()}”, có tạo mới thư mục này không?',
         confirmLabel: 'Tạo mới',
       );
       if (!confirmed) return;
@@ -363,7 +369,9 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
               children: [
                 if (step != 0 || provider != 'weiyun') ...[
                   Text(
-                    manual ? 'Đăng nhập → Thư mục → Token → Lưu' : 'Đăng nhập → Chọn thư mục → Lưu',
+                    manual
+                        ? 'Đăng nhập → Thư mục → Token → Lưu'
+                        : 'Đăng nhập → Chọn thư mục → Lưu',
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),
@@ -422,11 +430,15 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                     ),
                   ] else if (provider == 'weiyun') ...[
                     if (weiyunTokenEntry) ...[
-                      const Text('Đăng ký API Key trên trang chính thức Weiyun, sao chép rồi quay lại Thập Cẩm Phô dán.'),
+                      const Text(
+                        'Đăng ký API Key trên trang chính thức Weiyun, sao chép rồi quay lại Thập Cẩm Phô dán.',
+                      ),
                       const SizedBox(height: 12),
                       OutlinedButton(
                         onPressed: busy ? null : openWeiyunAuthorization,
-                        child: const Text('Mở trang chính thức Weiyun để đăng ký'),
+                        child: const Text(
+                          'Mở trang chính thức Weiyun để đăng ký',
+                        ),
                       ),
                       const SizedBox(height: 16),
                       field(weiyunToken, 'API Key', secret: true),
@@ -491,7 +503,9 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                     FilledButton(
                       onPressed: busy ? null : login,
                       child: Text(
-                        password.text.isEmpty ? 'Đăng nhập $title' : 'Đăng nhập lại$title',
+                        password.text.isEmpty
+                            ? 'Đăng nhập $title'
+                            : 'Đăng nhập lại$title',
                       ),
                     ),
                     if (password.text.isNotEmpty)
@@ -555,7 +569,10 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                         subtitle: selection!['endpoint'],
                         onTap: busy ? null : () => run(chooseFolder),
                       ),
-                      const SettingsRow(title: 'Trạng thái đăng nhập', value: 'Đã đăng nhập'),
+                      const SettingsRow(
+                        title: 'Trạng thái đăng nhập',
+                        value: 'Đã đăng nhập',
+                      ),
                       if (isWebDavProvider(provider) &&
                           selection!['allowInsecureTls'] == 'true')
                         const SettingsRow(
@@ -567,8 +584,12 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                   ),
                   const SizedBox(height: 20),
                   if (provider == 'webdav-compat')
-                    const Text('Mọi thiết bị hãy chọn chế độ tương thích và cùng một thư mục. Sao lưu WebDAV bản cũ hãy khôi phục về máy này qua sao lưu và nhập trước.'),
-                  const Text('Đồng bộ đa thiết bị chỉ gồm mục yêu thích Fanqie, bản ghi đọc/phát và tập đã xem; không tải lên nội dung, video và thông tin đăng nhập.'),
+                    const Text(
+                      'Mọi thiết bị hãy chọn chế độ tương thích và cùng một thư mục. Sao lưu WebDAV bản cũ hãy khôi phục về máy này qua sao lưu và nhập trước.',
+                    ),
+                  const Text(
+                    'Đồng bộ đa thiết bị chỉ gồm mục yêu thích Fanqie, bản ghi đọc/phát và tập đã xem; không tải lên nội dung, video và thông tin đăng nhập.',
+                  ),
                   const SizedBox(height: 20),
                   if (preview case final summary?) ...[
                     Text(

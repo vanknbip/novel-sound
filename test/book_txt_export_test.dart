@@ -213,7 +213,7 @@ void main() {
       final gate = Completer<void>();
       final sink = _RecordingSink();
       final export = BookTxtExport(
-        directoryLoader: (bookId) async => [chapter('1', '一')],
+        directoryLoader: (bookId) async => [chapter('1', 'Một')],
         chapterLoader: (chapter) async {
           await gate.future;
           return '正文';
@@ -263,7 +263,7 @@ void main() {
     test('a sink failure is reported and no target is claimed', () async {
       final sink = _RecordingSink()..error = const ExportWriteException('磁盘已满');
       final export = BookTxtExport(
-        directoryLoader: (bookId) async => [chapter('1', '一')],
+        directoryLoader: (bookId) async => [chapter('1', 'Một')],
         chapterLoader: (chapter) async => '正文',
         sink: sink,
       );
@@ -279,12 +279,11 @@ void main() {
     test('a private target is labelled as such', () async {
       final sink = _RecordingSink()
         ..overrideTarget = const ExportTarget(
-          path:
-              '/storage/emulated/0/Android/data/com.fqapp.fqapp/files/Download/书.txt',
+          path: '/storage/emulated/0/Android/data/com.fqapp.fqapp/files/Download/书.txt',
           isPublic: false,
         );
       final export = BookTxtExport(
-        directoryLoader: (bookId) async => [chapter('1', '一')],
+        directoryLoader: (bookId) async => [chapter('1', 'Một')],
         chapterLoader: (chapter) async => '正文',
         sink: sink,
       );

@@ -74,17 +74,14 @@ void main() {
     expect(content.legacyText, '正文前半段。\n女主人设\n正文后半段。');
   });
 
-  test(
-    'inline pictures split rendering without changing the old text anchor source',
-    () {
-      const source =
-          '<p>前半<img src="https://images.test/a"/>后半<img src="https://images.test/a"/>结束</p>';
-      final content = parseChapterContent(source);
-      expect(_sequence(content), ['前半', 'image', '后半', 'image', '结束']);
-      expect(content.legacyText, '前半后半结束');
-      expect(content.images, hasLength(2));
-    },
-  );
+  test('inline pictures split rendering without changing the old text anchor source', () {
+    const source =
+        '<p>前半<img src="https://images.test/a"/>后半<img src="https://images.test/a"/>结束</p>';
+    final content = parseChapterContent(source);
+    expect(_sequence(content), ['前半', 'image', '后半', 'image', '结束']);
+    expect(content.legacyText, '前半后半结束');
+    expect(content.images, hasLength(2));
+  });
 
   test(
     'cache round trips preserve literal markup and signed URLs exactly once',

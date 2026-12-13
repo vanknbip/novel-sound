@@ -28,19 +28,19 @@ void main() {
     await pumpHost(tester, () async {
       result = await showAiCostDialog(
         tester.element(find.text('打开')),
-        title: '每日费用上限',
-        label: '金额',
+        title: 'Giới hạn chi phí mỗi ngày',
+        label: 'Số tiền',
         currency: '¥',
         initial: 3.5,
       );
     });
-    expect(find.text('每日费用上限'), findsOneWidget);
+    expect(find.text('Giới hạn chi phí mỗi ngày'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '3.5');
-    await tester.tap(find.text('取消'));
+    await tester.tap(find.text('Hủy'));
     await tester.pump(); // pop 生效：future 完成，此时退出动画尚未结束
     await tester.pumpAndSettle(); // 退出动画播完，弹窗子树卸载
     expect(result!.saved, isFalse);
-    expect(find.text('每日费用上限'), findsNothing);
+    expect(find.text('Giới hạn chi phí mỗi ngày'), findsNothing);
   });
 
   testWidgets('cost dialog save keeps unmount clean', (tester) async {
@@ -48,19 +48,19 @@ void main() {
     await pumpHost(tester, () async {
       result = await showAiCostDialog(
         tester.element(find.text('打开')),
-        title: '每本书费用上限',
-        label: '金额',
+        title: 'Giới hạn chi phí mỗi cuốn',
+        label: 'Số tiền',
         currency: '¥',
         initial: 0,
       );
     });
     await tester.enterText(find.byType(TextField), '2.5');
-    await tester.tap(find.text('保存'));
+    await tester.tap(find.text('Lưu'));
     await tester.pump();
     await tester.pumpAndSettle();
     expect(result!.saved, isTrue);
     expect(result!.value, 2.5);
-    expect(find.text('每本书费用上限'), findsNothing);
+    expect(find.text('Giới hạn chi phí mỗi cuốn'), findsNothing);
   });
 
   testWidgets('limit dialog save keeps unmount clean', (tester) async {
@@ -68,18 +68,18 @@ void main() {
     await pumpHost(tester, () async {
       result = await showAiLimitDialog(
         tester.element(find.text('打开')),
-        title: '每日上限',
+        title: 'Giới hạn hằng ngày',
         tokenInitial: 1000,
         requestInitial: 10,
       );
     });
     await tester.enterText(find.byType(TextField).first, '2000');
-    await tester.tap(find.text('保存'));
+    await tester.tap(find.text('Lưu'));
     await tester.pump();
     await tester.pumpAndSettle();
     expect(result!.tokens, 2000);
     expect(result!.requests, 10);
-    expect(find.text('每日上限'), findsNothing);
+    expect(find.text('Giới hạn hằng ngày'), findsNothing);
   });
 
   testWidgets('int dialog cancel keeps unmount clean', (tester) async {
@@ -87,16 +87,16 @@ void main() {
     await pumpHost(tester, () async {
       result = await showAiIntDialog(
         tester.element(find.text('打开')),
-        title: '请求次数上限',
+        title: 'Giới hạn số yêu cầu',
         label: '次数',
         initial: 20,
       );
     });
-    await tester.tap(find.text('取消'));
+    await tester.tap(find.text('Hủy'));
     await tester.pump();
     await tester.pumpAndSettle();
     expect(result, isNull);
-    expect(find.text('请求次数上限'), findsNothing);
+    expect(find.text('Giới hạn số yêu cầu'), findsNothing);
   });
 
   testWidgets('secret dialog save keeps unmount clean', (tester) async {
@@ -110,7 +110,7 @@ void main() {
     });
     expect(find.text('API Key'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'sk-test-123');
-    await tester.tap(find.text('保存'));
+    await tester.tap(find.text('Lưu'));
     await tester.pump();
     await tester.pumpAndSettle();
     expect(result, 'sk-test-123');

@@ -116,7 +116,7 @@ void main() {
             id: '9001',
             title: '导出测试书',
             cover: '',
-            author: '作者',
+            author: 'Tác giả',
             badge: '',
             ep: '',
             kind: 'book',
@@ -155,7 +155,7 @@ void main() {
 
       await tapAndWait(
         tester,
-        find.text('导出备份'),
+        find.text('Xuất bản sao lưu'),
         find.textContaining('备份文件已保存'),
       );
 
@@ -192,12 +192,16 @@ void main() {
       );
       expect(find.byType(SettingsArchivePage), findsOneWidget);
 
-      await tapAndWait(tester, find.text('从备份文件恢复'), find.text('恢复预览'));
-      expect(find.text('分组'), findsOneWidget);
+      await tapAndWait(
+        tester,
+        find.text('Khôi phục từ tệp sao lưu'),
+        find.text('Khôi phục xem trước'),
+      );
+      expect(find.text('Nhóm'), findsOneWidget);
 
       await tapAndWait(
         tester,
-        find.text('确认恢复到本机'),
+        find.text('Xác nhận khôi phục về thiết bị này'),
         find.textContaining('恢复完成'),
       );
 
@@ -233,7 +237,7 @@ void main() {
 
         await tapAndWait(
           tester,
-          find.text('从历史文件导入'),
+          find.text('Nhập từ tệp lịch sử'),
           find.textContaining('导入预览'),
         );
         expect(find.text('历史作品 0'), findsOneWidget);
@@ -297,7 +301,7 @@ void main() {
           );
           await tapAndWait(
             tester,
-            find.text('从历史文件导入'),
+            find.text('Nhập từ tệp lịch sử'),
             find.textContaining('导入预览'),
           );
           expect(find.text('历史作品 0'), findsOneWidget);
@@ -491,19 +495,19 @@ void main() {
           style: AppThemeStyle.archive,
         );
 
-        await tester.tap(find.text('从番茄账号读取'));
+        await tester.tap(find.text('Đọc từ tài khoản Fanqie'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
         expect(collector.collectCalls, 1);
         expect(find.text('正在读取书架列表…'), findsOneWidget);
         // The archive shell reports progress inline with a cancel action.
-        expect(find.text('取消读取'), findsOneWidget);
+        expect(find.text('Hủy đọc'), findsOneWidget);
         expect(find.byType(LinearProgressIndicator), findsWidgets);
 
-        await tester.tap(find.text('取消读取'));
+        await tester.tap(find.text('Hủy đọc'));
         await tester.pumpAndSettle();
-        expect(find.text('读取已取消，未导入本机'), findsOneWidget);
-        expect(find.text('取消读取'), findsNothing);
+        expect(find.text('Đọc đã hủy, chưa nhập vào máy này'), findsOneWidget);
+        expect(find.text('Hủy đọc'), findsNothing);
         expect(ShelfStore.instance.records(), isEmpty);
         expect(tester.takeException(), isNull);
       } finally {
@@ -532,11 +536,14 @@ void main() {
         find.byKey(const ValueKey('replacement-value')),
         '美国',
       );
-      await tester.enterText(find.widgetWithText(TextField, '测试文本'), '漂亮国的书');
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Văn bản kiểm tra'),
+        '漂亮国的书',
+      );
       await tester.pumpAndSettle();
 
       await tester.runAsync(() async {
-        await tester.tap(find.text('预览本条规则'));
+        await tester.tap(find.text('Xem trước quy tắc này'));
       });
       for (var i = 0; i < 300; i++) {
         await tester.runAsync(
@@ -548,7 +555,7 @@ void main() {
       await tester.pump();
       expect(find.text('美国的书'), findsOneWidget);
 
-      await tester.tap(find.text('保存'));
+      await tester.tap(find.text('Lưu'));
       await tester.pumpAndSettle();
       expect(replacement.snapshot.rules.single.pattern, '漂亮国');
       expect(find.byKey(const ValueKey('replacement-edit-0')), findsOneWidget);
@@ -578,9 +585,9 @@ void main() {
 
       await pumpStyled(tester, const LogViewerPage());
 
-      await tester.tap(find.byTooltip('日志操作'));
+      await tester.tap(find.byTooltip('Thao tác nhật ký'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('复制筛选结果'));
+      await tester.tap(find.text('Sao chép kết quả lọc'));
       await tester.pumpAndSettle();
 
       expect(copied, contains('待复制的日志'));
@@ -597,9 +604,9 @@ void main() {
         style: AppThemeStyle.archive,
       );
 
-      await tester.tap(find.byTooltip('日志操作'));
+      await tester.tap(find.byTooltip('Thao tác nhật ký'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('导出筛选结果'));
+      await tester.tap(find.text('Xuất kết quả lọc'));
       await tester.pumpAndSettle();
 
       expect(sink.fileName, startsWith('fqapp-app-logs-'));

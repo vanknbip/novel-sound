@@ -84,7 +84,7 @@ void main() {
                 .height,
         closeTo(9 / 16, .01),
       );
-      expect(find.byTooltip('收起面板'), findsOneWidget);
+      expect(find.byTooltip('Thu gọn bảng'), findsOneWidget);
       expect(find.byKey(const ValueKey('desktop-nav-pane')), findsOneWidget);
       final drawer = find.byKey(const Key('windows-hongguo-player-drawer'));
       await tester.tap(
@@ -97,15 +97,15 @@ void main() {
       );
       expect(comments.seriesId, 'series-1');
       expect(comments.embedded, isTrue);
-      await tester.tap(find.byTooltip('收起面板'));
+      await tester.tap(find.byTooltip('Thu gọn bảng'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('展开面板'));
+      await tester.tap(find.byTooltip('Mở rộng bảng'));
       await tester.pump();
       expect(find.byType(PlayletCommentPanel), findsOneWidget);
-      await tester.tap(find.text('弹幕').last);
+      await tester.tap(find.text('Bình luận chạy').last);
       await tester.pump();
-      expect(find.text('当前已加载弹幕'), findsOneWidget);
-      await tester.tap(find.text('选集').last);
+      expect(find.text('Đã tải bình luận chạy hiện tại'), findsOneWidget);
+      await tester.tap(find.text('Chọn tập').last);
       await tester.pumpAndSettle();
       final episode = find.byKey(const ValueKey('windows-player-episode-1'));
       expect(episode, findsOneWidget);

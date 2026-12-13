@@ -40,21 +40,29 @@ class ShelfCoverStore {
       bytes = raw;
     } else if (raw is List<int>) {
       if (raw.length > maxCoverBytes) {
-        throw const FormatException('Ảnh bìa quá lớn, vui lòng chọn ảnh trong vòng 10 MB');
+        throw const FormatException(
+          'Ảnh bìa quá lớn, vui lòng chọn ảnh trong vòng 10 MB',
+        );
       }
       bytes = Uint8List.fromList(raw);
     } else {
       final path = selected['path'];
       if (path is! String || path.isEmpty) {
-        throw const FormatException('Không thể đọc ảnh đã chọn, vui lòng chọn lại');
+        throw const FormatException(
+          'Không thể đọc ảnh đã chọn, vui lòng chọn lại',
+        );
       }
       final file = File(path);
       if (!await file.exists()) {
-        throw const FormatException('Hình ảnh đã chọn không tồn tại, hãy chọn lại');
+        throw const FormatException(
+          'Hình ảnh đã chọn không tồn tại, hãy chọn lại',
+        );
       }
       final length = await file.length();
       if (length <= 0 || length > maxCoverBytes) {
-        throw const FormatException('Ảnh bìa quá lớn hoặc trống, vui lòng chọn ảnh trong vòng 10 MB');
+        throw const FormatException(
+          'Ảnh bìa quá lớn hoặc trống, vui lòng chọn ảnh trong vòng 10 MB',
+        );
       }
       bytes = await file.readAsBytes();
     }
@@ -138,10 +146,14 @@ class ShelfCoverStore {
     return Isolate.run(() {
       final decoded = img.decodeImage(bytes);
       if (decoded == null || decoded.width <= 0 || decoded.height <= 0) {
-        throw const FormatException('Không hỗ trợ định dạng ảnh này, vui lòng chọn JPG, PNG hoặc WebP');
+        throw const FormatException(
+          'Không hỗ trợ định dạng ảnh này, vui lòng chọn JPG, PNG hoặc WebP',
+        );
       }
       if (decoded.width * decoded.height > _maxCoverPixels) {
-        throw const FormatException('Độ phân giải ảnh quá cao, vui lòng chọn ảnh nhỏ hơn');
+        throw const FormatException(
+          'Độ phân giải ảnh quá cao, vui lòng chọn ảnh nhỏ hơn',
+        );
       }
       var processed = decoded;
       if (decoded.width > _maxCoverEdge || decoded.height > _maxCoverEdge) {

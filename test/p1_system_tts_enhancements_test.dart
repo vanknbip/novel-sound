@@ -89,157 +89,146 @@ void main() {
     messenger.setMockMethodCallHandler(_playerMethods, null);
   });
 
-  test(
-    'SystemTtsPreferences clamps/persists pitch & voice, copyWith keeps volume, and SystemTtsVoice sorts Chinese local first',
-    () async {
-      const initial = SystemTtsPreferences(
-        engine: 'com.google.android.tts',
-        rate: 1.4,
-        pitch: 1.3,
-        voice: 'zh-cn-local-1',
-        volume: 0.75,
-      );
-      await initial.save();
+  test('SystemTtsPreferences clamps/persists pitch & voice, copyWith keeps volume, and SystemTtsVoice sorts Chinese local first', () async {
+    const initial = SystemTtsPreferences(
+      engine: 'com.google.android.tts',
+      rate: 1.4,
+      pitch: 1.3,
+      voice: 'zh-cn-local-1',
+      volume: 0.75,
+    );
+    await initial.save();
 
-      final loaded = await SystemTtsPreferences.load();
-      expect(loaded.engine, 'com.google.android.tts');
-      expect(loaded.rate, 1.4);
-      expect(loaded.pitch, 1.3);
-      expect(loaded.voice, 'zh-cn-local-1');
-      expect(loaded.volume, 0.75);
+    final loaded = await SystemTtsPreferences.load();
+    expect(loaded.engine, 'com.google.android.tts');
+    expect(loaded.rate, 1.4);
+    expect(loaded.pitch, 1.3);
+    expect(loaded.voice, 'zh-cn-local-1');
+    expect(loaded.volume, 0.75);
 
-      // copyWith preserves volume when updating pitch/rate.
-      final updated = loaded.copyWith(pitch: 1.8);
-      expect(updated.volume, 0.75);
-      expect(updated.voice, 'zh-cn-local-1');
-      expect(updated.pitch, 1.8);
+    // copyWith preserves volume when updating pitch/rate.
+    final updated = loaded.copyWith(pitch: 1.8);
+    expect(updated.volume, 0.75);
+    expect(updated.voice, 'zh-cn-local-1');
+    expect(updated.pitch, 1.8);
 
-      // Voice sorting puts Chinese local first, then Chinese network, then non-Chinese.
-      final voices = await SystemTts.voices();
-      expect(voices.map((v) => v.name).toList(), [
-        'zh-cn-local-1',
-        'zh-cn-network-1',
-        'en-us-x-sfg-local',
-      ]);
-    },
-  );
+    // Voice sorting puts Chinese local first, then Chinese network, then non-Chinese.
+    final voices = await SystemTts.voices();
+    expect(voices.map((v) => v.name).toList(), [
+      'zh-cn-local-1',
+      'zh-cn-network-1',
+      'en-us-x-sfg-local',
+    ]);
+  });
 
-  test(
-    'SystemTtsPlayback supports live mid-narration speed, pitch, and voice changes via QUEUE_FLUSH without losing position',
-    () async {
-      final book = SystemTtsBook(
-        bookId: 'book-1',
-        title: '测试书',
-        chapters: [
-          Chapter(itemId: 'ch-1', title: '第一章', volumeName: ''),
-          Chapter(itemId: 'ch-2', title: '第二章', volumeName: ''),
-        ],
-        startIndex: 0,
-        initialContent: ChapterContent.fromCacheText(
-          '第一句朗读测试。第二句紧随其后。第三句压轴登场。',
-        ),
-        historyStore: MemoryReaderStore(),
-      );
-      final playback = SystemTtsPlayback(
-        book,
-        beforePlay: () async {},
-        onStop: () {},
-      );
-      addTearDown(playback.close);
+  test('SystemTtsPlayback supports live mid-narration speed, pitch, and voice changes via QUEUE_FLUSH without losing position', () async {
+    final book = SystemTtsBook(
+      bookId: 'book-1',
+      title: '测试书',
+      chapters: [
+        Chapter(itemId: 'ch-1', title: '第一章', volumeName: ''),
+        Chapter(itemId: 'ch-2', title: '第二章', volumeName: ''),
+      ],
+      startIndex: 0,
+      initialContent: ChapterContent.fromCacheText('第一句朗读测试。第二句紧随其后。第三句压轴登场。'),
+      historyStore: MemoryReaderStore(),
+    );
+    final playback = SystemTtsPlayback(
+      book,
+      beforePlay: () async {},
+      onStop: () {},
+    );
+    addTearDown(playback.close);
 
-      playback.start();
-      await Future<void>.delayed(const Duration(milliseconds: 40));
+    playback.start();
+    await Future<void>.delayed(const Duration(milliseconds: 40));
 
-      final initialSpeaks = calls.where((c) => c.method == 'speak').toList();
-      expect(initialSpeaks, isNotEmpty);
-      expect(initialSpeaks.first.arguments['queue'], isFalse);
+    final initialSpeaks = calls.where((c) => c.method == 'speak').toList();
+    expect(initialSpeaks, isNotEmpty);
+    expect(initialSpeaks.first.arguments['queue'], isFalse);
 
-      // Live rate adjustment while narrating -> calls setRate + flushes queue from current sentence!
-      calls.clear();
-      await playback.setLiveRate(1.8);
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      expect(playback.rate, 1.8);
-      expect(
-        calls.any((c) => c.method == 'setRate' && c.arguments['rate'] == 1.8),
-        isTrue,
-      );
-      final afterRateSpeaks = calls.where((c) => c.method == 'speak').toList();
-      expect(afterRateSpeaks, isNotEmpty);
-      expect(afterRateSpeaks.first.arguments['queue'], isFalse);
-      expect(afterRateSpeaks.first.arguments['text'], '第一句朗读测试。');
+    // Live rate adjustment while narrating -> calls setRate + flushes queue from current sentence!
+    calls.clear();
+    await playback.setLiveRate(1.8);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(playback.rate, 1.8);
+    expect(
+      calls.any((c) => c.method == 'setRate' && c.arguments['rate'] == 1.8),
+      isTrue,
+    );
+    final afterRateSpeaks = calls.where((c) => c.method == 'speak').toList();
+    expect(afterRateSpeaks, isNotEmpty);
+    expect(afterRateSpeaks.first.arguments['queue'], isFalse);
+    expect(afterRateSpeaks.first.arguments['text'], '第一句朗读测试。');
 
-      // Live pitch & voice changes -> call setPitch / setVoice + flush current sentence!
-      calls.clear();
-      await playback.setLivePitch(1.4);
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      expect(playback.pitch, 1.4);
-      expect(
-        calls.any((c) => c.method == 'setPitch' && c.arguments['pitch'] == 1.4),
-        isTrue,
-      );
+    // Live pitch & voice changes -> call setPitch / setVoice + flush current sentence!
+    calls.clear();
+    await playback.setLivePitch(1.4);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(playback.pitch, 1.4);
+    expect(
+      calls.any((c) => c.method == 'setPitch' && c.arguments['pitch'] == 1.4),
+      isTrue,
+    );
 
-      calls.clear();
-      await playback.setLiveVoice('zh-cn-local-1');
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      expect(playback.voice, 'zh-cn-local-1');
-      expect(
-        calls.any(
-          (c) =>
-              c.method == 'setVoice' && c.arguments['voice'] == 'zh-cn-local-1',
-        ),
-        isTrue,
-      );
-    },
-  );
+    calls.clear();
+    await playback.setLiveVoice('zh-cn-local-1');
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(playback.voice, 'zh-cn-local-1');
+    expect(
+      calls.any(
+        (c) =>
+            c.method == 'setVoice' && c.arguments['voice'] == 'zh-cn-local-1',
+      ),
+      isTrue,
+    );
+  });
 
-  test(
-    'SystemTtsPlayback sleep timer supports end-of-chapter pause isolated from AudioPreferences and timed countdown',
-    () async {
-      final book = SystemTtsBook(
-        bookId: 'book-2',
-        title: '定时测试书',
-        chapters: [
-          Chapter(itemId: 'ch-1', title: '第一章', volumeName: ''),
-          Chapter(itemId: 'ch-2', title: '第二章', volumeName: ''),
-        ],
-        startIndex: 0,
-        initialContent: ChapterContent.fromCacheText('本章只有一句话。'),
-        historyStore: MemoryReaderStore(),
-      );
-      final playback = SystemTtsPlayback(
-        book,
-        beforePlay: () async {},
-        onStop: () {},
-      );
-      addTearDown(playback.close);
+  test('SystemTtsPlayback sleep timer supports end-of-chapter pause isolated from AudioPreferences and timed countdown', () async {
+    final book = SystemTtsBook(
+      bookId: 'book-2',
+      title: '定时测试书',
+      chapters: [
+        Chapter(itemId: 'ch-1', title: '第一章', volumeName: ''),
+        Chapter(itemId: 'ch-2', title: '第二章', volumeName: ''),
+      ],
+      startIndex: 0,
+      initialContent: ChapterContent.fromCacheText('本章只有一句话。'),
+      historyStore: MemoryReaderStore(),
+    );
+    final playback = SystemTtsPlayback(
+      book,
+      beforePlay: () async {},
+      onStop: () {},
+    );
+    addTearDown(playback.close);
 
-      playback.start();
-      await Future<void>.delayed(const Duration(milliseconds: 40));
+    playback.start();
+    await Future<void>.delayed(const Duration(milliseconds: 40));
 
-      // Minute timer sets countdown & cancels cleanly.
-      playback.setSleepTimer(const SleepTimerChoice.minutes(15));
-      expect(playback.hasSleepTimer, isTrue);
-      expect(playback.sleepRemaining, isNotNull);
-      expect(playback.sleepRemaining!.inMinutes, greaterThanOrEqualTo(14));
-      playback.cancelSleepTimer();
-      expect(playback.hasSleepTimer, isFalse);
+    // Minute timer sets countdown & cancels cleanly.
+    playback.setSleepTimer(const SleepTimerChoice.minutes(15));
+    expect(playback.hasSleepTimer, isTrue);
+    expect(playback.sleepRemaining, isNotNull);
+    expect(playback.sleepRemaining!.inMinutes, greaterThanOrEqualTo(14));
+    playback.cancelSleepTimer();
+    expect(playback.hasSleepTimer, isFalse);
 
-      // End-of-chapter timer pauses after current chapter finishes without advancing to ch-2.
-      playback.setSleepTimer(const SleepTimerChoice.endOfChapter());
-      expect(playback.sleepAtChapterEnd, isTrue);
-      expect(AudioPreferences.instance.sleepAtChapterEnd, isFalse);
+    // End-of-chapter timer pauses after current chapter finishes without advancing to ch-2.
+    playback.setSleepTimer(const SleepTimerChoice.endOfChapter());
+    expect(playback.sleepAtChapterEnd, isTrue);
+    expect(AudioPreferences.instance.sleepAtChapterEnd, isFalse);
 
-      final spokenCall = calls.firstWhere((c) => c.method == 'speak');
-      final utteranceId = spokenCall.arguments['id'] as String;
-      await emitTtsEvent({'type': 'start', 'id': utteranceId});
-      await emitTtsEvent({'type': 'done', 'id': utteranceId});
-      await Future<void>.delayed(const Duration(milliseconds: 40));
+    final spokenCall = calls.firstWhere((c) => c.method == 'speak');
+    final utteranceId = spokenCall.arguments['id'] as String;
+    await emitTtsEvent({'type': 'start', 'id': utteranceId});
+    await emitTtsEvent({'type': 'done', 'id': utteranceId});
+    await Future<void>.delayed(const Duration(milliseconds: 40));
 
-      expect(playback.index, 0);
-      expect(playback.wantPlay, isFalse);
-      expect(playback.sleepAtChapterEnd, isFalse);
-    },
-  );
+    expect(playback.index, 0);
+    expect(playback.wantPlay, isFalse);
+    expect(playback.sleepAtChapterEnd, isFalse);
+  });
 
   testWidgets(
     'SystemTtsSettingsPage renders voice picker, rate & pitch sliders, and preview button',
@@ -334,7 +323,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('tts-timer-chapter')));
       await tester.pump();
       expect(playback.sleepAtChapterEnd, isTrue);
-      expect(find.text('剩余本章'), findsOneWidget);
+      expect(find.text('Phần còn lại của chương này'), findsOneWidget);
 
       playback.cancelSleepTimer();
       await tester.pumpWidget(const SizedBox.shrink());

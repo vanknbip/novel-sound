@@ -39,9 +39,8 @@ Widget _app(Widget body, {double scale = 1, bool classic = true}) =>
         ],
       ),
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(scale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(scale)),
         child: child!,
       ),
       home: Scaffold(body: body),
@@ -193,8 +192,8 @@ void main() {
       if (close) {
         await tester.tap(find.byTooltip('关闭'));
       } else {
-        await tester.ensureVisible(find.text('停止缓存'));
-        await tester.tap(find.text('停止缓存'));
+        await tester.ensureVisible(find.text('Dừng cache'));
+        await tester.tap(find.text('Dừng cache'));
       }
       await tester.pumpAndSettle();
       pending.complete(_text('停止后到达的正文'));
@@ -207,7 +206,7 @@ void main() {
         expect(find.byType(ChapterCacheSheet), findsNothing);
       } else {
         expect(find.textContaining('已停止缓存'), findsOneWidget);
-        expect(find.text('停止缓存'), findsNothing);
+        expect(find.text('Dừng cache'), findsNothing);
         expect(
           tester
               .widget<OutlinedButton>(

@@ -31,7 +31,7 @@ Future<Future<bool>> _open(
     _context,
     title: title,
     message: '删除后不可恢复。',
-    confirmLabel: '删除',
+    confirmLabel: 'Xóa',
     destructive: destructive,
     confirmKey: const Key('history-delete-confirm'),
     cancelKey: const Key('history-delete-cancel'),

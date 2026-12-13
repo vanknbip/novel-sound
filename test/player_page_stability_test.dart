@@ -92,7 +92,7 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await _flush(tester);
     expect(session.players.single.isPlaying, true);
-    await tester.tap(find.byTooltip('暂停'));
+    await tester.tap(find.byTooltip('Tạm dừng'));
     await _flush(tester);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -284,7 +284,7 @@ void main() {
       session.players.single.emitPosition(const Duration(seconds: 62));
       session.players.single.errors.add(StateError('decode failed'));
       await _flush(tester);
-      expect(find.text('播放失败'), findsOneWidget);
+      expect(find.text('Phát thất bại'), findsOneWidget);
       expect(find.textContaining('decode failed'), findsNothing);
       expect(session.players.single.disposed, true);
       await tester.tap(find.widgetWithText(OutlinedButton, '重试'));
@@ -313,7 +313,7 @@ void main() {
         },
       );
       await _mount(tester, session);
-      expect(find.text('播放失败'), findsOneWidget);
+      expect(find.text('Phát thất bại'), findsOneWidget);
       expect(find.textContaining('source unavailable'), findsNothing);
       await tester.tap(find.widgetWithText(OutlinedButton, '重试'));
       await tester.pump(const Duration(milliseconds: 350));

@@ -24,7 +24,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const MaterialApp(home: LibraryBackupPage()));
-    final entry = find.text('WebDAV 同步');
+    final entry = find.text('Đồng bộ WebDAV');
     await tester.drag(
       find.byKey(const ValueKey('backup-scroll')),
       const Offset(0, -180),
@@ -33,7 +33,10 @@ void main() {
     await tester.tap(entry);
     await tester.pumpAndSettle();
     expect(find.byType(WebDavSyncPage), findsOneWidget);
-    expect(find.text('旧版 WebDAV 直接同步已停用'), findsOneWidget);
+    expect(
+      find.text('Đồng bộ trực tiếp WebDAV phiên bản cũ đã ngừng dùng'),
+      findsOneWidget,
+    );
     expect(find.byType(TextFormField), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -77,7 +80,7 @@ void main() {
           const ValueKey('sync-webdav-allow-insecure-tls'),
         );
         expect(switchFinder, findsOneWidget);
-        expect(find.text('跳过 HTTPS 证书验证'), findsOneWidget);
+        expect(find.text('Bỏ qua xác minh chứng chỉ HTTPS'), findsOneWidget);
         expect(find.textContaining('中间人截获'), findsOneWidget);
         expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
 
@@ -97,16 +100,16 @@ void main() {
         // Turning ON shows confirmation dialog; cancelling keeps it OFF.
         await tester.tap(switchFinder);
         await tester.pumpAndSettle();
-        expect(find.text('跳过 HTTPS 证书验证？'), findsOneWidget);
+        expect(find.text('Bỏ qua xác minh chứng chỉ HTTPS?'), findsOneWidget);
         expect(find.textContaining('pan.server.lan'), findsWidgets);
-        await tester.tap(find.text('取消'));
+        await tester.tap(find.text('Hủy'));
         await tester.pumpAndSettle();
         expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
 
         // Confirming enables it.
         await tester.tap(switchFinder);
         await tester.pumpAndSettle();
-        await tester.tap(find.text('了解风险并开启'));
+        await tester.tap(find.text('Hiểu rủi ro và bật'));
         await tester.pumpAndSettle();
         expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
 
@@ -134,20 +137,20 @@ void main() {
         await tester.pump();
         await tester.tap(switchFinder);
         await tester.pumpAndSettle();
-        await tester.tap(find.text('了解风险并开启'));
+        await tester.tap(find.text('Hiểu rủi ro và bật'));
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('登录并继续'));
+        await tester.tap(find.text('Đăng nhập và tiếp tục'));
         await tester.pumpAndSettle();
         expect(openedConfigs.single['allowInsecureTls'], 'true');
         expect(find.byType(SyncFolderPicker), findsOneWidget);
 
-        await tester.tap(find.text('使用此目录'));
+        await tester.tap(find.text('Sử dụng thư mục này'));
         await tester.pumpAndSettle();
-        expect(find.text('HTTPS 证书验证'), findsOneWidget);
-        expect(find.text('已跳过'), findsOneWidget);
+        expect(find.text('Xác minh chứng chỉ HTTPS'), findsOneWidget);
+        expect(find.text('Đã bỏ qua'), findsOneWidget);
 
-        await tester.tap(find.text('保存并启用'));
+        await tester.tap(find.text('Lưu và bật'));
         await tester.pumpAndSettle();
         expect(store.configured.single['allowInsecureTls'], 'true');
         expect(
@@ -174,7 +177,7 @@ void main() {
         find.byKey(const ValueKey('sync-webdav-allow-insecure-tls')),
         findsNothing,
       );
-      expect(find.text('隐式 FTPS'), findsOneWidget);
+      expect(find.text('FTPS ngầm'), findsOneWidget);
     });
 
     testWidgets(
@@ -207,11 +210,11 @@ void main() {
 
         expect(find.textContaining('创建并使用目录'), findsNothing);
         final button = tester.widget<FilledButton>(
-          find.widgetWithText(FilledButton, '使用此目录'),
+          find.widgetWithText(FilledButton, 'Sử dụng thư mục này'),
         );
         expect(button.onPressed, isNotNull);
 
-        await tester.tap(find.text('使用此目录'));
+        await tester.tap(find.text('Sử dụng thư mục này'));
         await tester.pumpAndSettle();
         expect(picked?.id, 'https://pan.server.lan/fqapp/');
       },
@@ -282,7 +285,7 @@ class _FakeSyncStore extends ChangeNotifier implements SyncSettingsStore {
   bool get busy => false;
 
   @override
-  String get status => '同步完成';
+  String get status => 'Đồng bộ hoàn tất';
 
   @override
   DateTime? get lastSuccess => null;
@@ -313,7 +316,7 @@ class _FakeSyncSession implements SyncSetupSession {
   @override
   SyncFolder get root => SyncFolder(
     config['endpoint'] ?? 'https://pan.server.lan/fqapp/',
-    '服务器目录',
+    'Thư mục máy chủ',
     path: '/fqapp/',
   );
 

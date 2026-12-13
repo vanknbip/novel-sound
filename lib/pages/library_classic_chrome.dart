@@ -14,7 +14,10 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
 
   void _setClassicLayout(BookshelfLayout layout) {
     unawaited(
-      _persist(() => _classicLayout.setLayout(layout), message: 'Bố cục đã cập nhật, nhưng không lưu được'),
+      _persist(
+        () => _classicLayout.setLayout(layout),
+        message: 'Bố cục đã cập nhật, nhưng không lưu được',
+      ),
     );
   }
 

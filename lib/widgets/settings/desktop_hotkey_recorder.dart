@@ -51,7 +51,11 @@ class _DesktopHotkeyRecorderDialogState
       ]);
       if (mounted) setState(() => _recordingReady = true);
     } catch (_) {
-      if (mounted) setState(() => _error = 'Không thể tạm dừng phím tắt toàn cục, vui lòng đóng rồi thử lại');
+      if (mounted)
+        setState(
+          () => _error =
+              'Không thể tạm dừng phím tắt toàn cục, vui lòng đóng rồi thử lại',
+        );
     }
   }
 
@@ -183,7 +187,11 @@ class _DesktopHotkeyRecorderDialogState
       onKeyEvent: _handleKeyEvent,
       child: AlertDialog(
         scrollable: true,
-        title: Text(widget.playback ? 'Đặt phím tắt phát/tạm dừng toàn cục' : 'Đặt phím sếp'),
+        title: Text(
+          widget.playback
+              ? 'Đặt phím tắt phát/tạm dừng toàn cục'
+              : 'Đặt phím sếp',
+        ),
         content: SizedBox(
           width: 360,
           child: Column(

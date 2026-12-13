@@ -294,25 +294,29 @@ final class _SecretSchema extends Struct {
   external Pointer<Void> reserved7;
 }
 
-typedef _HashTableNewFullNative =
-    Pointer<Void> Function(
-      Pointer<Void> hash,
-      Pointer<Void> equal,
-      Pointer<Void> keyDestroy,
-      Pointer<Void> valueDestroy,
-    );
-typedef _HashTableNewFullDart =
-    Pointer<Void> Function(
-      Pointer<Void> hash,
-      Pointer<Void> equal,
-      Pointer<Void> keyDestroy,
-      Pointer<Void> valueDestroy,
-    );
+typedef _HashTableNewFullNative = Pointer<Void> Function(
+  Pointer<Void> hash,
+  Pointer<Void> equal,
+  Pointer<Void> keyDestroy,
+  Pointer<Void> valueDestroy,
+);
+typedef _HashTableNewFullDart = Pointer<Void> Function(
+  Pointer<Void> hash,
+  Pointer<Void> equal,
+  Pointer<Void> keyDestroy,
+  Pointer<Void> valueDestroy,
+);
 
-typedef _HashTableInsertNative =
-    Void Function(Pointer<Void> table, Pointer<Utf8> key, Pointer<Utf8> value);
-typedef _HashTableInsertDart =
-    void Function(Pointer<Void> table, Pointer<Utf8> key, Pointer<Utf8> value);
+typedef _HashTableInsertNative = Void Function(
+  Pointer<Void> table,
+  Pointer<Utf8> key,
+  Pointer<Utf8> value,
+);
+typedef _HashTableInsertDart = void Function(
+  Pointer<Void> table,
+  Pointer<Utf8> key,
+  Pointer<Utf8> value,
+);
 
 typedef _HashTableDestroyNative = Void Function(Pointer<Void> table);
 typedef _HashTableDestroyDart = void Function(Pointer<Void> table);
@@ -326,69 +330,61 @@ typedef _GErrorFreeDart = void Function(Pointer<_GError> error);
 typedef _ObjectUnrefNative = Void Function(Pointer<Void> object);
 typedef _ObjectUnrefDart = void Function(Pointer<Void> object);
 
-typedef _StorevNative =
-    Int32 Function(
-      Pointer<_SecretSchema> schema,
-      Pointer<Void> attributes,
-      Pointer<Utf8> collection,
-      Pointer<Utf8> label,
-      Pointer<Utf8> password,
-      Pointer<Void> cancellable,
-      Pointer<Pointer<_GError>> error,
-    );
-typedef _StorevDart =
-    int Function(
-      Pointer<_SecretSchema> schema,
-      Pointer<Void> attributes,
-      Pointer<Utf8> collection,
-      Pointer<Utf8> label,
-      Pointer<Utf8> password,
-      Pointer<Void> cancellable,
-      Pointer<Pointer<_GError>> error,
-    );
+typedef _StorevNative = Int32 Function(
+  Pointer<_SecretSchema> schema,
+  Pointer<Void> attributes,
+  Pointer<Utf8> collection,
+  Pointer<Utf8> label,
+  Pointer<Utf8> password,
+  Pointer<Void> cancellable,
+  Pointer<Pointer<_GError>> error,
+);
+typedef _StorevDart = int Function(
+  Pointer<_SecretSchema> schema,
+  Pointer<Void> attributes,
+  Pointer<Utf8> collection,
+  Pointer<Utf8> label,
+  Pointer<Utf8> password,
+  Pointer<Void> cancellable,
+  Pointer<Pointer<_GError>> error,
+);
 
-typedef _LookupvNative =
-    Pointer<Utf8> Function(
-      Pointer<_SecretSchema> schema,
-      Pointer<Void> attributes,
-      Pointer<Void> cancellable,
-      Pointer<Pointer<_GError>> error,
-    );
-typedef _LookupvDart =
-    Pointer<Utf8> Function(
-      Pointer<_SecretSchema> schema,
-      Pointer<Void> attributes,
-      Pointer<Void> cancellable,
-      Pointer<Pointer<_GError>> error,
-    );
+typedef _LookupvNative = Pointer<Utf8> Function(
+  Pointer<_SecretSchema> schema,
+  Pointer<Void> attributes,
+  Pointer<Void> cancellable,
+  Pointer<Pointer<_GError>> error,
+);
+typedef _LookupvDart = Pointer<Utf8> Function(
+  Pointer<_SecretSchema> schema,
+  Pointer<Void> attributes,
+  Pointer<Void> cancellable,
+  Pointer<Pointer<_GError>> error,
+);
 
-typedef _ClearvNative =
-    Int32 Function(
-      Pointer<_SecretSchema> schema,
-      Pointer<Void> attributes,
-      Pointer<Void> cancellable,
-      Pointer<Pointer<_GError>> error,
-    );
-typedef _ClearvDart =
-    int Function(
-      Pointer<_SecretSchema> schema,
-      Pointer<Void> attributes,
-      Pointer<Void> cancellable,
-      Pointer<Pointer<_GError>> error,
-    );
+typedef _ClearvNative = Int32 Function(
+  Pointer<_SecretSchema> schema,
+  Pointer<Void> attributes,
+  Pointer<Void> cancellable,
+  Pointer<Pointer<_GError>> error,
+);
+typedef _ClearvDart = int Function(
+  Pointer<_SecretSchema> schema,
+  Pointer<Void> attributes,
+  Pointer<Void> cancellable,
+  Pointer<Pointer<_GError>> error,
+);
 
-typedef _ServiceGetSyncNative =
-    Pointer<Void> Function(
-      Uint32 flags,
-      Pointer<Void> cancellable,
-      Pointer<Pointer<_GError>> error,
-    );
-typedef _ServiceGetSyncDart =
-    Pointer<Void> Function(
-      int flags,
-      Pointer<Void> cancellable,
-      Pointer<Pointer<_GError>> error,
-    );
+typedef _ServiceGetSyncNative = Pointer<Void> Function(
+  Uint32 flags,
+  Pointer<Void> cancellable,
+  Pointer<Pointer<_GError>> error,
+);
+typedef _ServiceGetSyncDart = Pointer<Void> Function(
+  int flags,
+  Pointer<Void> cancellable,
+  Pointer<Pointer<_GError>> error,
+);
 
 typedef _PasswordFreeNative = Void Function(Pointer<Utf8> password);
 typedef _PasswordFreeDart = void Function(Pointer<Utf8> password);

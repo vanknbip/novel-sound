@@ -104,22 +104,21 @@ class WindowsHiveDataMigration {
     final support = await supportDirectory();
     final target = Directory(p.join(support.path, 'hive'));
     await support.create(recursive: true);
-    final guard = await File(
-      p.join(support.path, '.hive-migration.lock'),
-    ).open(mode: FileMode.append);
+    final guard = await File(p.join(support.path, '.hive-migration.lock'))
+        .open(mode: FileMode.append);
     try {
       await guard.lock(FileLock.exclusive);
       if (await FileSystemEntity.type(target.path, followLinks: false) !=
           FileSystemEntityType.notFound) {
-        final json =
-            jsonDecode(
-                  await File(p.join(target.path, _markerName)).readAsString(),
-                )
-                as Map<String, dynamic>;
+        final json = jsonDecode(
+          await File(p.join(target.path, _markerName)).readAsString(),
+        ) as Map<String, dynamic>;
         if (json['version'] != 1) throw const FormatException('未知的数据目录版本');
         final manifest = Map<String, String>.from(json['files'] as Map);
         if (manifest.keys.any((name) => !_isOwnedName(name))) {
-          throw const FormatException('Danh sách chuyển thư mục dữ liệu chứa tệp không xác định');
+          throw const FormatException(
+            'Danh sách chuyển thư mục dữ liệu chứa tệp không xác định',
+          );
         }
         final migration = WindowsHiveDataMigration._(
           target,
@@ -141,9 +140,8 @@ class WindowsHiveDataMigration {
             .map((f) => p.basenameWithoutExtension(f.path))
             .toSet();
         for (final box in boxNames.toList()..sort()) {
-          final lock = await File(
-            p.join(documents.path, '$box.lock'),
-          ).open(mode: FileMode.append);
+          final lock = await File(p.join(documents.path, '$box.lock'))
+              .open(mode: FileMode.append);
           locks['$box.lock'] = lock;
           await lock.lock(FileLock.exclusive);
         }
@@ -177,12 +175,18 @@ class WindowsHiveDataMigration {
             await raf.close();
           }
           if (await _digest(copy) != digest) {
-            throw FileSystemException('Kiểm tra sao chép tệp Hive thất bại', source.path);
+            throw FileSystemException(
+              'Kiểm tra sao chép tệp Hive thất bại',
+              source.path,
+            );
           }
         }
         for (final source in legacy) {
           if (await digestSource(source) != manifest[p.basename(source.path)]) {
-            throw FileSystemException('Dữ liệu cũ đã thay đổi trong quá trình chuyển', source.path);
+            throw FileSystemException(
+              'Dữ liệu cũ đã thay đổi trong quá trình chuyển',
+              source.path,
+            );
           }
         }
         await File(p.join(stage.path, _markerName)).writeAsString(
@@ -216,18 +220,16 @@ class WindowsHiveDataMigration {
   Future<bool> _hasCopy(String name) async {
     if (await File(p.join(directory.path, name)).exists()) return true;
     if (name.endsWith('.hivec') &&
-        await File(
-          p.join(directory.path, p.setExtension(name, '.hive')),
-        ).exists()) {
+        await File(p.join(directory.path, p.setExtension(name, '.hive')))
+            .exists()) {
       return true;
     }
     // The existing encrypted migration may have converted and deleted _enc.
     final plain = name.replaceFirst('_enc.', '.');
     return plain != name &&
         (await File(p.join(directory.path, plain)).exists() ||
-            await File(
-              p.join(directory.path, p.setExtension(plain, '.hive')),
-            ).exists());
+            await File(p.join(directory.path, p.setExtension(plain, '.hive')))
+                .exists());
   }
 
   Future<void> _checkRemainingCopies() async {
@@ -276,7 +278,12 @@ class WindowsHiveDataMigration {
         }
       } catch (error, stack) {
         incomplete = true;
-        AppLog.w('hive', 'Tệp dữ liệu cũ tạm thời chưa dọn dẹp, giữ tệp gốc', error: error, stack: stack);
+        AppLog.w(
+          'hive',
+          'Tệp dữ liệu cũ tạm thời chưa dọn dẹp, giữ tệp gốc',
+          error: error,
+          stack: stack,
+        );
       } finally {
         await lock?.close();
       }
@@ -298,7 +305,12 @@ class WindowsHiveDataMigration {
           }
         } catch (error, stack) {
           incomplete = true;
-          AppLog.w('hive', 'Tệp khóa cũ tạm thời chưa dọn dẹp', error: error, stack: stack);
+          AppLog.w(
+            'hive',
+            'Tệp khóa cũ tạm thời chưa dọn dẹp',
+            error: error,
+            stack: stack,
+          );
         }
       }
     }

@@ -67,7 +67,9 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     try {
       await _controller.init();
       if (!_controller.store.isAvailable) {
-        throw StateError(_controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng');
+        throw StateError(
+          _controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng',
+        );
       }
       final formal = await _controller.store.allFormal();
       final grouped = <String, List<AiFormalCacheEntry>>{};
@@ -188,7 +190,8 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
         _selecting = false;
       });
       await _load();
-      if (mounted) aiShowSnack(context, 'Đã dọn bộ nhớ đệm hiệu đính của sách đã chọn');
+      if (mounted)
+        aiShowSnack(context, 'Đã dọn bộ nhớ đệm hiệu đính của sách đã chọn');
     } catch (error) {
       if (mounted) aiShowSnack(context, 'Dọn dẹp thất bại: $error');
     } finally {
@@ -241,7 +244,10 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
             icon: Icon(LucideIcons.ellipsis_vertical, color: palette.ink),
             onSelected: (_) => unawaited(_clearAll()),
             itemBuilder: (_) => const [
-              PopupMenuItem(value: 'all', child: Text('Xóa sạch toàn bộ cache AI')),
+              PopupMenuItem(
+                value: 'all',
+                child: Text('Xóa sạch toàn bộ cache AI'),
+              ),
             ],
           ),
       ],
@@ -255,7 +261,9 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
                   children: [
                     TextButton(
                       onPressed: _busy ? null : _toggleSelectAll,
-                      child: Text(_allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'),
+                      child: Text(
+                        _allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả',
+                      ),
                     ),
                     const Spacer(),
                     TextButton(
@@ -301,7 +309,8 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
               icon: LucideIcons.inbox,
               iconTile: true,
               title: 'Đã lưu đệm ${_books.length} cuốn sách',
-              subtitle: 'Tổng cộng $entries kết quả hiệu đính · nhấn để vào và dọn dẹp theo chương',
+              subtitle:
+                  'Tổng cộng $entries kết quả hiệu đính · nhấn để vào và dọn dẹp theo chương',
             ),
           ],
         ),
@@ -314,7 +323,8 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
                 icon: LucideIcons.book_open,
                 iconTile: true,
                 title: book.title,
-                subtitle: '${book.chapterCount} chương có cache · ${book.entryCount} kết quả',
+                subtitle:
+                    '${book.chapterCount} chương có cache · ${book.entryCount} kết quả',
                 onTap: () => unawaited(_openBook(book)),
                 trailing: _selecting
                     ? Checkbox(
@@ -404,7 +414,9 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     try {
       await _controller.init();
       if (!_controller.store.isAvailable) {
-        throw StateError(_controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng');
+        throw StateError(
+          _controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng',
+        );
       }
       final formal = await _controller.store.allFormal();
       final entries = {
@@ -551,7 +563,8 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
         _selecting = false;
       });
       await _load();
-      if (mounted) aiShowSnack(context, 'Đã dọn bộ nhớ đệm hiệu đính của chương đã chọn');
+      if (mounted)
+        aiShowSnack(context, 'Đã dọn bộ nhớ đệm hiệu đính của chương đã chọn');
     } catch (error) {
       if (mounted) aiShowSnack(context, 'Dọn dẹp thất bại: $error');
     } finally {
@@ -586,7 +599,9 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     final palette = HomePalette.of(context);
     final canSelect = !_loading && _chapters.isNotEmpty;
     return SettingsScaffold(
-      title: _selecting ? '已选 ${_selected.length} 章' : 'Cache hiệu đính của cuốn này',
+      title: _selecting
+          ? '已选 ${_selected.length} 章'
+          : 'Cache hiệu đính của cuốn này',
       actions: [
         if (canSelect)
           TextButton(
@@ -605,7 +620,10 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
             enabled: !_busy,
             onSelected: (_) => unawaited(_clearBook()),
             itemBuilder: (_) => const [
-              PopupMenuItem(value: 'book', child: Text('Xóa sạch cache của cuốn này')),
+              PopupMenuItem(
+                value: 'book',
+                child: Text('Xóa sạch cache của cuốn này'),
+              ),
             ],
           ),
       ],
@@ -619,7 +637,9 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
                   children: [
                     TextButton(
                       onPressed: _busy ? null : _toggleSelectAll,
-                      child: Text(_allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'),
+                      child: Text(
+                        _allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả',
+                      ),
                     ),
                     const Spacer(),
                     TextButton(

@@ -53,165 +53,154 @@ void main() {
     );
   });
 
-  test(
-    'manual text color persists across save/load and updates scroll/paged layout specs',
-    () async {
-      const targetColor = Color(0xFF1F3552);
-      final initial = const ReaderPreferences(
-        themePreset: ReaderThemePreset.parchment,
+  test('manual text color persists across save/load and updates scroll/paged layout specs', () async {
+    const targetColor = Color(0xFF1F3552);
+    final initial = const ReaderPreferences(
+      themePreset: ReaderThemePreset.parchment,
+    );
+    final customized = initial.withManualTextColor(targetColor);
+    expect(customized.explicitTextColor, targetColor);
+    expect(customized.hasCustomTextColor, isTrue);
+    expect(customized.effectiveTextColor, targetColor);
+    expect(customized.effectiveTitleColor, targetColor);
+
+    // Verify LayoutSpec invalidates for both paged and scroll modes.
+    for (final mode in [ReaderPageMode.paged, ReaderPageMode.scroll]) {
+      final specBefore = ReaderLayoutSpec(
+        viewport: const Size(390, 800),
+        textScaler: TextScaler.noScaling,
+        preferences: initial.copyWith(pageMode: mode),
+        fontFamily: null,
       );
-      final customized = initial.withManualTextColor(targetColor);
-      expect(customized.explicitTextColor, targetColor);
-      expect(customized.hasCustomTextColor, isTrue);
-      expect(customized.effectiveTextColor, targetColor);
-      expect(customized.effectiveTitleColor, targetColor);
+      final specAfter = ReaderLayoutSpec(
+        viewport: const Size(390, 800),
+        textScaler: TextScaler.noScaling,
+        preferences: customized.copyWith(pageMode: mode),
+        fontFamily: null,
+      );
+      expect(specAfter, isNot(equals(specBefore)));
+      expect(specAfter.bodyStyle.color, targetColor);
+      expect(specAfter.titleStyle.color, targetColor);
+    }
 
-      // Verify LayoutSpec invalidates for both paged and scroll modes.
-      for (final mode in [ReaderPageMode.paged, ReaderPageMode.scroll]) {
-        final specBefore = ReaderLayoutSpec(
-          viewport: const Size(390, 800),
-          textScaler: TextScaler.noScaling,
-          preferences: initial.copyWith(pageMode: mode),
-          fontFamily: null,
-        );
-        final specAfter = ReaderLayoutSpec(
-          viewport: const Size(390, 800),
-          textScaler: TextScaler.noScaling,
-          preferences: customized.copyWith(pageMode: mode),
-          fontFamily: null,
-        );
-        expect(specAfter, isNot(equals(specBefore)));
-        expect(specAfter.bodyStyle.color, targetColor);
-        expect(specAfter.titleStyle.color, targetColor);
-      }
+    // Verify persistence across cold restart (SharedPreferences save -> load).
+    await customized.save();
+    final reloaded = await ReaderPreferences.load();
+    expect(reloaded.themePreset, ReaderThemePreset.parchment);
+    expect(reloaded.explicitTextColor, targetColor);
+    expect(reloaded.effectiveTextColor, targetColor);
+    expect(reloaded.hasCustomTextColor, isTrue);
 
-      // Verify persistence across cold restart (SharedPreferences save -> load).
-      await customized.save();
-      final reloaded = await ReaderPreferences.load();
-      expect(reloaded.themePreset, ReaderThemePreset.parchment);
-      expect(reloaded.explicitTextColor, targetColor);
-      expect(reloaded.effectiveTextColor, targetColor);
-      expect(reloaded.hasCustomTextColor, isTrue);
+    // Resetting returns to paper preset default cleanly.
+    final reset = reloaded.withManualTextColor(null);
+    expect(reset.explicitTextColor, isNull);
+    expect(reset.hasCustomTextColor, isFalse);
+    expect(reset.effectiveTextColor, ReaderThemePreset.parchment.textColor);
+  });
 
-      // Resetting returns to paper preset default cleanly.
-      final reset = reloaded.withManualTextColor(null);
-      expect(reset.explicitTextColor, isNull);
-      expect(reset.hasCustomTextColor, isFalse);
-      expect(reset.effectiveTextColor, ReaderThemePreset.parchment.textColor);
-    },
-  );
+  test('manual text color works on e-ink preset and global e-ink mode while keeping white paper', () {
+    const einkInk = Color(0xFF333333);
 
-  test(
-    'manual text color works on e-ink preset and global e-ink mode while keeping white paper',
-    () {
-      const einkInk = Color(0xFF333333);
+    // 1. ReaderThemePreset.eink
+    final presetEink = const ReaderPreferences(
+      themePreset: ReaderThemePreset.eink,
+    ).withManualTextColor(einkInk);
+    expect(presetEink.effectiveBackgroundColor, Colors.white);
+    expect(presetEink.effectiveTextColor, einkInk);
+    expect(presetEink.effectiveTitleColor, einkInk);
+    expect(presetEink.hasCustomTextColor, isTrue);
 
-      // 1. ReaderThemePreset.eink
-      final presetEink = const ReaderPreferences(
-        themePreset: ReaderThemePreset.eink,
-      ).withManualTextColor(einkInk);
-      expect(presetEink.effectiveBackgroundColor, Colors.white);
-      expect(presetEink.effectiveTextColor, einkInk);
-      expect(presetEink.effectiveTitleColor, einkInk);
-      expect(presetEink.hasCustomTextColor, isTrue);
-
-      // 2. Global e-ink mode override on a day preset
-      einkModeNotifier.value = true;
-      final globalEink = const ReaderPreferences(
-        themePreset: ReaderThemePreset.parchment,
-        style: ReaderConfigValues({'bgType': 1, 'bgStr': '羊皮纸1.jpg'}),
-      ).withManualTextColor(const Color(0xFF1B2D3E));
-      expect(globalEink.effectiveBackgroundColor, Colors.white);
-      expect(globalEink.activeBackgroundPath, isEmpty);
-      expect(globalEink.effectiveTextColor, const Color(0xFF1B2D3E));
-      expect(globalEink.effectiveTitleColor, const Color(0xFF1B2D3E));
-    },
-  );
+    // 2. Global e-ink mode override on a day preset
+    einkModeNotifier.value = true;
+    final globalEink = const ReaderPreferences(
+      themePreset: ReaderThemePreset.parchment,
+      style: ReaderConfigValues({'bgType': 1, 'bgStr': '羊皮纸1.jpg'}),
+    ).withManualTextColor(const Color(0xFF1B2D3E));
+    expect(globalEink.effectiveBackgroundColor, Colors.white);
+    expect(globalEink.activeBackgroundPath, isEmpty);
+    expect(globalEink.effectiveTextColor, const Color(0xFF1B2D3E));
+    expect(globalEink.effectiveTitleColor, const Color(0xFF1B2D3E));
+  });
 
   test(
     'low contrast triggers non-blocking guidance and preserves user selection',
     () {
-      final low = const ReaderPreferences(
-        themePreset: ReaderThemePreset.light,
-      ).withManualTextColor(const Color(0xFFE6E2D5));
+      final low = const ReaderPreferences(themePreset: ReaderThemePreset.light)
+          .withManualTextColor(const Color(0xFFE6E2D5));
       expect(low.textContrastRatio, isNotNull);
       expect(low.textContrastRatio!, lessThan(kReaderLowContrastThreshold));
       expect(low.hasLowTextContrast, isTrue);
       expect(low.effectiveTextColor, const Color(0xFFE6E2D5));
 
-      final high = const ReaderPreferences(
-        themePreset: ReaderThemePreset.light,
-      ).withManualTextColor(const Color(0xFF1E3A2F));
+      final high = const ReaderPreferences(themePreset: ReaderThemePreset.light)
+          .withManualTextColor(const Color(0xFF1E3A2F));
       expect(high.textContrastRatio!, greaterThanOrEqualTo(4.5));
       expect(high.hasLowTextContrast, isFalse);
     },
   );
 
-  test(
-    'ReaderStyleStore saves and switches paired background + text color presets',
-    () async {
-      final tempDir = await Directory.systemTemp.createTemp('fqapp-526-style-');
-      addTearDown(() async {
-        try {
-          await tempDir.delete(recursive: true);
-        } catch (_) {}
-      });
-      const pathChannel = MethodChannel('plugins.flutter.io/path_provider');
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(pathChannel, (call) async {
-            if (call.method == 'getApplicationSupportDirectory') {
-              return tempDir.path;
-            }
-            return null;
-          });
-      addTearDown(
-        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(pathChannel, null),
-      );
+  test('ReaderStyleStore saves and switches paired background + text color presets', () async {
+    final tempDir = await Directory.systemTemp.createTemp('fqapp-526-style-');
+    addTearDown(() async {
+      try {
+        await tempDir.delete(recursive: true);
+      } catch (_) {}
+    });
+    const pathChannel = MethodChannel('plugins.flutter.io/path_provider');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(pathChannel, (call) async {
+          if (call.method == 'getApplicationSupportDirectory') {
+            return tempDir.path;
+          }
+          return null;
+        });
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(pathChannel, null),
+    );
 
-      final store = ReaderStyleStore.instance;
-      await store.load();
-      await store.restoreAll();
+    final store = ReaderStyleStore.instance;
+    await store.load();
+    await store.restoreAll();
 
-      final presetA = const ReaderPreferences(
-        themePreset: ReaderThemePreset.parchment,
-        style: ReaderConfigValues({'bgType': 0, 'bgStr': '#F3E4C2'}),
-      ).withManualTextColor(const Color(0xFF1E3A2F));
-      final presetB = const ReaderPreferences(
-        themePreset: ReaderThemePreset.dark,
-        style: ReaderConfigValues({'bgTypeNight': 0, 'bgStrNight': '#171717'}),
-      ).withManualTextColor(const Color(0xFFE2C290));
+    final presetA = const ReaderPreferences(
+      themePreset: ReaderThemePreset.parchment,
+      style: ReaderConfigValues({'bgType': 0, 'bgStr': '#F3E4C2'}),
+    ).withManualTextColor(const Color(0xFF1E3A2F));
+    final presetB = const ReaderPreferences(
+      themePreset: ReaderThemePreset.dark,
+      style: ReaderConfigValues({'bgTypeNight': 0, 'bgStrNight': '#171717'}),
+    ).withManualTextColor(const Color(0xFFE2C290));
 
-      await store.create('青墨羊皮', presetA);
-      final idA = store.readStyleSelect;
-      await store.create('夜间琥珀', presetB);
-      final idB = store.readStyleSelect;
+    await store.create('青墨羊皮', presetA);
+    final idA = store.readStyleSelect;
+    await store.create('夜间琥珀', presetB);
+    final idB = store.readStyleSelect;
 
-      final selectedA = await store.select(
-        idA,
-        bookId: 'book-526',
-        current: const ReaderPreferences(),
-      );
-      expect(selectedA.themePreset, ReaderThemePreset.parchment);
-      expect(selectedA.effectiveBackgroundColor, const Color(0xFFF3E4C2));
-      expect(selectedA.effectiveTextColor, const Color(0xFF1E3A2F));
+    final selectedA = await store.select(
+      idA,
+      bookId: 'book-526',
+      current: const ReaderPreferences(),
+    );
+    expect(selectedA.themePreset, ReaderThemePreset.parchment);
+    expect(selectedA.effectiveBackgroundColor, const Color(0xFFF3E4C2));
+    expect(selectedA.effectiveTextColor, const Color(0xFF1E3A2F));
 
-      final selectedB = await store.select(
-        idB,
-        bookId: 'book-526',
-        current: selectedA,
-      );
-      expect(selectedB.themePreset, ReaderThemePreset.dark);
-      expect(selectedB.effectiveBackgroundColor, const Color(0xFF171717));
-      expect(selectedB.effectiveTextColor, const Color(0xFFE2C290));
+    final selectedB = await store.select(
+      idB,
+      bookId: 'book-526',
+      current: selectedA,
+    );
+    expect(selectedB.themePreset, ReaderThemePreset.dark);
+    expect(selectedB.effectiveBackgroundColor, const Color(0xFF171717));
+    expect(selectedB.effectiveTextColor, const Color(0xFFE2C290));
 
-      // Export & import JSON preserves paired background + text color.
-      final exported = store.exportJson(id: idA);
-      expect(exported, contains('#1E3A2F'));
-      expect(exported, contains('#F3E4C2'));
-      await store.drainWritesForTesting();
-    },
-  );
+    // Export & import JSON preserves paired background + text color.
+    final exported = store.exportJson(id: idA);
+    expect(exported, contains('#1E3A2F'));
+    expect(exported, contains('#F3E4C2'));
+    await store.drainWritesForTesting();
+  });
 
   testWidgets(
     'ReaderTextColorRow selects preset swatch, warns on low contrast without blocking custom HEX apply',
@@ -318,7 +307,7 @@ void main() {
         await tester.pumpAndSettle();
 
         if (style == AppThemeStyle.archive) {
-          await tester.tap(find.text('主题'));
+          await tester.tap(find.text('Chủ đề giao diện'));
           await tester.pumpAndSettle();
         }
 
@@ -339,9 +328,8 @@ void main() {
   test(
     'reader_epub.js honors forceColor override for manual body text color',
     () {
-      final js = File(
-        'android/app/src/main/assets/reader_epub.js',
-      ).readAsStringSync();
+      final js = File('android/app/src/main/assets/reader_epub.js')
+          .readAsStringSync();
       expect(
         js,
         contains(

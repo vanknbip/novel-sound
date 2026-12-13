@@ -199,7 +199,7 @@ void main() {
       expect(session.players, hasLength(2));
       expect(session.players.last.decoderOverride, 'software');
       expect(session.players.last.disposed, isTrue);
-      expect(find.text('解码器初始化失败'), findsOneWidget);
+      expect(find.text('Khởi tạo bộ giải mã thất bại'), findsOneWidget);
       expect(find.textContaining('诊断：播放中 · decoding'), findsOneWidget);
       expect(find.textContaining('硬解异常，已切换软件解码'), findsNothing);
       expect(
@@ -229,7 +229,7 @@ void main() {
       await tester.pump(const Duration(seconds: 16));
       await _flush(tester);
       expect(session.players, hasLength(2));
-      expect(find.text('加载超时'), findsOneWidget);
+      expect(find.text('Hết thời gian tải'), findsOneWidget);
       expect(find.textContaining('硬解异常，已切换软件解码'), findsNothing);
     },
   );
@@ -316,7 +316,7 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await _flush(tester);
     expect(session.requests, ['1', '1', '1']);
-    expect(find.text('播放服务暂时不可用'), findsOneWidget);
+    expect(find.text('Dịch vụ phát tạm thời không khả dụng'), findsOneWidget);
   });
 
   testWidgets('leaving the player cancels a delayed service retry', (
@@ -334,49 +334,50 @@ void main() {
     expect(session.requests, ['1']);
   });
 
-  testWidgets('no cover while the first frame is pending; timings split phases', (
-    tester,
-  ) async {
-    final source = Completer<Map<String, dynamic>>();
-    final create = Completer<void>();
-    final session = _Session(
-      loader: (_) => source.future,
-      factory: () =>
-          ControlledNativePlayer(createGate: create, hasFirstFrame: false),
-    );
-    await _mount(tester, session);
-    // 加载期只留黑底 + 加载圈：封面是竖图，铺进 16:9 盒里会被裁成一条。
-    expect(find.byKey(const ValueKey('player-cover')), findsNothing);
-    expect(find.byType(Texture), findsNothing);
-    session.elapsed = const Duration(milliseconds: 120);
-    source.complete(_source('1'));
-    await _flush(tester);
-    session.elapsed = const Duration(milliseconds: 200);
-    create.complete();
-    await _flush(tester);
-    expect(find.byType(Texture), findsOneWidget);
-    expect(find.byKey(const ValueKey('player-cover')), findsNothing);
-    expect(session.samples, isEmpty);
-    final textureElement = find.byType(Texture).evaluate().single;
-    session.elapsed = const Duration(milliseconds: 300);
-    session.players.single.emitFirstFrame();
-    await _flush(tester);
-    expect(find.byKey(const ValueKey('player-cover')), findsNothing);
-    expect(find.byType(Texture).evaluate().single, same(textureElement));
-    final sample = session.samples.single;
-    expect(sample.stagesMs['address'], 120);
-    expect(sample.stagesMs['create'], 80);
-    expect(sample.playToFirstFrameMs, 100);
-    expect(sample.totalMs, 300);
-    expect(sample.outcome, 'firstFrame');
-    // Later buffering keeps the last video frame; no poster flash or new sample.
-    session.players.single.emitBuffering(true);
-    session.players.single.emitFirstFrame();
-    await _flush(tester);
-    expect(find.byKey(const ValueKey('player-cover')), findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(session.samples, hasLength(1));
-  });
+  testWidgets(
+    'no cover while the first frame is pending; timings split phases',
+    (tester) async {
+      final source = Completer<Map<String, dynamic>>();
+      final create = Completer<void>();
+      final session = _Session(
+        loader: (_) => source.future,
+        factory: () =>
+            ControlledNativePlayer(createGate: create, hasFirstFrame: false),
+      );
+      await _mount(tester, session);
+      // 加载期只留黑底 + 加载圈：封面是竖图，铺进 16:9 盒里会被裁成一条。
+      expect(find.byKey(const ValueKey('player-cover')), findsNothing);
+      expect(find.byType(Texture), findsNothing);
+      session.elapsed = const Duration(milliseconds: 120);
+      source.complete(_source('1'));
+      await _flush(tester);
+      session.elapsed = const Duration(milliseconds: 200);
+      create.complete();
+      await _flush(tester);
+      expect(find.byType(Texture), findsOneWidget);
+      expect(find.byKey(const ValueKey('player-cover')), findsNothing);
+      expect(session.samples, isEmpty);
+      final textureElement = find.byType(Texture).evaluate().single;
+      session.elapsed = const Duration(milliseconds: 300);
+      session.players.single.emitFirstFrame();
+      await _flush(tester);
+      expect(find.byKey(const ValueKey('player-cover')), findsNothing);
+      expect(find.byType(Texture).evaluate().single, same(textureElement));
+      final sample = session.samples.single;
+      expect(sample.stagesMs['address'], 120);
+      expect(sample.stagesMs['create'], 80);
+      expect(sample.playToFirstFrameMs, 100);
+      expect(sample.totalMs, 300);
+      expect(sample.outcome, 'firstFrame');
+      // Later buffering keeps the last video frame; no poster flash or new sample.
+      session.players.single.emitBuffering(true);
+      session.players.single.emitFirstFrame();
+      await _flush(tester);
+      expect(find.byKey(const ValueKey('player-cover')), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(session.samples, hasLength(1));
+    },
+  );
 
   testWidgets('native failure logs phase and codes without exception text', (
     tester,

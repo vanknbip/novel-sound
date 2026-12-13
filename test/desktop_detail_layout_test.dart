@@ -15,6 +15,7 @@ import 'package:fqapp/pages/reader_page.dart';
 import 'package:fqapp/services/desktop_platform.dart';
 import 'package:fqapp/widgets/desktop_app_frame.dart';
 import 'package:fqapp/widgets/desktop_shell_scope.dart';
+
 import 'support/fakes.dart';
 
 const _capture = bool.fromEnvironment('FQAPP_CAPTURE_LAYOUT');
@@ -185,11 +186,11 @@ void main() {
       find.byKey(const Key('desktop_detail_directory_row_204')),
       findsOneWidget,
     );
-    expect(find.text('读到这里'), findsOneWidget);
+    expect(find.text('Đọc đến đây'), findsOneWidget);
     expect(find.byKey(const Key('detail_progress_bar')), findsOneWidget);
     final heading = find.descendant(
       of: find.byKey(const Key('desktop_detail_synopsis')),
-      matching: find.text('作品简介'),
+      matching: find.text('Giới thiệu tác phẩm'),
     );
     expect(heading, findsOneWidget);
     expect(
@@ -203,29 +204,32 @@ void main() {
     expect(find.byKey(const Key('detail_rating_line')), findsOneWidget);
     expect(find.text('9.5'), findsOneWidget);
     expect(find.byKey(const Key('detail_score_card')), findsNothing);
-    expect(find.text('还没有读者评论'), findsOneWidget);
+    expect(find.text('Chưa có bình luận của độc giả'), findsOneWidget);
     expect(
       tester
           .getSemantics(find.byKey(const Key('desktop_detail_directory_order')))
           .value,
-      '正序',
+      'Thứ tự tăng dần',
     );
     await tester.tap(find.byKey(const Key('desktop_detail_directory_order')));
     await tester.pumpAndSettle();
-    expect(find.text('倒序'), findsOneWidget);
+    expect(find.text('Thứ tự ngược'), findsOneWidget);
     expect(
       tester
           .getSemantics(find.byKey(const Key('desktop_detail_directory_order')))
           .value,
-      '倒序',
+      'Thứ tự ngược',
     );
-    expect(find.bySemanticsLabel('搜索目录'), findsOneWidget);
-    await tester.enterText(find.widgetWithText(TextField, '搜索目录'), '第 205 章');
+    expect(find.bySemanticsLabel('Tìm kiếm mục lục'), findsOneWidget);
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Tìm kiếm mục lục'),
+      '第 205 章',
+    );
     await tester.pumpAndSettle();
     expect(find.text('第 205 章 故事继续'), findsNWidgets(2));
     await tester.tap(find.byKey(const Key('desktop_detail_directory_order')));
     await tester.pumpAndSettle();
-    expect(find.text('正序'), findsOneWidget);
+    expect(find.text('Thứ tự tăng dần'), findsOneWidget);
     final context = tester.element(find.byType(DetailPage));
     await tester.tap(find.byKey(const Key('desktop_detail_directory_row_204')));
     await tester.idle();
@@ -285,7 +289,7 @@ void main() {
       detailLoader: (id, {String tab = '小说'}) async {
         detailRequests++;
         return {
-          'data': {'book_name': _book.title, 'abstract': '简介'},
+          'data': {'book_name': _book.title, 'abstract': 'Giới thiệu'},
         };
       },
       directoryLoader: (id, {String tab = '小说'}) async {
@@ -347,9 +351,8 @@ Future<void> _pump(
           fontFamily: _capture ? 'DesktopQA' : null,
         ),
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(scale)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(scale)),
           child: DesktopAppFrame(child: child!),
         ),
         home: DetailPage(

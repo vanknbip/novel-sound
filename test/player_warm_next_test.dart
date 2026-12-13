@@ -59,7 +59,7 @@ void main() {
       expect(first.disposed, isTrue);
       expect(warm.disposed, isFalse);
       expect(warm.calls, contains('play'));
-      expect(find.text('播放失败'), findsNothing);
+      expect(find.text('Phát thất bại'), findsNothing);
     });
 
     testWidgets('a warm player that fails is dropped and the switch reloads', (
@@ -119,7 +119,7 @@ void main() {
       );
       await _mount(tester, session);
       await _flush(tester);
-      expect(find.text('播放失败'), findsNothing);
+      expect(find.text('Phát thất bại'), findsNothing);
       expect(session.requests, ['1', '1']);
       expect(session.players.single.calls, contains('play'));
     });
@@ -135,7 +135,7 @@ void main() {
       await _mount(tester, session);
       await _flush(tester);
       await _flush(tester);
-      expect(find.text('播放失败'), findsNothing);
+      expect(find.text('Phát thất bại'), findsNothing);
       expect(session.requests, ['1', '1', '1']);
       expect(session.players, hasLength(3));
       expect(
@@ -158,7 +158,7 @@ void main() {
       await _mount(tester, session);
       await _flush(tester);
       await _flush(tester);
-      expect(find.text('播放失败'), findsOneWidget);
+      expect(find.text('Phát thất bại'), findsOneWidget);
       expect(session.players, hasLength(3));
     });
   });

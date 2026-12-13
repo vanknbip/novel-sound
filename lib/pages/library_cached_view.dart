@@ -119,9 +119,8 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
 
   void _message(String message) {
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -176,7 +175,10 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
           readerStore: widget.readerStore,
           startAtFirstCachedChapter: true,
         );
-        if (!opened) _message('Không thể mở chương đã cache, vui lòng chọn chương đã cache từ mục lục');
+        if (!opened)
+          _message(
+            'Không thể mở chương đã cache, vui lòng chọn chương đã cache từ mục lục',
+          );
       } else {
         var audioStartIndex = entry.firstCachedIndex;
         if (item.kind == 'audio') {
@@ -266,7 +268,9 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
             SliverToBoxAdapter(
               child: TextButton(
                 onPressed: _reload,
-                child: Text('Đọc cache ${snapshot.failedKinds.join('、')} thất bại, nhấn để thử lại'),
+                child: Text(
+                  'Đọc cache ${snapshot.failedKinds.join('、')} thất bại, nhấn để thử lại',
+                ),
               ),
             ),
           if (snapshot == null)

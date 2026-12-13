@@ -58,9 +58,9 @@ void main() {
     ReaderFonts.debugLoader = (_) => gate.future;
     final futures = <Future<Object?>>[
       for (var i = 0; i < ReaderFonts.maxFamilies + 5; i++)
-        ReaderFonts.load(
-          '/font-$i.ttf',
-        ).then<Object?>((family) => family).catchError((Object error) => error),
+        ReaderFonts.load('/font-$i.ttf')
+            .then<Object?>((family) => family)
+            .catchError((Object error) => error),
     ];
     gate.complete();
     final results = await Future.wait(futures);
@@ -80,9 +80,9 @@ void main() {
         if (path == '/a.ttf' && calls == 1) return firstGate.future;
         return secondGate.future;
       };
-      final first = ReaderFonts.load(
-        '/a.ttf',
-      ).then<Object?>((family) => family).catchError((Object error) => error);
+      final first = ReaderFonts.load('/a.ttf')
+          .then<Object?>((family) => family)
+          .catchError((Object error) => error);
       final others = <Future<Object?>>[
         for (var i = 0; i < ReaderFonts.maxCachedPaths; i++)
           ReaderFonts.load('/other-$i.ttf')
@@ -90,9 +90,9 @@ void main() {
               .catchError((Object error) => error),
       ];
       // /a.ttf was evicted while its first request was still pending.
-      final second = ReaderFonts.load(
-        '/a.ttf',
-      ).then<Object?>((family) => family).catchError((Object error) => error);
+      final second = ReaderFonts.load('/a.ttf')
+          .then<Object?>((family) => family)
+          .catchError((Object error) => error);
       secondGate.complete();
       await second;
       await Future.wait(others);

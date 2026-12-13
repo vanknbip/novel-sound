@@ -349,8 +349,12 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
       _initializingSettings = false;
     }
     if (!mounted) return;
-    if (!preferencesOk) _message('Không thể đọc cài đặt mục lục, vui lòng mở lại mục lục rồi thử lại');
-    if (!replacementsOk) _message('Không thể đọc quy tắc thay thế, mục lục giữ tiêu đề gốc');
+    if (!preferencesOk)
+      _message(
+        'Không thể đọc cài đặt mục lục, vui lòng mở lại mục lục rồi thử lại',
+      );
+    if (!replacementsOk)
+      _message('Không thể đọc quy tắc thay thế, mục lục giữ tiêu đề gốc');
     _lastUseReplace = _preferences.useReplace;
     if (preferencesOk) {
       setState(() => _preferencesReady = true);
@@ -727,9 +731,8 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
 
   void _message(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.maybeOf(
-      context,
-    )?.showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _showTitle(String title) => showDialog<void>(
@@ -988,7 +991,9 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
               value: _TocMenu.reverse,
               checked: _reverseToc,
               enabled: !_reversing && widget.onReverseToc != null,
-              child: Text(_reversing ? 'Đang điều chỉnh mục lục…' : 'Đảo ngược mục lục'),
+              child: Text(
+                _reversing ? 'Đang điều chỉnh mục lục…' : 'Đảo ngược mục lục',
+              ),
             ),
             CheckedPopupMenuItem(
               value: _TocMenu.replace,
@@ -1571,7 +1576,10 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
     }
     final bookmarks = _filteredBookmarks;
     if (bookmarks.isEmpty) {
-      return _empty(palette, _query.isEmpty ? 'Chưa có dấu trang' : 'Không có dấu trang nào khớp');
+      return _empty(
+        palette,
+        _query.isEmpty ? 'Chưa có dấu trang' : 'Không có dấu trang nào khớp',
+      );
     }
     final cardColor = inCard ? palette.soft : palette.surface;
     final cardRadius = palette.isArchive ? 4.0 : 14.0;
@@ -1778,9 +1786,8 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
         }
         text = output.toString();
       } else {
-        text = const JsonEncoder.withIndent(
-          '  ',
-        ).convert(bookmarks.map((item) => item.toMap()).toList());
+        text = const JsonEncoder.withIndent('  ')
+            .convert(bookmarks.map((item) => item.toMap()).toList());
       }
       final target = await const PlatformTxtSink().saveText(
         fileName: 'bookmark-$safeName.${markdown ? 'md' : 'json'}',

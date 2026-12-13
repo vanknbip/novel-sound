@@ -59,28 +59,56 @@ class SyncProvider {
       isWebDavProvider(id) ||
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
   static const values = [
-    SyncProvider('webdav', 'WebDAV', 'Kết nối dịch vụ WebDAV và chọn thư mục đồng bộ.'),
+    SyncProvider(
+      'webdav',
+      'WebDAV',
+      'Kết nối dịch vụ WebDAV và chọn thư mục đồng bộ.',
+    ),
     SyncProvider(
       'webdav-compat',
       'Chế độ tương thích WebDAV',
       'Dùng cho các dịch vụ như Jianguoyun không cung cấp ETag mạnh. Mỗi thiết bị ghi ảnh chụp nhanh riêng, mọi thiết bị cần chọn chế độ này.',
     ),
-    SyncProvider('ali', 'Aliyun Drive', 'Đăng nhập web di động chính thức, dùng thông tin xác thực ủy quyền web đọc ghi trực tiếp, hỗ trợ làm mới token; sau khi đăng nhập có thể xác minh đồng bộ liên tục.'),
+    SyncProvider(
+      'ali',
+      'Aliyun Drive',
+      'Đăng nhập web di động chính thức, dùng thông tin xác thực ủy quyền web đọc ghi trực tiếp, hỗ trợ làm mới token; sau khi đăng nhập có thể xác minh đồng bộ liên tục.',
+    ),
     SyncProvider(
       'quark',
       'Ổ đĩa đám mây Quark',
       'Ủy quyền ứng dụng khách chính thức, không cần dán mã ủy quyền, sau khi ủy quyền quay lại ứng dụng này. Ảnh chụp cố định được thay thế qua luân phiên hai vùng; thùng rác Quark có thể giữ ảnh chụp cũ.',
     ),
-    SyncProvider('tianyi', 'Ổ đĩa đám mây Tianyi', 'Đăng nhập web di động chính thức, dùng gửi ghi đè để lưu ảnh chụp cố định.'),
-    SyncProvider('mobile139', 'China Mobile Cloud', 'Đăng nhập web di động chính thức, sau khi đăng nhập có thể chạy xác minh đồng bộ liên tục.'),
+    SyncProvider(
+      'tianyi',
+      'Ổ đĩa đám mây Tianyi',
+      'Đăng nhập web di động chính thức, dùng gửi ghi đè để lưu ảnh chụp cố định.',
+    ),
+    SyncProvider(
+      'mobile139',
+      'China Mobile Cloud',
+      'Đăng nhập web di động chính thức, sau khi đăng nhập có thể chạy xác minh đồng bộ liên tục.',
+    ),
     SyncProvider(
       'weiyun',
       'Tencent Weiyun',
       'Hỗ trợ lấy API Key từ trang chính thức Weiyun, hoặc đăng nhập trên web chính thức bằng mật khẩu hay quét mã. Snapshot cố định luân phiên hai vùng, chỉ thay thế phân vùng không phải hiện tại.',
     ),
-    SyncProvider('ftp', 'FTP', 'Sử dụng máy chủ FTP hiện có; tài khoản và tệp được truyền dạng văn bản thuần.'),
-    SyncProvider('ftps', 'FTPS', 'FTP over TLS, xác minh chứng chỉ máy chủ và mã hóa kết nối dữ liệu.'),
-    SyncProvider('smb', 'SMB', 'Kết nối thư mục chia sẻ của NAS hoặc máy tính, cần mạng LAN, VPN hoặc mạng có thể truy cập.'),
+    SyncProvider(
+      'ftp',
+      'FTP',
+      'Sử dụng máy chủ FTP hiện có; tài khoản và tệp được truyền dạng văn bản thuần.',
+    ),
+    SyncProvider(
+      'ftps',
+      'FTPS',
+      'FTP over TLS, xác minh chứng chỉ máy chủ và mã hóa kết nối dữ liệu.',
+    ),
+    SyncProvider(
+      'smb',
+      'SMB',
+      'Kết nối thư mục chia sẻ của NAS hoặc máy tính, cần mạng LAN, VPN hoặc mạng có thể truy cập.',
+    ),
   ];
   static SyncProvider byId(String id) =>
       values.firstWhere((v) => v.id == id, orElse: () => values.first);
@@ -255,7 +283,8 @@ class MultiDeviceSyncService extends ChangeNotifier
       if (enabled) unawaited(_autoSync());
     } catch (error) {
       _ready = false;
-      status = 'Khởi tạo đồng bộ thất bại, việc đọc trên máy không bị ảnh hưởng';
+      status =
+          'Khởi tạo đồng bộ thất bại, việc đọc trên máy không bị ảnh hưởng';
       notifyListeners();
       rethrow;
     }
@@ -337,13 +366,18 @@ class MultiDeviceSyncService extends ChangeNotifier
     final savedPending = saved['pending'];
     final normalizedPending = savedPending == null
         ? null
-        : _readValidatedSnapshot(savedPending, 'Trạng thái chờ gửi của bản ghi đồng bộ bị hỏng');
+        : _readValidatedSnapshot(
+            savedPending,
+            'Trạng thái chờ gửi của bản ghi đồng bộ bị hỏng',
+          );
     final parsedDocument = SyncDocument.fromJson(
       Map<String, dynamic>.from(document),
     );
     final documentSnapshot = SyncSnapshot.fromDocument(parsedDocument);
     if (syncJson(documentSnapshot.values) != syncJson(parsedDocument.visible)) {
-      throw const FormatException('Nguồn hoặc nội dung bản ghi đồng bộ không hợp lệ');
+      throw const FormatException(
+        'Nguồn hoặc nội dung bản ghi đồng bộ không hợp lệ',
+      );
     }
     return (
       actor: actor,
@@ -411,7 +445,8 @@ class MultiDeviceSyncService extends ChangeNotifier
 
   @override
   Future<void> configure(Map<String, String> config) async {
-    if (_configuring) throw const SyncFailure('Hãy chờ lưu cài đặt đồng bộ hiện tại hoàn tất');
+    if (_configuring)
+      throw const SyncFailure('Hãy chờ lưu cài đặt đồng bộ hiện tại hoàn tất');
     _configuring = true;
     try {
       await _configure(config);
@@ -423,7 +458,8 @@ class MultiDeviceSyncService extends ChangeNotifier
   }
 
   Future<void> _configure(Map<String, String> config) async {
-    if (!ready) throw const SyncFailure('Lưu trữ đồng bộ trên máy này chưa sẵn sàng');
+    if (!ready)
+      throw const SyncFailure('Lưu trữ đồng bộ trên máy này chưa sẵn sàng');
     final submitted = Map<String, String>.of(config);
     final previewRevision = submitted.remove('webdavPreview');
     final key = submitted['provider']!;
@@ -439,7 +475,9 @@ class MultiDeviceSyncService extends ChangeNotifier
           ? _savedWebDav()
           : _providerConfigs[key] ?? {};
       if (followsSavedCredential && prior['profile'] != original['profile']) {
-        throw const SyncFailure('Trạng thái đăng nhập đã thay đổi, vui lòng mở lại cài đặt đồng bộ rồi lưu');
+        throw const SyncFailure(
+          'Trạng thái đăng nhập đã thay đổi, vui lòng mở lại cài đặt đồng bộ rồi lưu',
+        );
       }
       final effective = {
         ...submitted,
@@ -471,7 +509,9 @@ class MultiDeviceSyncService extends ChangeNotifier
           (previewRevision != null || changingWebDav)) {
         if (previewRevision == null ||
             (await _previewWebDav(effective)).revision != previewRevision) {
-          throw const SyncFailure('Dữ liệu đồng bộ đã thay đổi, vui lòng xem trước lại rồi lưu');
+          throw const SyncFailure(
+            'Dữ liệu đồng bộ đã thay đổi, vui lòng xem trước lại rồi lưu',
+          );
         }
       }
       final next = {
@@ -547,7 +587,9 @@ class MultiDeviceSyncService extends ChangeNotifier
   Future<void> setAutoSync(bool value) async {
     if (_config['provider'] == null) return;
     if (value && needsWebDavReview) {
-      throw const SyncFailure('Hãy mở lại cài đặt đồng bộ, xác nhận đích rồi mới bật');
+      throw const SyncFailure(
+        'Hãy mở lại cài đặt đồng bộ, xác nhận đích rồi mới bật',
+      );
     }
     if (!value) {
       _timer?.cancel();
@@ -761,7 +803,8 @@ class MultiDeviceSyncService extends ChangeNotifier
 
   @override
   Future<WebDavSyncPreview> previewWebDav(Map<String, String> config) async {
-    if (!ready) throw const SyncFailure('Lưu trữ đồng bộ trên máy này chưa sẵn sàng');
+    if (!ready)
+      throw const SyncFailure('Lưu trữ đồng bộ trên máy này chưa sẵn sàng');
     return _serial(() => _previewWebDav(config));
   }
 

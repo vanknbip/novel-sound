@@ -469,9 +469,8 @@ class _HomeRankShelfState extends State<HomeRankShelf> {
                 _alignScrollAfterLayout,
               );
             }
-            final scaler = MediaQuery.textScalerOf(
-              context,
-            ).clamp(minScaleFactor: 1, maxScaleFactor: 1.3);
+            final scaler = MediaQuery.textScalerOf(context)
+                .clamp(minScaleFactor: 1, maxScaleFactor: 1.3);
             if (_flat) {
               return _buildFlat(context, palette, books, geometry);
             }
@@ -508,9 +507,8 @@ class _HomeRankShelfState extends State<HomeRankShelf> {
                                   volumes: volumes,
                                   geometry: geometry,
                                   palette: palette,
-                                  coverRadius: AppStyleTokens.of(
-                                    context,
-                                  ).coverRadius,
+                                  coverRadius: AppStyleTokens.of(context)
+                                      .coverRadius,
                                   stepped: widget.stepped,
                                 ),
                               ),

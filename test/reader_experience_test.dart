@@ -184,7 +184,10 @@ void main() {
                 body: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
-                    children: [Text('本章完'), Text('下一章')],
+                    children: [
+                      Text('Hết chương này'),
+                      Text('Chương tiếp theo'),
+                    ],
                   ),
                 ),
               ),
@@ -268,7 +271,10 @@ void main() {
                   body: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
-                      children: [Text('本章完'), Text('下一章')],
+                      children: [
+                        Text('Hết chương này'),
+                        Text('Chương tiếp theo'),
+                      ],
                     ),
                   ),
                 ),
@@ -288,8 +294,8 @@ void main() {
         unawaited(state.turnPage(1));
         await tester.pump(const Duration(seconds: 2));
         expect(requests, 1);
-        expect(find.text('本章完'), findsNothing);
-        expect(find.text('下一章'), findsNothing);
+        expect(find.text('Hết chương này'), findsNothing);
+        expect(find.text('Chương tiếp theo'), findsNothing);
         boundary.complete();
         await tester.pump(const Duration(milliseconds: 32));
         await tester.pumpWidget(const SizedBox.shrink());
@@ -317,7 +323,7 @@ void main() {
               onDragStart: () {},
               turnStyle: ReaderPageTurnStyle.none,
               backgroundColor: Colors.white,
-              endPage: const Center(child: Text('本章完')),
+              endPage: const Center(child: Text('Hết chương này')),
               onBookEnd: () => completions++,
             ),
           ),
@@ -328,7 +334,7 @@ void main() {
       );
       unawaited(state.turnPage(1));
       await tester.pumpAndSettle();
-      expect(find.text('本章完'), findsOneWidget);
+      expect(find.text('Hết chương này'), findsOneWidget);
       expect(state.isAtEndPage, isTrue);
       expect(completions, 1);
       await state.turnPage(1);

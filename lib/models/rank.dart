@@ -312,9 +312,8 @@ class RankCatalog {
         );
       }
     }
-    final rankId = _string(
-      card['cell_id_str'],
-    ).ifEmpty(_string(card['cell_id']));
+    final rankId = _string(card['cell_id_str'])
+        .ifEmpty(_string(card['cell_id']));
     if (tabs.isEmpty && rankId.isEmpty) return empty;
     return RankCatalog(
       rankId: rankId,

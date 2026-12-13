@@ -175,17 +175,16 @@ void main() {
   ) async {
     await pump(
       tester,
-      replies:
-          ({
-            required commentId,
-            required count,
-            required cursor,
-            String refReplyId = '',
-          }) async => CommentReplyPage.empty,
+      replies: ({
+        required commentId,
+        required count,
+        required cursor,
+        String refReplyId = '',
+      }) async => CommentReplyPage.empty,
     );
     await tester.tap(find.text('2 条回复'));
     await tester.pumpAndSettle();
-    expect(find.text('暂无回复'), findsOneWidget);
+    expect(find.text('Chưa có phản hồi'), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
     await tester.tap(find.byKey(const ValueKey('playlet-replies-back')));
     await tester.pumpAndSettle();

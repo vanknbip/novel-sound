@@ -47,7 +47,10 @@ class MigratingSecureKeyStorage implements SecureKeyStorage {
       AppLog.i('keys', 'Đã di chuyển $key tới kho khóa trên máy');
     } catch (error) {
       // Keep serving the legacy value; the next read retries the import.
-      AppLog.w('keys', 'Chuyển $key sang kho khóa của máy này thất bại: $error');
+      AppLog.w(
+        'keys',
+        'Chuyển $key sang kho khóa của máy này thất bại: $error',
+      );
     }
     return legacyValue;
   }

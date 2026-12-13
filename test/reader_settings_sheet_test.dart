@@ -71,18 +71,25 @@ void main() {
           await tester.ensureVisible(
             find.byKey(const ValueKey('reader-settings-category-operations')),
           );
-          expect(find.text('点击区域 · 正文替换'), findsOneWidget);
-          expect(find.text('点击区域 · 音量键 · 正文替换'), findsNothing);
+          expect(find.text('Vùng nhấn · Thay thế nội dung'), findsOneWidget);
+          expect(
+            find.text('Vùng nhấn · Phím âm lượng · Thay thế nội dung'),
+            findsNothing,
+          );
           await openReaderSettingsCategory(tester, 'operations');
         }
-        expect(find.text('音量键翻页'), findsNothing);
-        expect(find.text('改编剧'), findsNothing);
-        expect(find.text('阅读器展示「看」悬浮球'), findsNothing);
-        expect(find.text('按阅读章节播放改编剧'), findsNothing);
-        expect(find.text('点击区域'), findsOneWidget);
+        expect(find.text('Lật trang bằng phím âm lượng'), findsNothing);
+        expect(find.text('Phim chuyển thể'), findsNothing);
+        expect(find.text('Trình đọc hiển thị bóng nổi 「Xem」'), findsNothing);
+        expect(
+          find.text('Phát phim chuyển thể theo chương đang đọc'),
+          findsNothing,
+        );
+        expect(find.text('Vùng nhấn'), findsOneWidget);
         final row = find.byWidgetPredicate(
           (widget) =>
-              widget is ReaderSettingsSwitchRow && widget.label == '连续阅读',
+              widget is ReaderSettingsSwitchRow &&
+              widget.label == 'Đọc liên tục',
         );
         tester.widget<ReaderSettingsSwitchRow>(row).onChanged(false);
         await tester.pumpAndSettle();
@@ -92,7 +99,7 @@ void main() {
         expect(changes.last.showVideoButton, isTrue);
         expect(changes.last.videoChapterSync, isTrue);
         if (style != AppThemeStyle.archive) {
-          await tester.tap(find.byTooltip('关闭排版设置'));
+          await tester.tap(find.byTooltip('Đóng cài đặt dàn trang'));
           await tester.pumpAndSettle();
         } else {
           await closeReaderSettingsSheet(tester);
@@ -114,14 +121,21 @@ void main() {
       await tester.ensureVisible(
         find.byKey(const ValueKey('reader-settings-category-operations')),
       );
-      expect(find.text('点击区域 · 音量键 · 正文替换'), findsOneWidget);
+      expect(
+        find.text('Vùng nhấn · Phím âm lượng · Thay thế nội dung'),
+        findsOneWidget,
+      );
       await openReaderSettingsCategory(tester, 'operations');
-      expect(find.text('改编剧'), findsOneWidget);
-      expect(find.text('阅读器展示「看」悬浮球'), findsOneWidget);
-      expect(find.text('按阅读章节播放改编剧'), findsOneWidget);
+      expect(find.text('Phim chuyển thể'), findsOneWidget);
+      expect(find.text('Trình đọc hiển thị bóng nổi 「Xem」'), findsOneWidget);
+      expect(
+        find.text('Phát phim chuyển thể theo chương đang đọc'),
+        findsOneWidget,
+      );
       final row = find.byWidgetPredicate(
         (widget) =>
-            widget is ReaderSettingsSwitchRow && widget.label == '音量键翻页',
+            widget is ReaderSettingsSwitchRow &&
+            widget.label == 'Lật trang bằng phím âm lượng',
       );
       tester.widget<ReaderSettingsSwitchRow>(row).onChanged(true);
       await tester.pumpAndSettle();
@@ -149,7 +163,7 @@ void main() {
       expect(find.byTooltip('关闭阅读设置'), findsOneWidget);
       await openReaderSettingsCategory(tester, 'page');
       expect(find.byKey(const ValueKey('reader-brightness')), findsOneWidget);
-      expect(find.text('排版'), findsNothing);
+      expect(find.text('Bố cục'), findsNothing);
     });
 
     testWidgets('the reading menu is visible again after closing the sheet', (
@@ -366,7 +380,7 @@ void main() {
             expect(ripple.backgroundColor, colors.background);
           } else {
             expect(find.byType(ReaderPageRipple), findsNothing);
-            expect(find.text('当前已关闭翻页动效'), findsOneWidget);
+            expect(find.text('Đã tắt hiệu ứng lật trang'), findsOneWidget);
           }
           final paper = find.byKey(const ValueKey('reader-turn-preview-paper'));
           expect(
@@ -450,7 +464,12 @@ void main() {
           ),
         );
         await openReaderSettingsCategory(tester, 'turn');
-        expect(find.text('细碎墨边随翻页方向消散，文字从纸面逐渐显现。'), findsOneWidget);
+        expect(
+          find.text(
+            'Viền mực vụn tan theo hướng lật trang, chữ dần hiện lên từ mặt giấy.',
+          ),
+          findsOneWidget,
+        );
         expect(find.byType(ReaderPageRipple), findsNothing);
 
         final open = find.byKey(const ValueKey('reader-turn-preview-open'));
@@ -466,7 +485,10 @@ void main() {
 
         await _finishTurnPreview(tester);
         expect(first.mounted, isFalse);
-        expect(find.text('第二页 · 风从纸页间来'), findsOneWidget);
+        expect(
+          find.text('Trang hai · Gió đến từ giữa trang giấy'),
+          findsOneWidget,
+        );
         expect(
           find.byKey(const ValueKey('reader-turn-preview-paper')),
           findsOneWidget,
@@ -623,13 +645,16 @@ void main() {
             lightweight: mode == 'lightweight',
             explicitReduceMotion: mode == 'explicit reduced motion',
           );
-          expect(find.text('当前已关闭翻页动效'), findsOneWidget);
+          expect(find.text('Đã tắt hiệu ứng lật trang'), findsOneWidget);
           await tester.tap(
             find.byKey(const ValueKey('reader-turn-preview-open')),
           );
           await tester.pump();
           expect(find.byType(ReaderPageRipple), findsNothing);
-          expect(find.text('第一页 · 风从纸页间来'), findsOneWidget);
+          expect(
+            find.text('Trang đầu · Gió đến từ giữa trang giấy'),
+            findsOneWidget,
+          );
           expect(tester.hasRunningAnimations, isFalse);
           expect(
             value.pageTurnStyle,
@@ -666,10 +691,10 @@ void main() {
         einkModeNotifier.value = true;
         await tester.pump();
         expect(renderer.mounted, isFalse);
-        expect(find.text('当前已关闭翻页动效'), findsOneWidget);
+        expect(find.text('Đã tắt hiệu ứng lật trang'), findsOneWidget);
         einkModeNotifier.value = false;
         await tester.pump();
-        expect(find.text('当前已关闭翻页动效'), findsNothing);
+        expect(find.text('Đã tắt hiệu ứng lật trang'), findsNothing);
         expect(find.byType(ReaderPageRipple), findsNothing);
         await tester.tap(
           find.byKey(const ValueKey('reader-turn-preview-replay')),
@@ -917,7 +942,7 @@ void main() {
     );
   });
 
-  group('更多设置', () {
+  group('Thêm cài đặt', () {
     testWidgets(
       'restoring defaults under the e-ink lock keeps the saved preset',
       (tester) async {
@@ -956,14 +981,14 @@ void main() {
       );
       // 整屏刷新只挂在「主题」分类里。
       await openReaderSettingsCategory(tester, 'theme');
-      expect(find.text('整屏刷新'), findsOneWidget);
+      expect(find.text('Làm mới toàn màn hình'), findsOneWidget);
       expect(find.byKey(const ValueKey('einkRefreshInterval')), findsOneWidget);
     });
 
     testWidgets('整屏刷新 stays hidden outside e-ink', (tester) async {
       await _openSheet(tester);
       await openReaderSettingsCategory(tester, 'theme');
-      expect(find.text('整屏刷新'), findsNothing);
+      expect(find.text('Làm mới toàn màn hình'), findsNothing);
     });
   });
 
@@ -1062,13 +1087,13 @@ void main() {
         // 翻页风格在「翻页」分类，间距在「段落」分类。
         await openReaderSettingsCategory(tester, 'turn');
         for (final label in const [
-          '仿真',
-          '覆盖',
-          '平移',
-          '滚动',
-          '水墨消散',
-          '柔边扫过',
-          '云雾消散',
+          'Mô phỏng',
+          'Ghi đè',
+          'Di chuyển',
+          'Cuộn',
+          'Tan biến thủy mặc',
+          'Lướt cạnh mềm',
+          'Sương mây tan biến',
         ]) {
           final finder = find.text(label);
           await tester.ensureVisible(finder);
@@ -1078,7 +1103,7 @@ void main() {
         }
         await backToReaderSettingsCategories(tester);
         await openReaderSettingsCategory(tester, 'paragraph');
-        for (final label in const ['紧凑', '标准', '宽松']) {
+        for (final label in const ['Gọn', 'Tiêu chuẩn', 'Thoáng']) {
           final finder = find.text(label);
           await tester.ensureVisible(finder);
           await tester.pumpAndSettle();
@@ -1096,7 +1121,7 @@ void main() {
       await _openSheet(tester);
       await openReaderSettingsCategory(tester, 'turn');
       for (final group in const [
-        ['仿真', '覆盖', '平移', '滚动'],
+        ['Mô phỏng', 'Ghi đè', 'Di chuyển', 'Cuộn'],
       ]) {
         final top = tester.getCenter(find.text(group.first)).dy;
         for (final label in group.skip(1)) {
@@ -1110,7 +1135,7 @@ void main() {
       await backToReaderSettingsCategories(tester);
       await openReaderSettingsCategory(tester, 'paragraph');
       for (final group in const [
-        ['紧凑', '标准', '宽松'],
+        ['Gọn', 'Tiêu chuẩn', 'Thoáng'],
       ]) {
         final top = tester.getCenter(find.text(group.first)).dy;
         for (final label in group.skip(1)) {
@@ -1123,13 +1148,13 @@ void main() {
       }
       await backToReaderSettingsCategories(tester);
       await openReaderSettingsCategory(tester, 'font');
-      final weightTop = tester.getCenter(find.text('细')).dy;
-      for (final label in const ['适中', '偏粗', '粗']) {
+      final weightTop = tester.getCenter(find.text('Mảnh')).dy;
+      for (final label in const ['Vừa phải', 'Hơi đậm', 'Đậm']) {
         expect(tester.getCenter(find.text(label)).dy, closeTo(weightTop, 0.5));
       }
       expect(
-        tester.getCenter(find.text('居左')).dy,
-        closeTo(tester.getCenter(find.text('居中')).dy, 0.5),
+        tester.getCenter(find.text('Căn trái')).dy,
+        closeTo(tester.getCenter(find.text('Căn giữa')).dy, 0.5),
       );
     });
 
@@ -1210,9 +1235,8 @@ Future<List<ReaderPreferences>> _openSheet(
   await tester.pumpWidget(
     MaterialApp(
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(scale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(scale)),
         child: store == null ? child! : AppUiScope(store: store, child: child!),
       ),
       home: Builder(

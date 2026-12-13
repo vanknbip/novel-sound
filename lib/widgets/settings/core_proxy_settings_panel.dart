@@ -54,7 +54,8 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
         _loading = false;
         _loadFailed = true;
         _error = true;
-        _message = 'Đọc cấu hình proxy thất bại, hãy chọn cách kết nối rồi lưu lại.';
+        _message =
+            'Đọc cấu hình proxy thất bại, hãy chọn cách kết nối rồi lưu lại.';
       });
     }
   }
@@ -78,7 +79,9 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
       });
     } catch (_) {
       if (!mounted) return;
-      setState(() => _discoveryMessage = 'Phát hiện thất bại, vui lòng thử lại hoặc điền thủ công địa chỉ proxy.');
+      setState(
+        () => _discoveryMessage = 'Phát hiện thất bại, vui lòng thử lại hoặc điền thủ công địa chỉ proxy.',
+      );
     } finally {
       if (mounted) setState(() => _discovering = false);
     }
@@ -225,7 +228,11 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
                     else
                       const ArchiveIcon(CupertinoIcons.search, size: 16),
                     const SizedBox(width: 8),
-                    AppText(_discovering ? 'Đang phát hiện…' : 'Phát hiện proxy trên máy này'),
+                    AppText(
+                      _discovering
+                          ? 'Đang phát hiện…'
+                          : 'Phát hiện proxy trên máy này',
+                    ),
                   ],
                 ),
               ),

@@ -275,7 +275,9 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
       child: Align(
         alignment: Alignment.centerLeft,
         child: AppText(
-          _cacheScanFailed ? 'Cache offline tạm thời không khả dụng' : 'Đang kiểm tra cache offline…',
+          _cacheScanFailed
+              ? 'Cache offline tạm thời không khả dụng'
+              : 'Đang kiểm tra cache offline…',
           style: TextStyle(
             fontSize: 12,
             height: 1.4,

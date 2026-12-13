@@ -160,9 +160,11 @@ class _ManualTurnPreviewState extends State<_ManualTurnPreview>
   @override
   Widget build(BuildContext context) {
     final description = switch (widget.value.pageTurnStyle) {
-      ReaderPageTurnStyle.ink => 'Viền mực vụn tan theo hướng lật trang, chữ dần hiện lên từ mặt giấy.',
+      ReaderPageTurnStyle.ink =>
+        'Viền mực vụn tan theo hướng lật trang, chữ dần hiện lên từ mặt giấy.',
       ReaderPageTurnStyle.softWipe => 'Cạnh thẳng mềm mại lướt qua trang giấy tĩnh, văn bản trang mới hiện rõ.',
-      ReaderPageTurnStyle.cloud => 'Viền mờ hình cung tản ra theo hướng lật trang, chữ dần hiện rõ.',
+      ReaderPageTurnStyle.cloud =>
+        'Viền mờ hình cung tản ra theo hướng lật trang, chữ dần hiện rõ.',
       _ => null,
     };
     final foreground = Theme.of(context).colorScheme.onSurfaceVariant;
@@ -230,7 +232,8 @@ class _ManualTurnPreviewState extends State<_ManualTurnPreview>
             const SizedBox(height: 10),
             Semantics(
               container: true,
-              label: 'Mẫu hiệu ứng lật trang, trang ${_secondPage ? 2 : 1}, tổng 2 trang',
+              label:
+                  'Mẫu hiệu ứng lật trang, trang ${_secondPage ? 2 : 1}, tổng 2 trang',
               child: ExcludeSemantics(
                 child: LayoutBuilder(
                   builder: (context, constraints) => ClipRRect(
@@ -396,7 +399,9 @@ class _TurnSamplePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    second ? 'Trang hai · Gió đến từ giữa trang giấy' : 'Trang đầu · Gió đến từ giữa trang giấy',
+                    second
+                        ? 'Trang hai · Gió đến từ giữa trang giấy'
+                        : 'Trang đầu · Gió đến từ giữa trang giấy',
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),

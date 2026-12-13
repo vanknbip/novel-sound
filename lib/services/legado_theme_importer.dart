@@ -121,11 +121,15 @@ class LegadoThemeImporter {
     try {
       archive = ZipDecoder().decodeBytes(bytes, verify: true);
     } catch (_) {
-      throw const FormatException('Gói nén chủ đề giao diện đã hỏng hoặc không phải tệp ZIP hợp lệ');
+      throw const FormatException(
+        'Gói nén chủ đề giao diện đã hỏng hoặc không phải tệp ZIP hợp lệ',
+      );
     }
 
     if (archive.files.length > maxEntries) {
-      throw const FormatException('Số tệp trong gói nén chủ đề giao diện vượt giới hạn an toàn (256 tệp)');
+      throw const FormatException(
+        'Số tệp trong gói nén chủ đề giao diện vượt giới hạn an toàn (256 tệp)',
+      );
     }
 
     final entries = <String, ArchiveFile>{};
@@ -137,23 +141,31 @@ class LegadoThemeImporter {
       if (normalized.isEmpty) continue;
       final lower = normalized.toLowerCase();
       if (!lowerNames.add(lower)) {
-        throw FormatException('Gói nén chủ đề giao diện chứa đường dẫn trùng tên: $normalized');
+        throw FormatException(
+          'Gói nén chủ đề giao diện chứa đường dẫn trùng tên: $normalized',
+        );
       }
       if (!file.isFile) continue;
 
       final declaredSize = file.size;
       if (declaredSize < 0 || declaredSize > maxEntryBytes) {
-        throw FormatException('Tệp trong gói nén chủ đề giao diện quá lớn: $normalized');
+        throw FormatException(
+          'Tệp trong gói nén chủ đề giao diện quá lớn: $normalized',
+        );
       }
       final compressedSize = file.rawContent?.length ?? 0;
       if (declaredSize > _ratioCheckMinBytes &&
           compressedSize > 0 &&
           declaredSize / compressedSize > maxCompressionRatio) {
-        throw FormatException('Tỉ lệ nén của gói nén chủ đề giao diện bất thường, đã chặn: $normalized');
+        throw FormatException(
+          'Tỉ lệ nén của gói nén chủ đề giao diện bất thường, đã chặn: $normalized',
+        );
       }
       totalUncompressed += declaredSize;
       if (totalUncompressed > maxTotalBytes) {
-        throw const FormatException('Tổng kích thước sau giải nén của gói nén chủ đề giao diện vượt giới hạn 32 MB');
+        throw const FormatException(
+          'Tổng kích thước sau giải nén của gói nén chủ đề giao diện vượt giới hạn 32 MB',
+        );
       }
       entries[normalized] = file;
     }
@@ -173,7 +185,9 @@ class LegadoThemeImporter {
       );
     }
     if (foundCount > 1) {
-      throw const FormatException('Gói nén chủ đề giao diện chứa nhiều loại danh mục chủ đề giao diện cùng lúc, không xác định được định dạng');
+      throw const FormatException(
+        'Gói nén chủ đề giao diện chứa nhiều loại danh mục chủ đề giao diện cùng lúc, không xác định được định dạng',
+      );
     }
 
     if (manifestEntry != null) {
@@ -216,18 +230,24 @@ class LegadoThemeImporter {
     try {
       final decoded = jsonDecode(utf8.decode(data));
       if (decoded is! Map<String, dynamic>) {
-        throw const FormatException('Nút gốc danh mục chủ đề giao diện không phải đối tượng JSON hợp lệ');
+        throw const FormatException(
+          'Nút gốc danh mục chủ đề giao diện không phải đối tượng JSON hợp lệ',
+        );
       }
       return decoded;
     } on FormatException catch (error) {
-      throw FormatException('Định dạng JSON danh mục chủ đề giao diện không hợp lệ: ${error.message}');
+      throw FormatException(
+        'Định dạng JSON danh mục chủ đề giao diện không hợp lệ: ${error.message}',
+      );
     }
   }
 
   static Uint8List _readEntryBytes(ArchiveFile file, {required int maxBytes}) {
     final content = file.content;
     if (content.length > maxBytes) {
-      throw FormatException('Tệp trong gói chủ đề giao diện vượt giới hạn kích thước: ${file.name}');
+      throw FormatException(
+        'Tệp trong gói chủ đề giao diện vượt giới hạn kích thước: ${file.name}',
+      );
     }
     return content;
   }
@@ -236,25 +256,35 @@ class LegadoThemeImporter {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) {
       if (isDir) return '';
-      throw const FormatException('Gói nén chủ đề giao diện chứa mục đường dẫn rỗng');
+      throw const FormatException(
+        'Gói nén chủ đề giao diện chứa mục đường dẫn rỗng',
+      );
     }
     if (trimmed.startsWith('/') ||
         trimmed.startsWith('\\') ||
         trimmed.contains(':')) {
-      throw FormatException('Gói nén chủ đề giao diện chứa đường dẫn tuyệt đối không hợp lệ: $raw');
+      throw FormatException(
+        'Gói nén chủ đề giao diện chứa đường dẫn tuyệt đối không hợp lệ: $raw',
+      );
     }
     final normalized = trimmed.replaceAll('\\', '/');
     final segments = normalized.split('/').where((s) => s.isNotEmpty).toList();
     if (segments.isEmpty) {
       if (isDir) return '';
-      throw FormatException('Gói nén chủ đề giao diện chứa đường dẫn không hợp lệ: $raw');
+      throw FormatException(
+        'Gói nén chủ đề giao diện chứa đường dẫn không hợp lệ: $raw',
+      );
     }
     for (final segment in segments) {
       if (segment == '.' || segment == '..') {
-        throw FormatException('Gói nén chủ đề giao diện chứa đường dẫn vượt thư mục không hợp lệ: $raw');
+        throw FormatException(
+          'Gói nén chủ đề giao diện chứa đường dẫn vượt thư mục không hợp lệ: $raw',
+        );
       }
       if (segment.codeUnits.any((c) => c < 32)) {
-        throw FormatException('Gói nén chủ đề giao diện chứa đường dẫn có ký tự điều khiển không hợp lệ: $raw');
+        throw FormatException(
+          'Gói nén chủ đề giao diện chứa đường dẫn có ký tự điều khiển không hợp lệ: $raw',
+        );
       }
     }
     return segments.join('/');
@@ -306,11 +336,15 @@ class LegadoThemeImporter {
   ) {
     final formatVersion = root['formatVersion'];
     if (formatVersion != 1) {
-      throw FormatException('Phiên bản manifest.json không được hỗ trợ: $formatVersion');
+      throw FormatException(
+        'Phiên bản manifest.json không được hỗ trợ: $formatVersion',
+      );
     }
     final config = root['config'];
     if (config is! Map<String, dynamic>) {
-      throw const FormatException('manifest.json thiếu đối tượng config hợp lệ');
+      throw const FormatException(
+        'manifest.json thiếu đối tượng config hợp lệ',
+      );
     }
     final resources = root['resources'] is Map
         ? (root['resources'] as Map).map(

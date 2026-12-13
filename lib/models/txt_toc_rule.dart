@@ -74,8 +74,7 @@ class TxtTocRule {
     TxtTocRule(
       id: 'builtin_bracket',
       name: 'Chương trong ngoặc (/(một)/(1))',
-      rule:
-          r'^[ \t\u3000]*[\[【（(]\s*(?:第?[0-9０-９零〇一二三四五六七八九十百千万两]+[章节回卷部集篇]?|[0-9]{1,5})\s*[\]】）)].*$',
+      rule: r'^[ \t\u3000]*[\[【（(]\s*(?:第?[0-9０-９零〇一二三四五六七八九十百千万两]+[章节回卷部集篇]?|[0-9]{1,5})\s*[\]】）)].*$',
       example: '【Chương 1】Gió nổi / (01) Khúc dạo đầu',
       serialNumber: 4,
       enable: true,
@@ -84,8 +83,7 @@ class TxtTocRule {
     TxtTocRule(
       id: 'builtin_english',
       name: 'Tiếng Anh Chapter / Section / Part',
-      rule:
-          r'(?i)^[ \t\u3000]*(?:chapter|section|part|book|prologue|epilogue)\b.*$',
+      rule: r'(?i)^[ \t\u3000]*(?:chapter|section|part|book|prologue|epilogue)\b.*$',
       example: 'Chapter 1: The Beginning',
       serialNumber: 5,
       enable: true,
@@ -103,8 +101,7 @@ class TxtTocRule {
     TxtTocRule(
       id: 'builtin_volume_chapter',
       name: 'Quyển và chương (Quyển một / Chương một)',
-      rule:
-          r'^[ \t\u3000]*(?:第?[0-9０-９零〇一二三四五六七八九十百千万两]+[卷部集].*|第[0-9０-９零〇一二三四五六七八九十百千万两]+[章节回篇].*)$',
+      rule: r'^[ \t\u3000]*(?:第?[0-9０-９零〇一二三四五六七八九十百千万两]+[卷部集].*|第[0-9０-９零〇一二三四五六七八九十百千万两]+[章节回篇].*)$',
       example: 'Quyển một Thiếu niên du / Chương một Xuất sơn',
       serialNumber: 7,
       enable: true,
@@ -131,9 +128,14 @@ class TxtTocRule {
   );
 
   void validateStructure() {
-    if (id.trim().isEmpty) throw const FormatException('ID quy tắc không được để trống');
-    if (name.trim().isEmpty) throw const FormatException('Tên quy tắc không được để trống');
-    if (rule.trim().isEmpty) throw const FormatException('Biểu thức chính quy mục lục không được trống');
+    if (id.trim().isEmpty)
+      throw const FormatException('ID quy tắc không được để trống');
+    if (name.trim().isEmpty)
+      throw const FormatException('Tên quy tắc không được để trống');
+    if (rule.trim().isEmpty)
+      throw const FormatException(
+        'Biểu thức chính quy mục lục không được trống',
+      );
     if (name.length > 200 || rule.length > 2048 || example.length > 500) {
       throw const FormatException('Trường quy tắc vượt giới hạn độ dài');
     }
@@ -173,7 +175,8 @@ class TxtTocRule {
   }
 
   factory TxtTocRule.fromJson(Object? value, {String? fallbackId}) {
-    if (value is! Map) throw const FormatException('Định dạng quy tắc mục lục TXT không hợp lệ');
+    if (value is! Map)
+      throw const FormatException('Định dạng quy tắc mục lục TXT không hợp lệ');
     final rawFqId = value['fqId'];
     final rawId = value['id'];
     final String id;
@@ -192,7 +195,9 @@ class TxtTocRule {
     final rawName = value['name'];
     final rawRule = value['rule'];
     if (rawName is! String || rawRule is! String) {
-      throw const FormatException('Tên quy tắc mục lục TXT hoặc biểu thức chính quy không hợp lệ');
+      throw const FormatException(
+        'Tên quy tắc mục lục TXT hoặc biểu thức chính quy không hợp lệ',
+      );
     }
     final rawExample = value['example'];
     final rawSerial = value['serialNumber'];
@@ -242,7 +247,9 @@ class TxtTocRuleCodec {
     } else if (decoded is Map && decoded.containsKey('rule')) {
       items = [decoded];
     } else {
-      throw const FormatException('Cấu trúc JSON quy tắc mục lục TXT không nhận diện được');
+      throw const FormatException(
+        'Cấu trúc JSON quy tắc mục lục TXT không nhận diện được',
+      );
     }
     final rules = <TxtTocRule>[];
     final ids = <String>{};
@@ -264,7 +271,8 @@ class TxtTocRuleCodec {
         skipped++;
       }
     }
-    if (rules.isEmpty) throw const FormatException('Không tìm thấy quy tắc mục lục TXT hợp lệ');
+    if (rules.isEmpty)
+      throw const FormatException('Không tìm thấy quy tắc mục lục TXT hợp lệ');
     return (rules: rules, skipped: skipped);
   }
 

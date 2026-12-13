@@ -318,7 +318,11 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
         : _unsupported;
 
     return [
-      _StatLine('Tập hiện tại', _safeEpisodeLabel(widget.episodeLabel), id: 'episode'),
+      _StatLine(
+        'Tập hiện tại',
+        _safeEpisodeLabel(widget.episodeLabel),
+        id: 'episode',
+      ),
       _StatLine('Trạng thái phát', _playerState, id: 'state'),
       _StatLine('Vùng hiển thị hình ảnh', displaySize, id: 'display'),
       _StatLine('Độ phân giải video', dimensions, id: 'resolution'),
@@ -350,8 +354,16 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
         id: 'audio_mime',
       ),
       _StatLine('Bộ giải mã', _safeTechnicalLabel(_decoderName), id: 'decoder'),
-      _StatLine('Bitrate video', _bitrate(stats.videoBitrate), id: 'video_bitrate'),
-      _StatLine('Bitrate âm thanh', _bitrate(stats.audioBitrate), id: 'audio_bitrate'),
+      _StatLine(
+        'Bitrate video',
+        _bitrate(stats.videoBitrate),
+        id: 'video_bitrate',
+      ),
+      _StatLine(
+        'Bitrate âm thanh',
+        _bitrate(stats.audioBitrate),
+        id: 'audio_bitrate',
+      ),
       _StatLine('Vị trí phát', _duration(position), id: 'position'),
       _StatLine(
         'Tổng thời lượng',
@@ -360,13 +372,21 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
             : _unsupported,
         id: 'duration',
       ),
-      _StatLine('Tốc độ phát', '${_trimNumber(widget.playbackRate)}x', id: 'rate'),
+      _StatLine(
+        'Tốc độ phát',
+        '${_trimNumber(widget.playbackRate)}x',
+        id: 'rate',
+      ),
       _StatLine(
         'Thời lượng đệm',
         _bufferedDuration(stats.bufferedDurationMs),
         id: 'buffer',
       ),
-      _StatLine('Băng thông ước tính', _bitrate(stats.estimatedBandwidthBps), id: 'bandwidth'),
+      _StatLine(
+        'Băng thông ước tính',
+        _bitrate(stats.estimatedBandwidthBps),
+        id: 'bandwidth',
+      ),
       _StatLine(
         'Số khung hình kết xuất',
         stats.renderedFrames?.toString() ?? _unsupported,
@@ -440,9 +460,8 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
                   borderRadius: BorderRadius.circular(10),
                   clipBehavior: Clip.antiAlias,
                   child: MediaQuery(
-                    data: MediaQuery.of(
-                      context,
-                    ).copyWith(textScaler: const TextScaler.linear(1)),
+                    data: MediaQuery.of(context)
+                        .copyWith(textScaler: const TextScaler.linear(1)),
                     child: Column(
                       children: [
                         _header(),

@@ -290,8 +290,12 @@ class _ReaderBookmarkPullState extends State<ReaderBookmarkPull>
                             Flexible(
                               child: Text(
                                 _removeGesture
-                                    ? (armed ? 'Thả tay để xóa dấu trang' : 'Kéo xuống để xóa dấu trang')
-                                    : (armed ? 'Thả tay để thêm dấu trang' : 'Kéo xuống để thêm dấu trang'),
+                                    ? (armed
+                                          ? 'Thả tay để xóa dấu trang'
+                                          : 'Kéo xuống để xóa dấu trang')
+                                    : (armed
+                                          ? 'Thả tay để thêm dấu trang'
+                                          : 'Kéo xuống để thêm dấu trang'),
                                 style: TextStyle(
                                   color: widget.preset
                                       .paletteOf(context)

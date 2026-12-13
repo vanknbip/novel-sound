@@ -15,9 +15,11 @@ class HomeThemeButton extends StatelessWidget {
       await setAppAppearance(mode: mode);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Giao diện đã cập nhật, nhưng không thể lưu')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Giao diện đã cập nhật, nhưng không thể lưu'),
+          ),
+        );
       }
     }
   }

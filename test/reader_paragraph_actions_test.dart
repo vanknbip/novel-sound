@@ -214,61 +214,62 @@ void main() {
     final rect = tester.getRect(paragraph);
     await tester.longPressAt(Offset(rect.left + 45, rect.top + 12));
     await pumpReaderAndSettle(tester);
-    expect(find.text('删除划线'), findsOneWidget);
+    expect(find.text('Xóa gạch chân'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('reader-action-underline')));
     await pumpReaderAndSettle(tester);
     expect(store.entries, isEmpty);
   });
 
-  testWidgets('a saved mark inside a replaced word stays deletable by identity', (
-    tester,
-  ) async {
-    const html = '<p idx="0">abcdefghijklmnop</p>';
-    final replacements = TextReplacementStore();
-    await replacements.save(
-      enabled: true,
-      rules: [
-        const TextReplacementRule(
-          id: 'a',
-          pattern: 'abcdefghijklmnop',
-          replacement: 'XYZ',
+  testWidgets(
+    'a saved mark inside a replaced word stays deletable by identity',
+    (tester) async {
+      const html = '<p idx="0">abcdefghijklmnop</p>';
+      final replacements = TextReplacementStore();
+      await replacements.save(
+        enabled: true,
+        rules: [
+          const TextReplacementRule(
+            id: 'a',
+            pattern: 'abcdefghijklmnop',
+            replacement: 'XYZ',
+          ),
+        ],
+      );
+      await tester.runAsync(
+        () => TextReplacementEngine.instance.transform(
+          source: parseChapterContent(html),
+          chapterTitle: '第一章',
+          snapshot: replacements.snapshot,
         ),
-      ],
-    );
-    await tester.runAsync(
-      () => TextReplacementEngine.instance.transform(
-        source: parseChapterContent(html),
-        chapterTitle: '第一章',
-        snapshot: replacements.snapshot,
-      ),
-    );
-    final store = _MemoryUnderlines();
-    // The old mark covers only letters inside the original word, not all of it.
-    const record = ReaderRangeUnderline(
-      bookId: 'reader-test',
-      chapterId: 'c1',
-      start: 6,
-      end: 9,
-      text: 'cde',
-    );
-    store.entries[record.key] = record.toMap();
-    await pumpReaderWidget(
-      tester,
-      _app(store, html: html, replacementStore: replacements),
-    );
-    await pumpReaderAndSettle(tester);
-    final rect = tester.getRect(
-      find.byKey(const ValueKey('reader-paragraph-0')),
-    );
-    await tester.longPressAt(Offset(rect.left + 45, rect.top + 12));
-    await pumpReaderAndSettle(tester);
-    final undo = find.byKey(const ValueKey('reader-action-underline'));
-    // The restored displayed range happens to cover the whole transformed paragraph.
-    expect(find.text('取消划线'), findsOneWidget);
-    await tester.tap(undo);
-    await pumpReaderAndSettle(tester);
-    expect(store.entries, isEmpty);
-  });
+      );
+      final store = _MemoryUnderlines();
+      // The old mark covers only letters inside the original word, not all of it.
+      const record = ReaderRangeUnderline(
+        bookId: 'reader-test',
+        chapterId: 'c1',
+        start: 6,
+        end: 9,
+        text: 'cde',
+      );
+      store.entries[record.key] = record.toMap();
+      await pumpReaderWidget(
+        tester,
+        _app(store, html: html, replacementStore: replacements),
+      );
+      await pumpReaderAndSettle(tester);
+      final rect = tester.getRect(
+        find.byKey(const ValueKey('reader-paragraph-0')),
+      );
+      await tester.longPressAt(Offset(rect.left + 45, rect.top + 12));
+      await pumpReaderAndSettle(tester);
+      final undo = find.byKey(const ValueKey('reader-action-underline'));
+      // The restored displayed range happens to cover the whole transformed paragraph.
+      expect(find.text('Bỏ gạch chân'), findsOneWidget);
+      await tester.tap(undo);
+      await pumpReaderAndSettle(tester);
+      expect(store.entries, isEmpty);
+    },
+  );
 
   // `/api/content` answers with plain text and no `<p idx>`, so those chapters
   // carry no upstream paragraph ids at all. The menu used to require one and
@@ -490,7 +491,7 @@ void main() {
     await _longPressParagraph(tester, 0);
     await _dragEndHandleIntoNextParagraph(tester);
     await pumpReaderAndSettle(tester);
-    expect(find.text('删除划线'), findsOneWidget);
+    expect(find.text('Xóa gạch chân'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('reader-action-underline')));
     await pumpReaderAndSettle(tester);
     expect(await savedRanges(), isEmpty);
@@ -592,7 +593,7 @@ void main() {
 
     // The ordinal is the identity here, so the menu must show the undo state.
     await _longPressParagraph(tester, 0);
-    expect(find.text('取消划线'), findsOneWidget);
+    expect(find.text('Bỏ gạch chân'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('reader-action-underline')));
     await pumpReaderAndSettle(tester);
     expect(store.entries, isEmpty);
@@ -613,7 +614,7 @@ void main() {
       find.byKey(const ValueKey('reader-action-underline')),
       findsOneWidget,
     );
-    expect(find.text('取消划线'), findsNothing);
+    expect(find.text('Bỏ gạch chân'), findsNothing);
     await tester.tapAt(const Offset(200, 60));
     await pumpReaderAndSettle(tester);
     expect(tester.takeException(), isNull);
@@ -630,7 +631,7 @@ void main() {
     await _longPressParagraph(tester, 0);
     expect(find.byKey(const ValueKey('reader-action-copy')), findsOneWidget);
     expect(find.byKey(const ValueKey('reader-action-listen')), findsOneWidget);
-    expect(find.text('从本段听'), findsOneWidget);
+    expect(find.text('Nghe từ đoạn này'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('reader-action-underline')),
       findsOneWidget,
@@ -668,14 +669,14 @@ void main() {
     final copy = find.byKey(const ValueKey('reader-action-copy'));
     await tester.tap(copy);
     await pumpReaderAndSettle(tester);
-    expect(find.text('复制失败，请重试'), findsOneWidget);
+    expect(find.text('Sao chép thất bại, vui lòng thử lại'), findsOneWidget);
     expect(copy.hitTestable(), findsOneWidget);
     failCopy = false;
     await tester.tap(copy);
     await pumpReaderAndSettle(tester);
 
     expect(copied, ['“对不起......”']);
-    expect(find.text('已复制'), findsOneWidget);
+    expect(find.text('Đã sao chép'), findsOneWidget);
   });
 
   testWidgets('划线 saves locally, underlines the paragraph and can be undone', (
@@ -697,7 +698,7 @@ void main() {
     expect(saved.chapterId, 'c1');
     expect(saved.paraIndex, 0);
     expect(saved.text, '“对不起......”');
-    expect(find.text('已划线'), findsOneWidget);
+    expect(find.text('Đã gạch chân'), findsOneWidget);
 
     final span = tester
         .widget<Text>(find.byKey(const ValueKey('reader-paragraph-0')))
@@ -706,11 +707,11 @@ void main() {
 
     // The sheet now offers to undo it.
     await _longPressParagraph(tester, 0);
-    expect(find.text('取消划线'), findsOneWidget);
+    expect(find.text('Bỏ gạch chân'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('reader-action-underline')));
     await pumpReaderAndSettle(tester);
     expect(store.entries, isEmpty);
-    expect(find.text('已取消划线'), findsOneWidget);
+    expect(find.text('Đã hủy gạch chân'), findsOneWidget);
   });
 
   testWidgets('从本段听 opens the listening page for this chapter', (tester) async {
@@ -976,7 +977,7 @@ void main() {
     await pumpReaderAndSettle(tester);
 
     expect(_painterFor(tester, '前十八年')!.selectionRange, const (0, 8));
-    expect(find.text('删除划线'), findsOneWidget);
+    expect(find.text('Xóa gạch chân'), findsOneWidget);
     expect(find.byKey(const ValueKey('reader-action-listen')), findsNothing);
   });
 
@@ -1003,8 +1004,8 @@ void main() {
     // paragraph — the bar must still offer the undo action for the range
     // record (整段文案是取消划线,动作同为 removeUnderline).
     await _longPressParagraph(tester, 0);
-    expect(find.text('取消划线'), findsOneWidget);
-    expect(find.text('划线'), findsNothing);
+    expect(find.text('Bỏ gạch chân'), findsOneWidget);
+    expect(find.text('Gạch chân'), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('reader-action-underline')));
     await pumpReaderAndSettle(tester);

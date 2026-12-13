@@ -480,7 +480,9 @@ class ReaderJoinedScrollState extends State<ReaderJoinedScroll> {
 
   Widget _boundary(int index) {
     if (index < 0 || index >= widget.chapterCount) {
-      return Center(child: Text(index < 0 ? 'Bắt đầu toàn bộ sách' : 'Hết sách'));
+      return Center(
+        child: Text(index < 0 ? 'Bắt đầu toàn bộ sách' : 'Hết sách'),
+      );
     }
     if (_pending.contains(index)) {
       return const Center(

@@ -98,7 +98,9 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
     key: const ValueKey('chapter-cache-include-illustrations'),
     contentPadding: EdgeInsets.zero,
     title: const Text('Đồng thời tải xuống hình minh họa'),
-    subtitle: const Text('Từ chương hiện tại, nội dung và minh họa đều được giữ để đọc offline'),
+    subtitle: const Text(
+      'Từ chương hiện tại, nội dung và minh họa đều được giữ để đọc offline',
+    ),
     value: _includeIllustrations,
     onChanged: running
         ? null
@@ -139,7 +141,8 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
       final cached = await widget.cache.cachedChapterIds(widget.book.id);
       if (mounted) setState(() => _cached = cached);
     } catch (_) {
-      if (mounted) setState(() => _cacheError = 'Không thể đọc cache, vui lòng thử lại');
+      if (mounted)
+        setState(() => _cacheError = 'Không thể đọc cache, vui lòng thử lại');
     }
   }
 
@@ -322,7 +325,10 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
           onPressed: state.running
               ? null
               : () => unawaited(_start(remaining, pin: true)),
-          child: Text('Tải xuống toàn bộ $remaining chương', textAlign: TextAlign.center),
+          child: Text(
+            'Tải xuống toàn bộ $remaining chương',
+            textAlign: TextAlign.center,
+          ),
         ),
     ];
     return LayoutBuilder(

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,7 +60,7 @@ void main() {
             home: RepaintBoundary(
               key: boundary,
               child: WindowsHongguoHome(
-                channels: const ['推荐', '看剧', '漫剧', '最近', '收藏'],
+                channels: const ['推荐', '看剧', '漫剧', 'Gần đây', 'Yêu thích'],
                 onChannel: channels.add,
                 onBrowseAll: () => browseAll++,
                 onSearch: () => searches++,
@@ -72,22 +73,28 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('● 真人剧翼'), findsOneWidget);
-      expect(find.text('● 漫剧翼'), findsOneWidget);
+      expect(find.text('● Mục phim người thật'), findsOneWidget);
+      expect(find.text('● Mục truyện tranh động'), findsOneWidget);
       expect(find.text('video 剧集 0'), findsOneWidget);
       expect(find.text('manju 剧集 0'), findsOneWidget);
       await tester.tap(find.text('video 剧集 0'));
       expect(opened.single.kind, 'video');
-      await tester.tap(find.text('搜索短剧、漫剧、演员…'));
-      await tester.tap(find.byTooltip('排行榜'));
+      await tester.tap(
+        find.text('Tìm kiếm phim ngắn, truyện tranh động, diễn viên…'),
+      );
+      await tester.tap(find.byTooltip('Bảng xếp hạng'));
       await tester.tap(find.byTooltip('分类'));
       expect([searches, ranks, categories], [1, 1, 1]);
-      for (final label in ['推荐', '看剧', '漫剧', '最近', '收藏']) {
+      for (final label in ['推荐', '看剧', '漫剧', 'Gần đây', 'Yêu thích']) {
         await tester.tap(find.text(label));
       }
       expect(channels, [0, 1, 2, 3, 4]);
-      await tester.ensureVisible(find.text('浏览全部短剧与漫剧'));
-      await tester.tap(find.text('浏览全部短剧与漫剧'));
+      await tester.ensureVisible(
+        find.text('Duyệt tất cả phim ngắn và truyện tranh động'),
+      );
+      await tester.tap(
+        find.text('Duyệt tất cả phim ngắn và truyện tranh động'),
+      );
       expect(browseAll, 1);
       expect(tester.takeException(), isNull);
       if (const bool.fromEnvironment('FQAPP_CAPTURE_LAYOUT')) {

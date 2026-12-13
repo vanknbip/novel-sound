@@ -22,7 +22,7 @@ void main() {
               'cell_data': [
                 {
                   'show_type': 511,
-                  'cell_name': '排行榜',
+                  'cell_name': 'Bảng xếp hạng',
                   'cell_id_str': '7098235271900037133',
                   'cell_data': [
                     {
@@ -48,7 +48,7 @@ void main() {
       };
 
       final cells = parseHomeCells(payload);
-      expect(cells.map((c) => c.name), ['排行榜', '猜你喜欢']);
+      expect(cells.map((c) => c.name), ['Bảng xếp hạng', '猜你喜欢']);
       expect(cells.map((c) => c.showType), [511, 384]);
       expect(cells.first.id, '7098235271900037133');
       // 511 的卡片在子块里，不在本层。
@@ -146,7 +146,7 @@ void main() {
         'cell_data': [
           {
             'show_type': 511,
-            'cell_name': '排行榜',
+            'cell_name': 'Bảng xếp hạng',
             'cell_data': [
               {
                 'show_type': 512,
@@ -167,7 +167,7 @@ void main() {
         ],
       };
       final cells = parseHomeCells(tab);
-      expect(cells.map((c) => c.name), ['排行榜', '猜你喜欢']);
+      expect(cells.map((c) => c.name), ['Bảng xếp hạng', '猜你喜欢']);
       expect(cells.map((c) => c.flatten().length), [1, 1]);
     });
 
@@ -199,7 +199,7 @@ void main() {
           'cell_data': [
             {
               'show_type': 511,
-              'cell_name': '排行榜',
+              'cell_name': 'Bảng xếp hạng',
               'style': {'cover_size': 2, 'hide_title': true},
               'cell_data': [book('s1', '书')],
             },

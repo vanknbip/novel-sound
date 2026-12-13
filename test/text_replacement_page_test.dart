@@ -28,7 +28,7 @@ void main() {
         find.byKey(const ValueKey('replacement-value')),
         replacement,
       );
-      await tester.tap(find.text('保存'));
+      await tester.tap(find.text('Lưu'));
       await tester.pumpAndSettle();
     }
 
@@ -47,7 +47,7 @@ void main() {
       find.byKey(const ValueKey('replacement-value')),
       'Japan',
     );
-    await tester.tap(find.text('保存'));
+    await tester.tap(find.text('Lưu'));
     await tester.pumpAndSettle();
     expect(store.snapshot.rules.first.replacement, 'Japan');
     await tester.tap(find.byKey(const ValueKey('replacement-delete-0')));
@@ -66,7 +66,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ContentNotice), findsOneWidget);
-    expect(find.text('还没有替换规则'), findsOneWidget);
+    expect(find.text('Chưa có quy tắc thay thế'), findsOneWidget);
     expect(find.byType(AppGlassSwitch), findsOneWidget);
     expect(find.byType(SwitchListTile), findsNothing);
     expect(find.byType(Card), findsNothing);
@@ -83,9 +83,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('replacement-add')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('保存'));
+    await tester.tap(find.text('Lưu'));
     await tester.pumpAndSettle();
-    expect(find.text('匹配内容不能为空'), findsOneWidget);
+    expect(find.text('Nội dung khớp không được trống'), findsOneWidget);
     expect(store.snapshot.rules, isEmpty);
   });
 }

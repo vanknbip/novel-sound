@@ -243,9 +243,9 @@ class LegadoBookService {
     } else if (template.contains('{{') && template.contains('}}')) {
       // Evaluate JS expressions inside `{{...}}` while preserving `{{key}}` /
       // `{{page}}` so URL charset encoding works properly.
-      final matches = RegExp(
-        r'\{\{([\s\S]*?)\}\}',
-      ).allMatches(template).toList();
+      final matches = RegExp(r'\{\{([\s\S]*?)\}\}')
+          .allMatches(template)
+          .toList();
       final sb = StringBuffer();
       var last = 0;
       for (final m in matches) {
@@ -296,7 +296,9 @@ class LegadoBookService {
   }) async {
     final rule = source.ruleSearch;
     if (!source.supportsSearch || rule == null) {
-      throw StateError('Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc tìm kiếm');
+      throw StateError(
+        'Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc tìm kiếm',
+      );
     }
     final ctx = LegadoJsContext(
       source: source,
@@ -373,7 +375,9 @@ class LegadoBookService {
         ? re!.bookList
         : (rs?.bookList ?? '');
     if (bookListRule.isEmpty) {
-      throw StateError('Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc phân tích khám phá');
+      throw StateError(
+        'Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc phân tích khám phá',
+      );
     }
     final ctx = LegadoJsContext(
       source: source,
@@ -526,7 +530,9 @@ class LegadoBookService {
   ) async {
     final rule = source.ruleToc;
     if (rule == null || rule.chapterList.trim().isEmpty) {
-      throw StateError('Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc mục lục');
+      throw StateError(
+        'Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc mục lục',
+      );
     }
 
     final startUrl = book.tocUrl.isNotEmpty ? book.tocUrl : book.bookUrl;
@@ -624,7 +630,9 @@ class LegadoBookService {
   ) async {
     final rule = source.ruleContent;
     if (rule == null || rule.content.trim().isEmpty) {
-      throw StateError('Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc nội dung');
+      throw StateError(
+        'Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc nội dung',
+      );
     }
 
     final visited = <String>{};

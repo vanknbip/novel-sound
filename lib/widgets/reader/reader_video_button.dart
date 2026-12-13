@@ -181,7 +181,9 @@ class _ReaderVideoButtonState extends State<ReaderVideoButton>
     return Semantics(
       button: true,
       enabled: !widget.loading && widget.onTap != null,
-      label: widget.loading ? 'Đang mở phim chuyển thể' : 'Phát phim chuyển thể của cuốn này',
+      label: widget.loading
+          ? 'Đang mở phim chuyển thể'
+          : 'Phát phim chuyển thể của cuốn này',
       child: Material(
         color: preset.isEink ? Colors.white : background,
         shape: StadiumBorder(

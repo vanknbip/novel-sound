@@ -87,9 +87,12 @@ void main() {
     });
 
     test('the toast copy matches the official switch messages', () {
-      expect(danmakuEnabledToast, '弹幕已开启');
-      expect(danmakuDisabledToast, '弹幕已关闭，长按视频可开启');
-      expect(danmakuHint, '发条友善的弹幕吧');
+      expect(danmakuEnabledToast, 'Đã bật bình luận chạy');
+      expect(
+        danmakuDisabledToast,
+        'Đã tắt bình luận chạy, nhấn giữ video để bật',
+      );
+      expect(danmakuHint, 'Gửi một danmaku thân thiện nhé');
     });
   });
 
@@ -363,7 +366,10 @@ void main() {
         );
         addTearDown(position.dispose);
         await tester.pumpWidget(
-          layer(position: position, entries: [danmaku('long', 0, '弹幕' * 25)]),
+          layer(
+            position: position,
+            entries: [danmaku('long', 0, 'Bình luận chạy' * 25)],
+          ),
         );
         final bubble = find.byKey(const ValueKey('danmaku-long'));
         final viewport = tester.getRect(

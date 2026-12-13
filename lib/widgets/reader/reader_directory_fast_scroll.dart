@@ -244,9 +244,8 @@ class _ReaderDirectoryFastScrollState extends State<ReaderDirectoryFastScroll>
           NotificationListener<ScrollMetricsNotification>(
             onNotification: _onMetrics,
             child: ScrollConfiguration(
-              behavior: ScrollConfiguration.of(
-                context,
-              ).copyWith(scrollbars: false),
+              behavior: ScrollConfiguration.of(context)
+                  .copyWith(scrollbars: false),
               child: widget.child,
             ),
           ),

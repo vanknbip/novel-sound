@@ -76,16 +76,16 @@ void main() {
         DownloadTransferFailure.fromError(
           TimeoutException('Future not completed'),
         ).reason,
-        '下载超时',
+        'Tải xuống quá thời gian',
       );
     });
 
     test('keeps other exception text for the task panel', () {
       expect(
         DownloadTransferFailure.fromError(
-          const FileSystemException('写入失败'),
+          const FileSystemException('Ghi thất bại'),
         ).reason,
-        contains('写入失败'),
+        contains('Ghi thất bại'),
       );
     });
   });

@@ -216,13 +216,17 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
   }
 
   String get _status {
-    if (ReaderFindPanel.isComposing(_query.value)) return 'Tìm sau khi nhập xong';
+    if (ReaderFindPanel.isComposing(_query.value))
+      return 'Tìm sau khi nhập xong';
     if (_failed) return 'Tìm kiếm thất bại, vui lòng thử lại';
     if (_searching) return 'Đang tìm…';
-    if (_query.text.trim().isEmpty) return 'Chỉ tìm trong nội dung chương này đã tải, chạm kết quả để nhảy tới văn bản gốc.';
-    if (_query.text.trim().length > 120) return 'Vui lòng giới hạn văn bản tìm kiếm trong 120 ký tự';
+    if (_query.text.trim().isEmpty)
+      return 'Chỉ tìm trong nội dung chương này đã tải, chạm kết quả để nhảy tới văn bản gốc.';
+    if (_query.text.trim().length > 120)
+      return 'Vui lòng giới hạn văn bản tìm kiếm trong 120 ký tự';
     if (_result.matches.isEmpty) return 'Chương này không có văn bản khớp';
-    if (_result.truncated) return 'Hiển thị 500 kết quả khớp đầu tiên, vui lòng thu hẹp phạm vi tìm kiếm';
+    if (_result.truncated)
+      return 'Hiển thị 500 kết quả khớp đầu tiên, vui lòng thu hẹp phạm vi tìm kiếm';
     return '${_result.matches.length} chỗ khớp';
   }
 
@@ -552,9 +556,9 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
                             'Đoạn ${match.paragraph + 1} · ${index + 1}',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
                             ),
                           ),
                           const SizedBox(height: 5),

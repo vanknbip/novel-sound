@@ -124,13 +124,18 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
       final record = await widget.onAdd();
       if (!mounted || epoch != _epoch) return;
       if (record == null || record.bookId != widget.bookId) {
-        setState(() => _actionError = 'Vị trí hiện tại tạm thời không khả dụng, vui lòng thử lại');
+        setState(
+          () => _actionError =
+              'Vị trí hiện tại tạm thời không khả dụng, vui lòng thử lại',
+        );
       } else {
         await _load();
       }
     } catch (_) {
       if (mounted && epoch == _epoch) {
-        setState(() => _actionError = 'Lưu dấu trang thất bại, vui lòng thử lại');
+        setState(
+          () => _actionError = 'Lưu dấu trang thất bại, vui lòng thử lại',
+        );
       }
     } finally {
       if (mounted && epoch == _epoch) setState(() => _adding = false);
@@ -150,7 +155,8 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
       final confirmed = await confirmArchiveAction(
         context,
         title: 'Xóa dấu trang?',
-        message: 'Xóa dấu trang trên máy của “${record.title}”? Thao tác này không thể hoàn tác.',
+        message:
+            'Xóa dấu trang trên máy của “${record.title}”? Thao tác này không thể hoàn tác.',
         confirmLabel: 'Xóa dấu trang',
         confirmKey: const ValueKey('reader-bookmark-confirm-delete'),
         cancelKey: const ValueKey('reader-bookmark-cancel-delete'),
@@ -228,7 +234,9 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
       actions: [
         IconButton(
           key: const ValueKey('reader-add-bookmark'),
-          tooltip: _adding ? 'Đang lưu dấu trang' : 'Thêm dấu trang tại vị trí hiện tại',
+          tooltip: _adding
+              ? 'Đang lưu dấu trang'
+              : 'Thêm dấu trang tại vị trí hiện tại',
           onPressed: busy ? null : _add,
           icon: Icon(
             LucideIcons.bookmark_plus,
@@ -468,7 +476,9 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
               GlassIconButton(
                 key: const ValueKey('reader-add-bookmark'),
                 icon: CupertinoIcons.add,
-                label: _adding ? 'Đang lưu dấu trang' : 'Thêm dấu trang tại vị trí hiện tại',
+                label: _adding
+                    ? 'Đang lưu dấu trang'
+                    : 'Thêm dấu trang tại vị trí hiện tại',
                 liveGlass: false,
                 transparent: true,
                 onPressed: busy ? null : _add,
@@ -500,9 +510,9 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
                           records == null ? '本地书签' : '本书 ${records.length} 条记录',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
                           ),
                         ),
                         if (_loading) ...[
@@ -540,7 +550,9 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
                   const SliverPadding(
                     padding: EdgeInsets.fromLTRB(24, 20, 24, 28),
                     sliver: SliverToBoxAdapter(
-                      child: AppText('Nhấn ＋ ở góc trên bên phải để lưu vị trí hiện tại. Dấu trang chỉ lưu trên thiết bị này.'),
+                      child: AppText(
+                        'Nhấn ＋ ở góc trên bên phải để lưu vị trí hiện tại. Dấu trang chỉ lưu trên thiết bị này.',
+                      ),
                     ),
                   )
                 else if (records != null)
@@ -589,9 +601,9 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
                                               '本地书签',
                                               style: TextStyle(
                                                 fontSize: 11,
-                                                color: Theme.of(
-                                                  context,
-                                                ).colorScheme.onSurfaceVariant,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
                                               ),
                                             ),
                                           ],

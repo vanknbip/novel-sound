@@ -14,7 +14,7 @@ MediaItem _item(
   String kind = 'book',
   String source = 'fanqie',
   String title = '书',
-  String author = '作者',
+  String author = 'Tác giả',
 }) => MediaItem(
   id: id,
   title: title,
@@ -54,7 +54,7 @@ void main() {
         ShelfNovelRow(
           item: _item('1', title: '测试书'),
           onTap: () {},
-          badge: '更新',
+          badge: 'Cập nhật',
           meta: '作者 · 连载中',
           progress: '第 3 章',
         ),
@@ -73,7 +73,7 @@ void main() {
     );
     expect(find.text('作者 · 连载中'), findsOneWidget);
     expect(find.text('第 3 章'), findsOneWidget);
-    expect(find.text('更新'), findsOneWidget);
+    expect(find.text('Cập nhật'), findsOneWidget);
   });
 
   testWidgets('宫格条目封面按 30:41 比例铺满格子', (tester) async {
@@ -86,8 +86,8 @@ void main() {
             child: ShelfBookGridTile(
               item: _item('2', title: '宫格书'),
               onTap: () {},
-              meta: '作者',
-              progress: '已读完',
+              meta: 'Tác giả',
+              progress: 'Đã đọc xong',
             ),
           ),
         ),
@@ -105,11 +105,11 @@ void main() {
     );
     expect(
       find.byWidgetPredicate(
-        (widget) => widget is AppText && widget.data == '作者',
+        (widget) => widget is AppText && widget.data == 'Tác giả',
       ),
       findsOneWidget,
     );
-    expect(find.text('已读完'), findsOneWidget);
+    expect(find.text('Đã đọc xong'), findsOneWidget);
   });
 
   testWidgets('列表行底部分隔线使用主题 dividerColor', (tester) async {
@@ -140,7 +140,7 @@ void main() {
             child: ShelfBookGridTile(
               item: _item('3'),
               onTap: () {},
-              meta: '作者',
+              meta: 'Tác giả',
               fanqieImported: true,
             ),
           ),
@@ -157,14 +157,14 @@ void main() {
         ShelfNovelRow(
           item: _item('1'),
           onTap: () {},
-          badge: '更新',
+          badge: 'Cập nhật',
           editing: true,
           selected: true,
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('更新'), findsNothing);
+    expect(find.text('Cập nhật'), findsNothing);
     expect(find.byType(ShelfSelectionMark), findsOneWidget);
   });
 

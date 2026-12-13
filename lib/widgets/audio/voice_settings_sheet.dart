@@ -104,7 +104,10 @@ class VoiceSettingsSheet extends StatelessWidget {
           Padding(
             key: const Key('voice_discovery_empty'),
             padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text('Chưa có giọng để chọn', style: TextStyle(color: palette.muted)),
+            child: Text(
+              'Chưa có giọng để chọn',
+              style: TextStyle(color: palette.muted),
+            ),
           ),
         // 只在阅读页胶囊进来时出现：把「切真人讲书会停止跟随」说在前面。
         // 水平内边距交给 HomeSheetFrame 的 contentPadding（已是 16）。
@@ -371,9 +374,8 @@ class _VoiceCard extends StatelessWidget {
                     vertical: 1,
                   ),
                   decoration: BoxDecoration(
-                    color: HomePalette.accentOf(
-                      context,
-                    ).withValues(alpha: 0.12),
+                    color: HomePalette.accentOf(context)
+                        .withValues(alpha: 0.12),
                     borderRadius: const BorderRadius.only(
                       topRight: Radius.circular(8),
                       bottomLeft: Radius.circular(6),

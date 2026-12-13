@@ -185,7 +185,9 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _total > 0 ? 'Tất cả đánh giá sách · $_total' : 'Tất cả đánh giá sách',
+                        _total > 0
+                            ? 'Tất cả đánh giá sách · $_total'
+                            : 'Tất cả đánh giá sách',
                         style: TextStyle(
                           color: palette.ink,
                           fontSize: 18,

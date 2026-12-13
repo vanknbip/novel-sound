@@ -61,7 +61,8 @@ class UgcStoryPage {
 
   factory UgcStoryPage.fromPayload(Map<String, dynamic> payload) {
     final data = _map(payload['data']);
-    if (data.isEmpty) throw const FormatException('Phản hồi truyện ngắn thiếu data');
+    if (data.isEmpty)
+      throw const FormatException('Phản hồi truyện ngắn thiếu data');
 
     final cellView = _map(data['cell_view']);
     final rawCells = cellView['cell_data'];
@@ -118,7 +119,8 @@ class UgcStoryDetail {
 
   factory UgcStoryDetail.fromPayload(Map<String, dynamic> payload) {
     final data = _map(payload['data']);
-    if (data.isEmpty) throw const FormatException('Phản hồi chi tiết truyện ngắn thiếu data');
+    if (data.isEmpty)
+      throw const FormatException('Phản hồi chi tiết truyện ngắn thiếu data');
     final html = _string(data['html_content']);
     final status = _nullableInt(data['status']);
     final privacy = _nullableInt(data['ugc_privacy']);

@@ -263,7 +263,7 @@ void main() {
         isA<FormatException>().having(
           (error) => error.message,
           'message',
-          '音频资源暂不可用',
+          'Tài nguyên âm thanh tạm thời không khả dụng',
         ),
       ),
     );

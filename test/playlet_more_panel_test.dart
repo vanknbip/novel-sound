@@ -82,7 +82,7 @@ void main() {
   }
 
   Future<void> openMore(WidgetTester tester) async {
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
   }
 
@@ -90,8 +90,8 @@ void main() {
     await tester.pumpWidget(app(onFill: (_) {}, onMute: (_) {}));
     await tester.pumpAndSettle();
     await openMore(tester);
-    expect(find.text('画面撑满'), findsOneWidget);
-    expect(find.text('默认静音'), findsOneWidget);
+    expect(find.text('Kéo giãn đầy khung hình'), findsOneWidget);
+    expect(find.text('Mặc định tắt tiếng'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('player-more-fill-switch')),
       findsOneWidget,
@@ -106,8 +106,8 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
     await openMore(tester);
-    expect(find.text('画面撑满'), findsNothing);
-    expect(find.text('默认静音'), findsNothing);
+    expect(find.text('Kéo giãn đầy khung hình'), findsNothing);
+    expect(find.text('Mặc định tắt tiếng'), findsNothing);
   });
 
   sheetTest('tapping the whole row toggles the switch', (tester) async {
@@ -133,7 +133,7 @@ void main() {
     expect(
       tester.getSemantics(find.byKey(const ValueKey('player-more-fill-row'))),
       matchesSemantics(
-        label: '画面撑满',
+        label: 'Kéo giãn đầy khung hình',
         hasToggledState: true,
         isToggled: true,
         hasTapAction: true,
@@ -160,9 +160,9 @@ void main() {
     ];
     expect(positions, orderedEquals([...positions]..sort()));
     // 官方 aae.xml 底部整行「取消」（@string/biu）。
-    expect(find.text('取消'), findsOneWidget);
+    expect(find.text('Hủy'), findsOneWidget);
     expect(find.byType(ChoiceChip), findsNothing);
-    expect(find.text('分享'), findsNothing);
+    expect(find.text('Chia sẻ'), findsNothing);
     // 倍速入口全页只有一个：这套用例的 surface 是竖屏 catalog 形态，底栏
     // 不显示当前档，入口就留在面板里（点开档位弹层）。
     final panel = find.byKey(const ValueKey('player-more-panel'));
@@ -274,13 +274,13 @@ void main() {
         await tester.pumpAndSettle();
         await tester.pump(const Duration(seconds: 4));
         expect(find.byKey(const ValueKey('player-rate-sheet')), findsNothing);
-        expect(find.text('恢复'), findsOneWidget);
+        expect(find.text('Khôi phục'), findsOneWidget);
         expect(player.calls, isEmpty);
         expect(player.isPlaying, isFalse);
         expect(player.position, position);
-        await tester.tap(find.text('恢复'));
+        await tester.tap(find.text('Khôi phục'));
         await tester.pump();
-        expect(find.byTooltip('更多'), findsOneWidget);
+        expect(find.byTooltip('Thêm'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

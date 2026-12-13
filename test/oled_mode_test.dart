@@ -170,27 +170,27 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('settings-entry-外观设置')));
         await tester.pumpAndSettle();
 
-        expect(find.text('主题模式'), findsOneWidget);
-        expect(find.text('浅色'), findsOneWidget);
-        expect(find.text('OLED 纯黑'), findsNothing);
+        expect(find.text('Chế độ chủ đề giao diện'), findsOneWidget);
+        expect(find.text('Màu sáng'), findsOneWidget);
+        expect(find.text('Đen thuần OLED'), findsNothing);
 
         // 切到深色：OLED 行必须当场出现，不需要退出重进。
-        await tester.tap(find.text('主题模式'));
+        await tester.tap(find.text('Chế độ chủ đề giao diện'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('深色'));
+        await tester.tap(find.text('Màu tối'));
         await tester.pumpAndSettle();
-        expect(find.text('深色'), findsOneWidget);
-        expect(find.text('OLED 纯黑'), findsOneWidget);
+        expect(find.text('Màu tối'), findsOneWidget);
+        expect(find.text('Đen thuần OLED'), findsOneWidget);
 
         // 墨水屏同样是第四项；选中后 OLED 行当场消失（墨水屏恒为浅色）。
-        await tester.tap(find.text('主题模式'));
+        await tester.tap(find.text('Chế độ chủ đề giao diện'));
         await tester.pumpAndSettle();
-        expect(find.text('墨水屏'), findsOneWidget);
-        expect(find.text('跟随系统'), findsOneWidget);
-        await tester.tap(find.text('墨水屏'));
+        expect(find.text('Màn hình mực điện tử'), findsOneWidget);
+        expect(find.text('Theo hệ thống'), findsOneWidget);
+        await tester.tap(find.text('Màn hình mực điện tử'));
         await tester.pumpAndSettle();
-        expect(find.text('墨水屏'), findsOneWidget);
-        expect(find.text('OLED 纯黑'), findsNothing);
+        expect(find.text('Màn hình mực điện tử'), findsOneWidget);
+        expect(find.text('Đen thuần OLED'), findsNothing);
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }

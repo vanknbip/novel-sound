@@ -16,12 +16,15 @@ void main() {
       const ApiException('NO_THIS_TONE'),
       switchedTone: true,
     );
-    expect(message, '本章该音色已下架，已为你换用其它音色');
+    expect(
+      message,
+      'Giọng đọc này của chương này đã bị gỡ xuống, đã đổi sang giọng đọc khác cho bạn',
+    );
   });
 
   test('maps a delisted tone without any fallback tone', () {
     final message = audioPlayErrorMessage(const ApiException('NO_THIS_TONE'));
-    expect(message, '本章该音色已下架');
+    expect(message, 'Giọng đọc này của chương này đã bị gỡ xuống');
   });
 
   test('maps a chapter under review', () {
@@ -42,7 +45,10 @@ void main() {
       const ApiException('timeout', statusCode: 408),
       const NativePlaybackException('Playback failed', errorCode: 2002),
     ]) {
-      expect(audioPlayErrorMessage(error), '加载超时，请检查网络后重试。');
+      expect(
+        audioPlayErrorMessage(error),
+        'Hết thời gian tải, vui lòng kiểm tra mạng rồi thử lại.',
+      );
     }
     expect(audioPlayErrorMessage(BackendRequestAborted('cancelled')), isNull);
     expect(
@@ -62,7 +68,7 @@ void main() {
         const ApiException('NO_THIS_TONE 审核'),
         switchedTone: true,
       ),
-      '本章该音色已下架，已为你换用其它音色',
+      'Giọng đọc này của chương này đã bị gỡ xuống, đã đổi sang giọng đọc khác cho bạn',
     );
   });
 }

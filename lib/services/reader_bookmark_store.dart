@@ -121,24 +121,23 @@ class ReaderBookmarkStore {
 
   Future<List<ReaderBookmark>> backupSnapshot() => _snapshot(null);
 
-  Future<List<ReaderBookmark>> _snapshot(String? bookId) => _serialize((
-    box,
-  ) async {
-    final records = <ReaderBookmark>[];
-    for (final raw in box.values) {
-      final record = ReaderBookmark.fromMap(raw);
-      if (record == null) {
-        // Preserve corrupt data for recovery; do not present it as an empty box.
-        throw const FormatException('Không đọc được bản ghi dấu trang');
-      }
-      if (bookId == null || record.bookId == bookId) records.add(record);
-    }
-    records.sort((a, b) {
-      final order = b.createdAt.compareTo(a.createdAt);
-      return order == 0 ? a.key.compareTo(b.key) : order;
-    });
-    return List.unmodifiable(records);
-  });
+  Future<List<ReaderBookmark>> _snapshot(String? bookId) =>
+      _serialize((box) async {
+        final records = <ReaderBookmark>[];
+        for (final raw in box.values) {
+          final record = ReaderBookmark.fromMap(raw);
+          if (record == null) {
+            // Preserve corrupt data for recovery; do not present it as an empty box.
+            throw const FormatException('Không đọc được bản ghi dấu trang');
+          }
+          if (bookId == null || record.bookId == bookId) records.add(record);
+        }
+        records.sort((a, b) {
+          final order = b.createdAt.compareTo(a.createdAt);
+          return order == 0 ? a.key.compareTo(b.key) : order;
+        });
+        return List.unmodifiable(records);
+      });
 
   Future<int> mergeBackup(
     Iterable<ReaderBookmark> records, {
@@ -149,7 +148,9 @@ class ReaderBookmarkStore {
         if (!box.containsKey(record.key)) record.key: record.toMap(),
     };
     if (missing.isNotEmpty && box.length + missing.length > maxEntries) {
-      throw StateError('Sau khi khôi phục sẽ vượt giới hạn $maxEntries dấu trang');
+      throw StateError(
+        'Sau khi khôi phục sẽ vượt giới hạn $maxEntries dấu trang',
+      );
     }
     if (!dryRun && missing.isNotEmpty) {
       await box.putAll(missing);
@@ -158,18 +159,22 @@ class ReaderBookmarkStore {
     return missing.length;
   });
 
-  Future<void> add(ReaderBookmark record, {bool preserveExisting = false}) =>
-      _serialize((box) async {
-        if (ReaderBookmark.fromMap(record.toMap()) == null) {
-          throw const FormatException('Vị trí dấu trang không hợp lệ');
-        }
-        if (preserveExisting && box.containsKey(record.key)) return;
-        if (!box.containsKey(record.key) && box.length >= maxEntries) {
-          throw StateError('Dấu trang đã đạt giới hạn $maxEntries mục, vui lòng xóa dấu trang không cần trước');
-        }
-        await box.put(record.key, record.toMap());
-        changes.value++;
-      });
+  Future<void> add(
+    ReaderBookmark record, {
+    bool preserveExisting = false,
+  }) => _serialize((box) async {
+    if (ReaderBookmark.fromMap(record.toMap()) == null) {
+      throw const FormatException('Vị trí dấu trang không hợp lệ');
+    }
+    if (preserveExisting && box.containsKey(record.key)) return;
+    if (!box.containsKey(record.key) && box.length >= maxEntries) {
+      throw StateError(
+        'Dấu trang đã đạt giới hạn $maxEntries mục, vui lòng xóa dấu trang không cần trước',
+      );
+    }
+    await box.put(record.key, record.toMap());
+    changes.value++;
+  });
 
   Future<void> replaceAllForRollback(Iterable<ReaderBookmark> records) =>
       _serialize((box) async {

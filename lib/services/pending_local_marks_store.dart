@@ -150,7 +150,8 @@ class PendingLocalMarksStore {
       if (box.isOpen) return box;
       _opening = null;
       final reopened = await (_opening = _hive.openBox<dynamic>(_boxName));
-      if (!reopened.isOpen) throw StateError('Bộ lưu dấu đọc chờ liên kết đã đóng');
+      if (!reopened.isOpen)
+        throw StateError('Bộ lưu dấu đọc chờ liên kết đã đóng');
       return reopened;
     } catch (_) {
       _opening = null;
@@ -226,7 +227,9 @@ class PendingLocalMarksStore {
       (box) async => PendingLocalBookMarks.fromMap(box?.get(sourceBookId)),
     );
     if (pending == null) {
-      throw StateError('Không tìm thấy bản ghi chờ liên kết của sách local này');
+      throw StateError(
+        'Không tìm thấy bản ghi chờ liên kết của sách local này',
+      );
     }
     final validChapterIds = {
       for (final chapter in target.chapters) chapter.itemId,
@@ -304,7 +307,9 @@ class PendingLocalMarksStore {
     if (reboundBookmarks.isEmpty &&
         reboundParagraphs.isEmpty &&
         reboundSelections.isEmpty) {
-      throw StateError('Chương sách cục bộ đích không khớp với dấu hiệu chờ liên kết, vui lòng xác nhận đã chọn cùng một cuốn');
+      throw StateError(
+        'Chương sách cục bộ đích không khớp với dấu hiệu chờ liên kết, vui lòng xác nhận đã chọn cùng một cuốn',
+      );
     }
 
     final bookmarks = bookmarkStore ?? ReaderBookmarkStore.instance;

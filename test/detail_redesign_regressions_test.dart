@@ -27,7 +27,7 @@ void main() {
     expect(
       find.descendant(
         of: saved,
-        matching: find.text('上次阅读', skipOffstage: false),
+        matching: find.text('Đã đọc lần trước', skipOffstage: false),
       ),
       findsOneWidget,
     );
@@ -57,7 +57,7 @@ void main() {
       '第3章 故事的另一种可能',
     ]);
     expect(rows.every((row) => !row.current), isTrue);
-    expect(find.text('上次阅读', skipOffstage: false), findsNothing);
+    expect(find.text('Đã đọc lần trước', skipOffstage: false), findsNothing);
   });
 
   testWidgets('the rating appears exactly once on the page', (tester) async {
@@ -114,16 +114,16 @@ void main() {
         tester,
         item: MediaItem(
           id: 'detail-$kind',
-          title: '标题',
+          title: 'Tiêu đề',
           cover: '',
-          author: '作者',
+          author: 'Tác giả',
           badge: '',
           ep: '',
           kind: kind,
         ),
       );
-      expect(find.text('简介', skipOffstage: false), findsOneWidget);
-      expect(find.text('书籍简介', skipOffstage: false), findsNothing);
+      expect(find.text('Giới thiệu', skipOffstage: false), findsOneWidget);
+      expect(find.text('Giới thiệu sách', skipOffstage: false), findsNothing);
     });
   }
 
@@ -137,9 +137,9 @@ void main() {
     await _scrollToDirectoryEntry(tester, 22);
     // Upstream marks the saved chapter with `上次阅读`; the old per-row
     // 已读/读到这里 labels are gone.
-    expect(find.text('上次阅读', skipOffstage: false), findsOneWidget);
-    expect(find.text('已读', skipOffstage: false), findsNothing);
-    expect(find.text('读到这里', skipOffstage: false), findsNothing);
+    expect(find.text('Đã đọc lần trước', skipOffstage: false), findsOneWidget);
+    expect(find.text('Đã đọc', skipOffstage: false), findsNothing);
+    expect(find.text('Đọc đến đây', skipOffstage: false), findsNothing);
   });
 
   testWidgets('目录 carries the progress line, percentage and bar', (
@@ -332,8 +332,8 @@ void main() {
     expect(find.byKey(const Key('detail_download_sheet')), findsOneWidget);
     expect(find.byKey(const Key('detail_download_all')), findsOneWidget);
     expect(find.byKey(const Key('detail_download_cached')), findsOneWidget);
-    expect(find.text('整本下载'), findsOneWidget);
-    expect(find.text('离线缓存'), findsOneWidget);
+    expect(find.text('Tải xuống toàn bộ cuốn sách'), findsOneWidget);
+    expect(find.text('Cache offline'), findsOneWidget);
   });
 
   testWidgets('e-ink renders the rating and primary action in black', (

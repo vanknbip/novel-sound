@@ -454,7 +454,8 @@ class LibraryStore implements ReaderStore {
   }) {
     final guard = ReadingDataWriteGuard(this);
     return _serializeResult(() async {
-      if (!guard.canWriteHistory) throw StateError('Lịch sử đã được xóa, vui lòng nhập lại');
+      if (!guard.canWriteHistory)
+        throw StateError('Lịch sử đã được xóa, vui lòng nhập lại');
       final identities = historySnapshot().map(_historyIdentity).toSet();
       var addedHistory = 0;
       for (final entry in history) {
@@ -505,7 +506,8 @@ class LibraryStore implements ReaderStore {
   }) {
     final guard = ReadingDataWriteGuard(this);
     return _serializeResult(() async {
-      if (!guard.canWriteReadTime) throw StateError('Thống kê đọc đã dọn dẹp, hãy nhập lại');
+      if (!guard.canWriteReadTime)
+        throw StateError('Thống kê đọc đã dọn dẹp, hãy nhập lại');
       var updatedDays = 0;
       for (final entry in days.entries) {
         final id = entry.key;
@@ -601,7 +603,8 @@ class LibraryStore implements ReaderStore {
   Future<int> mergeFanqie(List<Map<String, dynamic>> records) {
     final guard = ReadingDataWriteGuard(this);
     return _serializeResult(() async {
-      if (!guard.canWriteHistory) throw StateError('Lịch sử đã được xóa, vui lòng nhập lại');
+      if (!guard.canWriteHistory)
+        throw StateError('Lịch sử đã được xóa, vui lòng nhập lại');
       var changed = 0;
       for (final incoming in records) {
         final id = incoming['id'] as String;

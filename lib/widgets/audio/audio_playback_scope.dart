@@ -378,7 +378,11 @@ class _AudioPlaybackScopeState extends State<AudioPlaybackScope> {
           if (aliased) {
             if (mounted) {
               ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                const SnackBar(content: Text('Âm thanh hiện tại không định vị được đoạn này, hãy chọn chương từ trang nghe sách')),
+                const SnackBar(
+                  content: Text(
+                    'Âm thanh hiện tại không định vị được đoạn này, hãy chọn chương từ trang nghe sách',
+                  ),
+                ),
               );
             }
             return current;

@@ -45,9 +45,8 @@ void main() {
         File(p.join(documents.path, name)).writeAsStringSync('user data');
       }
       Directory(p.join(documents.path, 'nested')).createSync();
-      File(
-        p.join(documents.path, 'nested', 'history.hive'),
-      ).writeAsStringSync('nested');
+      File(p.join(documents.path, 'nested', 'history.hive'))
+          .writeAsStringSync('nested');
 
       final migration = await prepare();
       expect(migration.directory.path, target.path);
@@ -66,140 +65,119 @@ void main() {
         );
       }
       expect(
-        File(
-          p.join(documents.path, 'nested', 'history.hive'),
-        ).readAsStringSync(),
+        File(p.join(documents.path, 'nested', 'history.hive'))
+            .readAsStringSync(),
         'nested',
       );
     },
   );
 
-  test(
-    'old user upgrade preserves real records across decrypt and restart with inventory',
-    () async {
-      final records = <String, Map<dynamic, dynamic>>{
-        'shelf': {
-          'novel:book-661': {
-            'id': 'book-661',
-            'title': '升级夹具',
-            'kind': 'novel',
-          },
-        },
-        'history': {
-          'book-661': {'chapterId': 'chapter-7', 'position': 73.5},
-        },
-        'read_time': {'book-661': 3600},
-        'chapter_cache_v1': {
-          'book-661/chapter-7': {'text': '完整缓存正文\n第二行', 'updatedAt': 661},
-        },
-        'reader_bookmarks_v1': {
-          'bookmark-661': {'chapter': 'chapter-7', 'offset': 73},
-        },
-        'ai_settings_v1': {'model': 'fixture-model', 'enabled': true},
-        'ai_formal_v1': {
-          'book-661': {'summary': '持久化 AI 记录', 'revision': 3},
-        },
-        'ai_requests_v1': {
-          'request-661': {'status': 'complete', 'tokens': 128},
-        },
-      };
-      final key = List<int>.generate(32, (i) => i);
-      final storage = InMemorySecureKeyStorage();
-      await storage.write(SecureKeyProvider.hiveBoxKeyName, base64Encode(key));
-      Hive.init(documents.path);
-      for (final entry in records.entries) {
-        final box = await Hive.openBox<dynamic>(
-          '${entry.key}_enc',
-          encryptionCipher: HiveAesCipher(key),
-        );
-        await box.putAll(entry.value);
-        await box.close();
-      }
-      await Hive.close();
-      // Old versions leave .lock metadata even after a clean process exit.
-      for (final name in records.keys) {
-        File(
-          p.join(documents.path, '${name}_enc.lock'),
-        ).writeAsStringSync('{"isolated":false}');
-      }
-      File(p.join(documents.path, '我的笔记.txt')).writeAsStringSync('用户自己的文档');
-      final before = await _inventory(documents);
-
-      final migration = await prepare();
-      final copied = await _inventory(target);
-      // Verify the actual filesystem snapshot before the old root is cleaned.
-      for (final entry in before.where((e) => e['name']!.endsWith('.hive'))) {
-        expect(
-          copied.singleWhere((file) => file['name'] == entry['name']),
-          entry,
-        );
-      }
-      Hive.init(migration.directory.path);
-      await migration.complete();
-      await LegacyEncryptedHiveMigration.run(
-        keys: SecureKeyProvider(storage: storage),
+  test('old user upgrade preserves real records across decrypt and restart with inventory', () async {
+    final records = <String, Map<dynamic, dynamic>>{
+      'shelf': {
+        'novel:book-661': {'id': 'book-661', 'title': '升级夹具', 'kind': 'novel'},
+      },
+      'history': {
+        'book-661': {'chapterId': 'chapter-7', 'position': 73.5},
+      },
+      'read_time': {'book-661': 3600},
+      'chapter_cache_v1': {
+        'book-661/chapter-7': {'text': '完整缓存正文\n第二行', 'updatedAt': 661},
+      },
+      'reader_bookmarks_v1': {
+        'bookmark-661': {'chapter': 'chapter-7', 'offset': 73},
+      },
+      'ai_settings_v1': {'model': 'fixture-model', 'enabled': true},
+      'ai_formal_v1': {
+        'book-661': {'summary': '持久化 AI 记录', 'revision': 3},
+      },
+      'ai_requests_v1': {
+        'request-661': {'status': 'complete', 'tokens': 128},
+      },
+    };
+    final key = List<int>.generate(32, (i) => i);
+    final storage = InMemorySecureKeyStorage();
+    await storage.write(SecureKeyProvider.hiveBoxKeyName, base64Encode(key));
+    Hive.init(documents.path);
+    for (final entry in records.entries) {
+      final box = await Hive.openBox<dynamic>(
+        '${entry.key}_enc',
+        encryptionCipher: HiveAesCipher(key),
       );
-      await Hive.close();
+      await box.putAll(entry.value);
+      await box.close();
+    }
+    await Hive.close();
+    // Old versions leave .lock metadata even after a clean process exit.
+    for (final name in records.keys) {
+      File(p.join(documents.path, '${name}_enc.lock'))
+          .writeAsStringSync('{"isolated":false}');
+    }
+    File(p.join(documents.path, '我的笔记.txt')).writeAsStringSync('用户自己的文档');
+    final before = await _inventory(documents);
 
-      // Re-enter through the production resolver, not a hardcoded new path.
-      final restarted = await prepare();
-      Hive.init(restarted.directory.path);
-      await restarted.complete();
-      for (final entry in records.entries) {
-        final box = await Hive.openBox<dynamic>(
-          entry.key,
-          crashRecovery: false,
-        );
-        expect(
-          box.toMap(),
-          entry.value,
-          reason: 'durable ${entry.key} records after restart',
-        );
-        await box.close();
-      }
-      await Hive.close();
-      final after = await _inventory(documents);
-      expect(after.map((e) => e['name']), ['我的笔记.txt']);
-      expect(after.single, before.singleWhere((e) => e['name'] == '我的笔记.txt'));
-      final afterSupport = await _inventory(target);
-      final report = _report(
-        before,
-        copied,
-        after,
-        afterSupport,
-        records.length,
+    final migration = await prepare();
+    final copied = await _inventory(target);
+    // Verify the actual filesystem snapshot before the old root is cleaned.
+    for (final entry in before.where((e) => e['name']!.endsWith('.hive'))) {
+      expect(
+        copied.singleWhere((file) => file['name'] == entry['name']),
+        entry,
       );
-      // CI and an explicit local acceptance run retain a reproducible artifact.
-      final output = Platform.environment['FQAPP_MIGRATION_EVIDENCE_DIR'];
-      if (output != null) {
-        final directory = Directory(output)..createSync(recursive: true);
-        await File(
-          p.join(directory.path, 'inventory.md'),
-        ).writeAsString(report);
-        await File(p.join(directory.path, 'inventory.json')).writeAsString(
-          const JsonEncoder.withIndent('  ').convert({
-            'platform': Platform.operatingSystem,
-            'boxesVerified': records.length,
-            'beforeDocuments': before,
-            'copiedSupport': copied,
-            'afterDocuments': after,
-            'afterSupport': afterSupport,
-          }),
-        );
-      }
-      // ignore: avoid_print
-      print(report);
-    },
-  );
+    }
+    Hive.init(migration.directory.path);
+    await migration.complete();
+    await LegacyEncryptedHiveMigration.run(
+      keys: SecureKeyProvider(storage: storage),
+    );
+    await Hive.close();
+
+    // Re-enter through the production resolver, not a hardcoded new path.
+    final restarted = await prepare();
+    Hive.init(restarted.directory.path);
+    await restarted.complete();
+    for (final entry in records.entries) {
+      final box = await Hive.openBox<dynamic>(entry.key, crashRecovery: false);
+      expect(
+        box.toMap(),
+        entry.value,
+        reason: 'durable ${entry.key} records after restart',
+      );
+      await box.close();
+    }
+    await Hive.close();
+    final after = await _inventory(documents);
+    expect(after.map((e) => e['name']), ['我的笔记.txt']);
+    expect(after.single, before.singleWhere((e) => e['name'] == '我的笔记.txt'));
+    final afterSupport = await _inventory(target);
+    final report = _report(before, copied, after, afterSupport, records.length);
+    // CI and an explicit local acceptance run retain a reproducible artifact.
+    final output = Platform.environment['FQAPP_MIGRATION_EVIDENCE_DIR'];
+    if (output != null) {
+      final directory = Directory(output)..createSync(recursive: true);
+      await File(p.join(directory.path, 'inventory.md')).writeAsString(report);
+      await File(p.join(directory.path, 'inventory.json')).writeAsString(
+        const JsonEncoder.withIndent('  ').convert({
+          'platform': Platform.operatingSystem,
+          'boxesVerified': records.length,
+          'beforeDocuments': before,
+          'copiedSupport': copied,
+          'afterDocuments': after,
+          'afterSupport': afterSupport,
+        }),
+      );
+    }
+    // ignore: avoid_print
+    print(report);
+  });
 
   test('interrupted staging is recopied from the latest legacy data', () async {
     final source = File(p.join(documents.path, 'shelf.hive'))
       ..writeAsStringSync('latest shelf');
     final stage = Directory(p.join(support.path, '.hive-migration-v1'))
       ..createSync(recursive: true);
-    File(
-      p.join(stage.path, 'shelf.hive'),
-    ).writeAsStringSync('partial stale copy');
+    File(p.join(stage.path, 'shelf.hive'))
+        .writeAsStringSync('partial stale copy');
     final migration = await prepare();
     expect(migration.directory.path, target.path);
     expect(
@@ -242,9 +220,8 @@ void main() {
     final first = await prepare();
     // Simulates a cleanup interruption and an old version subsequently writing.
     source.writeAsStringSync('changed old-version data');
-    File(
-      p.join(target.path, 'history.hive'),
-    ).writeAsStringSync('new canonical data');
+    File(p.join(target.path, 'history.hive'))
+        .writeAsStringSync('new canonical data');
     final retry = await prepare();
     expect(retry.directory.path, target.path);
     await retry.complete();
@@ -262,9 +239,8 @@ void main() {
       final source = File(p.join(documents.path, 'history.hive'))
         ..writeAsStringSync('original');
       await prepare();
-      File(
-        p.join(target.path, 'history.hive'),
-      ).writeAsStringSync('new canonical data');
+      File(p.join(target.path, 'history.hive'))
+          .writeAsStringSync('new canonical data');
       final retry = await prepare();
       await retry.complete();
       expect(source.existsSync(), isFalse);
@@ -299,9 +275,8 @@ void main() {
   test(
     'cleanup removes its recreated lock after an old process deleted metadata',
     () async {
-      File(
-        p.join(documents.path, 'history.hive'),
-      ).writeAsStringSync('saved history');
+      File(p.join(documents.path, 'history.hive'))
+          .writeAsStringSync('saved history');
       final lock = File(p.join(documents.path, 'history.lock'))
         ..writeAsStringSync('{"isolated":false}');
       await prepare();
@@ -326,9 +301,8 @@ void main() {
         );
         await box.put('book-661', 'saved history');
         await Hive.close();
-        await File(
-          p.join(documents.path, '$name.hive'),
-        ).rename(p.join(documents.path, '$name.hivec'));
+        await File(p.join(documents.path, '$name.hive'))
+            .rename(p.join(documents.path, '$name.hivec'));
         await prepare(); // Simulate exit before cleanup.
         Hive.init(target.path);
         if (encrypted) {
@@ -383,9 +357,8 @@ void main() {
     () async {
       File(p.join(documents.path, 'history.hive')).writeAsStringSync('old');
       await prepare();
-      File(
-        p.join(target.path, '.migration-v1.json'),
-      ).writeAsStringSync('corrupt');
+      File(p.join(target.path, '.migration-v1.json'))
+          .writeAsStringSync('corrupt');
       await expectLater(prepare(), throwsFormatException);
       expect(
         File(p.join(documents.path, 'history.hive')).readAsStringSync(),

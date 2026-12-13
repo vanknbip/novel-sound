@@ -44,20 +44,20 @@ void main() {
   });
 
   final sourceErrors = [
-    (TimeoutException('private-token'), '加载超时'),
+    (TimeoutException('private-token'), 'Hết thời gian tải'),
     (
       http.ClientException(
         'private-token',
         Uri.parse('https://example.invalid/video'),
       ),
-      '网络连接异常',
+      'Kết nối mạng bất thường',
     ),
     (
       http.ClientException(
         'private-token',
         Uri.parse('http://127.0.0.1:18921/api/content'),
       ),
-      '播放服务暂时不可用',
+      'Dịch vụ phát tạm thời không khả dụng',
     ),
     (
       const ApiException(
@@ -65,11 +65,14 @@ void main() {
         statusCode: 403,
         upstreamCode: 101002,
       ),
-      '视频暂时无法播放',
+      'Video tạm thời không thể phát',
     ),
-    (const ApiException('private-token', statusCode: 503), '播放服务暂时不可用'),
-    (const ApiException('private-token', statusCode: 504), '加载超时'),
-    (StateError('private-token'), '播放失败'),
+    (
+      const ApiException('private-token', statusCode: 503),
+      'Dịch vụ phát tạm thời không khả dụng',
+    ),
+    (const ApiException('private-token', statusCode: 504), 'Hết thời gian tải'),
+    (StateError('private-token'), 'Phát thất bại'),
   ];
   for (var index = 0; index < sourceErrors.length; index++) {
     final (error, title) = sourceErrors[index];
@@ -98,7 +101,7 @@ void main() {
         session.diagnostics
             .begin(attempt: 999, episode: 2, trigger: 'switch', appActive: true)
             .finish('firstFrame');
-        await tester.tap(find.widgetWithText(TextButton, '复制诊断'));
+        await tester.tap(find.widgetWithText(TextButton, 'Sao chép chẩn đoán'));
         await tester.pump(const Duration(milliseconds: 350));
         await _flush(tester);
         final copied = copiedText!;
@@ -141,7 +144,7 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.widgetWithText(OutlinedButton, '重试'), findsNothing);
     expect(find.textContaining('unsupportedCodec · HTTP 500'), findsOneWidget);
-    await tester.tap(find.widgetWithText(TextButton, '复制诊断'));
+    await tester.tap(find.widgetWithText(TextButton, 'Sao chép chẩn đoán'));
     await tester.pump(const Duration(milliseconds: 350));
     await _flush(tester);
     final copied = copiedText!;
@@ -153,10 +156,10 @@ void main() {
   });
 
   for (final scenario in [
-    (code: 2001, status: null, title: '网络连接异常'),
-    (code: 2002, status: null, title: '加载超时'),
-    (code: 2004, status: 403, title: '视频暂时无法播放'),
-    (code: 2004, status: 500, title: '播放服务暂时不可用'),
+    (code: 2001, status: null, title: 'Kết nối mạng bất thường'),
+    (code: 2002, status: null, title: 'Hết thời gian tải'),
+    (code: 2004, status: 403, title: 'Video tạm thời không thể phát'),
+    (code: 2004, status: 500, title: 'Dịch vụ phát tạm thời không khả dụng'),
     (code: 4003, status: null, title: '播放中断（解码异常）'),
   ]) {
     testWidgets(
@@ -178,7 +181,7 @@ void main() {
         expect(find.textContaining('private-token'), findsNothing);
         expect(find.byType(PlayerLoadingFeedback), findsNothing);
         expect(find.textContaining('诊断：播放中'), findsOneWidget);
-        await tester.tap(find.widgetWithText(TextButton, '复制诊断'));
+        await tester.tap(find.widgetWithText(TextButton, 'Sao chép chẩn đoán'));
         await tester.pump(const Duration(milliseconds: 350));
         await _flush(tester);
         final copied = copiedText!;
@@ -196,7 +199,7 @@ void main() {
         expect(session.players.last.position, const Duration(seconds: 37));
         expect(session.players.last.rate, 1.25);
         expect(find.byType(PlayerErrorFeedback), findsNothing);
-        expect(find.text('复制诊断'), findsNothing);
+        expect(find.text('Sao chép chẩn đoán'), findsNothing);
       },
     );
   }
@@ -206,7 +209,7 @@ void main() {
     (tester) async {
       final session = _Session(loader: (_) async => {});
       await _mount(tester, session);
-      expect(find.text('视频暂时无法播放'), findsOneWidget);
+      expect(find.text('Video tạm thời không thể phát'), findsOneWidget);
       expect(find.widgetWithText(OutlinedButton, '重试'), findsOneWidget);
     },
   );
@@ -345,7 +348,7 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
       expect(find.text('加载较慢'), findsNothing);
       expect(find.text('正在加载第 2 集'), findsOneWidget);
-      expect(find.text('复制诊断'), findsNothing);
+      expect(find.text('Sao chép chẩn đoán'), findsNothing);
       expect(session.requests, ['1', '2']);
       original.complete(_source('1'));
       await _flush(tester);
@@ -433,7 +436,7 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-      final copy = find.widgetWithText(TextButton, '复制诊断');
+      final copy = find.widgetWithText(TextButton, 'Sao chép chẩn đoán');
       await tester.ensureVisible(copy);
       await tester.pump();
       await tester.tap(copy);
@@ -474,7 +477,7 @@ void main() {
     (tester) async {
       final session = _Session(episodeCount: 0);
       await _mount(tester, session);
-      expect(find.text('暂无可播放剧集'), findsOneWidget);
+      expect(find.text('Chưa có tập phim phát được'), findsOneWidget);
       await tester.pump(const Duration(seconds: 10));
       expect(find.text('重试'), findsNothing);
       expect(find.byType(PlayerLoadingFeedback), findsNothing);

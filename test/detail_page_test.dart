@@ -95,7 +95,7 @@ void main() {
       await pumpReaderAndSettle(tester);
       final context = tester.element(find.byType(DetailPage));
       if (action == 'directory') {
-        await tester.tap(find.text('目录'));
+        await tester.tap(find.text('Mục lục'));
         await pumpReaderAndSettle(tester);
         await tester.enterText(
           find.descendant(
@@ -115,9 +115,9 @@ void main() {
         await tester.tap(find.byKey(const Key('detail_read_button_desktop')));
       }
       await tester.idle();
-      final page =
-          (observer.lastRoute! as MaterialPageRoute).builder(context)
-              as PlayerPage;
+      final page = (observer.lastRoute! as MaterialPageRoute).builder(
+        context,
+      ) as PlayerPage;
       expect(page.startIndex, 98);
       expect(page.eps[page.startIndex].itemId, episodes[98].itemId);
       expect(page.eps[page.startIndex].title, '第99集');
@@ -160,13 +160,13 @@ void main() {
       if (action == 'resume') {
         expect(players.single.createdStartMs, contains(37000));
       } else {
-        await tester.tap(find.byTooltip('上一集'));
+        await tester.tap(find.byTooltip('Tập trước'));
         await _flushGappedVideo(tester);
         expect(
           players.last.calls,
           contains('create:https://example.invalid/entry-97.mp4'),
         );
-        await tester.tap(find.byTooltip('下一集'));
+        await tester.tap(find.byTooltip('Tập tiếp theo'));
         await _flushGappedVideo(tester);
         expect(
           players.last.calls,
@@ -269,7 +269,9 @@ void main() {
                   expect(
                     find.descendant(
                       of: find.byType(SnackBar),
-                      matching: find.text('当前平台暂不支持视频播放'),
+                      matching: find.text(
+                        'Nền tảng hiện tại tạm thời không hỗ trợ phát video',
+                      ),
                     ),
                     findsOneWidget,
                   );
@@ -278,9 +280,8 @@ void main() {
                   expect(observer.pushes, 2);
                   final page =
                       (observer.lastRoute! as MaterialPageRoute).builder(
-                            context,
-                          )
-                          as PlayerPage;
+                        context,
+                      ) as PlayerPage;
                   expect(page.kind, kind);
                   expect(page.startIndex, action == 'episode' ? 1 : 0);
                 }
@@ -347,9 +348,9 @@ void main() {
         final context = tester.element(find.byType(DetailPage));
         await tester.tap(find.byKey(const Key('detail_read_button')));
         await tester.idle();
-        final page =
-            (observer.lastRoute! as MaterialPageRoute).builder(context)
-                as PlayerPage;
+        final page = (observer.lastRoute! as MaterialPageRoute).builder(
+          context,
+        ) as PlayerPage;
         expect(page.kind, 'manju');
         expect(page.bookId, 'series');
         expect(page.startIndex, 1);
@@ -444,7 +445,7 @@ void main() {
     );
     await pumpReaderAndSettle(tester);
     expect(find.text('重试'), findsOneWidget);
-    expect(find.text('暂无目录'), findsNothing);
+    expect(find.text('Chưa có mục lục'), findsNothing);
     // The bottom glass dock overlays the viewport bottom; scroll to the end so
     // the retry clears it before tapping.
     for (var i = 0; i < 3; i++) {
@@ -518,7 +519,7 @@ void main() {
     expect(find.text('从缓存阅读'), findsNothing);
     await tester.tap(find.byKey(const Key('detail_action_下载')));
     await pumpReaderAndSettle(tester);
-    expect(find.text('暂无本地缓存'), findsOneWidget);
+    expect(find.text('Chưa có cache cục bộ'), findsOneWidget);
   });
 
   testWidgets('离线时目录还没回来就先给出「从缓存阅读」', (tester) async {
@@ -557,7 +558,7 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await tester.pump();
     }
-    expect(find.text('正在加载书籍与目录'), findsOneWidget);
+    expect(find.text('Đang tải sách và mục lục'), findsOneWidget);
     expect(find.text('从缓存阅读'), findsNothing);
     // 加载中底栏仍在：下载弹层里的离线缓存就是原来的入口。
     await tester.tap(find.byKey(const Key('detail_action_下载')));
@@ -893,9 +894,9 @@ void main() {
     expect(find.byType(ReaderPage), findsOneWidget);
     expect(find.byType(DetailPage), findsNothing);
     final context = tester.element(find.byType(ReaderPage));
-    final page =
-        (observer.lastRoute! as MaterialPageRoute).builder(context)
-            as ReaderPage;
+    final page = (observer.lastRoute! as MaterialPageRoute).builder(
+      context,
+    ) as ReaderPage;
     expect(page.bookId, 'book');
     expect(page.startIndex, 0);
     expect(page.chapters.length, 2);

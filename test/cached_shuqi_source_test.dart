@@ -281,12 +281,12 @@ void main() {
                   },
                 );
               },
-              child: const Text('最近阅读'),
+              child: const Text('Đọc gần đây'),
             ),
           ),
         ),
       );
-      await tester.tap(find.text('最近阅读'));
+      await tester.tap(find.text('Đọc gần đây'));
       await pumpReaderAndSettle(tester);
       expect(opened, isFalse);
       expect(history.readIds, ['shuqi:34078']);
@@ -310,7 +310,7 @@ void main() {
         'chapterId': '20',
         'title': '书旗缓存书',
       };
-      await tester.tap(find.text('最近阅读'));
+      await tester.tap(find.text('Đọc gần đây'));
       await pumpReaderAndSettle(tester);
       final reader = tester.widget<ReaderPage>(find.byType(ReaderPage));
       expect(reader.bookId, 'shuqi:34078');
@@ -360,7 +360,7 @@ void main() {
         expect(find.textContaining('已缓存 2 本 · 共 2 章'), findsOneWidget);
         await tester.tap(find.byTooltip('删除《书旗缓存书》缓存'));
         await pumpReaderAndSettle(tester);
-        await tester.tap(find.text('删除').last);
+        await tester.tap(find.text('Xóa').last);
         await pumpReaderAndSettle(tester);
         expect(cache.clearedIds, ['shuqi:34078']);
         expect(cache.memory.content['34078']!['10'], '番茄正文');
@@ -445,7 +445,7 @@ void main() {
       await tester.tap(button);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 20));
-      expect(find.byTooltip('取消导出'), findsOneWidget);
+      expect(find.byTooltip('Hủy xuất'), findsOneWidget);
       await tester.tap(button);
       await tester.pump();
       gate.complete(null);

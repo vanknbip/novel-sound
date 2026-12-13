@@ -1,4 +1,5 @@
 import '../widgets/tablet_layout.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -37,19 +38,19 @@ import '../widgets/wenku/wenku_ui.dart';
 import 'detail_page.dart';
 import 'search_shuqi.dart';
 
-typedef SearchPageLoader =
-    Future<List<SearchTab>> Function(
-      String query, {
-      required int tabType,
-      required int offset,
-    });
+typedef SearchPageLoader = Future<List<SearchTab>> Function(
+  String query, {
+  required int tabType,
+  required int offset,
+});
 
 /// Query suggestions for the search field.
 ///
 /// Note: 联想词取 `query_result`、热搜词两层嵌套且有空 cell — 见
 /// .agents/notes/implemented/feature/2026-09-11-discovery-pages.md
-typedef SearchSuggestLoader =
-    Future<List<SearchSuggestion>> Function(String query);
+typedef SearchSuggestLoader = Future<List<SearchSuggestion>> Function(
+  String query,
+);
 
 /// The hot search board.
 typedef HotSearchLoader = Future<HotSearch> Function();
@@ -399,9 +400,13 @@ class _SearchPageState extends State<SearchPage> {
         }
       } catch (_) {
         if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Bộ lọc điểm đánh giá chưa lưu, lựa chọn lần này vẫn có hiệu lực')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Bộ lọc điểm đánh giá chưa lưu, lựa chọn lần này vẫn có hiệu lực',
+            ),
+          ),
+        );
       }
     });
   }
@@ -428,9 +433,13 @@ class _SearchPageState extends State<SearchPage> {
         }
       } catch (_) {
         if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Cài đặt chế độ xem chưa lưu, lựa chọn lần này vẫn có hiệu lực')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Cài đặt chế độ xem chưa lưu, lựa chọn lần này vẫn có hiệu lực',
+            ),
+          ),
+        );
       }
     });
   }
@@ -1213,7 +1222,9 @@ class _SearchPageState extends State<SearchPage> {
               showLeading: false,
               focusNode: _searchFocus,
               controller: _ctrl,
-              hint: _shuqiSource ? 'Tìm kiếm tên sách hoặc tác giả Shuqi' : 'Tìm kiếm tên hoặc ID tác phẩm',
+              hint: _shuqiSource
+                  ? 'Tìm kiếm tên sách hoặc tác giả Shuqi'
+                  : 'Tìm kiếm tên hoặc ID tác phẩm',
               clearTooltip: 'Xóa sạch',
               onChanged: _onQueryChanged,
               onSubmitted: _search,
@@ -1343,7 +1354,9 @@ class _SearchPageState extends State<SearchPage> {
       final notice = ContentNotice(
         icon: CupertinoIcons.search,
         title: _idQuery != null
-            ? (_feeds.first.items.isEmpty ? 'Không tìm thấy tác phẩm tương ứng với ID này' : 'Không có tác phẩm phù hợp trong thể loại này')
+            ? (_feeds.first.items.isEmpty
+                  ? 'Không tìm thấy tác phẩm tương ứng với ID này'
+                  : 'Không có tác phẩm phù hợp trong thể loại này')
             : secondaryActive
             ? 'Trong kết quả đã tải tạm thời không có tác phẩm phù hợp bộ lọc'
             : ratingActive
@@ -1621,9 +1634,9 @@ class _SearchPageState extends State<SearchPage> {
                                     : FontWeight.w400,
                                 color: entry.key == current
                                     ? Theme.of(sheetContext).colorScheme.primary
-                                    : Theme.of(
-                                        sheetContext,
-                                      ).colorScheme.onSurface,
+                                    : Theme.of(sheetContext)
+                                          .colorScheme
+                                          .onSurface,
                               ),
                             ),
                           ),
@@ -1633,9 +1646,9 @@ class _SearchPageState extends State<SearchPage> {
                               child: Icon(
                                 CupertinoIcons.checkmark_alt,
                                 size: 18,
-                                color: Theme.of(
-                                  sheetContext,
-                                ).colorScheme.primary,
+                                color: Theme.of(sheetContext)
+                                    .colorScheme
+                                    .primary,
                               ),
                             ),
                         ],
@@ -1700,7 +1713,9 @@ class _SearchPageState extends State<SearchPage> {
                     ),
                   ArchiveIconButton(
                     key: const Key('search-layout-toggle'),
-                    tooltip: _listView ? 'Chuyển thành dạng xem bìa' : 'Chuyển thành dạng xem danh sách',
+                    tooltip: _listView
+                        ? 'Chuyển thành dạng xem bìa'
+                        : 'Chuyển thành dạng xem danh sách',
                     onPressed: _toggleLayout,
                     icon: ArchiveIcon(
                       _listView
@@ -1717,7 +1732,9 @@ class _SearchPageState extends State<SearchPage> {
           if (_idQuery != null)
             Row(
               children: [
-                Expanded(child: AppText('Tìm theo ID tác phẩm', style: secondary)),
+                Expanded(
+                  child: AppText('Tìm theo ID tác phẩm', style: secondary),
+                ),
                 GlassTextButton(
                   compact: true,
                   onPressed: () => _search(_ctrl.text, asKeyword: true),
@@ -1726,7 +1743,10 @@ class _SearchPageState extends State<SearchPage> {
               ],
             )
           else if (!_shuqiSource && _minimumScore > 0)
-            AppText('Lọc kết quả đã tải, tác phẩm chưa chấm điểm không được tính; có thể tiếp tục tải thêm.', style: secondary),
+            AppText(
+              'Lọc kết quả đã tải, tác phẩm chưa chấm điểm không được tính; có thể tiếp tục tải thêm.',
+              style: secondary,
+            ),
         ],
       ),
     );
@@ -1745,7 +1765,11 @@ class _SearchPageState extends State<SearchPage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (feed.loading)
-            BookCollectionSkeleton(rows: 2, label: 'Đang tải thêm kết quả', grid: !_listView)
+            BookCollectionSkeleton(
+              rows: 2,
+              label: 'Đang tải thêm kết quả',
+              grid: !_listView,
+            )
           else if (feed.error != null) ...[
             AppText('Tải trang tiếp theo thất bại', style: style),
             GlassTextButton(onPressed: _loadMore, child: const AppText('重试')),
@@ -1844,7 +1868,9 @@ class _SearchPageState extends State<SearchPage> {
         style: TextStyle(fontSize: 14, color: palette.ink),
         decoration: InputDecoration(
           isDense: true,
-          hintText: _shuqiSource ? 'Tìm kiếm tên sách hoặc tác giả Shuqi' : 'Tìm kiếm tên hoặc ID tác phẩm',
+          hintText: _shuqiSource
+              ? 'Tìm kiếm tên sách hoặc tác giả Shuqi'
+              : 'Tìm kiếm tên hoặc ID tác phẩm',
           hintStyle: TextStyle(fontSize: 13.5, color: palette.muted),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           border: InputBorder.none,
@@ -1977,7 +2003,9 @@ class _SearchPageState extends State<SearchPage> {
               if (secondaryActive || ratingActive)
                 TextButton(
                   onPressed: _clearLoadedFilters,
-                  child: Text(secondaryActive ? 'Xóa bộ lọc' : 'Xóa bộ lọc điểm'),
+                  child: Text(
+                    secondaryActive ? 'Xóa bộ lọc' : 'Xóa bộ lọc điểm',
+                  ),
                 ),
               if (feed.hasMore || feed.loading || feed.error != null)
                 _classicPaginationFooter(context, feed),
@@ -2001,7 +2029,9 @@ class _SearchPageState extends State<SearchPage> {
 
   String _classicEmptyMessage(_SearchFeed feed) {
     if (_idQuery != null) {
-      return _feeds.first.items.isEmpty ? 'Không tìm thấy tác phẩm tương ứng với ID này' : 'Không có tác phẩm phù hợp trong thể loại này';
+      return _feeds.first.items.isEmpty
+          ? 'Không tìm thấy tác phẩm tương ứng với ID này'
+          : 'Không có tác phẩm phù hợp trong thể loại này';
     }
     if (!_shuqiSource && _filters.isActive) {
       return 'Trong kết quả đã tải tạm thời không có tác phẩm phù hợp bộ lọc';
@@ -2009,7 +2039,9 @@ class _SearchPageState extends State<SearchPage> {
     if (!_shuqiSource && _minimumScore > 0) {
       return 'Trong kết quả đã tải tạm thời không có tác phẩm đạt điểm đánh giá';
     }
-    return feed.hasMore ? 'Trang hiện tại chưa có kết quả khớp' : 'Không có kết quả';
+    return feed.hasMore
+        ? 'Trang hiện tại chưa có kết quả khớp'
+        : 'Không có kết quả';
   }
 
   Widget _classicResultItems(

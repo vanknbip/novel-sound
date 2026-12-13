@@ -80,13 +80,9 @@ void main() {
     final network = resized.imageProvider as NetworkImage;
     expect(network.url, 'http://127.0.0.1:9/_session/cap-1/src/p.jpg');
     expect(network.headers, {'x-test': '1'});
-    final noHeaders =
-        defaultComicImageProvider(
-              const ComicImage(
-                url: 'http://127.0.0.1:9/_session/cap-1/src/p.jpg',
-              ),
-            )
-            as ResizeImage;
+    final noHeaders = defaultComicImageProvider(
+      const ComicImage(url: 'http://127.0.0.1:9/_session/cap-1/src/p.jpg'),
+    ) as ResizeImage;
     expect((noHeaders.imageProvider as NetworkImage).headers, isNull);
   });
 
@@ -232,9 +228,8 @@ void main() {
     final provider = _providerFor(portrait);
     await tester.pumpWidget(_app(store: store, provider: provider));
     await tester.pumpAndSettle();
-    _scroll(
-      tester,
-    ).jumpTo(2400); // 800-wide pages are 1600 high: page 2, halfway.
+    _scroll(tester)
+        .jumpTo(2400); // 800-wide pages are 1600 high: page 2, halfway.
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 600));
     expect(store.records['manga:comic-test']!['position'], closeTo(1.5, .001));
@@ -501,7 +496,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await _pickComicMode(tester, ComicReadingMode.pageLeftToRight);
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await tester.pumpAndSettle();
     expect(find.text('第二章'), findsOneWidget);
     final readSeconds = store.readSeconds;
@@ -549,7 +544,7 @@ void main() {
       expect(requested, ['chapter-1', 'chapter-2']);
       scroll.jumpTo(scroll.position.maxScrollExtent);
       await tester.pumpAndSettle();
-      expect(find.text('正在加载下一章…'), findsOneWidget);
+      expect(find.text('Đang tải chương tiếp theo…'), findsOneWidget);
       expect(find.text('第一章'), findsOneWidget);
       final beforeAppend = scroll.offset;
 
@@ -609,7 +604,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('第二章'), findsOneWidget);
     expect(find.text('第 1 / 1 页'), findsOneWidget);
-    expect(find.text('正在加载下一章…'), findsNothing);
+    expect(find.text('Đang tải chương tiếp theo…'), findsNothing);
     await _leave(tester);
   });
 
@@ -641,7 +636,7 @@ void main() {
       await tester.drag(viewport, swipe);
       await tester.pumpAndSettle();
       expect(_pageView(tester).controller!.page, 3);
-      expect(find.text('正在加载下一章…'), findsOneWidget);
+      expect(find.text('Đang tải chương tiếp theo…'), findsOneWidget);
       expect(store.records['manga:comic-test']!['chapterId'], 'chapter-1');
 
       next.complete(_images(_chapters[1], count: 3));
@@ -680,13 +675,13 @@ void main() {
     await tester.pumpAndSettle();
     scroll.jumpTo(scroll.position.maxScrollExtent);
     await tester.pumpAndSettle();
-    expect(find.text('下一章加载失败'), findsOneWidget);
-    expect(find.text('重新加载本章'), findsNothing);
+    expect(find.text('Tải chương tiếp theo thất bại'), findsOneWidget);
+    expect(find.text('Tải lại chương này'), findsNothing);
     expect(store.records['manga:comic-test']!['chapterId'], 'chapter-1');
-    await tester.tap(find.text('重试下一章'));
+    await tester.tap(find.text('Thử lại chương tiếp theo'));
     await tester.pumpAndSettle();
     expect(attempts, 2);
-    expect(find.text('下一章加载失败'), findsNothing);
+    expect(find.text('Tải chương tiếp theo thất bại'), findsNothing);
     expect(scroll.position.maxScrollExtent, greaterThan(4800));
     await _leave(tester);
   });
@@ -713,7 +708,7 @@ void main() {
     _scroll(tester).jumpTo(3200);
     await tester.pumpAndSettle();
     expect(requested, ['chapter-1', 'chapter-2']);
-    await tester.tap(find.byTooltip('目录'));
+    await tester.tap(find.byTooltip('Mục lục'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('第三章'));
     await tester.pumpAndSettle();
@@ -789,11 +784,11 @@ void main() {
     await tester.pumpAndSettle();
     _scroll(tester).jumpTo(1800);
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await tester.pumpAndSettle();
     // The raw loader error (StateError('chapter unavailable')) must not reach
     // the screen; the mapped user-facing text proves the error view rendered.
-    expect(find.text('加载失败，请稍后重试'), findsOneWidget);
+    expect(find.text('Tải thất bại, vui lòng thử lại sau'), findsOneWidget);
     expect(store.records['manga:comic-test']!['chapterId'], 'chapter-1');
     expect(
       store.records['manga:comic-test']!['position'],
@@ -818,9 +813,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await tester.pump();
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await tester.pumpAndSettle();
     pending.complete(_images(_chapters[1]));
     await tester.pumpAndSettle();
@@ -836,12 +831,12 @@ void main() {
       _app(store: store, provider: _providerFor(portrait)),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('目录'));
+    await tester.tap(find.byTooltip('Mục lục'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('第三章'));
     await tester.pumpAndSettle();
     expect(find.text('第三章'), findsOneWidget);
-    await tester.tap(find.byTooltip('上一章'));
+    await tester.tap(find.byTooltip('Chương trước'));
     await tester.pumpAndSettle();
     expect(find.text('第二章'), findsOneWidget);
     expect(store.records['manga:comic-test']!['chapterId'], 'chapter-2');
@@ -861,7 +856,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('重新加载本章'));
+    await tester.tap(find.text('Tải lại chương này'));
     await tester.pumpAndSettle();
     expect(attempts, 2);
     expect(find.byKey(const ValueKey('comic-reader-pages')), findsOneWidget);
@@ -896,9 +891,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('第 1 页加载失败'), findsOneWidget);
       expect(tester.takeException(), isNull);
-      await tester.ensureVisible(find.text('重试图片'));
+      await tester.ensureVisible(find.text('Thử hình ảnh lại'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('重试图片'));
+      await tester.tap(find.text('Thử hình ảnh lại'));
       await tester.pumpAndSettle();
       expect(attempts, 2);
       expect(find.text('第 1 页加载失败'), findsNothing);
@@ -943,7 +938,7 @@ void main() {
     );
     await left.up();
     await right.up();
-    await tester.tap(find.byTooltip('关闭大图'));
+    await tester.tap(find.byTooltip('Đóng hình lớn'));
     await tester.pumpAndSettle();
     expect(viewer, findsNothing);
     expect(tester.takeException(), isNull);
@@ -961,7 +956,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('暂无可阅读章节'), findsOneWidget);
+    expect(find.text('Chưa có chương đọc được'), findsOneWidget);
     await _leave(tester);
     await tester.pumpWidget(
       _app(
@@ -986,7 +981,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await tester.pumpAndSettle();
     expect(find.text('第二章'), findsOneWidget);
     expect(find.byKey(const ValueKey('comic-reader-pages')), findsOneWidget);
@@ -1073,15 +1068,15 @@ PageView _pageView(WidgetTester tester) => tester.widget<PageView>(
 );
 
 Future<void> _pickComicMode(WidgetTester tester, ComicReadingMode mode) async {
-  await tester.tap(find.byTooltip('阅读模式'));
+  await tester.tap(find.byTooltip('Chế độ đọc'));
   await tester.pumpAndSettle();
   await _tapMode(tester, mode);
 }
 
 Future<void> _pickGlobalMode(WidgetTester tester, ComicReadingMode mode) async {
-  await tester.tap(find.byTooltip('阅读设置'));
+  await tester.tap(find.byTooltip('Cài đặt đọc'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('默认阅读模式'));
+  await tester.tap(find.text('Chế độ đọc mặc định'));
   await tester.pumpAndSettle();
   await _tapMode(tester, mode);
 }

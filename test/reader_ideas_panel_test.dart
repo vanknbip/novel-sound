@@ -55,7 +55,7 @@ void main() {
         comments: [BookComment(id: 'a1', text: '第一段的段评', authorLiked: true)],
       ),
     );
-    expect(find.text('作者赞过'), findsOneWidget);
+    expect(find.text('Tác giả đã thích'), findsOneWidget);
   });
 
   testWidgets('大字号下时间行不裁切、更多按钮保留点按高度、回复正文跟随缩放', (tester) async {

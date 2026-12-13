@@ -39,7 +39,7 @@ void main() {
           },
       });
       final buildsBefore = store.historySnapshotBuilds;
-      await store.addHistory({'id': 'local', 'title': '本地', 'time': 300});
+      await store.addHistory({'id': 'local', 'title': 'Cục bộ', 'time': 300});
       expect(store.historySnapshotBuilds, buildsBefore);
       expect(history.containsKey('imported-0'), isTrue);
       expect(await store.historyEntry('local'), isNotNull);
@@ -60,7 +60,11 @@ void main() {
       for (var index = 0; index < 100; index++)
         'local-$index': {'id': 'local-$index', 'time': index},
     });
-    await store.addHistory({'id': 'local-new', 'title': '最新', 'time': 1000});
+    await store.addHistory({
+      'id': 'local-new',
+      'title': 'Mới nhất',
+      'time': 1000,
+    });
     // 49 retained local records plus the new one; every import survives.
     expect(history.length, 250);
     expect(history.containsKey('imported-0'), isTrue);

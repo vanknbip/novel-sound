@@ -98,7 +98,9 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
       final controller = AiReadingController.instance;
       await controller.init();
       if (!controller.store.isAvailable) {
-        throw StateError(controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng');
+        throw StateError(
+          controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng',
+        );
       }
       final aggregates = await AiFeedbackService.instance.aggregatesForBook(
         widget.bookId,
@@ -214,9 +216,8 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
 
   void _snack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   String _chapterLabel(String chapterId) {
@@ -259,7 +260,9 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
         _snapshots[feedback.chapterId] ?? await _snapshotFor(feedback);
     if (!mounted) return;
     if (snapshot == null) {
-      _snack('Nội dung chương này chưa có cache, không thể mở chi tiết; có thể dùng menu bên phải để lưu trữ hoặc xóa.');
+      _snack(
+        'Nội dung chương này chưa có cache, không thể mở chi tiết; có thể dùng menu bên phải để lưu trữ hoặc xóa.',
+      );
       return;
     }
     await showAiFeedbackDetailSheet(
@@ -513,8 +516,12 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
               icon: emptyBook
                   ? LucideIcons.message_square
                   : LucideIcons.search_x,
-              title: emptyBook ? 'Chưa có phản hồi rà soát' : 'Không có phản hồi nào đáp ứng điều kiện',
-              message: emptyBook ? 'Khi đọc, thêm phản hồi cho sửa đổi của AI hoặc vùng chọn.' : 'Thử điều kiện lọc khác.',
+              title: emptyBook
+                  ? 'Chưa có phản hồi rà soát'
+                  : 'Không có phản hồi nào đáp ứng điều kiện',
+              message: emptyBook
+                  ? 'Khi đọc, thêm phản hồi cho sửa đổi của AI hoặc vùng chọn.'
+                  : 'Thử điều kiện lọc khác.',
             ),
           ],
         ),

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+
 import 'package:crypto/crypto.dart';
 
 /// Deterministic JSON is shared by integrity checks and local change detection.
@@ -47,7 +48,9 @@ class SyncVersion {
     }
     final seen = _vector(raw['seen']);
     if ((seen[actor] ?? 0) >= counter) {
-      throw const FormatException('Phiên bản nhân quả của bản ghi đồng bộ không hợp lệ');
+      throw const FormatException(
+        'Phiên bản nhân quả của bản ghi đồng bộ không hợp lệ',
+      );
     }
     final value = raw['value'];
     if (value != null && value is! Map) {
@@ -65,7 +68,9 @@ class SyncVersion {
 
 Map<String, int> _vector(Object? raw) {
   if (raw is! Map || raw.length > 64) {
-    throw const FormatException('Phiên bản thiết bị đồng bộ không hợp lệ hoặc quá nhiều thiết bị');
+    throw const FormatException(
+      'Phiên bản thiết bị đồng bộ không hợp lệ hoặc quá nhiều thiết bị',
+    );
   }
   final result = <String, int>{};
   for (final e in raw.entries) {
@@ -115,7 +120,9 @@ class SyncDocument {
     if (!syncActorPattern.hasMatch(actor)) throw ArgumentError('actor');
     if ((!vector.containsKey(actor) && vector.length >= 64) ||
         (vector[actor] ?? 0) >= 9007199254740991) {
-      throw const FormatException('Số lượng hoặc phiên bản thiết bị đồng bộ vượt quá giới hạn');
+      throw const FormatException(
+        'Số lượng hoặc phiên bản thiết bị đồng bộ vượt quá giới hạn',
+      );
     }
     final context = Map<String, int>.from(vector);
     final next = (vector[actor] ?? 0) + 1;
@@ -131,14 +138,18 @@ class SyncDocument {
     }
     if (nextVector.length > 64 ||
         {...records.keys, ...other.records.keys}.length > 150000) {
-      throw const FormatException('Số thiết bị hoặc bản ghi đồng bộ vượt quá giới hạn');
+      throw const FormatException(
+        'Số thiết bị hoặc bản ghi đồng bộ vượt quá giới hạn',
+      );
     }
     for (final e in other.records.entries) {
       final all = <String, SyncVersion>{};
       for (final v in [...?records[e.key], ...e.value]) {
         final prior = all[v.dot];
         if (prior != null && syncJson(prior.toJson()) != syncJson(v.toJson())) {
-          throw const FormatException('Cùng một phiên bản thiết bị xuất hiện nội dung khác nhau, vui lòng đổi danh tính thiết bị');
+          throw const FormatException(
+            'Cùng một phiên bản thiết bị xuất hiện nội dung khác nhau, vui lòng đổi danh tính thiết bị',
+          );
         }
         all[v.dot] = v;
       }
@@ -150,7 +161,9 @@ class SyncDocument {
               .toList()
             ..sort((a, b) => a.dot.compareTo(b.dot));
       if (frontier.length > 64) {
-        throw const FormatException('Quá nhiều phiên bản đồng thời của bản ghi đồng bộ');
+        throw const FormatException(
+          'Quá nhiều phiên bản đồng thời của bản ghi đồng bộ',
+        );
       }
       nextRecords[e.key] = frontier;
     }
@@ -191,13 +204,17 @@ class SyncDocument {
       for (final v in values) {
         if ((vector[v.actor] ?? 0) < v.counter ||
             v.seen.entries.any((e) => (vector[e.key] ?? 0) < e.value)) {
-          throw const FormatException('Bản ghi đồng bộ thiếu ngữ cảnh nhân quả');
+          throw const FormatException(
+            'Bản ghi đồng bộ thiếu ngữ cảnh nhân quả',
+          );
         }
       }
       final dots = values.map((v) => v.dot).toSet();
       if (dots.length != values.length ||
           values.any((v) => values.any((candidate) => candidate.observes(v)))) {
-        throw const FormatException('Biên nhân quả của bản ghi đồng bộ không hợp lệ');
+        throw const FormatException(
+          'Biên nhân quả của bản ghi đồng bộ không hợp lệ',
+        );
       }
       result[e.key as String] = values;
     }
@@ -226,18 +243,23 @@ class SyncSlot {
       }),
     );
     if (bytes.length > syncMaxBytes) {
-      throw const FormatException('Ảnh chụp đồng bộ vượt quá 32MB, đã giữ lại bản ghi cục bộ');
+      throw const FormatException(
+        'Ảnh chụp đồng bộ vượt quá 32MB, đã giữ lại bản ghi cục bộ',
+      );
     }
     return Uint8List.fromList(bytes);
   }
 
   factory SyncSlot.decode(Uint8List bytes, String filename) {
-    if (bytes.length > syncMaxBytes) throw const FormatException('Tệp đồng bộ quá lớn');
+    if (bytes.length > syncMaxBytes)
+      throw const FormatException('Tệp đồng bộ quá lớn');
     final outer = jsonDecode(utf8.decode(bytes)) as Map;
     final body = Map<String, dynamic>.from(outer['body'] as Map);
     if (sha256.convert(utf8.encode(syncJson(body))).toString() !=
         outer['sha256']) {
-      throw const FormatException('Kiểm tra tệp đồng bộ thất bại, có thể chưa ghi xong');
+      throw const FormatException(
+        'Kiểm tra tệp đồng bộ thất bại, có thể chưa ghi xong',
+      );
     }
     final device = body['device'], sequence = body['sequence'];
     if (body['format'] != 'fqapp.multi-device-sync' ||

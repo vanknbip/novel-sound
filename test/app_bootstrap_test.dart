@@ -78,7 +78,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('ready with plaintext storage'), findsOneWidget);
       expect(find.text('重置加密数据并进入'), findsNothing);
-      expect(find.text('无法读取本地数据'), findsNothing);
+      expect(find.text('Không thể đọc dữ liệu cục bộ'), findsNothing);
       expect(Hive.box<dynamic>('history').isEmpty, isTrue);
       expect(ShelfStore.instance.isReady, isTrue);
       expect(
@@ -140,7 +140,7 @@ void main() {
     // 等真实 Hive I/O 走完,不能用有界推进:骨架只在闸门挂起时在位,
     // 闸门放行后 pumpAndSettle 自然静止(见 test/support/pump_until.dart)。
     await tester.pumpAndSettle();
-    expect(find.text('无法读取本地数据'), findsOneWidget);
+    expect(find.text('Không thể đọc dữ liệu cục bộ'), findsOneWidget);
     expect(history.get('kept'), record);
     await tester.tap(find.text('重试'));
     await tester.pumpAndSettle();
@@ -171,12 +171,12 @@ void main() {
     expect(attempts, 1);
     // 成功路径不再整屏「转圈 + 文案」：本地数据就绪前只有首页骨架，等待
     // 提示只留给失败路径（#318）。
-    expect(find.text('正在读取本地数据…'), findsNothing);
+    expect(find.text('Đang đọc dữ liệu cục bộ…'), findsNothing);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.byType(HomeSkeleton), findsOneWidget);
     first.completeError(StateError('cannot open stored data'));
     await tester.pump();
-    expect(find.text('无法读取本地数据'), findsOneWidget);
+    expect(find.text('Không thể đọc dữ liệu cục bộ'), findsOneWidget);
     final button = tester.widget<OutlinedButton>(find.byType(OutlinedButton));
     button.onPressed!();
     button.onPressed!();
@@ -314,9 +314,9 @@ void main() {
     // flutter_test 会在测试体结束时断言这两个 foundation 调试变量未被改动，
     // 所以必须在**测试体内**还原（addTearDown 跑在不变量检查之后，太晚）。
     try {
-      await pumpUntilFound(tester, find.text('无法读取本地数据'));
+      await pumpUntilFound(tester, find.text('Không thể đọc dữ liệu cục bộ'));
       expect(tester.takeException(), isNull);
-      expect(find.text('无法读取本地数据'), findsOneWidget);
+      expect(find.text('Không thể đọc dữ liệu cục bộ'), findsOneWidget);
       expect(find.text(StartupStage.hive.hint), findsOneWidget);
       expect(find.textContaining('可用空间'), findsNothing);
       expect(find.textContaining('private-storage-path'), findsOneWidget);
@@ -329,9 +329,9 @@ void main() {
       expect(attempts, 1);
       await tester.tap(find.text('重试'));
       await tester.pump();
-      await pumpUntilFound(tester, find.text('无法读取本地数据'));
+      await pumpUntilFound(tester, find.text('Không thể đọc dữ liệu cục bộ'));
       expect(attempts, 2);
-      expect(find.text('无法读取本地数据'), findsOneWidget);
+      expect(find.text('Không thể đọc dữ liệu cục bộ'), findsOneWidget);
       expect(tester.takeException(), isNull);
     } finally {
       // Closing the persistence queue needs real I/O outside the fake clock.
@@ -403,7 +403,7 @@ void main() {
     addTearDown(
       () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
     );
-    await tester.tap(find.text('复制诊断'));
+    await tester.tap(find.text('Sao chép chẩn đoán'));
     await tester.pump();
     expect(copied, diagnostics);
 

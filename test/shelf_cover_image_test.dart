@@ -22,7 +22,7 @@ MediaItem _item({String cover = '', String title = '封面书'}) => MediaItem(
   id: '1',
   title: title,
   cover: cover,
-  author: '作者',
+  author: 'Tác giả',
   badge: '',
   ep: '',
   kind: 'book',
@@ -146,7 +146,7 @@ void main() {
     final title = tester.widget<Text>(find.text('封面书'));
     expect(title.style?.fontSize, 120 * .16);
     expect(title.style?.color, Colors.white);
-    final author = tester.widget<Text>(find.text('作者'));
+    final author = tester.widget<Text>(find.text('Tác giả'));
     expect(author.style?.fontSize, 120 * .085);
   });
 
@@ -278,7 +278,7 @@ void main() {
     );
     final package = ThemePackage(
       id: 'custom.cover-style',
-      name: '封面样式',
+      name: 'Kiểu bìa',
       baseStyle: AppThemeStyle.archive,
       light: colors,
       dark: colors,

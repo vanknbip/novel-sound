@@ -45,7 +45,7 @@ void main() {
           searchLoader: _loader((query, {required tabType, required offset}) {
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item('one', '第一本'), _item('two', '第二本')],
                 hasMore: false,
               ),
@@ -74,7 +74,7 @@ void main() {
       isFalse,
     );
 
-    await tester.tap(find.byTooltip('清空'));
+    await tester.tap(find.byTooltip('Xóa sạch'));
     await tester.pumpAndSettle();
     expect(tester.getSize(searchBar).height, HomeHero.searchBarHeight);
   });
@@ -93,7 +93,7 @@ void main() {
             requests.add(query);
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item(query, '$query 作品')],
                 hasMore: false,
               ),
@@ -144,7 +144,7 @@ void main() {
             requests.add((query, tabType, offset));
             return [
               SearchTab(
-                title: tabType == 3 ? '书籍' : '综合',
+                title: tabType == 3 ? '书籍' : 'Tổng hợp',
                 items: [_item('$tabType-$offset', '$tabType 分类作品')],
                 hasMore: false,
               ),
@@ -184,7 +184,10 @@ void main() {
     expect(sourcePill(shuqi).boxShadow, isNull);
     expect(shuqiCalls, ['测试']);
     expect(find.text('书旗作品'), findsOneWidget);
-    expect(find.text('书旗来源暂不提供评分'), findsOneWidget);
+    expect(
+      find.text('Nguồn Shuqi tạm không cung cấp điểm đánh giá'),
+      findsOneWidget,
+    );
     expect(requests, hasLength(2), reason: '书旗不请求番茄分类');
 
     await tester.tap(find.byKey(fanqie));
@@ -205,7 +208,7 @@ void main() {
           searchLoader: _loader((query, {required tabType, required offset}) {
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [
                   _item('low', '低分作品', score: 8.2),
                   _item('high', '高分作品', score: 9.3),
@@ -221,7 +224,7 @@ void main() {
     expect(find.text('低分作品'), findsOneWidget);
     expect(find.text('高分作品'), findsOneWidget);
 
-    await _selectClassicScore(tester, '9 分及以上');
+    await _selectClassicScore(tester, 'Từ 9 điểm trở lên');
     expect(find.text('低分作品'), findsNothing);
     expect(find.text('高分作品'), findsOneWidget);
     expect(
@@ -252,7 +255,7 @@ void main() {
             keywords.add(query);
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item('other', '关键词作品')],
                 hasMore: false,
               ),
@@ -264,14 +267,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(ids, ['1984']);
     expect(keywords, isEmpty);
-    expect(find.text('按作品 ID 查找'), findsOneWidget);
+    expect(find.text('Tìm theo ID tác phẩm'), findsOneWidget);
     expect(find.text('ID 作品'), findsOneWidget);
 
-    await tester.tap(find.text('按关键词搜索'));
+    await tester.tap(find.text('Tìm kiếm theo từ khóa'));
     await tester.pumpAndSettle();
     expect(keywords, isNotEmpty);
     expect(find.text('关键词作品'), findsOneWidget);
-    expect(find.text('按作品 ID 查找'), findsNothing);
+    expect(find.text('Tìm theo ID tác phẩm'), findsNothing);
   });
 
   testWidgets('classic pagination merges pages at the real cursor', (
@@ -289,7 +292,7 @@ void main() {
             offsets.add(offset);
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item('p$offset', offset == 0 ? '第一页' : '第二页')],
                 hasMore: offset == 0,
                 nextOffset: offset == 0 ? 14 : 0,
@@ -304,7 +307,7 @@ void main() {
     expect(offsets, [0, 14]);
     expect(find.text('第一页'), findsOneWidget);
     expect(find.text('第二页'), findsOneWidget);
-    expect(find.text('没有更多了'), findsOneWidget);
+    expect(find.text('Không còn nữa'), findsOneWidget);
     expect(find.text('加载更多'), findsNothing);
   });
 
@@ -324,7 +327,7 @@ void main() {
                 if (query == '旧' && offset == 0) {
                   return [
                     SearchTab(
-                      title: '综合',
+                      title: 'Tổng hợp',
                       items: [_item('old', '旧查询作品')],
                       hasMore: true,
                       nextOffset: 14,
@@ -334,7 +337,7 @@ void main() {
                 if (query == '旧') return stale.future;
                 return [
                   SearchTab(
-                    title: '综合',
+                    title: 'Tổng hợp',
                     items: [_item('new', '新词作品')],
                     hasMore: false,
                   ),
@@ -355,7 +358,7 @@ void main() {
 
     stale.complete([
       SearchTab(
-        title: '综合',
+        title: 'Tổng hợp',
         items: [_item('stale', '过期作品')],
         hasMore: true,
         nextOffset: 27,
@@ -392,7 +395,7 @@ void main() {
             queries.add(query);
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item(query, '$query 作品')],
                 hasMore: false,
               ),
@@ -403,8 +406,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('搜索历史'), findsOneWidget);
-    expect(find.text('热搜榜'), findsOneWidget);
+    expect(find.text('Lịch sử tìm kiếm'), findsOneWidget);
+    expect(find.text('Bảng tìm kiếm thịnh hành'), findsOneWidget);
     expect(find.byKey(const ValueKey('search_history_修仙')), findsOneWidget);
     expect(find.byKey(const ValueKey('search_hot_热搜词')), findsOneWidget);
 
@@ -412,16 +415,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('search_suggestions')), findsOneWidget);
-    expect(find.text('热搜榜'), findsNothing);
+    expect(find.text('Bảng tìm kiếm thịnh hành'), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('search_suggestion_修仙小说')));
     await tester.pumpAndSettle();
     expect(queries, ['修仙小说']);
     expect(find.text('修仙小说 作品'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('清空'));
+    await tester.tap(find.byTooltip('Xóa sạch'));
     await tester.pumpAndSettle();
-    expect(find.text('搜索历史'), findsOneWidget);
+    expect(find.text('Lịch sử tìm kiếm'), findsOneWidget);
     await tester.tap(find.byTooltip('删除 夜行司'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('search_history_夜行司')), findsNothing);
@@ -444,7 +447,7 @@ void main() {
           searchLoader: _loader((query, {required tabType, required offset}) {
             return [
               SearchTab(
-                title: tabType == 3 ? '书籍' : '综合',
+                title: tabType == 3 ? '书籍' : 'Tổng hợp',
                 items: [_item('book', '进入详情')],
                 hasMore: false,
               ),
@@ -481,7 +484,7 @@ void main() {
           searchLoader: _loader((query, {required tabType, required offset}) {
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item('hot-book', '热搜作品')],
                 hasMore: false,
               ),
@@ -516,7 +519,7 @@ void main() {
           searchLoader: _loader((query, {required tabType, required offset}) {
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item('book', '档案作品', score: 9.1)],
                 hasMore: false,
               ),

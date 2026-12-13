@@ -552,7 +552,9 @@ class AiProviderProfile {
     }
     return AiProviderProfile(
       id: id,
-      label: map['label'] is String ? map['label'] as String : 'Nhà cung cấp tùy chỉnh',
+      label: map['label'] is String
+          ? map['label'] as String
+          : 'Nhà cung cấp tùy chỉnh',
       baseUrl: baseUrl,
       credentialRef: credentialRef,
       outputMode: AiOutputMode.parse(map['outputMode']),

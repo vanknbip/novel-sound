@@ -1090,7 +1090,9 @@ extension _ReaderPageBuild on _ReaderPageState {
               icon: inShelf(_shelfEntry)
                   ? CupertinoIcons.bookmark_fill
                   : CupertinoIcons.bookmark,
-              label: inShelf(_shelfEntry) ? 'Đã có trong kệ sách' : 'Thêm vào kệ sách',
+              label: inShelf(_shelfEntry)
+                  ? 'Đã có trong kệ sách'
+                  : 'Thêm vào kệ sách',
               order: 2,
               onPressed: () => Navigator.pop(menu, 'shelf'),
             ),
@@ -1326,9 +1328,15 @@ extension _ReaderPageBuild on _ReaderPageState {
             children: [
               if (_index > 0)
                 TextButton(onPressed: _prev, child: const Text('Chương trước')),
-              TextButton(onPressed: _showDirectory, child: const Text('Mục lục')),
+              TextButton(
+                onPressed: _showDirectory,
+                child: const Text('Mục lục'),
+              ),
               if (_index < _chapters.length - 1)
-                TextButton(onPressed: _next, child: const Text('Chương tiếp theo')),
+                TextButton(
+                  onPressed: _next,
+                  child: const Text('Chương tiếp theo'),
+                ),
             ],
           ),
         ],

@@ -279,7 +279,8 @@ class ReaderStyleStore extends ChangeNotifier {
 
   Future<void> rename(String id, String name) async {
     final index = _presets.indexWhere((p) => p.id == id);
-    if (index < 0 || name.trim().isEmpty) throw ArgumentError('Tên không hợp lệ');
+    if (index < 0 || name.trim().isEmpty)
+      throw ArgumentError('Tên không hợp lệ');
     _presets[index] = ReaderStylePreset(
       id: id,
       name: name.trim(),
@@ -291,7 +292,8 @@ class ReaderStyleStore extends ChangeNotifier {
   Future<void> duplicate(String id, String name) =>
       create(name, _presets.firstWhere((p) => p.id == id).preferences);
   Future<void> delete(String id) async {
-    if (_presets.length <= 1) throw StateError('Giữ lại ít nhất một cài đặt sẵn');
+    if (_presets.length <= 1)
+      throw StateError('Giữ lại ít nhất một cài đặt sẵn');
     _presets.removeWhere((p) => p.id == id);
     if (readStyleSelect == id) readStyleSelect = _presets.first.id;
     await _save();
@@ -320,7 +322,8 @@ class ReaderStyleStore extends ChangeNotifier {
     }
     final imported = <ReaderStylePreset>[];
     for (final raw in entries) {
-      if (raw is! Map) throw const FormatException('Thiết lập sẵn phải là đối tượng');
+      if (raw is! Map)
+        throw const FormatException('Thiết lập sẵn phải là đối tượng');
       final ours = raw['preferences'];
       final prefs = ours is Map
           ? ReaderPreferences.fromJson(ours)

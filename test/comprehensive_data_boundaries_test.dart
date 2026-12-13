@@ -306,7 +306,7 @@ void main() {
           final content = ChapterContent.fromCacheText(cache);
           for (final value in [
             content,
-            content.withoutLeadingTitle('标题'),
+            content.withoutLeadingTitle('Tiêu đề'),
             ChapterContent.fromCacheText(content.toCacheText()),
           ]) {
             expect(value.paragraphIdsChecked, isFalse);
@@ -326,7 +326,7 @@ void main() {
         final content = parseChapterContent('<h1>标题</h1><p>没有编号</p>');
         for (final value in [
           content,
-          content.withoutLeadingTitle('标题'),
+          content.withoutLeadingTitle('Tiêu đề'),
           ChapterContent.fromCacheText(content.toCacheText()),
         ]) {
           expect(value.paragraphIdsChecked, isTrue);
@@ -357,7 +357,10 @@ void main() {
           final body = value.blocks.whereType<ChapterParagraph>().where(
             (paragraph) => !paragraph.isImageCaption,
           );
-          expect(body.map((paragraph) => paragraph.text), ['正文', '下一段']);
+          expect(body.map((paragraph) => paragraph.text), [
+            '正文',
+            'Đoạn tiếp theo',
+          ]);
           expect(body.map((paragraph) => paragraph.paraIndex), [7, 8]);
           expect(
             value.blocks

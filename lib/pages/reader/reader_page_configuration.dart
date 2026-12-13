@@ -47,7 +47,10 @@ extension _ReaderPageConfiguration on _ReaderPageState {
       images
           .putIfAbsent(scene.paragraphIndex, () => [])
           .add(
-            ChapterImage(url: Uri.file(scene.path).toString(), alt: 'Minh họa cảnh AI'),
+            ChapterImage(
+              url: Uri.file(scene.path).toString(),
+              alt: 'Minh họa cảnh AI',
+            ),
           );
     }
     return images;
@@ -89,7 +92,9 @@ extension _ReaderPageConfiguration on _ReaderPageState {
       (chapter) => chapter.itemId == scene.chapterId,
     );
     if (target < 0) {
-      _showMessage('Không còn tìm thấy chương chứa hình minh họa trong mục lục');
+      _showMessage(
+        'Không còn tìm thấy chương chứa hình minh họa trong mục lục',
+      );
       return;
     }
     final generation = ++_readerNavigationGeneration;
@@ -110,7 +115,9 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     if (ReaderAiFeaturesStore.instance
         .scenePreferences(widget.bookId)
         .hideSavedInText) {
-      _showMessage('Đã tắt hiển thị hình minh họa nội dung, có thể bật trong cài đặt cảnh');
+      _showMessage(
+        'Đã tắt hiển thị hình minh họa nội dung, có thể bật trong cài đặt cảnh',
+      );
       return;
     }
     final url = Uri.file(scene.path).toString();
@@ -118,7 +125,9 @@ extension _ReaderPageConfiguration on _ReaderPageState {
         .where((block) => block.illustration?.url == url)
         .firstOrNull;
     if (image == null || !_progressReady || _loading) {
-      _showMessage('Vị trí minh họa tạm thời không khả dụng, nội dung hoặc thư viện ảnh có thể đã cập nhật');
+      _showMessage(
+        'Vị trí minh họa tạm thời không khả dụng, nội dung hoặc thư viện ảnh có thể đã cập nhật',
+      );
       return;
     }
     await _landAtOffset(image.start);
@@ -468,7 +477,11 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     if (current < 0) current = 0;
     final target = current + direction;
     if (target < 0 || target >= paragraphs.length) {
-      _showMessage(direction < 0 ? 'Đã đến đoạn đầu chương này' : 'Đã đến đoạn cuối chương này');
+      _showMessage(
+        direction < 0
+            ? 'Đã đến đoạn đầu chương này'
+            : 'Đã đến đoạn cuối chương này',
+      );
       return;
     }
     final block = paragraphs[target];

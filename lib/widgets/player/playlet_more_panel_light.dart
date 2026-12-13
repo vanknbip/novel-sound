@@ -178,7 +178,9 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-clear',
                         icon: 'more_clear',
-                        label: clearScreen ? 'Thoát xóa màn hình' : 'Phát ẩn giao diện',
+                        label: clearScreen
+                            ? 'Thoát xóa màn hình'
+                            : 'Phát ẩn giao diện',
                         onTap: () {
                           onToggleClearScreen!();
                           Navigator.pop(context);

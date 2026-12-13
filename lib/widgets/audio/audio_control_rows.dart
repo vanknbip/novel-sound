@@ -228,9 +228,8 @@ class AudioTimeSeekRow extends StatelessWidget {
   static double _measurePillWidth(BuildContext context, String text) {
     // Text 会把显式样式合到 DefaultTextStyle 上（Material 3 的默认字体会带
     // letterSpacing），这里用同一份合并结果量宽，否则药丸会偏离播放头。
-    final style = DefaultTextStyle.of(
-      context,
-    ).style.merge(_TimePill.realTextStyle);
+    final style = DefaultTextStyle.of(context).style
+        .merge(_TimePill.realTextStyle);
     final painter = TextPainter(
       text: TextSpan(text: text, style: style),
       textDirection: Directionality.of(context),

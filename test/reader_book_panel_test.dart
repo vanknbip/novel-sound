@@ -330,7 +330,10 @@ void main() {
         semantics.dispose();
       }
       expect(find.text('已读 3 / 40 章 · 7.5%'), findsOneWidget);
-      final ai = find.descendant(of: row, matching: find.text('AI 已校验'));
+      final ai = find.descendant(
+        of: row,
+        matching: find.text('AI đã kiểm chứng'),
+      );
       expect(ai, findsOneWidget);
       final chapterTitle = tester.getRect(find.text(_chapters[2].title));
       final status = tester.getRect(ai);
@@ -347,21 +350,21 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('章节'), findsOneWidget);
-      expect(find.text('书签'), findsOneWidget);
-      expect(find.text('升序'), findsOneWidget);
+      expect(find.text('Chương'), findsOneWidget);
+      expect(find.text('Dấu trang'), findsOneWidget);
+      expect(find.text('Thứ tự tăng dần'), findsOneWidget);
       expect(_key('reader-book-ai'), findsNothing);
       expect(find.text('目录 · 40 章'), findsNothing);
       expect(_key('reader-book-title').hitTestable(), findsOneWidget);
       final titleArea = tester.getRect(_key('reader-book-title'));
       final searchArea = tester.getRect(_key('reader-book-full-search'));
       final cover = tester.getRect(_key('reader-book-cover'));
-      expect(find.text('搜全文'), findsOneWidget);
+      expect(find.text('Tìm toàn văn'), findsOneWidget);
       expect(titleArea.right, greaterThanOrEqualTo(searchArea.right));
       expect(searchArea.top, greaterThanOrEqualTo(titleArea.bottom));
       expect(tester.getRect(find.text('完整书名')).top, greaterThan(cover.top));
       final authorText = tester.getRect(find.text('详情作者'));
-      final searchText = tester.getRect(find.text('搜全文'));
+      final searchText = tester.getRect(find.text('Tìm toàn văn'));
       expect(authorText.bottom, lessThan(cover.bottom));
       expect(
         authorText.center.dy,
@@ -402,7 +405,7 @@ void main() {
               node.getSemanticsData().hasAction(SemanticsAction.tap),
               isTrue,
             );
-            expect(node.label, contains('搜全文'));
+            expect(node.label, contains('Tìm toàn văn'));
             final target = tester.getRect(search);
             expect(target.width, greaterThanOrEqualTo(48));
             expect(target.height, greaterThanOrEqualTo(48));
@@ -450,7 +453,9 @@ void main() {
           final title = tester.getRect(find.text(chapters[2].title));
           final status = tester.getRect(
             find.text(
-              state == AiChapterCheckState.running ? 'AI 校对中' : 'AI 校对失败',
+              state == AiChapterCheckState.running
+                  ? 'Đang hiệu đính AI'
+                  : 'Hiệu đính AI thất bại',
             ),
           );
           final bounds = tester.getRect(row);
@@ -496,7 +501,9 @@ void main() {
             find.descendant(
               of: other,
               matching: find.text(
-                state == AiChapterCheckState.running ? 'AI 校对中' : 'AI 校对失败',
+                state == AiChapterCheckState.running
+                    ? 'Đang hiệu đính AI'
+                    : 'Hiệu đính AI thất bại',
               ),
             ),
             findsNothing,
@@ -535,7 +542,10 @@ void main() {
         findsOneWidget,
       );
       await _tap(tester, _key('reader-book-tab-2'));
-      expect(find.text('本书还没有书签或划线').hitTestable(), findsOneWidget);
+      expect(
+        find.text('Cuốn này chưa có dấu trang hoặc gạch chân').hitTestable(),
+        findsOneWidget,
+      );
       detail.complete(_detail);
       await pumpReaderAndSettle(tester);
       await _tap(tester, _key('reader-book-tab-0'));
@@ -551,7 +561,7 @@ void main() {
       final fixture = _PanelFixture();
       await fixture.open(tester);
       await _tap(tester, _key('reader-book-tab-0'));
-      final header = tester.getRect(find.text('简介'));
+      final header = tester.getRect(find.text('Giới thiệu'));
       final chip = tester.getRect(find.widgetWithText(Chip, '完整分类'));
       final body = tester.getRect(find.text('重新加载后的完整简介'));
       expect(
@@ -631,7 +641,7 @@ void main() {
     await fixture.open(tester, book: book);
     await _tap(tester, _key('reader-book-tab-0'));
     expect(find.byType(Chip), findsNothing);
-    final header = tester.getRect(find.text('简介'));
+    final header = tester.getRect(find.text('Giới thiệu'));
     final body = tester.getRect(find.text('重新加载后的完整简介'));
     expect(body.top - header.bottom, closeTo(12, 1));
     expect(tester.takeException(), isNull);
@@ -649,7 +659,7 @@ void main() {
       expect(chip.backgroundColor, preset.fieldColor);
       final body = tester.widget<Text>(find.text('重新加载后的完整简介'));
       expect(body.style?.color, preset.textColor);
-      final header = tester.getRect(find.text('简介'));
+      final header = tester.getRect(find.text('Giới thiệu'));
       final chipRect = tester.getRect(find.widgetWithText(Chip, '完整分类'));
       expect(chipRect.height, lessThanOrEqualTo(36));
       expect(chipRect.top - header.bottom, lessThanOrEqualTo(12));
@@ -725,7 +735,7 @@ void main() {
         for (var index = 0; index < 9000; index++)
           Chapter(
             itemId: 'chapter-$index',
-            title: '第 ${index + 1} 章',
+            title: 'Chương ${index + 1}',
             volumeName: index < 8000 ? '首卷' : '卷 $index',
           ),
       ];
@@ -754,9 +764,8 @@ void main() {
       await _tap(tester, lastVolume);
       await tester.drag(scroll, const Offset(0, -180));
       await pumpReaderAndSettle(tester);
-      final lastChapter = _key(
-        'reader-directory-chapter-chapter-8999',
-      ).hitTestable();
+      final lastChapter = _key('reader-directory-chapter-chapter-8999')
+          .hitTestable();
       expect(lastChapter, findsOneWidget);
       await _tap(tester, lastChapter);
       expect(fixture.selectedChapter, 'chapter-8999');
@@ -778,8 +787,8 @@ void main() {
           tester.getTopLeft(_key('reader-directory-chapter-chapter-5')).dy,
         ),
       );
-      await _tap(tester, find.text('升序'));
-      expect(find.text('降序'), findsOneWidget);
+      await _tap(tester, find.text('Thứ tự tăng dần'));
+      expect(find.text('Giảm dần'), findsOneWidget);
       expect(
         tester.getTopLeft(_key('reader-directory-chapter-chapter-5')).dy,
         lessThan(
@@ -848,7 +857,7 @@ void main() {
         isTrue,
       );
       // An in-progress confirmation belongs to the notes tab, rather than a route.
-      final deletes = find.byTooltip('删除书签').hitTestable();
+      final deletes = find.byTooltip('Xóa dấu trang').hitTestable();
       await _tap(tester, deletes.first);
       await _tap(tester, _key('reader-book-tab-0'));
       await _tap(tester, _key('reader-book-tab-2'));
@@ -880,14 +889,14 @@ void main() {
       await _tap(tester, _key('reader-book-tab-0'));
       expect(find.text('离线保留的简介'), findsOneWidget);
       expect(find.text('缓存分类'), findsOneWidget);
-      expect(find.text('书籍信息暂时无法加载'), findsOneWidget);
+      expect(find.text('Thông tin sách tạm không tải được'), findsOneWidget);
       fail = false;
       await _tap(tester, find.text('重试'));
       expect(fixture.detailLoads, 2);
       expect(find.text('完整书名'), findsOneWidget);
       expect(find.text('重新加载后的完整简介'), findsOneWidget);
       expect(find.text('完整分类'), findsOneWidget);
-      expect(find.text('书籍信息暂时无法加载'), findsNothing);
+      expect(find.text('Thông tin sách tạm không tải được'), findsNothing);
       await _tap(tester, _key('reader-book-author'));
       expect(fixture.events.last, same(_author));
       await pumpReaderWidget(tester, const SizedBox());
@@ -901,9 +910,9 @@ void main() {
       await fixture.open(tester, preset: ReaderThemePreset.dark);
       for (var tab = 0; tab < 3; tab++) {
         await _tap(tester, _key('reader-book-tab-$tab'));
-        await _tap(tester, find.byTooltip('全文搜索'));
-        await _tap(tester, find.text('日间'));
-        await _tap(tester, find.text('设置'));
+        await _tap(tester, find.byTooltip('Tìm kiếm toàn văn'));
+        await _tap(tester, find.text('Ban ngày'));
+        await _tap(tester, find.text('Cài đặt'));
       }
       expect(fixture.events, [
         'search',
@@ -943,7 +952,7 @@ void main() {
         // Simulate the same reduced viewport and keyboard inset as the page route.
         fixture.insets.value = size.height < 400 ? 100 : 220;
         await pumpReaderAndSettle(tester);
-        expect(find.text('设置').hitTestable(), findsNothing);
+        expect(find.text('Cài đặt').hitTestable(), findsNothing);
         expect(tester.takeException(), isNull);
         for (var tab = 0; tab < 3; tab++) {
           await _tap(tester, _key('reader-book-tab-$tab'));
@@ -952,7 +961,7 @@ void main() {
         fixture.insets.value = 0;
         await pumpReaderAndSettle(tester);
         expect(_key('reader-book-ai').hitTestable(), findsOneWidget);
-        await _tap(tester, find.byTooltip('全文搜索'));
+        await _tap(tester, find.byTooltip('Tìm kiếm toàn văn'));
         expect(fixture.events.last, 'search');
         expect(tester.takeException(), isNull);
         await pumpReaderWidget(tester, const SizedBox());
@@ -1104,9 +1113,12 @@ void main() {
           isTrue,
         );
         await _openReaderPanel(tester);
-        await _tap(tester, find.text('书签'));
-        await _tap(tester, find.text('全书划线'));
-        expect(find.widgetWithText(AppBar, '全书划线'), findsOneWidget);
+        await _tap(tester, find.text('Dấu trang'));
+        await _tap(tester, find.text('Gạch chân toàn bộ sách'));
+        expect(
+          find.widgetWithText(AppBar, 'Gạch chân toàn bộ sách'),
+          findsOneWidget,
+        );
         await _tap(tester, _key('reader-book-notes-open-underline:$recordKey'));
         expect(find.byType(ReaderDirectorySheet), findsNothing);
         expect(find.byType(ReaderBookNotes), findsNothing);

@@ -399,9 +399,8 @@ void main() {
       );
       await LinuxPlatform.install();
       await expectLater(
-        const AppMethodChannel(
-          'fqapp/system_tts',
-        ).invokeMethod<void>('initialize'),
+        const AppMethodChannel('fqapp/system_tts')
+            .invokeMethod<void>('initialize'),
         throwsA(
           isA<PlatformException>().having((e) => e.code, 'code', 'TTS_ERROR'),
         ),
@@ -441,9 +440,8 @@ void main() {
       );
       await LinuxPlatform.install();
       await expectLater(
-        const AppMethodChannel(
-          'fqapp/native_player',
-        ).invokeMethod<void>('play', {'id': -1}),
+        const AppMethodChannel('fqapp/native_player')
+            .invokeMethod<void>('play', {'id': -1}),
         throwsA(
           isA<PlatformException>().having(
             (e) => e.code,
@@ -455,21 +453,18 @@ void main() {
     },
   );
 
-  test(
-    'Linux uses the same absolute bundled core and visible inactive state',
-    () {
-      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
-      addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      expect(playbackAppIsActive(AppLifecycleState.inactive), isTrue);
-      expect(playbackAppIsActive(AppLifecycleState.hidden), isFalse);
-      if (Platform.isLinux) {
-        expect(
-          desktopCoreLibraryPath(),
-          '${File(Platform.resolvedExecutable).parent.path}/lib/libfqapi_core.so',
-        );
-      }
-    },
-  );
+  test('Linux uses the same absolute bundled core and visible inactive state', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    expect(playbackAppIsActive(AppLifecycleState.inactive), isTrue);
+    expect(playbackAppIsActive(AppLifecycleState.hidden), isFalse);
+    if (Platform.isLinux) {
+      expect(
+        desktopCoreLibraryPath(),
+        '${File(Platform.resolvedExecutable).parent.path}/lib/libfqapi_core.so',
+      );
+    }
+  });
 
   test(
     'Linux idle combines reader and player; unsupported device controls fail',
@@ -538,89 +533,89 @@ void main() {
   );
 
   test('Linux local text supports UTF-8 and UTF-16', () async {
-    expect(await decodeLinuxText(Uint8List.fromList([0xe4, 0xb8, 0xad])), '中');
+    expect(
+      await decodeLinuxText(Uint8List.fromList([0xe4, 0xb8, 0xad])),
+      'Giữa',
+    );
     expect(
       await decodeLinuxText(Uint8List.fromList([0xff, 0xfe, 0x2d, 0x4e])),
-      '中',
+      'Giữa',
     );
   });
 
   test('Linux local text supports GB18030 through system iconv', () async {
-    expect(await decodeLinuxText(Uint8List.fromList([0xd6, 0xd0])), '中');
+    expect(await decodeLinuxText(Uint8List.fromList([0xd6, 0xd0])), 'Giữa');
   }, skip: !Platform.isLinux);
 
-  test(
-    'Linux close waits for local initialization, flush and media shutdown before app exit',
-    () async {
-      final startup = Completer<void>();
-      final stopped = Completer<void>();
-      final shutdown = Completer<void>();
-      final messenger = binding.defaultBinaryMessenger;
-      final cleanups = <String>[];
-      messenger.setMockMethodCallHandler(
-        const MethodChannel('fqapp/system_tts'),
-        (call) async {
-          cleanups.add(call.method);
-          shutdown.complete();
-          await stopped.future;
-          return null;
-        },
-      );
-      messenger.setMockMethodCallHandler(
-        const MethodChannel('fqapp/native_player'),
-        (call) async {
-          cleanups.add(call.method);
-          return null;
-        },
-      );
-      messenger.setMockMethodCallHandler(
-        const MethodChannel('fqapp/desktop_session'),
-        (call) async {
-          expect(call.arguments, {'on': false});
-          cleanups.add(call.method);
-          return null;
-        },
-      );
-      LinuxPlatform.localDataInitialization = startup.future;
-      LinuxPlatform.beforeClose = () async {
-        cleanups.add('flush');
-      };
-      const windowChannel = MethodChannel('window_manager');
-      final windowCalls = <String>[];
-      messenger.setMockMethodCallHandler(windowChannel, (call) async {
-        windowCalls.add(call.method);
+  test('Linux close waits for local initialization, flush and media shutdown before app exit', () async {
+    final startup = Completer<void>();
+    final stopped = Completer<void>();
+    final shutdown = Completer<void>();
+    final messenger = binding.defaultBinaryMessenger;
+    final cleanups = <String>[];
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('fqapp/system_tts'),
+      (call) async {
+        cleanups.add(call.method);
+        shutdown.complete();
+        await stopped.future;
         return null;
-      });
-      binding.onExit = (type, code) {
-        expect(type, AppExitType.required);
-        expect(code, 0);
-        cleanups.add('exit');
-        return AppExitResponse.exit;
-      };
-      addTearDown(() {
-        LinuxPlatform.beforeClose = null;
-        LinuxPlatform.localDataInitialization = null;
-        messenger.setMockMethodCallHandler(windowChannel, null);
-        binding.onExit = null;
-      });
-      final closing = LinuxPlatform().onWindowClose();
-      await Future<void>.delayed(Duration.zero);
-      expect(cleanups, isEmpty);
-      startup.complete();
-      await Future.any([closing, shutdown.future]);
-      expect(cleanups, ['flush', 'shutdown']);
-      stopped.complete();
-      await closing;
-      expect(cleanups, [
-        'flush',
-        'shutdown',
-        'stopListenForeground',
-        'setKeepScreenOn',
-        'exit',
-      ]);
-      expect(windowCalls, isEmpty);
-    },
-  );
+      },
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('fqapp/native_player'),
+      (call) async {
+        cleanups.add(call.method);
+        return null;
+      },
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('fqapp/desktop_session'),
+      (call) async {
+        expect(call.arguments, {'on': false});
+        cleanups.add(call.method);
+        return null;
+      },
+    );
+    LinuxPlatform.localDataInitialization = startup.future;
+    LinuxPlatform.beforeClose = () async {
+      cleanups.add('flush');
+    };
+    const windowChannel = MethodChannel('window_manager');
+    final windowCalls = <String>[];
+    messenger.setMockMethodCallHandler(windowChannel, (call) async {
+      windowCalls.add(call.method);
+      return null;
+    });
+    binding.onExit = (type, code) {
+      expect(type, AppExitType.required);
+      expect(code, 0);
+      cleanups.add('exit');
+      return AppExitResponse.exit;
+    };
+    addTearDown(() {
+      LinuxPlatform.beforeClose = null;
+      LinuxPlatform.localDataInitialization = null;
+      messenger.setMockMethodCallHandler(windowChannel, null);
+      binding.onExit = null;
+    });
+    final closing = LinuxPlatform().onWindowClose();
+    await Future<void>.delayed(Duration.zero);
+    expect(cleanups, isEmpty);
+    startup.complete();
+    await Future.any([closing, shutdown.future]);
+    expect(cleanups, ['flush', 'shutdown']);
+    stopped.complete();
+    await closing;
+    expect(cleanups, [
+      'flush',
+      'shutdown',
+      'stopListenForeground',
+      'setKeepScreenOn',
+      'exit',
+    ]);
+    expect(windowCalls, isEmpty);
+  });
 
   test(
     'Linux close logs cleanup failures, releases native media and exits once',
@@ -935,14 +930,14 @@ void main() {
           isA<ExportWriteException>().having(
             (e) => e.message,
             'message',
-            '已取消保存',
+            'Đã hủy lưu',
           ),
         ),
       );
       expect(await file.readAsString(), '正文\n日志 😀');
       unavailable = true;
       await expectLater(
-        sink.saveText(fileName: '导出.txt', text: '失败'),
+        sink.saveText(fileName: '导出.txt', text: 'Thất bại'),
         throwsA(
           isA<ExportWriteException>().having(
             (e) => e.message,
@@ -958,9 +953,8 @@ void main() {
         throwsA(isA<FileSystemException>()),
       );
       await expectLater(
-        const AppMethodChannel(
-          'fqapp/downloads',
-        ).invokeMethod<void>('deleteAll'),
+        const AppMethodChannel('fqapp/downloads')
+            .invokeMethod<void>('deleteAll'),
         throwsA(
           isA<PlatformException>().having(
             (e) => e.code,
@@ -1033,13 +1027,13 @@ void main() {
           await tester.pumpAndSettle();
         }
 
-        for (final dismiss in ['取消', 'barrier']) {
+        for (final dismiss in ['Hủy', 'barrier']) {
           await startSave();
-          expect(find.text('覆盖已有文件？'), findsOneWidget);
+          expect(find.text('Ghi đè tệp hiện có?'), findsOneWidget);
           expect(find.textContaining(file.path), findsOneWidget);
           expect(await tester.runAsync(file.readAsString), 'original data');
-          if (dismiss == '取消') {
-            await tester.tap(find.text('取消'));
+          if (dismiss == 'Hủy') {
+            await tester.tap(find.text('Hủy'));
           } else {
             await tester.tapAt(const Offset(5, 5));
           }
@@ -1062,7 +1056,7 @@ void main() {
         }
 
         await startSave();
-        await tester.tap(find.text('覆盖'));
+        await tester.tap(find.text('Ghi đè'));
         await tester.pumpAndSettle();
         await tester.runAsync(() => saving!);
         expect(failure, isNull);
@@ -1078,7 +1072,7 @@ void main() {
           await replacement.writeAsString('replacement must survive');
           await replacement.rename(file.path);
         });
-        await tester.tap(find.text('覆盖'));
+        await tester.tap(find.text('Ghi đè'));
         await tester.pumpAndSettle();
         await tester.runAsync(() => saving!);
         expect(
@@ -1098,7 +1092,7 @@ void main() {
         await tester.runAsync(
           () => file.writeAsString('edited during confirmation'),
         );
-        await tester.tap(find.text('覆盖'));
+        await tester.tap(find.text('Ghi đè'));
         await tester.pumpAndSettle();
         await tester.runAsync(() => saving!);
         expect(
@@ -1123,7 +1117,7 @@ void main() {
         await startSave();
         await tester.runAsync(() => saving!);
         expect(failure, isA<FileSystemException>());
-        expect(find.text('覆盖已有文件？'), findsNothing);
+        expect(find.text('Ghi đè tệp hiện có?'), findsNothing);
         expect(
           await tester.runAsync(file.readAsString),
           'symlink target must survive',
@@ -1194,15 +1188,15 @@ void main() {
       decodeDesktopText(
         Uint8List.fromList([0xef, 0xbb, 0xbf, 0xe4, 0xb8, 0xad]),
       ),
-      '中',
+      'Giữa',
     );
     expect(
       decodeDesktopText(Uint8List.fromList([0xff, 0xfe, 0x2d, 0x4e])),
-      '中',
+      'Giữa',
     );
     expect(
       decodeDesktopText(Uint8List.fromList([0xfe, 0xff, 0x4e, 0x2d])),
-      '中',
+      'Giữa',
     );
   });
 

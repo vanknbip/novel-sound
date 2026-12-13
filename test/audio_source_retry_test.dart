@@ -25,8 +25,9 @@ import 'support/controlled_player.dart';
 final _sourceRequests = <Uri>[];
 
 /// 本次测试的音源应答；其他路由由 [_handle] 兜底。
-Future<http.Response> Function(http.Request request) _sourceResponse =
-    (_) async => http.Response('{}', 404);
+Future<http.Response> Function(http.Request request) _sourceResponse = (
+  _,
+) async => http.Response('{}', 404);
 
 http.Response _json(Object body, int status) => http.Response(
   jsonEncode(body),
@@ -82,9 +83,12 @@ void main() {
     _sourceResponse = (_) async => _json({'error': '章节不存在'}, 404);
 
     await _mount(tester);
-    await _pumpUntil(tester, () => tester.any(find.text('播放出错，请稍后重试')));
+    await _pumpUntil(
+      tester,
+      () => tester.any(find.text('Phát bị lỗi, vui lòng thử lại sau')),
+    );
 
-    expect(find.text('播放出错，请稍后重试'), findsOneWidget);
+    expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsOneWidget);
     expect(_sourceRequests, hasLength(1), reason: '404 再试也是同一个结果');
   });
 
@@ -101,7 +105,10 @@ void main() {
     };
 
     await _mount(tester);
-    await _pumpUntil(tester, () => tester.any(find.text('播放出错，请稍后重试')));
+    await _pumpUntil(
+      tester,
+      () => tester.any(find.text('Phát bị lỗi, vui lòng thử lại sau')),
+    );
 
     expect(_sourceRequests.map((url) => url.queryParameters['tone_id']), [
       '0',
@@ -129,7 +136,7 @@ void main() {
       extras: const AudioExtras(
         tones: AudioToneSet(
           ttsTones: [
-            AudioTone(id: '96', title: '多角色对话升级版'),
+            AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
             AudioTone(id: '64', title: '成熟大叔'),
           ],
         ),
@@ -172,7 +179,7 @@ void main() {
         tones: AudioToneSet(
           ttsTones: [
             AudioTone(id: '64', title: '成熟大叔音'),
-            AudioTone(id: '96', title: '多角色对话升级版'),
+            AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
           ],
         ),
       ),
@@ -237,7 +244,7 @@ void main() {
       () => players.length == 3 && players.last.isPlaying,
     );
 
-    expect(find.text('播放出错，请稍后重试'), findsNothing);
+    expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsNothing);
     expect(ListeningSession.instance.chapterId, '2');
     expect(ListeningSession.instance.playing, isTrue);
     expect(players[0].disposed, isTrue);
@@ -285,11 +292,14 @@ void main() {
       () => players.length == 2 && players.last.isCreated,
     );
     players.first.emitCompleted();
-    await _pumpUntil(tester, () => tester.any(find.text('播放出错，请稍后重试')));
+    await _pumpUntil(
+      tester,
+      () => tester.any(find.text('Phát bị lỗi, vui lòng thử lại sau')),
+    );
     await tester.pump(const Duration(seconds: 3));
     await _flush(tester);
 
-    expect(find.text('播放出错，请稍后重试'), findsOneWidget);
+    expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsOneWidget);
     expect(players, hasLength(3));
     expect(players.every((player) => player.disposed), isTrue);
     expect(ListeningSession.instance.playing, isFalse);
@@ -337,9 +347,9 @@ void main() {
         tones: AudioToneSet(
           ttsTones: [
             AudioTone(id: '64', title: '成熟大叔音'),
-            AudioTone(id: '74', title: '成熟大叔音升级版'),
+            AudioTone(id: '74', title: 'Bản nâng cấp giọng chú trưởng thành'),
             AudioTone(id: '57', title: '多角色对话'),
-            AudioTone(id: '96', title: '多角色对话升级版'),
+            AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
           ],
         ),
       ),
@@ -518,7 +528,9 @@ void main() {
     extras.complete(
       const AudioExtras(
         tones: AudioToneSet(
-          ttsTones: [AudioTone(id: '96', title: '多角色对话升级版')],
+          ttsTones: [
+            AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+          ],
         ),
       ),
     );
@@ -656,7 +668,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    expect(find.text('播放出错，请稍后重试'), findsOneWidget);
+    expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('audio-retry')));
     await tester.tap(find.byKey(const ValueKey('audio-retry')));
     await _pumpUntil(
@@ -690,8 +702,8 @@ void main() {
     expect(ListeningSession.instance.followArmed, isFalse);
 
     // 第 2 章再次耗尽后立刻换章；旧章的恢复 timer/request 必须一起失效。
-    await tester.ensureVisible(find.byTooltip('下一章'));
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.ensureVisible(find.byTooltip('Chương tiếp theo'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await _flush(tester);
     await _pumpUntil(
       tester,
@@ -703,8 +715,8 @@ void main() {
     // 暂停时连已排好的恢复 timer 也要撤掉；续播同章才按新的 30 秒窗口
     // 重新探测，且只探一次。
     final secondPlayer = players.last;
-    await tester.ensureVisible(find.byTooltip('暂停'));
-    await tester.tap(find.byTooltip('暂停'));
+    await tester.ensureVisible(find.byTooltip('Tạm dừng'));
+    await tester.tap(find.byTooltip('Tạm dừng'));
     await _flush(tester);
     expect(secondPlayer.isPlaying, isFalse);
     await tester.pump(const Duration(seconds: 31));
@@ -712,8 +724,8 @@ void main() {
     expect(timePointAttempts['2'], 3);
     expect(subtitleAttempts['2'], 3);
 
-    await tester.ensureVisible(find.byTooltip('播放'));
-    await tester.tap(find.byTooltip('播放'));
+    await tester.ensureVisible(find.byTooltip('Phát'));
+    await tester.tap(find.byTooltip('Phát'));
     await _flush(tester);
     expect(secondPlayer.isPlaying, isTrue);
     await tester.pump(const Duration(seconds: 29));
@@ -725,8 +737,8 @@ void main() {
     expect(subtitleAttempts['2'], 4);
 
     // 恢复探测再次失败后又排了下一轮；此时换章，旧章不得再发第 5 次请求。
-    await tester.ensureVisible(find.byTooltip('下一章'));
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.ensureVisible(find.byTooltip('Chương tiếp theo'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await _flush(tester);
     await _pumpUntil(
       tester,

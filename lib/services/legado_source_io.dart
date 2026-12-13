@@ -38,7 +38,9 @@ class LegadoSourceIo {
     final bytes = await file.readAsBytes();
     final parsed = parseBytes(bytes);
     if (parsed.isEmpty) {
-      throw const FormatException('Không phân tích được JSON nguồn truyện Legado hợp lệ trong tệp');
+      throw const FormatException(
+        'Không phân tích được JSON nguồn truyện Legado hợp lệ trong tệp',
+      );
     }
     return parsed;
   }
@@ -53,7 +55,9 @@ class LegadoSourceIo {
     if (uri == null ||
         !(uri.scheme == 'http' || uri.scheme == 'https') ||
         uri.host.isEmpty) {
-      throw const FormatException('Hãy nhập liên kết đăng ký nguồn truyện http/https hợp lệ');
+      throw const FormatException(
+        'Hãy nhập liên kết đăng ký nguồn truyện http/https hợp lệ',
+      );
     }
     final ownsClient = client == null;
     final c = client ?? http.Client();
@@ -62,18 +66,22 @@ class LegadoSourceIo {
           .get(
             uri,
             headers: const {
-              'User-Agent':
-                  'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36',
+              'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36',
               'Accept': 'application/json, text/plain, */*',
             },
           )
           .timeout(const Duration(seconds: 20));
       if (resp.statusCode < 200 || resp.statusCode >= 300) {
-        throw HttpException('Lấy nguồn truyện thất bại (HTTP ${resp.statusCode})', uri: uri);
+        throw HttpException(
+          'Lấy nguồn truyện thất bại (HTTP ${resp.statusCode})',
+          uri: uri,
+        );
       }
       final parsed = parseBytes(resp.bodyBytes);
       if (parsed.isEmpty) {
-        throw const FormatException('Không tìm thấy JSON nguồn truyện Legado hợp lệ trong nội dung liên kết');
+        throw const FormatException(
+          'Không tìm thấy JSON nguồn truyện Legado hợp lệ trong nội dung liên kết',
+        );
       }
       return parsed;
     } finally {
@@ -96,7 +104,9 @@ class LegadoSourceIo {
     }
     final parsed = LegadoBookSource.parseJsonText(trimmed);
     if (parsed.isEmpty) {
-      throw const FormatException('Chưa phân tích được JSON nguồn truyện Legado hợp lệ');
+      throw const FormatException(
+        'Chưa phân tích được JSON nguồn truyện Legado hợp lệ',
+      );
     }
     return parsed;
   }

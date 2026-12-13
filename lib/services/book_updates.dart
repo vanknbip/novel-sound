@@ -13,7 +13,9 @@ Future<List<Chapter>> loadBookDirectory(
   if (PluginManager.instance.sourceSeparationEnabled) {
     final plugin = PluginManager.instance.resolvePluginForItemSource(source);
     if (plugin == null || !plugin.supportsChapters) {
-      throw StateError('Plugin nguồn truyện chính thức mặc định chưa được bật hoặc đã gỡ, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước');
+      throw StateError(
+        'Plugin nguồn truyện chính thức mặc định chưa được bật hoặc đã gỡ, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước',
+      );
     }
     final list = await PluginManager.instance.chapters(plugin, bookId);
     return list
@@ -26,9 +28,9 @@ Future<List<Chapter>> loadBookDirectory(
         )
         .toList(growable: false);
   }
-  return (await ApiClient.instance.directoryChapters(
-    bookId,
-  )).expand((volume) => volume).toList(growable: false);
+  return (await ApiClient.instance.directoryChapters(bookId))
+      .expand((volume) => volume)
+      .toList(growable: false);
 }
 
 Future<int> loadBookChapterCount(
@@ -41,7 +43,6 @@ Future<int> loadBookChapterCount(
     final detail = await PluginManager.instance.detail(plugin, bookId);
     return detail.chapterCount;
   }
-  return BookDetail.fromPayload(
-    await ApiClient.instance.detail(bookId),
-  ).serialCount;
+  return BookDetail.fromPayload(await ApiClient.instance.detail(bookId))
+      .serialCount;
 }

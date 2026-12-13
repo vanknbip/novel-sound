@@ -138,10 +138,10 @@ void main() {
         canSearch: false,
         onBookmarks: () => bookmarks++,
       );
-      expect(find.text('书籍详情'), findsOneWidget);
-      expect(find.text('添加书签'), findsOneWidget);
-      expect(find.text('书签管理'), findsOneWidget);
-      expect(find.text('全文搜索'), findsOneWidget);
+      expect(find.text('Chi tiết sách'), findsOneWidget);
+      expect(find.text('Thêm dấu trang'), findsOneWidget);
+      expect(find.text('Quản lý dấu trang'), findsOneWidget);
+      expect(find.text('Tìm kiếm toàn văn'), findsOneWidget);
       expect(
         tester
             .widget<TextButton>(
@@ -175,8 +175,8 @@ void main() {
                 result = await showModalBottomSheet<String>(
                   context: context,
                   builder: (_) => const ReaderClassicMoreSheet(
-                    title: '书名',
-                    author: '作者',
+                    title: 'Tên sách',
+                    author: 'Tác giả',
                     cover: '',
                     preset: ReaderThemePreset.light,
                     canBookmark: true,
@@ -227,7 +227,12 @@ void main() {
         find.byKey(const ValueKey('classic-reader-bookmarks')),
       );
       expect(bookmarks.top, greaterThan(details.bottom));
-      for (final label in ['书籍详情', '添加书签', '书签管理', '全文搜索']) {
+      for (final label in [
+        'Chi tiết sách',
+        'Thêm dấu trang',
+        'Quản lý dấu trang',
+        'Tìm kiếm toàn văn',
+      ]) {
         final paragraph = tester.renderObject<RenderParagraph>(
           find.text(label),
         );
@@ -284,7 +289,7 @@ void main() {
 
 Future<void> _pumpSheet(
   WidgetTester tester, {
-  String title = '书名',
+  String title = 'Tên sách',
   String author = '作者名字',
   ReaderThemePreset preset = ReaderThemePreset.light,
   bool canBookmark = true,
@@ -305,9 +310,8 @@ Future<void> _pumpSheet(
         brightness: preset.isDark ? Brightness.dark : Brightness.light,
       ),
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
         child: child!,
       ),
       home: Scaffold(

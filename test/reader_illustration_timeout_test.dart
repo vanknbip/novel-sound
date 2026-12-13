@@ -21,21 +21,21 @@ void main() {
     final provider = _HangingImageProvider();
     await tester.pumpWidget(_app(provider));
 
-    expect(find.text('正在加载插图'), findsOneWidget);
+    expect(find.text('Đang tải ảnh minh họa'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 21));
     await tester.pump();
 
-    expect(find.text('插图加载超时'), findsOneWidget);
-    expect(find.text('重试插图'), findsOneWidget);
+    expect(find.text('Tải minh họa hết thời gian chờ'), findsOneWidget);
+    expect(find.text('Thử hình minh họa lại'), findsOneWidget);
 
-    await tester.tap(find.text('重试插图'));
+    await tester.tap(find.text('Thử hình minh họa lại'));
     await tester.pump();
-    expect(find.text('正在加载插图'), findsOneWidget);
+    expect(find.text('Đang tải ảnh minh họa'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 21));
     await tester.pump();
-    expect(find.text('插图加载超时'), findsOneWidget);
+    expect(find.text('Tải minh họa hết thời gian chờ'), findsOneWidget);
   });
 
   testWidgets('a frame that arrives before the deadline cancels the timeout', (
@@ -49,21 +49,21 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pump();
     expect(find.byType(Image), findsOneWidget);
-    expect(find.text('正在加载插图'), findsNothing);
+    expect(find.text('Đang tải ảnh minh họa'), findsNothing);
 
     await tester.pump(const Duration(seconds: 21));
-    expect(find.text('插图加载超时'), findsNothing);
+    expect(find.text('Tải minh họa hết thời gian chờ'), findsNothing);
   });
 
   testWidgets('disposing before the deadline leaves no pending timer', (
     tester,
   ) async {
     await tester.pumpWidget(_app(_HangingImageProvider()));
-    expect(find.text('正在加载插图'), findsOneWidget);
+    expect(find.text('Đang tải ảnh minh họa'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 30));
-    expect(find.text('插图加载超时'), findsNothing);
+    expect(find.text('Tải minh họa hết thời gian chờ'), findsNothing);
   });
 }
 

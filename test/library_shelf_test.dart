@@ -163,19 +163,19 @@ void main() {
       await pumpReaderAndSettle(tester);
       expect(find.text('架上短剧'), findsWidgets);
       expect(find.text('架上漫剧'), findsWidgets);
-      await tester.tap(find.text('收藏'));
+      await tester.tap(find.text('Yêu thích'));
       await pumpReaderAndSettle(tester);
       expect(find.text('架上短剧'), findsWidgets);
 
       enabled.value = false;
       await pumpReaderAndSettle(tester);
-      expect(find.text('收藏'), findsNothing);
+      expect(find.text('Yêu thích'), findsNothing);
       expect(find.byKey(const Key('library-shelf-kind-video')), findsNothing);
       expect(find.byKey(const Key('library-shelf-kind-manju')), findsNothing);
       expect(find.text('架上小说'), findsWidgets);
       expect(find.text('架上短剧'), findsNothing);
       expect(find.text('架上漫剧'), findsNothing);
-      await tester.tap(find.text('浏览历史'));
+      await tester.tap(find.text('Lịch sử duyệt'));
       await pumpReaderAndSettle(tester);
       expect(find.text('观看记录'), findsNothing);
       expect(ShelfStore.instance.records(), hasLength(3));
@@ -184,7 +184,7 @@ void main() {
       enabled.value = true;
       await pumpReaderAndSettle(tester);
       expect(find.text('观看记录'), findsWidgets);
-      expect(find.text('收藏'), findsOneWidget);
+      expect(find.text('Yêu thích'), findsOneWidget);
     });
 
     testWidgets('书架 tab 读本地收藏，浏览历史 tab 读阅读历史', (tester) async {
@@ -209,7 +209,7 @@ void main() {
       // 书架 tab 有档案页头与今日已读胶囊。
       expect(find.text('今日已读0分钟'), findsOneWidget);
 
-      await tester.tap(find.text('浏览历史'));
+      await tester.tap(find.text('Lịch sử duyệt'));
       await pumpReaderAndSettle(tester);
       expect(find.text('历史里的书'), findsWidgets);
       expect(find.text('书架里的书'), findsNothing);
@@ -402,7 +402,7 @@ void main() {
       );
 
       expect(ShelfStore.instance.records(), isEmpty);
-      expect(find.text('书架暂无书籍'), findsOneWidget);
+      expect(find.text('Kệ sách chưa có sách'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -505,7 +505,7 @@ void main() {
       expect(find.text('架上小说'), findsWidgets);
       expect(find.text('追的短剧'), findsWidgets);
 
-      await tester.tap(find.text('收藏'));
+      await tester.tap(find.text('Yêu thích'));
       await pumpReaderAndSettle(tester);
       expect(find.text('追的短剧'), findsWidgets);
       expect(find.text('追的漫剧'), findsWidgets);
@@ -540,7 +540,7 @@ void main() {
       });
       await pumpReaderWidget(tester, _app());
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('收藏'));
+      await tester.tap(find.text('Yêu thích'));
       await pumpReaderAndSettle(tester);
 
       await tester.longPress(find.byKey(const ValueKey('shelf-book-video:v1')));
@@ -557,7 +557,7 @@ void main() {
       expect(ShelfStore.instance.records().map((record) => record.item.id), [
         'plain-book',
       ]);
-      expect(find.text('暂无收藏内容'), findsOneWidget);
+      expect(find.text('Chưa có nội dung yêu thích'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -570,7 +570,7 @@ void main() {
       });
       await pumpReaderWidget(tester, _app(onFindDrama: () => findDramaCalls++));
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('收藏'));
+      await tester.tap(find.text('Yêu thích'));
       await pumpReaderAndSettle(tester);
 
       // 有短剧、无漫剧：切到漫剧筛选是「暂无漫剧」+ 找短剧入口。
@@ -578,7 +578,7 @@ void main() {
         find.byKey(const Key('library-collection-filter-manju')),
       );
       await pumpReaderAndSettle(tester);
-      expect(find.text('暂无漫剧'), findsOneWidget);
+      expect(find.text('Chưa có truyện tranh động'), findsOneWidget);
       await tester.tap(find.byKey(const Key('collection-find-drama-button')));
       await pumpReaderAndSettle(tester);
       expect(findDramaCalls, 1);
@@ -788,7 +788,7 @@ void main() {
       var browsed = false;
       await pumpReaderWidget(tester, _app(onBrowse: () => browsed = true));
       await pumpReaderAndSettle(tester);
-      expect(find.text('书架暂无书籍'), findsOneWidget);
+      expect(find.text('Kệ sách chưa có sách'), findsOneWidget);
       await tester.tap(find.byKey(const Key('shelf-browse-button')));
       expect(browsed, isTrue);
     });
@@ -796,9 +796,9 @@ void main() {
     testWidgets('空的浏览历史用官方空态文案', (tester) async {
       await pumpReaderWidget(tester, _app());
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('浏览历史'));
+      await tester.tap(find.text('Lịch sử duyệt'));
       await pumpReaderAndSettle(tester);
-      expect(find.text('未找到相关内容'), findsOneWidget);
+      expect(find.text('Không tìm thấy nội dung liên quan'), findsOneWidget);
     });
 
     testWidgets('浏览历史编辑态的删除会移除选中记录', (tester) async {
@@ -812,7 +812,7 @@ void main() {
       });
       await pumpReaderWidget(tester, _app());
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('浏览历史'));
+      await tester.tap(find.text('Lịch sử duyệt'));
       await pumpReaderAndSettle(tester);
 
       // 编辑入口按钮已按用户要求删除：改为长按条目进入编辑态（并选中该项）。
@@ -836,7 +836,7 @@ void main() {
         () => LibraryStore.instance.historySnapshot().isEmpty,
       );
       expect(LibraryStore.instance.historySnapshot(), isEmpty);
-      expect(find.text('未找到相关内容'), findsOneWidget);
+      expect(find.text('Không tìm thấy nội dung liên quan'), findsOneWidget);
     });
 
     testWidgets('页头显示今日已读分钟数', (tester) async {
@@ -928,7 +928,7 @@ void main() {
       );
       await pumpReaderAndSettle(tester);
       expect(LibraryStore.instance.historySnapshotBuilds, snapshots + 1);
-      await tester.tap(find.text('浏览历史'));
+      await tester.tap(find.text('Lịch sử duyệt'));
       await pumpReaderAndSettle(tester);
       expect(
         tester
@@ -968,7 +968,7 @@ void main() {
       print('#527 hidden/shown snapshots=$hiddenSnapshots/$shownSnapshots');
       expect(hiddenSnapshots, 0);
       expect(shownSnapshots, 1);
-      await tester.tap(find.text('浏览历史'));
+      await tester.tap(find.text('Lịch sử duyệt'));
       await pumpReaderAndSettle(tester);
       expect(
         tester
@@ -1023,7 +1023,10 @@ void main() {
       await pumpReaderWidget(tester, _app(cache: cache));
       await pumpReaderAndSettle(tester);
       expect(scans, 1);
-      expect(find.text('离线缓存暂不可用'), findsOneWidget);
+      expect(
+        find.text('Cache offline tạm thời không khả dụng'),
+        findsOneWidget,
+      );
       shellVisibleTab.value = 0;
       shellVisibleTab.value = 2;
       await tester.pump();
@@ -1034,8 +1037,8 @@ void main() {
       expect(scans, 2);
       retry.complete(const []);
       await pumpReaderAndSettle(tester);
-      expect(find.text('离线缓存暂不可用'), findsNothing);
-      expect(find.text('正在检查离线缓存…'), findsNothing);
+      expect(find.text('Cache offline tạm thời không khả dụng'), findsNothing);
+      expect(find.text('Đang kiểm tra cache offline…'), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -1050,11 +1053,11 @@ void main() {
         _app(cache: _ScanCache(() => pending.future)),
       );
       await tester.pump();
-      expect(find.text('正在检查离线缓存…'), findsOneWidget);
+      expect(find.text('Đang kiểm tra cache offline…'), findsOneWidget);
 
       pending.complete(const []);
       await pumpReaderAndSettle(tester);
-      expect(find.text('正在检查离线缓存…'), findsNothing);
+      expect(find.text('Đang kiểm tra cache offline…'), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -1073,7 +1076,10 @@ void main() {
         );
         await tester.pump();
       }
-      expect(find.text('离线缓存暂不可用'), findsOneWidget);
+      expect(
+        find.text('Cache offline tạm thời không khả dụng'),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     });
   });
@@ -1147,7 +1153,7 @@ void main() {
       await pumpReaderWidget(tester, const SizedBox.shrink());
     });
 
-    for (final entry in ['首页', '书架']) {
+    for (final entry in ['首页', 'Kệ sách']) {
       testWidgets('$entry 缓存续读不经过详情或网络探测，并恢复原章节位置', (tester) async {
         addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
         setSingleChapterPrefs({
@@ -1194,7 +1200,7 @@ void main() {
         var connectivityChecks = 0;
         await pumpReaderWidget(
           tester,
-          entry == '书架'
+          entry == 'Kệ sách'
               ? _app(
                   cache: cache,
                   readerStore: readerStore,
@@ -1229,7 +1235,7 @@ void main() {
         await pumpReaderAndSettle(tester);
         // 首页把在读的书收进顶部「继续阅读」一行（书名和章节在同一段文案里），
         // 书架仍是带封面的条目；两边各自点进阅读页。
-        final recent = entry == '书架'
+        final recent = entry == 'Kệ sách'
             ? find.byKey(const ValueKey('shelf-book-book:recent-book'))
             : find.byType(HomeContinueRow);
         await tester.ensureVisible(recent);
@@ -1399,7 +1405,7 @@ void main() {
       await pumpReaderAndSettle(tester);
 
       expect(find.byKey(const ValueKey('archive-shelf-wide')), findsOneWidget);
-      expect(find.text('查看详情'), findsOneWidget);
+      expect(find.text('Xem chi tiết'), findsOneWidget);
       expect(find.text('继续阅读'), findsNothing);
       expect(find.text('开始阅读'), findsNothing);
       expect(tester.takeException(), isNull);
@@ -1462,11 +1468,11 @@ void main() {
     testWidgets('空书架给出「查看已缓存」入口', (tester) async {
       await pumpReaderWidget(tester, _app());
       await pumpReaderAndSettle(tester);
-      expect(find.text('书架暂无书籍'), findsOneWidget);
+      expect(find.text('Kệ sách chưa có sách'), findsOneWidget);
       final entry = find.byKey(const Key('shelf-cached-books-button'));
       expect(entry, findsOneWidget);
       expect(
-        find.descendant(of: entry, matching: find.text('查看已缓存')),
+        find.descendant(of: entry, matching: find.text('Xem đã cache')),
         findsOneWidget,
       );
       await tester.tap(entry);
@@ -1479,7 +1485,7 @@ void main() {
         if (find.byType(LibraryCachedView).evaluate().isNotEmpty) break;
       }
       expect(find.byType(LibraryCachedView), findsOneWidget);
-      expect(find.text('书架暂无书籍'), findsNothing);
+      expect(find.text('Kệ sách chưa có sách'), findsNothing);
       await pumpReaderWidget(tester, const SizedBox.shrink());
     });
   });
@@ -1491,22 +1497,22 @@ void main() {
 
     await pumpReaderWidget(tester, _app());
     await pumpReaderAndSettle(tester);
-    expect(find.text('书架暂无书籍'), findsOneWidget);
+    expect(find.text('Kệ sách chưa có sách'), findsOneWidget);
 
     await tester.drag(find.byType(LibraryPage), const Offset(-240, 0));
     await pumpReaderAndSettle(tester);
     // 「浏览历史」的空态；书架的空态同时消失，说明确实换了 tab。
-    expect(find.text('未找到相关内容'), findsOneWidget);
-    expect(find.text('书架暂无书籍'), findsNothing);
+    expect(find.text('Không tìm thấy nội dung liên quan'), findsOneWidget);
+    expect(find.text('Kệ sách chưa có sách'), findsNothing);
 
     // 往右滑回到「书架」。
     await tester.drag(find.byType(LibraryPage), const Offset(240, 0));
     await pumpReaderAndSettle(tester);
-    expect(find.text('书架暂无书籍'), findsOneWidget);
+    expect(find.text('Kệ sách chưa có sách'), findsOneWidget);
     // 已经在首个 tab 上继续右滑：边界，不环绕到「收藏」。
     await tester.drag(find.byType(LibraryPage), const Offset(240, 0));
     await pumpReaderAndSettle(tester);
-    expect(find.text('书架暂无书籍'), findsOneWidget);
+    expect(find.text('Kệ sách chưa có sách'), findsOneWidget);
 
     await pumpReaderWidget(tester, const SizedBox.shrink());
   });

@@ -1,4 +1,5 @@
 import '../widgets/tablet_layout.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -26,14 +27,13 @@ import 'detail_page.dart';
 typedef RankCatalogLoader = Future<RankCatalog> Function();
 
 /// Loads one page of a rank.
-typedef RankPageLoader =
-    Future<RankBoard> Function({
-      required String rankId,
-      required int algo,
-      required int categoryId,
-      required int offset,
-      required int startAt,
-    });
+typedef RankPageLoader = Future<RankBoard> Function({
+  required String rankId,
+  required int algo,
+  required int categoryId,
+  required int offset,
+  required int startAt,
+});
 
 /// Rank board: pick a rank and a category, then browse the ranked works.
 ///

@@ -101,185 +101,168 @@ void main() {
     } catch (_) {}
   });
 
-  test(
-    'ShelfStore pin/note/editedFields preserve legacy shape, protect mergeFanqie, and round-trip via LibraryBackup & SyncSnapshot',
-    () async {
-      final plain = _book('101', '普通书');
-      final pinned = _book('102', '置顶书', author: '原著');
-      await ShelfStore.instance.add(plain);
-      await ShelfStore.instance.add(pinned);
+  test('ShelfStore pin/note/editedFields preserve legacy shape, protect mergeFanqie, and round-trip via LibraryBackup & SyncSnapshot', () async {
+    final plain = _book('101', '普通书');
+    final pinned = _book('102', '置顶书', author: 'Nguyên tác');
+    await ShelfStore.instance.add(plain);
+    await ShelfStore.instance.add(pinned);
 
-      // Unpinned legacy records omit optional keys cleanly.
-      final box = Hive.box<dynamic>(ShelfStore.boxName);
-      final rawPlain = box.get(ShelfStore.keyOf(plain)) as Map;
-      expect(rawPlain.containsKey('pinnedAt'), isFalse);
-      expect(rawPlain.containsKey('note'), isFalse);
-      expect(rawPlain.containsKey('editedFields'), isFalse);
+    // Unpinned legacy records omit optional keys cleanly.
+    final box = Hive.box<dynamic>(ShelfStore.boxName);
+    final rawPlain = box.get(ShelfStore.keyOf(plain)) as Map;
+    expect(rawPlain.containsKey('pinnedAt'), isFalse);
+    expect(rawPlain.containsKey('note'), isFalse);
+    expect(rawPlain.containsKey('editedFields'), isFalse);
 
-      // Toggle pin + edit metadata.
-      expect(await ShelfStore.instance.togglePin(pinned), isTrue);
-      final current = ShelfStore.instance.recordOf(pinned)!;
-      expect(current.pinned, isTrue);
+    // Toggle pin + edit metadata.
+    expect(await ShelfStore.instance.togglePin(pinned), isTrue);
+    final current = ShelfStore.instance.recordOf(pinned)!;
+    expect(current.pinned, isTrue);
 
-      await ShelfStore.instance.updateRecord(
-        current.copyWith(
-          item: _book(
-            '102',
-            '自定义标题',
-            author: '自定义作者',
-            intro: '自定义简介',
-            categories: const ['仙侠', '精品'],
-          ),
-          note: '睡前必读',
-          editedFields: const {
-            'title',
-            'author',
-            'intro',
-            'categories',
-            'note',
-          },
+    await ShelfStore.instance.updateRecord(
+      current.copyWith(
+        item: _book(
+          '102',
+          '自定义标题',
+          author: '自定义作者',
+          intro: '自定义简介',
+          categories: const ['仙侠', 'Chọn lọc'],
         ),
-      );
+        note: '睡前必读',
+        editedFields: const {'title', 'author', 'intro', 'categories', 'note'},
+      ),
+    );
 
-      // Upstream Fanqie enrichment must not overwrite user-edited fields or pin/note.
-      await ShelfStore.instance.mergeFanqie([
-        ShelfRecord(
-          item: _book('102', '远端旧标题', author: '远端作者'),
-          addedAt: DateTime.now(),
-        ),
-      ]);
-      final afterMerge = ShelfStore.instance.recordOf(pinned)!;
-      expect(afterMerge.pinned, isTrue);
-      expect(afterMerge.item.title, '自定义标题');
-      expect(afterMerge.item.author, '自定义作者');
-      expect(afterMerge.note, '睡前必读');
-      expect(afterMerge.item.categories, ['仙侠', '精品']);
+    // Upstream Fanqie enrichment must not overwrite user-edited fields or pin/note.
+    await ShelfStore.instance.mergeFanqie([
+      ShelfRecord(
+        item: _book('102', '远端旧标题', author: '远端作者'),
+        addedAt: DateTime.now(),
+      ),
+    ]);
+    final afterMerge = ShelfStore.instance.recordOf(pinned)!;
+    expect(afterMerge.pinned, isTrue);
+    expect(afterMerge.item.title, '自定义标题');
+    expect(afterMerge.item.author, '自定义作者');
+    expect(afterMerge.note, '睡前必读');
+    expect(afterMerge.item.categories, ['仙侠', 'Chọn lọc']);
 
-      // LibraryBackup + SyncSnapshot canonical round-trip.
-      final backup = LibraryBackup.capture(
-        shelf: ShelfStore.instance.records(),
-        history: const [],
-        watched: const {},
-      );
-      final decoded = LibraryBackup.decode(backup.encode());
-      final restored = decoded.shelf.firstWhere((r) => r.item.id == '102');
-      expect(restored.pinnedAt, afterMerge.pinnedAt);
-      expect(restored.note, '睡前必读');
-      expect(restored.editedFields, afterMerge.editedFields);
+    // LibraryBackup + SyncSnapshot canonical round-trip.
+    final backup = LibraryBackup.capture(
+      shelf: ShelfStore.instance.records(),
+      history: const [],
+      watched: const {},
+    );
+    final decoded = LibraryBackup.decode(backup.encode());
+    final restored = decoded.shelf.firstWhere((r) => r.item.id == '102');
+    expect(restored.pinnedAt, afterMerge.pinnedAt);
+    expect(restored.note, '睡前必读');
+    expect(restored.editedFields, afterMerge.editedFields);
 
-      final snap = SyncSnapshot.fromBackup(decoded);
-      expect(
-        syncJson(SyncSnapshot.fromBackup(snap.toBackup()).values),
-        syncJson(snap.values),
-      );
-    },
-  );
+    final snap = SyncSnapshot.fromBackup(decoded);
+    expect(
+      syncJson(SyncSnapshot.fromBackup(snap.toBackup()).values),
+      syncJson(snap.values),
+    );
+  });
 
-  test(
-    'ShelfProjection sorts pinned entries first across all sort modes and filters by multi-field search',
-    () {
-      final rows = [
-        _FakeRow(
-          'book:a',
-          title: '阿甘正传',
-          author: '张三',
-          addedAt: 300,
-          readTime: 300,
-        ),
-        _FakeRow(
-          'book:b',
-          title: '百年孤独',
-          author: '李四',
-          addedAt: 100,
-          readTime: 100,
-          pinnedAt: 500,
-          note: '魔幻现实主义经典',
-          categories: const ['文学'],
-        ),
-        _FakeRow(
-          'book:c',
-          title: '沧元图',
-          author: '我吃西红柿',
-          addedAt: 200,
-          readTime: 200,
-          pinnedAt: 900,
-          intro: '东宁府少年孟川',
-        ),
-      ];
+  test('ShelfProjection sorts pinned entries first across all sort modes and filters by multi-field search', () {
+    final rows = [
+      _FakeRow(
+        'book:a',
+        title: '阿甘正传',
+        author: '张三',
+        addedAt: 300,
+        readTime: 300,
+      ),
+      _FakeRow(
+        'book:b',
+        title: '百年孤独',
+        author: '李四',
+        addedAt: 100,
+        readTime: 100,
+        pinnedAt: 500,
+        note: '魔幻现实主义经典',
+        categories: const ['文学'],
+      ),
+      _FakeRow(
+        'book:c',
+        title: '沧元图',
+        author: '我吃西红柿',
+        addedAt: 200,
+        readTime: 200,
+        pinnedAt: 900,
+        intro: '东宁府少年孟川',
+      ),
+    ];
 
-      for (final sort in ShelfSort.values) {
-        final projected = ShelfProjection.apply(
-          rows,
-          sort: sort,
-          reading: ShelfReadingFilter.all,
-          source: ShelfSourceFilter.all,
-          category: ShelfCategory.all,
-          facts: const ShelfFilterFacts(),
-          categories: ShelfGroupStore.instance,
-        );
-        expect(projected.map((r) => r.contentKey).toList(), [
-          'book:c',
-          'book:b',
-          'book:a',
-        ], reason: 'Pinned rows must stay first under $sort');
-      }
-
-      final byNote = ShelfProjection.apply(
+    for (final sort in ShelfSort.values) {
+      final projected = ShelfProjection.apply(
         rows,
-        sort: ShelfSort.recentRead,
+        sort: sort,
         reading: ShelfReadingFilter.all,
         source: ShelfSourceFilter.all,
         category: ShelfCategory.all,
         facts: const ShelfFilterFacts(),
         categories: ShelfGroupStore.instance,
-        searchQuery: '魔幻 文学',
       );
-      expect(byNote.map((r) => r.contentKey).toList(), ['book:b']);
+      expect(projected.map((r) => r.contentKey).toList(), [
+        'book:c',
+        'book:b',
+        'book:a',
+      ], reason: 'Pinned rows must stay first under $sort');
+    }
 
-      final byGroup = ShelfProjection.apply(
-        rows,
-        sort: ShelfSort.recentRead,
-        reading: ShelfReadingFilter.all,
-        source: ShelfSourceFilter.all,
-        category: ShelfCategory.all,
-        facts: const ShelfFilterFacts(),
-        categories: ShelfGroupStore.instance,
-        searchQuery: '东宁府 玄幻组',
-        groupNameOf: (key) => key == 'book:c' ? '玄幻组' : null,
-      );
-      expect(byGroup.map((r) => r.contentKey).toList(), ['book:c']);
-    },
-  );
+    final byNote = ShelfProjection.apply(
+      rows,
+      sort: ShelfSort.recentRead,
+      reading: ShelfReadingFilter.all,
+      source: ShelfSourceFilter.all,
+      category: ShelfCategory.all,
+      facts: const ShelfFilterFacts(),
+      categories: ShelfGroupStore.instance,
+      searchQuery: '魔幻 文学',
+    );
+    expect(byNote.map((r) => r.contentKey).toList(), ['book:b']);
 
-  test(
-    'ImportedBookStore.updateMetadata updates local book title, author, and cover',
-    () async {
-      final store = ImportedBookStore(
-        rootDirectoryProvider: () async => tempDir,
-      );
-      final imported = await store.importBytes(
-        fileName: 'demo.txt',
-        bytes: Uint8List.fromList(utf8.encode('第一章 初遇\n正文内容在这里。')),
-      );
-      final updated = await store.updateMetadata(
-        imported.id,
-        title: '重命名本地书',
-        author: '本地作者',
-        coverBytes: Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]),
-        coverExtension: 'jpg',
-      );
-      expect(updated, isNotNull);
-      expect(updated!.title, '重命名本地书');
-      expect(updated.author, '本地作者');
-      expect(updated.coverFile, 'cover.jpg');
-      expect(File(updated.coverPath!).existsSync(), isTrue);
+    final byGroup = ShelfProjection.apply(
+      rows,
+      sort: ShelfSort.recentRead,
+      reading: ShelfReadingFilter.all,
+      source: ShelfSourceFilter.all,
+      category: ShelfCategory.all,
+      facts: const ShelfFilterFacts(),
+      categories: ShelfGroupStore.instance,
+      searchQuery: '东宁府 玄幻组',
+      groupNameOf: (key) => key == 'book:c' ? '玄幻组' : null,
+    );
+    expect(byGroup.map((r) => r.contentKey).toList(), ['book:c']);
+  });
 
-      final reloaded = await store.book(imported.id);
-      expect(reloaded!.title, '重命名本地书');
-      expect(reloaded.author, '本地作者');
-      expect(reloaded.coverFile, 'cover.jpg');
-    },
-  );
+  test('ImportedBookStore.updateMetadata updates local book title, author, and cover', () async {
+    final store = ImportedBookStore(rootDirectoryProvider: () async => tempDir);
+    final imported = await store.importBytes(
+      fileName: 'demo.txt',
+      bytes: Uint8List.fromList(utf8.encode('第一章 初遇\n正文内容在这里。')),
+    );
+    final updated = await store.updateMetadata(
+      imported.id,
+      title: '重命名本地书',
+      author: '本地作者',
+      coverBytes: Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]),
+      coverExtension: 'jpg',
+    );
+    expect(updated, isNotNull);
+    expect(updated!.title, '重命名本地书');
+    expect(updated.author, '本地作者');
+    expect(updated.coverFile, 'cover.jpg');
+    expect(File(updated.coverPath!).existsSync(), isTrue);
+
+    final reloaded = await store.book(imported.id);
+    expect(reloaded!.title, '重命名本地书');
+    expect(reloaded.author, '本地作者');
+    expect(reloaded.coverFile, 'cover.jpg');
+  });
 
   testWidgets(
     'LibraryPage supports top-bar group strip, in-shelf search, pin badge, and book info editing',

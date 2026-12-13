@@ -26,7 +26,7 @@ void main() {
         home: SearchPage(
           searchLoader: (query, {required tabType, required offset}) async => [
             SearchTab(
-              title: '综合',
+              title: 'Tổng hợp',
               items: [
                 _item('novel', '搜索里的小说'),
                 _item('series', '搜索里的短剧', kind: 'video'),
@@ -82,14 +82,14 @@ void main() {
       await tester.tap(searchSegment('小说'));
       await tester.pumpAndSettle();
       expect(requests, isEmpty);
-      for (final query in ['修仙', '悬疑']) {
+      for (final query in ['修仙', 'Hồi hộp']) {
         await tester.enterText(find.byType(TextField), query);
         await tester.testTextInput.receiveAction(TextInputAction.search);
         await tester.pumpAndSettle();
         expect(requests.last, (query, 3, 0));
         expect(find.text('$query 结果'), findsOneWidget);
       }
-      await tester.tap(find.byTooltip('清空'));
+      await tester.tap(find.byTooltip('Xóa sạch'));
       await tester.pumpAndSettle();
       expect(
         tester.getSemantics(searchSegment('小说')),
@@ -117,7 +117,7 @@ void main() {
                   offsets.add(offset);
                   return [
                     SearchTab(
-                      title: '综合',
+                      title: 'Tổng hợp',
                       items: switch (offset) {
                         0 => [_item('low', '低分作品', score: 8.2)],
                         14 => [_item('unknown', '未评分作品')],
@@ -166,7 +166,7 @@ void main() {
       requests++;
       return [
         SearchTab(
-          title: '综合',
+          title: 'Tổng hợp',
           items: [_item('novel', '列表作品', score: 9.1)],
           hasMore: false,
         ),
@@ -191,7 +191,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(searchGridTiles, findsNothing);
     expect(find.text('列表作品'), findsOneWidget);
-    expect(find.byTooltip('切换为封面视图'), findsOneWidget);
+    expect(find.byTooltip('Chuyển thành dạng xem bìa'), findsOneWidget);
   });
 
   testWidgets('the rating threshold survives reopening the page', (
@@ -203,7 +203,7 @@ void main() {
       required int offset,
     }) async => [
       SearchTab(
-        title: '综合',
+        title: 'Tổng hợp',
         items: [_item('low', '低分作品', score: 8.2)],
         hasMore: false,
       ),
@@ -232,7 +232,7 @@ void main() {
       _app(
         (query, {required int tabType, required int offset}) async => [
           SearchTab(
-            title: '综合',
+            title: 'Tổng hợp',
             items: [
               _item('novel', '长篇小说', wordNumber: 2000000, score: 9.1),
               _item('drama', '短剧作品', kind: 'video', ep: '103'),
@@ -269,7 +269,7 @@ void main() {
               '用户',
               '漫画',
               '全文',
-              '综合',
+              'Tổng hợp',
               '社区',
               '短剧',
               '书籍',
@@ -287,7 +287,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      for (final label in ['综合', '小说', '短剧', '漫剧', '漫画', '听书']) {
+      for (final label in ['Tổng hợp', '小说', '短剧', '漫剧', '漫画', '听书']) {
         expect(searchSegment(label), findsOneWidget);
       }
       expect(_visibleKinds(tester), [
@@ -313,7 +313,7 @@ void main() {
       }
       expect(requests.map((request) => request.$2), [1, 3, 11, 11, 8, 2]);
 
-      await tester.tap(searchSegment('综合'));
+      await tester.tap(searchSegment('Tổng hợp'));
       await tester.pumpAndSettle();
       expect(_visibleKinds(tester), [
         'book',
@@ -339,7 +339,7 @@ void main() {
         offsets.add(offset);
         return [
           SearchTab(
-            title: '综合',
+            title: 'Tổng hợp',
             items: offset == 14 ? [_item('book', '后续小说')] : [],
             hasMore: offset == 0,
             nextOffset: offset == 0 ? 14 : 0,
@@ -367,7 +367,7 @@ void main() {
           offsets.add(offset);
           return [
             SearchTab(
-              title: '综合',
+              title: 'Tổng hợp',
               items: [
                 _item('one', '第一本'),
                 if (offset == 27) _item('two', '第二本'),
@@ -402,11 +402,11 @@ void main() {
         _app((query, {required int tabType, required int offset}) async {
           requests.add((tabType, offset));
           if (tabType == 1) {
-            return [SearchTab(title: '综合', items: [], hasMore: false)];
+            return [SearchTab(title: 'Tổng hợp', items: [], hasMore: false)];
           }
           return [
             SearchTab(
-              title: '综合',
+              title: 'Tổng hợp',
               items: [_item('unrelated', '其他栏目的漫剧', kind: 'manju')],
               hasMore: true,
               nextOffset: 99,
@@ -458,7 +458,7 @@ void main() {
           offsets.add(offset);
           return [
             SearchTab(
-              title: '综合',
+              title: 'Tổng hợp',
               items: [_item('one', '唯一作品')],
               hasMore: offset == 0 ? true : terminal.hasMore,
               nextOffset: offset == 0 ? 14 : terminal.next,
@@ -482,7 +482,7 @@ void main() {
         offsets.add(offset);
         return [
           SearchTab(
-            title: '综合',
+            title: 'Tổng hợp',
             items: offset == 0 ? [] : [_item('one', '后续作品')],
             nextOffset: offset == 0 ? 14 : null,
           ),
@@ -507,7 +507,7 @@ void main() {
           if (tabType == 1 && attempts++ == 0) throw Exception('首屏失败');
           return [
             SearchTab(
-              title: tabType == 1 ? '综合' : '漫画',
+              title: tabType == 1 ? 'Tổng hợp' : '漫画',
               items: [
                 _item('success', '成功作品', kind: tabType == 1 ? 'book' : 'manga'),
               ],
@@ -522,7 +522,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(_visibleKinds(tester), ['manga']);
       expect(find.textContaining('首屏失败'), findsNothing);
-      await tester.tap(searchSegment('综合'));
+      await tester.tap(searchSegment('Tổng hợp'));
       await tester.pumpAndSettle();
       expect(requests, [(1, 0), (8, 0)]);
       await tester.tap(find.text(searchRetry));
@@ -546,7 +546,7 @@ void main() {
         }
         return [
           SearchTab(
-            title: '综合',
+            title: 'Tổng hợp',
             items: [_item('$offset', '作品 $offset')],
             hasMore: offset == 0,
             nextOffset: offset == 0 ? 14 : 0,
@@ -579,7 +579,7 @@ void main() {
           requests.add(tabType);
           if (tabType == 8) return manga.future;
           if (tabType == 2) return audio.future;
-          return [SearchTab(title: '综合', items: [], hasMore: false)];
+          return [SearchTab(title: 'Tổng hợp', items: [], hasMore: false)];
         }),
       );
       await tester.pumpAndSettle();
@@ -625,7 +625,7 @@ void main() {
             if (query == '测试' && offset == 14) return oldPage.future;
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item(query, '$query 作品')],
                 hasMore: query == '测试',
                 nextOffset: query == '测试' ? 14 : 0,
@@ -644,7 +644,7 @@ void main() {
         } else {
           oldPage.complete([
             SearchTab(
-              title: '综合',
+              title: 'Tổng hợp',
               items: [_item('stale', '过期作品')],
               hasMore: true,
               nextOffset: 27,
@@ -673,14 +673,14 @@ void main() {
       }),
     );
     await tester.pump();
-    await tester.tap(find.byTooltip('清空'));
+    await tester.tap(find.byTooltip('Xóa sạch'));
     await tester.pumpAndSettle();
     pending.first.complete([
-      SearchTab(title: '综合', items: [_item('stale', '过期作品')]),
+      SearchTab(title: 'Tổng hợp', items: [_item('stale', '过期作品')]),
     ]);
     await tester.pumpAndSettle();
     expect(find.text(searchRecentHeading), findsOneWidget);
-    for (final label in ['综合', '小说', '短剧', '漫剧', '漫画', '听书']) {
+    for (final label in ['Tổng hợp', '小说', '短剧', '漫剧', '漫画', '听书']) {
       expect(searchSegment(label), findsOneWidget);
     }
     await tester.tap(find.text('测试'));
@@ -714,15 +714,15 @@ void main() {
     await tester.tap(find.text('小王子'));
     await tester.pumpAndSettle();
     expect(queries, ['小王子']);
-    await tester.tap(find.byTooltip('清空'));
+    await tester.tap(find.byTooltip('Xóa sạch'));
     await tester.pumpAndSettle();
     await tester.longPress(find.text('小王子'));
     await tester.pumpAndSettle();
     expect(find.text('小王子'), findsNothing);
     expect(find.text('测试小说'), findsOneWidget);
-    await tester.tap(find.byTooltip('清空最近搜索'));
+    await tester.tap(find.byTooltip('Xóa sạch tìm kiếm gần đây'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, '清空').last);
+    await tester.tap(find.widgetWithText(TextButton, 'Xóa sạch').last);
     await tester.pumpAndSettle();
     // Upstream omits the recent-searches block once it is empty.
     expect(find.text(searchRecentHeading), findsNothing);
@@ -738,15 +738,18 @@ void main() {
         home: SearchPage(
           initialQuery: '新搜索',
           historyStore: history,
-          searchLoader:
-              (query, {required int tabType, required int offset}) async => [],
+          searchLoader: (
+            query, {
+            required int tabType,
+            required int offset,
+          }) async => [],
         ),
       ),
     );
     await tester.pumpAndSettle();
     history.initial.complete(['旧搜索']);
     await tester.pump();
-    await tester.tap(find.byTooltip('清空'));
+    await tester.tap(find.byTooltip('Xóa sạch'));
     await tester.pumpAndSettle();
     expect(find.text('新搜索'), findsOneWidget);
     expect(find.text('旧搜索'), findsNothing);
@@ -764,7 +767,7 @@ void main() {
         offsets.add(offset);
         return [
           SearchTab(
-            title: '综合',
+            title: 'Tổng hợp',
             items: offset == 0
                 ? [for (var i = 1; i <= 30; i++) _item('$i', '第$i本')]
                 : [_item('30', '重复条目'), _item('31', '第31本')],

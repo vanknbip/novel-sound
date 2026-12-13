@@ -36,17 +36,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(SettingsArchivePage), findsOneWidget);
-    expect(find.text('阅读总览'), findsOneWidget);
+    expect(find.text('Tổng quan đọc'), findsOneWidget);
 
     final list = find.byKey(const ValueKey('reading-statistics-list'));
     await tester.scrollUntilVisible(
-      find.text('阅读节律'),
+      find.text('Nhịp đọc'),
       200,
       scrollable: find
           .descendant(of: list, matching: find.byType(Scrollable))
           .first,
     );
-    expect(find.text('阅读节律'), findsOneWidget);
+    expect(find.text('Nhịp đọc'), findsOneWidget);
     final chart = find.byKey(const ValueKey('misc-reading-rhythm-gesture'));
     await tester.ensureVisible(chart);
     await tester.pumpAndSettle();

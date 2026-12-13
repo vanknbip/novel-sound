@@ -38,7 +38,7 @@ void main() {
     await tester.pump();
 
     // 等待文案与转圈都消失了，只剩骨架占住版式。
-    expect(find.text('正在读取本地数据…'), findsNothing);
+    expect(find.text('Đang đọc dữ liệu cục bộ…'), findsNothing);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.byType(HomeSkeleton), findsOneWidget);
     expect(find.text('ready'), findsNothing);
@@ -63,7 +63,7 @@ void main() {
     // 首页已经挂上来，等待反馈由页面内的骨架承担。
     expect(find.byType(HomePage), findsOneWidget);
     expect(find.text('正在启动本地服务...'), findsNothing);
-    expect(find.text('启动失败'), findsNothing);
+    expect(find.text('Khởi động thất bại'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -82,10 +82,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('启动失败'), findsOneWidget);
+    expect(find.text('Khởi động thất bại'), findsOneWidget);
     expect(find.text('重试'), findsOneWidget);
-    expect(find.text('服务面板'), findsOneWidget);
-    expect(find.text('离线阅读'), findsOneWidget);
+    expect(find.text('Bảng dịch vụ'), findsOneWidget);
+    expect(find.text('Đọc offline'), findsOneWidget);
     // 失败页整屏接管，首页不再挂在下面。
     expect(find.byType(HomePage), findsNothing);
     expect(tester.takeException(), isNull);
@@ -104,7 +104,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.bySemanticsLabel('正在读取本地数据…'), findsOneWidget);
+    expect(find.bySemanticsLabel('Đang đọc dữ liệu cục bộ…'), findsOneWidget);
 
     pending.complete();
     await pumpUntilFound(tester, find.text('ready'));
@@ -144,7 +144,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    await tester.tap(find.text('服务面板'));
+    await tester.tap(find.text('Bảng dịch vụ'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
@@ -167,7 +167,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    await tester.tap(find.text('离线阅读'));
+    await tester.tap(find.text('Đọc offline'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
@@ -195,13 +195,13 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('启动失败'), findsOneWidget);
+    expect(find.text('Khởi động thất bại'), findsOneWidget);
 
     await tester.tap(find.text('重试'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('启动失败'), findsNothing);
+    expect(find.text('Khởi động thất bại'), findsNothing);
     expect(find.byType(HomePage), findsOneWidget);
     expect(attempts, 2);
     expect(tester.takeException(), isNull);

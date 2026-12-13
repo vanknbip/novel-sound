@@ -85,9 +85,8 @@ void main() {
         tester,
         MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(disableAnimations: true, highContrast: true),
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: true, highContrast: true),
             child: PerformanceScope(
               preferences: const PerformancePreferences(enabled: true),
               explicitReduceMotion: true,
@@ -149,7 +148,7 @@ void main() {
       expect(landed.pageIndex, isNot(lossyPage));
       expect(landed.selection?.start, matchStart);
       expect(landed.selection?.end, matchEnd);
-      expect(find.text('正文已更新，请重新查找'), findsNothing);
+      expect(find.text('Nội dung đã cập nhật, vui lòng tìm lại'), findsNothing);
 
       // Find uses display coordinates, but bookmarks still persist source offsets.
       final pageSource = layout.sourceOffsetForDisplay(

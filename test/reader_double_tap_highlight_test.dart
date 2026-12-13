@@ -66,8 +66,11 @@ void main() {
     await tester.pump();
 
     AudioPlaybackScope.jumpToChapterOverride = (chapterId, position) => false;
-    AudioPlaybackScope.jumpToParagraphOverride =
-        (chapterId, {required paraIndex, required ordinal}) => false;
+    AudioPlaybackScope.jumpToParagraphOverride = (
+      chapterId, {
+      required paraIndex,
+      required ordinal,
+    }) => false;
 
     await _doubleTap(tester);
 

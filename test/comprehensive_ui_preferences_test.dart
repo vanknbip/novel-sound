@@ -60,7 +60,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('书架保留的书'), findsWidgets);
-    await tester.tap(find.text('浏览历史'));
+    await tester.tap(find.text('Lịch sử duyệt'));
     await tester.pumpAndSettle();
     expect(find.text('保留的阅读记录'), findsWidgets);
     expect(
@@ -71,7 +71,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byKey(const Key('library-tabs')),
-        matching: find.text('书架'),
+        matching: find.text('Kệ sách'),
       ),
     );
     await tester.pumpAndSettle();
@@ -99,19 +99,19 @@ void main() {
     );
     await tester.tap(dataEntry);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('清空历史'));
+    await tester.tap(find.text('Xóa sạch lịch sử'));
     await tester.pumpAndSettle();
     // 清空确认统一走 showSettingsConfirmDialog：破坏性确认键是 FilledButton，
     // 不再是旧的红色 TextButton。
-    await tester.tap(find.widgetWithText(FilledButton, '清空'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Xóa sạch'));
     for (var frame = 0; frame < 4; frame++) {
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.pump();
     }
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('清空失败，请重试'), findsOneWidget);
-    expect(find.text('已清空'), findsNothing);
+    expect(find.text('Xóa sạch thất bại, vui lòng thử lại'), findsOneWidget);
+    expect(find.text('Đã xóa sạch'), findsNothing);
     expect(
       LibraryStore.instance.historySnapshot().single['id'],
       'preserved-book',
@@ -130,7 +130,10 @@ void main() {
     // 写失败也不能回退版式，列表里的数据要照常显示。
     expect(find.byKey(const Key('shelf-view-list')), findsOneWidget);
     expect(find.text('书架保留的书'), findsWidgets);
-    expect(find.text('布局已更新，但未能保存'), findsOneWidget);
+    expect(
+      find.text('Bố cục đã cập nhật, nhưng không lưu được'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -148,12 +151,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('settings-entry-外观设置')));
     await tester.pumpAndSettle();
     // 深色是「主题模式」里的一个选项，不再是独立的「深色模式」开关。
-    await tester.tap(find.text('主题模式'));
+    await tester.tap(find.text('Chế độ chủ đề giao diện'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('深色'));
+    await tester.tap(find.text('Màu tối'));
     await tester.pumpAndSettle();
     expect(themeModeNotifier.value, ThemeMode.dark);
-    expect(find.text('外观已更新，但未能保存'), findsOneWidget);
+    expect(
+      find.text('Giao diện đã cập nhật, nhưng không thể lưu'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -175,12 +181,12 @@ void main() {
       }
       expect(tester.takeException(), isNull);
       if (statistics) {
-        expect(find.text('阅读总览'), findsOneWidget);
+        expect(find.text('Tổng quan đọc'), findsOneWidget);
       } else {
         // 偏好读失败时保留默认「立体书架 + 列表」；阅读历史仍能从第二个 tab 打开。
         expect(find.byKey(const Key('shelf-view-shelf')), findsOneWidget);
         expect(find.text('书架保留的书'), findsWidgets);
-        await tester.tap(find.text('浏览历史'));
+        await tester.tap(find.text('Lịch sử duyệt'));
         await tester.pumpAndSettle();
         expect(find.text('保留的阅读记录'), findsWidgets);
       }

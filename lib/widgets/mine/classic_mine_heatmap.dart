@@ -27,7 +27,15 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
   DateTime? _picked;
 
   static const _gap = 3.0;
-  static const _weekdayLabels = ['Thứ Hai', '', 'Thứ Tư', '', 'Thứ Sáu', '', ''];
+  static const _weekdayLabels = [
+    'Thứ Hai',
+    '',
+    'Thứ Tư',
+    '',
+    'Thứ Sáu',
+    '',
+    '',
+  ];
 
   @override
   void didUpdateWidget(ClassicMineHeatmap oldWidget) {

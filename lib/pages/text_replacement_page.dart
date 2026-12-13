@@ -98,9 +98,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       await _save(rules, enabled: enabled);
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_errorText(error))));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_errorText(error))));
       }
     }
   }
@@ -150,7 +149,9 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.upload_file_outlined),
               title: Text('Nhập từ tệp JSON'),
-              subtitle: Text('Hỗ trợ mảng Legado ReplaceRule hoặc tệp xuất của ứng dụng này'),
+              subtitle: Text(
+                'Hỗ trợ mảng Legado ReplaceRule hoặc tệp xuất của ứng dụng này',
+              ),
             ),
           ),
           SimpleDialogOption(
@@ -160,7 +161,9 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.content_paste_outlined),
               title: Text('Dán JSON để nhập'),
-              subtitle: Text('Tự động đọc clipboard hoặc dán thủ công JSON quy tắc'),
+              subtitle: Text(
+                'Tự động đọc clipboard hoặc dán thủ công JSON quy tắc',
+              ),
             ),
           ),
         ],
@@ -187,9 +190,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       _showImportOutcome(outcome);
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_errorText(error))));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_errorText(error))));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -212,9 +214,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       _showImportOutcome(outcome);
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_errorText(error))));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_errorText(error))));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -225,11 +226,12 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
     final parts = <String>[
       if (outcome.imported > 0) 'Thêm mới ${outcome.imported} mục',
       if (outcome.updated > 0) 'Cập nhật ${outcome.updated} mục',
-      if (outcome.skipped > 0) 'Bỏ qua ${outcome.skipped} mục không tương thích/không hợp lệ',
+      if (outcome.skipped > 0)
+        'Bỏ qua ${outcome.skipped} mục không tương thích/không hợp lệ',
     ];
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Nhập hoàn tất: ${parts.join('，')}')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Nhập hoàn tất: ${parts.join('，')}')),
+    );
   }
 
   Future<void> _showExportMenu() async {
@@ -275,9 +277,11 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
     if (choice == 'copy') {
       await Clipboard.setData(ClipboardData(text: json));
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Đã sao chép Legado JSON vào bộ nhớ tạm')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Đã sao chép Legado JSON vào bộ nhớ tạm'),
+          ),
+        );
       }
       return;
     }
@@ -292,14 +296,15 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
           false;
       if (saved && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Đã xuất tệp quy tắc thay thế Legado (.json)')),
+          const SnackBar(
+            content: Text('Đã xuất tệp quy tắc thay thế Legado (.json)'),
+          ),
         );
       }
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_errorText(error))));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(_errorText(error))));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -483,9 +488,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
 
     final listPadding = classic
         ? featurePadding(context)
-        : featurePadding(
-            context,
-          ).copyWith(bottom: MediaQuery.paddingOf(context).bottom + 120);
+        : featurePadding(context)
+              .copyWith(bottom: MediaQuery.paddingOf(context).bottom + 120);
 
     return SettingsArchivePage(
       title: 'Thay thế nội dung',
@@ -530,8 +534,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
                                   icon: CupertinoIcons.doc_text,
                                   classicIcon: LucideIcons.file_text,
                                   title: 'Chưa có quy tắc thay thế',
-                                  message:
-                                      'Nhấn “Thêm quy tắc” ở dưới để thêm một quy tắc, hoặc nhấn góc trên bên phải để nhập Legado JSON.',
+                                  message: 'Nhấn “Thêm quy tắc” ở dưới để thêm một quy tắc, hoặc nhấn góc trên bên phải để nhập Legado JSON.',
                                 ),
                               ),
                             ),
@@ -802,8 +805,9 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
   }
 }
 
-String _errorText(Object error) =>
-    error is FormatException ? error.message : 'Lưu quy tắc thay thế thất bại, vui lòng thử lại';
+String _errorText(Object error) => error is FormatException
+    ? error.message
+    : 'Lưu quy tắc thay thế thất bại, vui lòng thử lại';
 
 class _PasteImportDialog extends StatefulWidget {
   const _PasteImportDialog();
@@ -866,7 +870,9 @@ class _PasteImportDialogState extends State<_PasteImportDialog> {
               controlAffinity: ListTileControlAffinity.leading,
               value: _replaceExisting,
               onChanged: (v) => setState(() => _replaceExisting = v ?? false),
-              title: const Text('Ghi đè quy tắc hiện có (mặc định hợp nhất tăng dần)'),
+              title: const Text(
+                'Ghi đè quy tắc hiện có (mặc định hợp nhất tăng dần)',
+              ),
             ),
           ],
         ),
@@ -1047,7 +1053,9 @@ class _RuleEditorState extends State<_RuleEditor> {
               maxLength: 2048,
               decoration: InputDecoration(
                 labelText: 'Nội dung thay thế',
-                helperText: _crossParagraph ? 'Để trống nghĩa là xóa; chế độ xuyên đoạn hỗ trợ xuống dòng' : 'Để trống nghĩa là xóa văn bản khớp',
+                helperText: _crossParagraph
+                    ? 'Để trống nghĩa là xóa; chế độ xuyên đoạn hỗ trợ xuống dòng'
+                    : 'Để trống nghĩa là xóa văn bản khớp',
               ),
             ),
             _toggleRow(
@@ -1116,7 +1124,9 @@ class _RuleEditorState extends State<_RuleEditor> {
               child: const Text('Xem trước quy tắc này'),
             ),
             if (_preview != null)
-              SelectableText(_preview!.isEmpty ? '(kết quả thay thế trống)' : _preview!),
+              SelectableText(
+                _preview!.isEmpty ? '(kết quả thay thế trống)' : _preview!,
+              ),
             if (_error != null)
               Text(
                 _error!,
@@ -1191,7 +1201,8 @@ class _RuleEditorState extends State<_RuleEditor> {
                 enabled: !_busy,
                 decoration: const InputDecoration(
                   labelText: 'Phạm vi loại trừ (tùy chọn)',
-                  helperText: 'Sách thuộc phạm vi loại trừ sẽ bỏ qua quy tắc này',
+                  helperText:
+                      'Sách thuộc phạm vi loại trừ sẽ bỏ qua quy tắc này',
                 ),
               ),
               TextField(

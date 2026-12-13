@@ -343,9 +343,8 @@ void main() {
   test('并发开启持久化只写一次，并通知已挂载的日志查看者', () async {
     final dir = await Directory.systemTemp.createTemp('fqapp-log-concurrent-');
     cleanupDir(dir);
-    await File(
-      '${dir.path}/app.log',
-    ).writeAsString('[I] 2026-10-02T10:00:00.000 boot: retained-history\n');
+    await File('${dir.path}/app.log')
+        .writeAsString('[I] 2026-10-02T10:00:00.000 boot: retained-history\n');
     AppLog.i('boot', 'before-start');
     final beforeRevision = AppLog.instance.revision.value;
     final first = AppLog.instance.startPersistence(directory: dir);
@@ -384,9 +383,8 @@ void main() {
   test('clear 同时清掉回读历史与本次会话缓冲', () async {
     final dir = await Directory.systemTemp.createTemp('fqapp-log-clear-');
     cleanupDir(dir);
-    await File(
-      '${dir.path}/app.log',
-    ).writeAsString('[I] 2026-10-02T10:00:00.000 boot: 上次会话\n');
+    await File('${dir.path}/app.log')
+        .writeAsString('[I] 2026-10-02T10:00:00.000 boot: 上次会话\n');
 
     AppLog.instance.install();
     await AppLog.instance.startPersistence(

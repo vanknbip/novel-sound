@@ -100,7 +100,7 @@ void main() {
           fourStarted.complete();
         }
         return request.whenCancelled.then<List<List<Chapter>>>(
-          (_) => throw BackendRequestAborted('请求已取消'),
+          (_) => throw BackendRequestAborted('Yêu cầu đã hủy'),
         );
       },
     );
@@ -135,83 +135,80 @@ void main() {
       } catch (_) {}
     });
 
-    test(
-      'prepare and merge put only shelved books on shelf and all books in history',
-      () async {
-        final capture = FanqieLibraryCapture({
-          'parts': <String>[],
-          'sources': <Map<String, dynamic>>[
-            _source('shelf_list', {
-              'book_shelf_info_all': [
-                {'book_id': '1', 'book_type': 0, 'book_name': 'Shelved 1'},
-                {'book_id': '2', 'book_type': 0, 'book_name': 'Shelved 2'},
-              ],
-            }),
-            _source('history', {
-              'data_list': [
-                {
-                  'book_id': '1',
-                  'book_type': 0,
-                  'book_name': 'Shelved 1',
-                  'read_timestamp_ms': 1000,
-                },
-                {
-                  'book_id': '3',
-                  'book_type': 0,
-                  'book_name': 'History Only 3',
-                  'read_timestamp_ms': 2000,
-                },
-              ],
-            }),
-            _source('progress_list', [
+    test('prepare and merge put only shelved books on shelf and all books in history', () async {
+      final capture = FanqieLibraryCapture({
+        'parts': <String>[],
+        'sources': <Map<String, dynamic>>[
+          _source('shelf_list', {
+            'book_shelf_info_all': [
+              {'book_id': '1', 'book_type': 0, 'book_name': 'Shelved 1'},
+              {'book_id': '2', 'book_type': 0, 'book_name': 'Shelved 2'},
+            ],
+          }),
+          _source('history', {
+            'data_list': [
               {
                 'book_id': '1',
                 'book_type': 0,
-                'item_id': '801',
-                'read_timestamp_ms': 1500,
+                'book_name': 'Shelved 1',
+                'read_timestamp_ms': 1000,
               },
               {
-                'book_id': '4',
+                'book_id': '3',
                 'book_type': 0,
-                'book_name': 'Progress Only 4',
-                'item_id': '804',
-                'read_timestamp_ms': 3000,
+                'book_name': 'History Only 3',
+                'read_timestamp_ms': 2000,
               },
-            ]),
-          ],
-        });
+            ],
+          }),
+          _source('progress_list', [
+            {
+              'book_id': '1',
+              'book_type': 0,
+              'item_id': '801',
+              'read_timestamp_ms': 1500,
+            },
+            {
+              'book_id': '4',
+              'book_type': 0,
+              'book_name': 'Progress Only 4',
+              'item_id': '804',
+              'read_timestamp_ms': 3000,
+            },
+          ]),
+        ],
+      });
 
-        final service = FanqieLibraryImportService();
-        final preview = await service.prepare(
-          capture,
-          BackendRequest(),
-          (_) {},
-          directoryLoader: (bookId) async => _chapters(bookId),
-        );
+      final service = FanqieLibraryImportService();
+      final preview = await service.prepare(
+        capture,
+        BackendRequest(),
+        (_) {},
+        directoryLoader: (bookId) async => _chapters(bookId),
+      );
 
-        expect(preview.shelfIds, {'1', '2'});
-        expect(preview.shelfCount, 2);
-        expect(preview.records.map((r) => r['id']), ['1', '2', '3', '4']);
-        expect(preview.matched, 2);
+      expect(preview.shelfIds, {'1', '2'});
+      expect(preview.shelfCount, 2);
+      expect(preview.records.map((r) => r['id']), ['1', '2', '3', '4']);
+      expect(preview.matched, 2);
 
-        final result = await service.merge(preview);
-        expect(result.shelf, 2);
-        expect(result.history, 4);
+      final result = await service.merge(preview);
+      expect(result.shelf, 2);
+      expect(result.history, 4);
 
-        final shelfRecords = ShelfStore.instance.records();
-        expect(shelfRecords.map((r) => r.item.id), unorderedEquals(['1', '2']));
-        expect(
-          shelfRecords.singleWhere((r) => r.item.id == '1').item.ep,
-          '第 1 章',
-        );
+      final shelfRecords = ShelfStore.instance.records();
+      expect(shelfRecords.map((r) => r.item.id), unorderedEquals(['1', '2']));
+      expect(
+        shelfRecords.singleWhere((r) => r.item.id == '1').item.ep,
+        '第 1 章',
+      );
 
-        final historyIds = LibraryStore.instance
-            .historySnapshot()
-            .map((r) => r['id'])
-            .toList();
-        expect(historyIds, unorderedEquals(['1', '2', '3', '4']));
-      },
-    );
+      final historyIds = LibraryStore.instance
+          .historySnapshot()
+          .map((r) => r['id'])
+          .toList();
+      expect(historyIds, unorderedEquals(['1', '2', '3', '4']));
+    });
 
     test(
       'merging a history-only preview writes zero entries to ShelfStore',

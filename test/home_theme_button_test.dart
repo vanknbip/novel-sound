@@ -96,13 +96,13 @@ void main() {
       expect(categoryRect.left - searchRect.right, 8);
       expect(rect.left - categoryRect.right, 8);
       expect(find.byIcon(LucideIcons.moon), findsOneWidget);
-      expect(find.bySemanticsLabel('切换深色模式'), findsOneWidget);
+      expect(find.bySemanticsLabel('Chuyển sang chế độ tối'), findsOneWidget);
 
       themeModeNotifier.value = ThemeMode.dark;
       await tester.pumpAndSettle();
       expect(find.byIcon(LucideIcons.sun), findsOneWidget);
       expect(find.byIcon(LucideIcons.moon), findsNothing);
-      expect(find.bySemanticsLabel('切换浅色模式'), findsOneWidget);
+      expect(find.bySemanticsLabel('Chuyển sang chế độ sáng'), findsOneWidget);
       expect(tester.takeException(), isNull);
       semantics.dispose();
     });
@@ -166,22 +166,22 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
 
     for (final (mode, label) in [
-      (ThemeMode.system, '跟随系统'),
-      (ThemeMode.light, '浅色'),
-      (ThemeMode.dark, '深色'),
+      (ThemeMode.system, 'Theo hệ thống'),
+      (ThemeMode.light, 'Màu sáng'),
+      (ThemeMode.dark, 'Màu tối'),
     ]) {
       final before = themeModeNotifier.value;
       await tester.longPress(find.byKey(_buttonKey));
       await tester.pumpAndSettle();
       expect(themeModeNotifier.value, before);
-      expect(find.text('跟随系统'), findsOneWidget);
-      expect(find.text('浅色'), findsOneWidget);
-      expect(find.text('深色'), findsOneWidget);
+      expect(find.text('Theo hệ thống'), findsOneWidget);
+      expect(find.text('Màu sáng'), findsOneWidget);
+      expect(find.text('Màu tối'), findsOneWidget);
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();
       expect(themeModeNotifier.value, mode);
       expect(prefs.getString(themeModeKey), mode.name);
-      expect(find.text('跟随系统'), findsNothing);
+      expect(find.text('Theo hệ thống'), findsNothing);
 
       if (mode == ThemeMode.system) {
         expect(find.byIcon(LucideIcons.moon), findsOneWidget);
@@ -208,10 +208,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('settings-entry-外观设置')));
     await tester.pumpAndSettle();
-    expect(find.text('深色'), findsOneWidget);
-    await tester.tap(find.text('深色'));
+    expect(find.text('Màu tối'), findsOneWidget);
+    await tester.tap(find.text('Màu tối'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('浅色').last);
+    await tester.tap(find.text('Màu sáng').last);
     await tester.pumpAndSettle();
     expect(themeModeNotifier.value, ThemeMode.light);
     expect(

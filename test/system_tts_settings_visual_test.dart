@@ -58,7 +58,7 @@ void main() {
         expect(requests, 0);
         expect(find.text(windowsSystemTtsUnavailableMessage), findsOneWidget);
         expect(find.byType(CircularProgressIndicator), findsNothing);
-        expect(find.text('打开系统语音设置'), findsNothing);
+        expect(find.text('Mở cài đặt giọng nói hệ thống'), findsNothing);
         expect(tester.takeException(), isNull);
       },
       variant: TargetPlatformVariant({TargetPlatform.windows}),
@@ -85,8 +85,8 @@ void main() {
         }, style: style);
 
         final label = platform == TargetPlatform.linux
-            ? '查看语音配置指引'
-            : '打开系统语音设置';
+            ? 'Xem hướng dẫn cấu hình giọng nói'
+            : 'Mở cài đặt giọng nói hệ thống';
         await tester.tap(find.text(label));
         await tester.pumpAndSettle();
 
@@ -94,10 +94,10 @@ void main() {
         expect(find.byType(SnackBar), findsNothing);
         if (platform == TargetPlatform.linux) {
           expect(find.byType(AlertDialog), findsOneWidget);
-          expect(find.text('语音配置指引'), findsOneWidget);
+          expect(find.text('Hướng dẫn cấu hình giọng nói'), findsOneWidget);
           expect(find.text(guidance), findsOneWidget);
-          expect(find.text('打开系统语音设置'), findsNothing);
-          await tester.tap(find.text('知道了'));
+          expect(find.text('Mở cài đặt giọng nói hệ thống'), findsNothing);
+          await tester.tap(find.text('Đã hiểu'));
           await tester.pumpAndSettle();
           expect(find.byType(AlertDialog), findsNothing);
         } else {
@@ -118,7 +118,7 @@ void main() {
 
     expect(find.byType(SettingsArchivePage), findsOneWidget);
     expect(find.byType(ContentNotice), findsOneWidget);
-    expect(find.text('没有找到朗读引擎'), findsOneWidget);
+    expect(find.text('Không tìm thấy công cụ đọc thành tiếng'), findsOneWidget);
     expect(find.textContaining('请先安装'), findsOneWidget);
   });
 
@@ -139,12 +139,12 @@ void main() {
     });
 
     expect(find.byType(ContentNotice), findsOneWidget);
-    expect(find.text('无法读取朗读引擎'), findsOneWidget);
+    expect(find.text('Không thể đọc công cụ đọc thành tiếng'), findsOneWidget);
     expect(find.text('引擎读取失败'), findsOneWidget);
 
     await tester.tap(find.text('重试'));
     await tester.pumpAndSettle();
     expect(attempts, 2);
-    expect(find.text('没有找到朗读引擎'), findsOneWidget);
+    expect(find.text('Không tìm thấy công cụ đọc thành tiếng'), findsOneWidget);
   });
 }

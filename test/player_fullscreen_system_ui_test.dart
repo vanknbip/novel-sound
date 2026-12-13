@@ -64,7 +64,7 @@ void main() {
 
     await tester.pumpWidget(_app(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
 
     expect(log.calls, contains('hide'));
@@ -84,11 +84,11 @@ void main() {
 
     await tester.pumpWidget(_app(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
     log.calls.clear();
 
-    await tester.tap(find.byTooltip('退出全屏'));
+    await tester.tap(find.byTooltip('Thoát toàn màn hình'));
     await tester.pumpAndSettle();
     expect(log.last, 'show');
     expect(log.modes, contains('SystemUiMode.edgeToEdge'));
@@ -105,7 +105,7 @@ void main() {
 
     await tester.pumpWidget(_app(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
     log.calls.clear();
 
@@ -140,7 +140,7 @@ void main() {
 
     await tester.pumpWidget(_app(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
 
     final navigator = Navigator.of(

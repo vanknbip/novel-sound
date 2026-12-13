@@ -121,10 +121,13 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       if (!mounted) return;
       _exitEdit();
       _showSnack(
-        pin ? '已置顶 ${selected.length} 本' : 'Đã hủy ghim ${selected.length} cuốn',
+        pin
+            ? '已置顶 ${selected.length} 本'
+            : 'Đã hủy ghim ${selected.length} cuốn',
       );
     } catch (_) {
-      if (mounted) _showSnack('Cập nhật trạng thái ghim thất bại, vui lòng thử lại');
+      if (mounted)
+        _showSnack('Cập nhật trạng thái ghim thất bại, vui lòng thử lại');
     }
   }
 
@@ -132,10 +135,13 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     try {
       final pinned = await ShelfStore.instance.togglePin(entry.item);
       if (mounted) {
-        _showSnack(pinned ? '已置顶《${entry.title}》' : 'Đã hủy ghim 《${entry.title}》');
+        _showSnack(
+          pinned ? '已置顶《${entry.title}》' : 'Đã hủy ghim 《${entry.title}》',
+        );
       }
     } catch (_) {
-      if (mounted) _showSnack('Cập nhật trạng thái ghim thất bại, vui lòng thử lại');
+      if (mounted)
+        _showSnack('Cập nhật trạng thái ghim thất bại, vui lòng thử lại');
     }
   }
 
@@ -158,7 +164,11 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       }
     } catch (error) {
       if (mounted) {
-        _showSnack(error is FormatException ? error.message : 'Lưu thất bại, vui lòng thử lại');
+        _showSnack(
+          error is FormatException
+              ? error.message
+              : 'Lưu thất bại, vui lòng thử lại',
+        );
       }
     }
   }
@@ -203,7 +213,11 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       if (mounted) _showSnack('Đã chuyển tới 「${store.nameOf(category)}」');
     } catch (error) {
       if (mounted) {
-        _showSnack(error is FormatException ? error.message : 'Di chuyển thể loại thất bại, vui lòng thử lại');
+        _showSnack(
+          error is FormatException
+              ? error.message
+              : 'Di chuyển thể loại thất bại, vui lòng thử lại',
+        );
       }
     }
   }
@@ -281,9 +295,8 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
 
   void _showSnack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _persist(
@@ -312,8 +325,10 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
           child: ShelfViewOptions(
             target: target,
             mode: view.mode,
-            onModeChanged: (mode) =>
-                _persist(() => view.setMode(mode), message: 'Bố cục đã cập nhật, nhưng không lưu được'),
+            onModeChanged: (mode) => _persist(
+              () => view.setMode(mode),
+              message: 'Bố cục đã cập nhật, nhưng không lưu được',
+            ),
             density: view.state.density,
             onDensityChanged: (density) =>
                 _persist(() => view.setGridDensity(density)),
@@ -443,7 +458,9 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
                   'Nhập sách cục bộ',
                   style: TextStyle(fontWeight: FontWeight.w600),
                 ),
-                subtitle: Text('Hỗ trợ chọn nhiều hàng loạt TXT / EPUB và quét thư mục để nhập'),
+                subtitle: Text(
+                  'Hỗ trợ chọn nhiều hàng loạt TXT / EPUB và quét thư mục để nhập',
+                ),
               ),
               const Divider(height: 1),
               ListTile(
@@ -458,14 +475,18 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
                   key: const ValueKey('local-import-folder'),
                   leading: const Icon(LucideIcons.folder_search),
                   title: const Text('Quét thư mục để nhập'),
-                  subtitle: const Text('Quét đệ quy TXT / EPUB trong thư mục và tự động loại trùng'),
+                  subtitle: const Text(
+                    'Quét đệ quy TXT / EPUB trong thư mục và tự động loại trùng',
+                  ),
                   onTap: () => Navigator.pop(sheetContext, 'folder'),
                 ),
               ListTile(
                 key: const ValueKey('local-import-toc-rules'),
                 leading: const Icon(LucideIcons.list_tree),
                 title: const Text('Cài đặt quy tắc mục lục TXT'),
-                subtitle: const Text('Quản lý regex chia chương tích hợp/tùy chỉnh và quy tắc Legado'),
+                subtitle: const Text(
+                  'Quản lý regex chia chương tích hợp/tùy chỉnh và quy tắc Legado',
+                ),
                 onTap: () => Navigator.pop(sheetContext, 'rules'),
               ),
               const SizedBox(height: 8),
@@ -494,7 +515,9 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
         folderTruncated = folder.truncated;
         descriptors = folder.files;
         if (descriptors.isEmpty) {
-          _showSnack('Không tìm thấy tệp TXT hoặc EPUB trong thư mục 「$folderName」');
+          _showSnack(
+            'Không tìm thấy tệp TXT hoặc EPUB trong thư mục 「$folderName」',
+          );
           return;
         }
       } else {
@@ -614,7 +637,11 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       context: context,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('local-batch-import-summary'),
-        title: Text(result.cancelled ? 'Nhập hàng loạt đã dừng' : 'Nhập hàng loạt hoàn tất'),
+        title: Text(
+          result.cancelled
+              ? 'Nhập hàng loạt đã dừng'
+              : 'Nhập hàng loạt hoàn tất',
+        ),
         content: SizedBox(
           width: 420,
           child: SingleChildScrollView(
@@ -952,8 +979,17 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       }
       _showSnack('Đã chuyển tới 「${store.nameOf(category)}」');
     } catch (error, stack) {
-      AppLog.w('shelf', 'Di chuyển thể loại thất bại', error: error, stack: stack);
-      _showSnack(error is FormatException ? error.message : 'Di chuyển thể loại thất bại, vui lòng thử lại');
+      AppLog.w(
+        'shelf',
+        'Di chuyển thể loại thất bại',
+        error: error,
+        stack: stack,
+      );
+      _showSnack(
+        error is FormatException
+            ? error.message
+            : 'Di chuyển thể loại thất bại, vui lòng thử lại',
+      );
     } finally {
       if (mounted) setState(() => _assigningCategory = false);
     }
@@ -1004,7 +1040,12 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
             localEntries.map((entry) => entry.contentKey),
           );
         } catch (error, stack) {
-          AppLog.w('shelf', 'Dọn nhóm sách cục bộ thất bại', error: error, stack: stack);
+          AppLog.w(
+            'shelf',
+            'Dọn nhóm sách cục bộ thất bại',
+            error: error,
+            stack: stack,
+          );
         }
       }
       for (final entry in localEntries) {
@@ -1067,7 +1108,8 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     final confirmed = await confirmArchiveAction(
       context,
       title: 'Xóa bản ghi lịch sử',
-      message: 'Xác nhận xóa ${selected.length} bản ghi đã chọn? Thao tác này không thể hoàn tác.',
+      message:
+          'Xác nhận xóa ${selected.length} bản ghi đã chọn? Thao tác này không thể hoàn tác.',
       confirmLabel: 'Xóa',
       reduceMotion: _reduceMotion,
       destructive: true,

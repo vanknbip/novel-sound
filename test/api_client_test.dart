@@ -227,7 +227,7 @@ void main() {
           'code': 0,
           'search_tabs': [
             {
-              'title': '综合',
+              'title': 'Tổng hợp',
               'tab_type': 1,
               'has_more': true,
               'next_offset': 99,
@@ -481,8 +481,8 @@ void main() {
 
   test('unsuccessful envelopes surface as API errors', () async {
     for (final body in [
-      {'code': 500, 'message': '失败'},
-      {'success': false, 'error': '失败'},
+      {'code': 500, 'message': 'Thất bại'},
+      {'success': false, 'error': 'Thất bại'},
     ]) {
       final transport = MockClient(
         (_) async => http.Response.bytes(utf8.encode(jsonEncode(body)), 200),
@@ -490,7 +490,9 @@ void main() {
       addTearDown(transport.close);
       await expectLater(
         ApiClient(client: transport).detail('1'),
-        throwsA(isA<ApiException>().having((e) => e.message, 'message', '失败')),
+        throwsA(
+          isA<ApiException>().having((e) => e.message, 'message', 'Thất bại'),
+        ),
       );
     }
   });

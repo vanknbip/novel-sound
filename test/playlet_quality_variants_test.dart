@@ -101,7 +101,7 @@ void main() {
     testWidgets('hides the row for a single-stream episode', (tester) async {
       // 官方 `oi3/k.P()` 门在宿主侧：单流不传回调，整行不出现。
       await openPanel(tester);
-      expect(find.text('清晰度'), findsNothing);
+      expect(find.text('Độ phân giải'), findsNothing);
     });
 
     testWidgets('shows the current rendition and hands the tap to the host', (
@@ -113,14 +113,14 @@ void main() {
         qualityLabel: '720P',
         onOpenQuality: () => opened++,
       );
-      expect(find.text('清晰度'), findsOneWidget);
+      expect(find.text('Độ phân giải'), findsOneWidget);
       // 档位不再内联铺开：行尾只写当前档，点开交给宿主（档位弹层）。
       expect(find.text('540P'), findsNothing);
       expect(
         find.byKey(const ValueKey('player-more-quality-value')),
         findsOneWidget,
       );
-      await tester.tap(find.text('清晰度'));
+      await tester.tap(find.text('Độ phân giải'));
       await tester.pumpAndSettle();
       expect(opened, 1);
       expect(tester.takeException(), isNull);

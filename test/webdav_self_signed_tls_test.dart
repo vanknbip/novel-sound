@@ -95,15 +95,13 @@ void main() {
         // Switching to webdav-compat must not inherit TLS bypass by default.
         expect(service.configFor('webdav-compat')['allowInsecureTls'], isNull);
 
-        final persisted =
-            jsonDecode(
-                  flutterSecureValues['fqapp.multi-device-sync.config.v1']!,
-                )
-                as Map<String, dynamic>;
+        final persisted = jsonDecode(
+          flutterSecureValues['fqapp.multi-device-sync.config.v1']!,
+        ) as Map<String, dynamic>;
         expect(persisted['allowInsecureTls'], 'true');
 
         await service.sync();
-        expect(service.status, '同步完成');
+        expect(service.status, 'Đồng bộ hoàn tất');
         expect(server.files.containsKey('/fqapp/fqapp-sync.json'), isTrue);
         expect(
           server.files.containsKey('/fqapp/fqapp-webdav-state.json'),
@@ -177,7 +175,7 @@ void main() {
           'enabled': 'true',
         });
         await service.sync();
-        expect(service.status, '同步完成');
+        expect(service.status, 'Đồng bộ hoàn tất');
         expect(
           server.files.keys.any(
             (path) =>

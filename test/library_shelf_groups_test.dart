@@ -79,12 +79,12 @@ void main() {
       ]),
     );
 
-    await tester.tap(find.text('浏览历史'));
+    await tester.tap(find.text('Lịch sử duyệt'));
     await tester.pumpAndSettle();
     await _chooseCategory(tester, '想读');
     expect(_rowKeys(tester), ['shelf-book-book:history-book']);
 
-    await tester.tap(find.text('收藏'));
+    await tester.tap(find.text('Yêu thích'));
     await tester.pumpAndSettle();
     await _chooseCategory(tester, '想读');
     expect(_rowKeys(tester), ['shelf-book-video:video-book']);
@@ -139,7 +139,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     late String group;
     await tester.runAsync(() async {
-      await ShelfStore.instance.add(_item('local_1_ab', title: '本地书'));
+      await ShelfStore.instance.add(_item('local_1_ab', title: 'Sách cục bộ'));
       group = await ShelfGroupStore.instance.addGroup('想读');
       await ShelfGroupStore.instance.assignKeys(['book:local_1_ab'], group);
     });
@@ -187,7 +187,10 @@ void main() {
 
     await tester.tap(find.byKey(const Key('shelf-category')));
     await tester.pumpAndSettle();
-    expect(find.text('分类暂不可用，请稍后再试'), findsOneWidget);
+    expect(
+      find.text('Thể loại tạm thời không khả dụng, vui lòng thử lại sau'),
+      findsOneWidget,
+    );
     // 只读弹层只提供「全部书籍」，不产生分类写入。
     await tester.tap(find.text('全部书籍').last);
     await tester.pumpAndSettle();

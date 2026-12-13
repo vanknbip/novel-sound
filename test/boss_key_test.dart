@@ -415,7 +415,7 @@ void main() {
         BossKeyShortcut.defaultShortcut,
       );
       expect(playback.ok, isFalse);
-      expect(playback.errorMessage, contains('老板键'));
+      expect(playback.errorMessage, contains('Phím sếp'));
       final boss = await BossKeyService.instance.updateShortcut(
         PlaybackHotkeyPreferences.defaultShortcut,
       );
@@ -555,7 +555,7 @@ void main() {
       try {
         await tester.pumpWidget(wrapApp(const SettingsPage()));
         await tester.pumpAndSettle();
-        expect(find.text('老板键'), findsNothing);
+        expect(find.text('Phím sếp'), findsNothing);
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }
@@ -575,13 +575,13 @@ void main() {
           await tester.pumpAndSettle();
           await openFunctionsCategory(tester);
 
-          final entry = find.text('老板键');
+          final entry = find.text('Phím sếp');
           expect(entry, findsOneWidget);
           await tester.tap(entry);
           await tester.pumpAndSettle();
 
           expect(find.byType(BossKeySettingsPage), findsOneWidget);
-          expect(find.text('启用老板键'), findsOneWidget);
+          expect(find.text('Bật phím sếp'), findsOneWidget);
           expect(find.text('Alt + Q'), findsOneWidget);
         } finally {
           debugDefaultTargetPlatformOverride = null;
@@ -604,13 +604,13 @@ void main() {
         await tester.pumpAndSettle();
         await openFunctionsCategory(tester);
 
-        final entry = find.text('老板键');
+        final entry = find.text('Phím sếp');
         expect(entry, findsOneWidget);
         await tester.tap(entry);
         await tester.pumpAndSettle();
 
         expect(find.byType(BossKeySettingsPage), findsOneWidget);
-        expect(find.text('启用老板键'), findsOneWidget);
+        expect(find.text('Bật phím sếp'), findsOneWidget);
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }
@@ -644,7 +644,7 @@ void main() {
         await tester.pumpAndSettle();
         if (viewport.embedded) {
           await openFunctionsCategory(tester);
-          final entry = find.widgetWithText(SettingsRow, '老板键');
+          final entry = find.widgetWithText(SettingsRow, 'Phím sếp');
           await tester.ensureVisible(entry);
           await tester.pumpAndSettle();
           await tester.tap(entry);
@@ -674,8 +674,8 @@ void main() {
         expect(shortcut.hitTestable(), findsOneWidget);
         await tester.tap(shortcut);
         await tester.pumpAndSettle();
-        expect(find.text('设置老板键'), findsOneWidget);
-        await tester.tap(find.text('取消'));
+        expect(find.text('Đặt phím sếp'), findsOneWidget);
+        await tester.tap(find.text('Hủy'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       });
@@ -703,7 +703,7 @@ void main() {
             find.byKey(const ValueKey('settings-boss-key-shortcut')),
           );
           await tester.pumpAndSettle();
-          expect(find.text('设置老板键'), findsOneWidget);
+          expect(find.text('Đặt phím sếp'), findsOneWidget);
           expect(bridge.active, isNull); // Suspended while recording.
 
           await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
@@ -775,7 +775,7 @@ void main() {
         find.byKey(const ValueKey('boss-key-recorder-save')).hitTestable(),
         findsOneWidget,
       );
-      await tester.tap(find.text('取消'));
+      await tester.tap(find.text('Hủy'));
       await tester.pumpAndSettle();
     });
 
@@ -790,7 +790,7 @@ void main() {
       await PlaybackHotkeyService.instance.setEnabled(true);
       await tester.pumpWidget(wrapApp(const PlaybackHotkeySettingsPage()));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('自定义快捷键'));
+      await tester.tap(find.text('Phím tắt tùy chỉnh'));
       await tester.pumpAndSettle();
       expect(bridge.active, isNull);
       expect(playbackBridge.active, isNull);
@@ -798,11 +798,11 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyQ);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('保存'));
+      await tester.tap(find.text('Lưu'));
       await tester.pumpAndSettle();
       expect(find.textContaining('已用于老板键'), findsOneWidget);
-      expect(find.text('设置全局播放/暂停快捷键'), findsOneWidget);
-      await tester.tap(find.text('取消'));
+      expect(find.text('Đặt phím tắt phát/tạm dừng toàn cục'), findsOneWidget);
+      await tester.tap(find.text('Hủy'));
       await tester.pumpAndSettle();
       expect(bridge.active, BossKeyShortcut.defaultShortcut);
       expect(playbackBridge.active, PlaybackHotkeyPreferences.defaultShortcut);

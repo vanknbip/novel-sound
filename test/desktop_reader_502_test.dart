@@ -9,6 +9,7 @@ import 'package:fqapp/services/desktop_platform.dart';
 import 'package:fqapp/widgets/desktop_app_frame.dart';
 import 'package:fqapp/widgets/desktop_shell_scope.dart';
 import 'package:fqapp/widgets/reader/reader_paged_view.dart';
+
 import 'support/fakes.dart';
 
 final _chapters = [
@@ -213,7 +214,7 @@ void main() {
       expect(controller.offset, afterFirstSpace);
 
       // Clear search, select a chapter from the sidebar, and confirm Space works again.
-      await tester.tap(find.byTooltip('关闭搜索'));
+      await tester.tap(find.byTooltip('Đóng tìm kiếm'));
       await pumpReaderAndSettle(tester);
       await tester.tap(
         find.descendant(of: sidebar, matching: find.text('第二章 归途')),

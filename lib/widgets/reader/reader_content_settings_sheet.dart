@@ -115,8 +115,14 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
           value: global.integer('chineseConverterType'),
           items: const [
             DropdownMenuItem(value: 0, child: Text('Không chuyển đổi')),
-            DropdownMenuItem(value: 1, child: Text('Chuyển phồn thể sang giản thể')),
-            DropdownMenuItem(value: 2, child: Text('Chuyển giản thể sang phồn thể')),
+            DropdownMenuItem(
+              value: 1,
+              child: Text('Chuyển phồn thể sang giản thể'),
+            ),
+            DropdownMenuItem(
+              value: 2,
+              child: Text('Chuyển giản thể sang phồn thể'),
+            ),
           ],
           onChanged: (v) => change(
             () => ReaderContentConfig.saveGlobal({'chineseConverterType': v}),

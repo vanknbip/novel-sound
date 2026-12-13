@@ -66,7 +66,9 @@ class ClassicSearchContentToolbar extends StatelessWidget {
                 const Spacer(),
                 IconButton(
                   key: const Key('search-layout-toggle'),
-                  tooltip: listView ? 'Chuyển thành dạng xem bìa' : 'Chuyển thành danh sách không bìa',
+                  tooltip: listView
+                      ? 'Chuyển thành dạng xem bìa'
+                      : 'Chuyển thành danh sách không bìa',
                   onPressed: onToggleLayout,
                   padding: EdgeInsets.zero,
                   iconSize: 19,

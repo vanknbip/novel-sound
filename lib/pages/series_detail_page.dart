@@ -291,13 +291,16 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
 
   /// 选集区头部右侧的状态文案（官方实机：`已完结 共105集 ›`）。
   String? get _episodeStatusText {
-    if (!hasCompleteEpisodeCatalogue(_episodes)) return 'Mục lục đầy đủ tạm thời không khả dụng';
+    if (!hasCompleteEpisodeCatalogue(_episodes))
+      return 'Mục lục đầy đủ tạm thời không khả dụng';
     final count = _detail.episodeCount > 0
         ? _detail.episodeCount
         : _episodes.length;
     return switch (_detail.status) {
-      SeriesStatus.finished => count > 0 ? 'Đã hoàn thành Tổng $count tập' : '已完结',
-      SeriesStatus.updating => count > 0 ? 'Cập nhật đến tập $count' : 'Đang cập nhật',
+      SeriesStatus.finished =>
+        count > 0 ? 'Đã hoàn thành Tổng $count tập' : '已完结',
+      SeriesStatus.updating =>
+        count > 0 ? 'Cập nhật đến tập $count' : 'Đang cập nhật',
       SeriesStatus.updateToday => 'Cập nhật hôm nay',
       SeriesStatus.updateStop => 'Ngừng cập nhật',
       _ => null,
@@ -308,7 +311,8 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
   /// 这里只是不可播。
   String get _playLabel {
     if (!_episodesDone || !_historyDone) return 'Đang tải…';
-    if (_episodes.isEmpty) return _episodesFailed ? 'Tạm thời không phát được' : 'Chưa có tập phim';
+    if (_episodes.isEmpty)
+      return _episodesFailed ? 'Tạm thời không phát được' : 'Chưa có tập phim';
     if (_episodes[_currentIndex].disabled) return 'Tạm thời không phát được';
     if (!_hasProgress) return 'Phát ngay';
     return _episodes[_currentIndex].hasKnownIndex
@@ -341,15 +345,17 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
     if (_episodes.isEmpty) return;
     final target = index.clamp(0, _episodes.length - 1);
     if (_episodes[target].disabled) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Tập phim này tạm thời không thể phát')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Tập phim này tạm thời không thể phát')),
+      );
       return;
     }
     if (!supportsVideoPlayback) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Nền tảng hiện tại tạm thời không hỗ trợ phát video')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Nền tảng hiện tại tạm thời không hỗ trợ phát video'),
+        ),
+      );
       return;
     }
     if (widget.onPlaySelection != null) {
@@ -637,9 +643,13 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
     if (_shelfBusy) return;
     final shelf = ShelfStore.instance;
     if (!shelf.isReady) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Yêu thích cục bộ tạm thời không khả dụng, vui lòng thử lại sau')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Yêu thích cục bộ tạm thời không khả dụng, vui lòng thử lại sau',
+          ),
+        ),
+      );
       return;
     }
     setState(() => _shelfBusy = true);
@@ -657,14 +667,18 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
         ),
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(added ? 'Đã yêu thích vào kệ sách trên máy' : 'Đã hủy yêu thích')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            added ? 'Đã yêu thích vào kệ sách trên máy' : 'Đã hủy yêu thích',
+          ),
+        ),
+      );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Yêu thích thất bại, vui lòng thử lại')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Yêu thích thất bại, vui lòng thử lại')),
+      );
     } finally {
       if (mounted) setState(() => _shelfBusy = false);
     }

@@ -159,7 +159,9 @@ class Bytevc2TranscodeService {
       }
     } on PlatformException catch (error) {
       AppLog.w('bytevc2', 'transcode failed: ${error.message}');
-      throw ApiException('Chuyển mã bytevc2 thất bại: ${error.message ?? ''}'.trim());
+      throw ApiException(
+        'Chuyển mã bytevc2 thất bại: ${error.message ?? ''}'.trim(),
+      );
     } on MissingPluginException {
       throw const ApiException(PlaybackIssue.unsupportedCodecError);
     }
@@ -182,7 +184,9 @@ class Bytevc2TranscodeService {
       request.headers.set(HttpHeaders.acceptEncodingHeader, 'identity');
       final response = await request.close().timeout(_readTimeout);
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw ApiException('Tải xuống nguồn phim bytevc2 thất bại (${response.statusCode})');
+        throw ApiException(
+          'Tải xuống nguồn phim bytevc2 thất bại (${response.statusCode})',
+        );
       }
       final handle = await target.open(mode: FileMode.write);
       try {
@@ -197,9 +201,13 @@ class Bytevc2TranscodeService {
       }
       completed = true;
     } on SocketException catch (error) {
-      throw ApiException('Tải xuống nguồn phim bytevc2 thất bại: ${error.message}');
+      throw ApiException(
+        'Tải xuống nguồn phim bytevc2 thất bại: ${error.message}',
+      );
     } on HttpException catch (error) {
-      throw ApiException('Tải xuống nguồn phim bytevc2 thất bại: ${error.message}');
+      throw ApiException(
+        'Tải xuống nguồn phim bytevc2 thất bại: ${error.message}',
+      );
     } finally {
       client.close(force: true);
       if (!completed && target.existsSync()) {

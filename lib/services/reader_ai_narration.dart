@@ -59,7 +59,9 @@ class ReaderAiNarration extends ChangeNotifier {
     final savedPath = value['path'] as String;
     if (!await File(savedPath).exists()) return;
     _path = savedPath;
-    _title = value['title'] is String ? value['title'] as String : 'Đọc thành tiếng AI';
+    _title = value['title'] is String
+        ? value['title'] as String
+        : 'Đọc thành tiếng AI';
     _bookId = value['bookId'] is String ? value['bookId'] as String : '';
     _chapterId = value['chapterId'] is String
         ? value['chapterId'] as String
@@ -81,7 +83,8 @@ class ReaderAiNarration extends ChangeNotifier {
     required String chapterId,
   }) => _enqueue(() async {
     await load();
-    if (!await File(path).exists()) throw StateError('Tệp giọng nói đã lưu không tồn tại');
+    if (!await File(path).exists())
+      throw StateError('Tệp giọng nói đã lưu không tồn tại');
     _error = null;
     if (_path != path || _player == null) {
       final resume = _path == path ? _position : Duration.zero;

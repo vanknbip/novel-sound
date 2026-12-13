@@ -24,7 +24,8 @@ Future<String> illustrationDiagnostics({
       : switch (error) {
           ReaderImageFailure() => 'Giải mã HEIF',
           TimeoutException() => 'Tải xuống quá thời gian',
-          HttpExceptionWithStatus(:final statusCode) => 'Tải xuống (HTTP $statusCode)',
+          HttpExceptionWithStatus(:final statusCode) =>
+            'Tải xuống (HTTP $statusCode)',
           ClientException() || SocketException() || HttpException() => '下载',
           FileSystemException() => 'Đọc tệp hình ảnh',
           _ => 'Tải hoặc giải mã',
@@ -71,11 +72,10 @@ Future<String> _cacheEntry(
   String label,
 ) async {
   try {
-    return await _describeCacheEntry(
-      cache,
-      key,
-      label,
-    ).timeout(const Duration(seconds: 2), onTimeout: () => '$label: Kiểm tra hết thời gian');
+    return await _describeCacheEntry(cache, key, label).timeout(
+      const Duration(seconds: 2),
+      onTimeout: () => '$label: Kiểm tra hết thời gian',
+    );
   } on Object {
     return '$label: Không thể kiểm tra';
   }
@@ -92,7 +92,9 @@ Future<String> _describeCacheEntry(
   final file = await entry.file.open();
   try {
     final format = _format(await file.read(64));
-    final freshness = entry.validTill.isBefore(DateTime.now()) ? 'Đã hết hạn' : 'Chưa hết hạn';
+    final freshness = entry.validTill.isBefore(DateTime.now())
+        ? 'Đã hết hạn'
+        : 'Chưa hết hạn';
     return '$label：$freshness（$format，$length B）';
   } finally {
     await file.close();

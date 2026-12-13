@@ -39,7 +39,7 @@ void main() {
       final row = ShelfNovelRow(
         key: const Key('test-row'),
         item: item,
-        badge: '更新',
+        badge: 'Cập nhật',
         meta: '测试作者',
         progress: '第5章 · 共20章',
         cached: true,
@@ -66,9 +66,9 @@ void main() {
       expect(find.textContaining('SQ-'), findsNothing);
       expect(find.text(item.title), findsWidgets);
       expect(find.text('第5章 · 共20章'), findsOneWidget);
-      expect(find.text('更新'), findsOneWidget);
-      expect(find.textContaining('缓存'), findsOneWidget);
-      expect(find.textContaining('番茄导入'), findsOneWidget);
+      expect(find.text('Cập nhật'), findsOneWidget);
+      expect(find.textContaining('Cache'), findsOneWidget);
+      expect(find.textContaining('Nhập từ Fanqie'), findsOneWidget);
       if (source == 'shuqi') {
         expect(find.textContaining('书旗'), findsOneWidget);
       }
@@ -164,7 +164,7 @@ void main() {
         padding: EdgeInsets.zero,
         itemBuilder: (_, _) => ShelfBookGridTile(
           item: item,
-          badge: '更新',
+          badge: 'Cập nhật',
           progress: '第5章 · 共20章',
           meta: '测试作者',
           cached: true,
@@ -187,9 +187,9 @@ void main() {
         );
         expect(find.text(item.title), findsWidgets);
         expect(find.text('第5章 · 共20章'), findsOneWidget);
-        expect(find.text('更新'), findsOneWidget);
-        expect(find.textContaining('缓存'), findsOneWidget);
-        expect(find.textContaining('番茄导入'), findsOneWidget);
+        expect(find.text('Cập nhật'), findsOneWidget);
+        expect(find.textContaining('Cache'), findsOneWidget);
+        expect(find.textContaining('Nhập từ Fanqie'), findsOneWidget);
         final view = tester.widget<BookCollectionView>(
           find.byType(BookCollectionView),
         );

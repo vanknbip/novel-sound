@@ -12,41 +12,38 @@ void main() {
   const base = 'http://localhost:9000';
   const special = 'id &mode=changed#+/中文%';
 
-  test(
-    'book-backed audio goes directly to playback with default tone zero',
-    () async {
-      final sent = <Uri>[];
-      final transport = MockClient((request) async {
-        sent.add(request.url);
-        return _json(audioPlayFixture(itemId: special));
-      });
-      addTearDown(transport.close);
-      final api = ApiClient(client: transport, baseUrl: base);
-      final source = await api.audioSource(special, bookId: special);
-      expect(
-        sent.single.path,
-        '/api/v1/audio/books/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25'
-        '/chapters/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25',
-      );
-      expect(sent.single.queryParameters, {'tone_id': '0'});
-      expect(source.itemId, special);
-      expect(source.toneId, '0');
-      expect(source.duration, const Duration(milliseconds: 664741));
-      final alternate = await api.audioSource(
-        special,
-        bookId: special,
-        toneId: '2',
-      );
-      expect(sent.last.queryParameters['tone_id'], '2');
-      expect(alternate.toneId, '2');
-      expect(sent.map((uri) => uri.path), [
-        '/api/v1/audio/books/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25'
-            '/chapters/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25',
-        '/api/v1/audio/books/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25'
-            '/chapters/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25',
-      ]);
-    },
-  );
+  test('book-backed audio goes directly to playback with default tone zero', () async {
+    final sent = <Uri>[];
+    final transport = MockClient((request) async {
+      sent.add(request.url);
+      return _json(audioPlayFixture(itemId: special));
+    });
+    addTearDown(transport.close);
+    final api = ApiClient(client: transport, baseUrl: base);
+    final source = await api.audioSource(special, bookId: special);
+    expect(
+      sent.single.path,
+      '/api/v1/audio/books/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25'
+      '/chapters/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25',
+    );
+    expect(sent.single.queryParameters, {'tone_id': '0'});
+    expect(source.itemId, special);
+    expect(source.toneId, '0');
+    expect(source.duration, const Duration(milliseconds: 664741));
+    final alternate = await api.audioSource(
+      special,
+      bookId: special,
+      toneId: '2',
+    );
+    expect(sent.last.queryParameters['tone_id'], '2');
+    expect(alternate.toneId, '2');
+    expect(sent.map((uri) => uri.path), [
+      '/api/v1/audio/books/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25'
+          '/chapters/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25',
+      '/api/v1/audio/books/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25'
+          '/chapters/id%20%26mode%3Dchanged%23%2B%2F%E4%B8%AD%E6%96%87%25',
+    ]);
+  });
 
   test(
     'playback business failures are not hidden by outer code zero',
@@ -134,7 +131,9 @@ void main() {
       expect(voices.single.label, '默认音色');
     }
 
-    final transport = MockClient((_) async => throw http.ClientException('离线'));
+    final transport = MockClient(
+      (_) async => throw http.ClientException('Offline'),
+    );
     addTearDown(transport.close);
     final voices = await ApiClient(
       client: transport,
@@ -234,7 +233,11 @@ void main() {
       await expectLater(
         api.comicImages('chapter'),
         throwsA(
-          isA<ApiException>().having((e) => e.message, 'message', '未获取到漫画图片'),
+          isA<ApiException>().having(
+            (e) => e.message,
+            'message',
+            'Chưa lấy được ảnh truyện tranh',
+          ),
         ),
       );
     },

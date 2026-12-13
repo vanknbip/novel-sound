@@ -217,7 +217,9 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
       if (mounted) {
         setState(() {
           _result = AiSandboxResult(
-            title: cancel.isCompleted ? 'Đã dừng kiểm tra' : 'Kiểm tra thất bại',
+            title: cancel.isCompleted
+                ? 'Đã dừng kiểm tra'
+                : 'Kiểm tra thất bại',
             source: request.source,
             request: request,
             elapsed: watch.elapsed,
@@ -310,7 +312,10 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
               tooltip: 'Thêm công cụ',
               onSelected: (_) => _openJson(),
               itemBuilder: (_) => [
-                const PopupMenuItem(value: 'json', child: Text('Kiểm chứng JSON')),
+                const PopupMenuItem(
+                  value: 'json',
+                  child: Text('Kiểm chứng JSON'),
+                ),
               ],
             ),
           ],

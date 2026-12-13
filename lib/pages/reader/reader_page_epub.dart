@@ -47,12 +47,17 @@ extension _ReaderPageEpub on _ReaderPageState {
         widget.bookId,
       );
       if (_epubDocument == null) {
-        throw const FormatException('EPUB gốc của cuốn này đã bị thiếu, vui lòng nhập lại sách gốc');
+        throw const FormatException(
+          'EPUB gốc của cuốn này đã bị thiếu, vui lòng nhập lại sách gốc',
+        );
       }
     } on Exception catch (error) {
       _epubDocument = null;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _showMessage('Dàn trang sách gốc tạm thời không khả dụng, tiếp tục dùng nội dung đã lưu: $error');
+        if (mounted)
+          _showMessage(
+            'Dàn trang sách gốc tạm thời không khả dụng, tiếp tục dùng nội dung đã lưu: $error',
+          );
       });
     }
   }
@@ -154,7 +159,10 @@ extension _ReaderPageEpub on _ReaderPageState {
           final section = document.sections.indexWhere(
             (item) => item.chapterId == id,
           );
-          if (section < 0) throw const FormatException('Chương của sách gốc không khớp với mục lục đã lưu');
+          if (section < 0)
+            throw const FormatException(
+              'Chương của sách gốc không khớp với mục lục đã lưu',
+            );
           final projection = await _projectEpub(chapter.layout, id);
           final result = _ReaderEpubPreparedChapter(
             index: index,
@@ -445,7 +453,11 @@ extension _ReaderPageEpub on _ReaderPageState {
           (item) => item.chapterId == _chapter.itemId,
         );
         if (section < 0) {
-          return const Center(child: Text('Chương của sách gốc không khớp với mục lục đã lưu, vui lòng nhập lại'));
+          return const Center(
+            child: Text(
+              'Chương của sách gốc không khớp với mục lục đã lưu, vui lòng nhập lại',
+            ),
+          );
         }
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -675,7 +687,9 @@ extension _ReaderPageEpub on _ReaderPageState {
         if (actionUrl.isNotEmpty) {
           unawaited(_openEpubLink(actionUrl));
         } else if (event['unsupportedClick'] == true) {
-          _showMessage('Thao tác script trong sách của ảnh này tạm thời chưa được hỗ trợ, có thể xem ảnh');
+          _showMessage(
+            'Thao tác script trong sách của ảnh này tạm thời chưa được hỗ trợ, có thể xem ảnh',
+          );
         }
       case 'paragraphComment':
         unawaited(_showIdeas(focusParaIndex: number('paraIndex')));
@@ -814,7 +828,10 @@ extension _ReaderPageEpub on _ReaderPageState {
         if (uri.fragment.isNotEmpty) 'fragment': uri.fragment else 'offset': 0,
       });
     } on PlatformException catch (error) {
-      if (mounted) _showMessage('Định vị liên kết của cuốn này thất bại: ${error.message}');
+      if (mounted)
+        _showMessage(
+          'Định vị liên kết của cuốn này thất bại: ${error.message}',
+        );
     }
   }
 
@@ -827,7 +844,8 @@ extension _ReaderPageEpub on _ReaderPageState {
           _chapter.itemId == chapterId &&
           _progressReady;
     } on TimeoutException {
-      if (mounted) _showMessage('Dàn trang sách gốc chưa sẵn sàng, vui lòng thử lại sau');
+      if (mounted)
+        _showMessage('Dàn trang sách gốc chưa sẵn sàng, vui lòng thử lại sau');
       return false;
     }
   }

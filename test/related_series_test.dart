@@ -15,11 +15,9 @@ void main() {
   test(
     'official plan cell preserves series IDs and excludes unrelated videos',
     () {
-      final fixture =
-          jsonDecode(
-                File('test/fixtures/series_related.json').readAsStringSync(),
-              )
-              as Map<String, dynamic>;
+      final fixture = jsonDecode(
+        File('test/fixtures/series_related.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
       final entries = RelatedSeries.fromPayload(
         fixture['response'] as Map<String, dynamic>,
         currentSeriesId: fixture['series_id'] as String,
@@ -35,21 +33,18 @@ void main() {
     },
   );
 
-  test(
-    'same-series availability is driven by the album relation, not recommendations',
-    () {
-      SeriesDetail detail(dynamic relation) => SeriesDetail.fromPayload({
-        'code': 0,
-        'data': {
-          'video_data': {'related_album_id': relation},
-        },
-      });
-      expect(detail('7612345678901234567').hasRelatedSeries, isTrue);
-      for (final relation in [null, '', 'bad', 0, -1]) {
-        expect(detail(relation).hasRelatedSeries, isFalse);
-      }
-    },
-  );
+  test('same-series availability is driven by the album relation, not recommendations', () {
+    SeriesDetail detail(dynamic relation) => SeriesDetail.fromPayload({
+      'code': 0,
+      'data': {
+        'video_data': {'related_album_id': relation},
+      },
+    });
+    expect(detail('7612345678901234567').hasRelatedSeries, isTrue);
+    for (final relation in [null, '', 'bad', 0, -1]) {
+      expect(detail(relation).hasRelatedSeries, isFalse);
+    }
+  });
 
   testWidgets(
     'unavailable seasons cannot be selected and retry keeps exact target',
@@ -128,7 +123,7 @@ void main() {
 
     // 独立弹层统一走 HomeSheetFrame：标题、Lucide 关闭键都由 frame 提供。
     expect(find.byType(HomeSheetFrame), findsOneWidget);
-    expect(find.text('同系列剧'), findsOneWidget);
+    expect(find.text('Phim cùng loạt'), findsOneWidget);
     expect(find.byIcon(LucideIcons.x), findsOneWidget);
 
     final first = tester.getTopLeft(
@@ -164,12 +159,12 @@ void main() {
                     RelatedSeries(id: '3', title: '第三季', episodeCount: 96),
                   ],
                 ),
-            child: const Text('同系列'),
+            child: const Text('Cùng loạt'),
           ),
         ),
       ),
     );
-    await tester.tap(find.text('同系列'));
+    await tester.tap(find.text('Cùng loạt'));
     // 先起一帧让路由动画开始，再走满 200ms 滑入（否则量到的是入场位移）。
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
@@ -181,7 +176,7 @@ void main() {
     expect(panel.right, closeTo(800, .5));
     expect(panel.width, closeTo(800 / 3, .5));
     expect(panel.height, closeTo(600, .5));
-    expect(find.text('同系列剧'), findsOneWidget);
+    expect(find.text('Phim cùng loạt'), findsOneWidget);
     final title = tester.widget<Text>(find.text('第二季'));
     expect(title.style?.color, Colors.white);
     await tester.tap(find.byKey(const ValueKey('related-series-2')));

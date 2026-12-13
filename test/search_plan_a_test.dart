@@ -37,7 +37,7 @@ void main() {
 
     expect(find.byKey(const Key('search_suggestions')), findsOneWidget);
     expect(find.byKey(const Key('search-category-tabs')), findsOneWidget);
-    expect(searchSegment('综合'), findsOneWidget);
+    expect(searchSegment('Tổng hợp'), findsOneWidget);
     expect(searchSegment('书旗'), findsOneWidget);
   });
 
@@ -52,7 +52,7 @@ void main() {
           requests.add((query, tabType, offset));
           return Future.value([
             SearchTab(
-              title: tabType == 3 ? '书籍' : '综合',
+              title: tabType == 3 ? '书籍' : 'Tổng hợp',
               items: [_item('$tabType-$offset', '$query 结果')],
               hasMore: false,
             ),
@@ -79,7 +79,7 @@ void main() {
     await tester.tap(searchSegment('书旗'));
     await tester.pumpAndSettle();
     expect(shuqiCalls, ['测试']);
-    expect(find.text('不提供评分'), findsOneWidget);
+    expect(find.text('Không cung cấp điểm đánh giá'), findsOneWidget);
     expect(requests, hasLength(before), reason: '书旗不请求番茄分类');
 
     // 书旗与番茄分类是同一行互斥分段：点「小说」回到番茄并按该分类重新
@@ -87,7 +87,7 @@ void main() {
     await tester.tap(searchSegment('小说'));
     await tester.pumpAndSettle();
     expect(requests.last, ('测试', 3, 0));
-    expect(find.text('不提供评分'), findsNothing);
+    expect(find.text('Không cung cấp điểm đánh giá'), findsNothing);
   });
 
   testWidgets(
@@ -104,25 +104,25 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(searchRecentHeading), findsOneWidget);
-      expect(find.text('热搜榜'), findsOneWidget);
+      expect(find.text('Bảng tìm kiếm thịnh hành'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text(searchRecentHeading)).dy,
-        lessThan(tester.getTopLeft(find.text('热搜榜')).dy),
+        lessThan(tester.getTopLeft(find.text('Bảng tìm kiếm thịnh hành')).dy),
       );
 
       await tester.enterText(find.byType(TextField), '修');
       await tester.pumpAndSettle();
-      expect(find.text('热搜榜'), findsNothing);
+      expect(find.text('Bảng tìm kiếm thịnh hành'), findsNothing);
       expect(find.text('修仙'), findsOneWidget);
       expect(find.text('夜行司'), findsNothing);
 
       await tester.enterText(find.byType(TextField), '');
       await tester.pumpAndSettle();
-      expect(find.text('热搜榜'), findsOneWidget);
+      expect(find.text('Bảng tìm kiếm thịnh hành'), findsOneWidget);
 
       await tester.tap(searchSegment('书旗'));
       await tester.pumpAndSettle();
-      expect(find.text('热搜榜'), findsNothing);
+      expect(find.text('Bảng tìm kiếm thịnh hành'), findsNothing);
       expect(find.text(searchRecentHeading), findsOneWidget);
     },
   );
@@ -163,14 +163,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('按作品 ID 查找'), findsOneWidget);
+    expect(find.text('Tìm theo ID tác phẩm'), findsOneWidget);
     expect(find.text('精确作品'), findsOneWidget);
     expect(find.text(searchEndOfResults), findsNothing);
 
     await tester.tap(searchSegment('书旗'));
     await tester.pumpAndSettle();
 
-    expect(find.text('按作品 ID 查找'), findsNothing);
+    expect(find.text('Tìm theo ID tác phẩm'), findsNothing);
     expect(find.text('书旗作品'), findsOneWidget);
     expect(find.text(searchEndOfResults), findsOneWidget);
   });
@@ -188,7 +188,7 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
 
-    expect(find.text('不提供评分'), findsOneWidget);
+    expect(find.text('Không cung cấp điểm đánh giá'), findsOneWidget);
     expect(searchScoreFilter, findsNothing);
   });
 
@@ -200,7 +200,7 @@ void main() {
             (query, {required int tabType, required int offset}) async {
               return [
                 SearchTab(
-                  title: '综合',
+                  title: 'Tổng hợp',
                   items: [_item('one', '列表作品')],
                   hasMore: false,
                 ),
@@ -211,9 +211,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final footer = tester.widget<Text>(find.text(searchEndOfResults));
-    final scheme = Theme.of(
-      tester.element(find.text(searchEndOfResults)),
-    ).colorScheme;
+    final scheme = Theme.of(tester.element(find.text(searchEndOfResults)))
+        .colorScheme;
     expect(footer.style?.color, scheme.onSurfaceVariant);
     expect(footer.style?.color, isNot(scheme.onSurface));
   });
@@ -232,7 +231,7 @@ void main() {
             (query, {required int tabType, required int offset}) async {
               return [
                 SearchTab(
-                  title: '综合',
+                  title: 'Tổng hợp',
                   items: [_item('one', '列表作品')],
                   hasMore: false,
                 ),

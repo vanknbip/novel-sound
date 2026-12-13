@@ -111,7 +111,7 @@ void main() {
         find.byKey(const ValueKey('reader-bookmark-pull-ribbon')),
         findsOneWidget,
       );
-      expect(find.text('下拉添加书签'), findsOneWidget);
+      expect(find.text('Kéo xuống để thêm dấu trang'), findsOneWidget);
       expect(saves, 0);
       await short.up();
       await tester.pump();
@@ -121,16 +121,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(_translation(tester), 0);
       expect(saves, 0);
-      expect(find.text('下拉添加书签'), findsNothing);
+      expect(find.text('Kéo xuống để thêm dấu trang'), findsNothing);
 
       final pull = await _pull(tester);
-      expect(find.text('松手添加书签'), findsOneWidget);
+      expect(find.text('Thả tay để thêm dấu trang'), findsOneWidget);
       expect(saves, 0);
       await pull.up();
       await tester.pumpAndSettle();
       expect(saves, 1);
       expect(_translation(tester), 0);
-      expect(find.text('松手添加书签'), findsNothing);
+      expect(find.text('Thả tay để thêm dấu trang'), findsNothing);
     },
   );
 
@@ -150,17 +150,17 @@ void main() {
 
       // Accepted OS pointer cancellation must not be treated as drag release.
       final armed = await _pull(tester);
-      expect(find.text('松手添加书签'), findsOneWidget);
+      expect(find.text('Thả tay để thêm dấu trang'), findsOneWidget);
       await armed.cancel();
       await tester.pumpAndSettle();
       expect(saves, 0);
       expect(_translation(tester), 0);
 
       final withdrawn = await _pull(tester);
-      expect(find.text('松手添加书签'), findsOneWidget);
+      expect(find.text('Thả tay để thêm dấu trang'), findsOneWidget);
       await withdrawn.moveBy(const Offset(0, -130));
       await tester.pump();
-      expect(find.text('松手添加书签'), findsNothing);
+      expect(find.text('Thả tay để thêm dấu trang'), findsNothing);
       await withdrawn.up();
       await tester.pumpAndSettle();
       expect(saves, 0);
@@ -173,7 +173,7 @@ void main() {
       final interrupted = await _pull(tester);
       enabled.value = false;
       await tester.pump();
-      expect(find.text('松手添加书签'), findsNothing);
+      expect(find.text('Thả tay để thêm dấu trang'), findsNothing);
       expect(_translation(tester), 0);
       await interrupted.up();
       await tester.pumpAndSettle();
@@ -233,7 +233,7 @@ void main() {
     expect(restingRibbon.right, tester.getSize(find.byKey(_bodyKey)).width - 4);
 
     final short = await _pull(tester, distance: 40);
-    expect(find.text('下拉删除书签'), findsOneWidget);
+    expect(find.text('Kéo xuống để xóa dấu trang'), findsOneWidget);
     expect(
       tester.getSize(find.byKey(_savedKey)).height,
       closeTo(72 + _translation(tester), 0.01),
@@ -244,8 +244,8 @@ void main() {
     expect(find.byKey(_savedKey), findsOneWidget);
 
     final armed = await _pull(tester);
-    expect(find.text('松手删除书签'), findsOneWidget);
-    expect(find.text('松手添加书签'), findsNothing);
+    expect(find.text('Thả tay để xóa dấu trang'), findsOneWidget);
+    expect(find.text('Thả tay để thêm dấu trang'), findsNothing);
     expect(removes, 0);
     await armed.up();
     await tester.pumpAndSettle();
@@ -298,7 +298,11 @@ void main() {
             );
             final pull = await _pull(tester, distance: paged ? 110 : 220);
             expect(
-              find.text(initiallySaved ? '松手删除书签' : '松手添加书签'),
+              find.text(
+                initiallySaved
+                    ? 'Thả tay để xóa dấu trang'
+                    : 'Thả tay để thêm dấu trang',
+              ),
               findsOneWidget,
             );
             switch (interruption) {
@@ -388,7 +392,7 @@ void main() {
     expect(find.byKey(_savedKey), findsNothing);
     expect(exposed, findsNothing);
     final pull = await _pull(tester);
-    expect(find.text('松手删除书签'), findsOneWidget);
+    expect(find.text('Thả tay để xóa dấu trang'), findsOneWidget);
     expect(find.byKey(_savedKey), findsNothing);
     expect(exposed, findsOneWidget);
     expect(tester.getSize(exposed).width, 10);
@@ -486,7 +490,7 @@ void main() {
       controller.jumpTo(0);
       await tester.pump();
       final cancelled = await _pull(tester, distance: 220);
-      expect(find.text('松手添加书签'), findsOneWidget);
+      expect(find.text('Thả tay để thêm dấu trang'), findsOneWidget);
       await cancelled.cancel();
       await tester.pumpAndSettle();
       expect(saves, 0);
@@ -500,7 +504,7 @@ void main() {
       controller.jumpTo(0);
       await tester.pump();
       final pull = await _pull(tester, distance: 220);
-      expect(find.text('松手添加书签'), findsOneWidget);
+      expect(find.text('Thả tay để thêm dấu trang'), findsOneWidget);
       expect(_translation(tester), greaterThan(0));
       expect(saves, 0);
       await pull.up();
@@ -542,7 +546,7 @@ void main() {
         controller.jumpTo(0);
         await tester.pump();
         final pull = await _pull(tester, distance: 220);
-        expect(find.text('松手删除书签'), findsOneWidget);
+        expect(find.text('Thả tay để xóa dấu trang'), findsOneWidget);
         expect(removes, 0);
         await pull.up();
         await tester.pumpAndSettle();
@@ -572,7 +576,10 @@ void main() {
       await (await _pull(tester)).up();
       await tester.pumpAndSettle();
       expect(find.byKey(_savedKey), findsOneWidget);
-      expect(find.bySemanticsLabel('当前页已添加书签'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Trang hiện tại đã thêm dấu trang'),
+        findsOneWidget,
+      );
       enabled.value = false;
       await tester.pump();
       expect(find.byKey(_savedKey), findsOneWidget);
@@ -597,7 +604,7 @@ void main() {
         onAdd: () async {},
       );
       final pull = await _pull(tester, distance: 200);
-      final hint = tester.getRect(find.text('松手添加书签'));
+      final hint = tester.getRect(find.text('Thả tay để thêm dấu trang'));
       final ribbon = tester.getRect(
         find.byKey(const ValueKey('reader-bookmark-pull-ribbon')),
       );

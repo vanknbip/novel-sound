@@ -101,7 +101,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('reader-find-result-0')));
     await pumpReaderAndSettle(tester);
-    expect(find.text('正文已更新，请重新查找'), findsNothing);
+    expect(find.text('Nội dung đã cập nhật, vui lòng tìm lại'), findsNothing);
     expect(
       tester.widget<ReaderPagedView>(find.byType(ReaderPagedView)).pageIndex,
       greaterThan(0),
@@ -582,9 +582,8 @@ Future<void> _menu(WidgetTester tester) async {
 
 Widget _app(Widget child) => MaterialApp(
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(disableAnimations: true, highContrast: true),
+    data: MediaQuery.of(context)
+        .copyWith(disableAnimations: true, highContrast: true),
     child: PerformanceScope(
       preferences: const PerformancePreferences(enabled: true),
       child: child!,

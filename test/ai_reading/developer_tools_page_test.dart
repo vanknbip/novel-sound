@@ -180,9 +180,9 @@ void main() {
   }
 
   Future<void> jsonPage(WidgetTester tester) async {
-    await tester.tap(find.byTooltip('更多工具'));
+    await tester.tap(find.byTooltip('Thêm công cụ'));
     await settle(tester);
-    await tester.tap(find.text('JSON 校验'));
+    await tester.tap(find.text('Kiểm chứng JSON'));
     await settle(tester);
   }
 
@@ -221,17 +221,17 @@ void main() {
       );
       await jsonPage(tester);
       gaps['json'] = gap(find.byType(AiSandboxField).first);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
-      await tester.tap(find.text('查看请求'));
+      await tester.tap(find.text('Xem yêu cầu'));
       await settle(tester);
       gaps['request'] = gap(find.byType(AiSandboxTabs));
       expect(find.text('当前配置预览'), findsNothing);
       expect(find.text('本次请求快照'), findsNothing);
       expect(find.text('Fixture / fixture-model'), findsNothing);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
-      await tester.tap(find.text('行为提示词'));
+      await tester.tap(find.text('Prompt hành vi'));
       await settle(tester);
       final promptPanel = find.byKey(const ValueKey('sandbox-prompt-panel'));
       gaps['editor'] = gap(promptPanel);
@@ -252,7 +252,7 @@ void main() {
         );
       }
       expect(tester.takeException(), isNull);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
       await tester.pumpWidget(const SizedBox.shrink());
       await settle(tester);
@@ -330,7 +330,7 @@ void main() {
             tester.getRect(find.byType(Icon)).right,
             lessThan(tester.getRect(find.text(provider.data!)).left),
           );
-          expect(find.text('查看请求').hitTestable(), findsOneWidget);
+          expect(find.text('Xem yêu cầu').hitTestable(), findsOneWidget);
           expect(tester.takeException(), isNull);
         }
       }
@@ -376,7 +376,7 @@ void main() {
     expect(response.minLines, 8);
     expect(response.style!.fontFamily, 'monospace');
     expect(response.style!.fontSize, 13);
-    await tester.tap(find.byTooltip('返回'));
+    await tester.tap(find.byTooltip('Quay lại'));
     await settle(tester);
     tester.view.physicalSize = const Size(1024, 768);
     await settle(tester);
@@ -386,7 +386,9 @@ void main() {
       greaterThanOrEqualTo(240),
     );
     final input = tester.getRect(find.byType(AiSandboxField));
-    final empty = tester.getRect(find.text('测试结果将在这里显示'));
+    final empty = tester.getRect(
+      find.text('Kết quả kiểm tra sẽ hiển thị tại đây'),
+    );
     expect(empty.left, greaterThanOrEqualTo(input.right + 40));
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -423,13 +425,13 @@ void main() {
         final menu = find.byIcon(Icons.more_horiz);
         expect(menu.hitTestable(), findsOneWidget);
         expect(
-          tester.getSize(find.byTooltip('更多工具')).shortestSide,
+          tester.getSize(find.byTooltip('Thêm công cụ')).shortestSide,
           greaterThanOrEqualTo(44),
         );
         await jsonPage(tester);
         expectActionsRight();
-        await visible(tester, find.text('使用测试正文'));
-        await tester.tap(find.text('使用测试正文'));
+        await visible(tester, find.text('Sử dụng nội dung thử nghiệm'));
+        await tester.tap(find.text('Sử dụng nội dung thử nghiệm'));
         expect(
           tester
               .widget<TextField>(find.byType(TextField).first)
@@ -437,8 +439,8 @@ void main() {
               .text,
           aiSandboxSample,
         );
-        await visible(tester, find.widgetWithText(TextButton, '填入示例'));
-        await tester.tap(find.widgetWithText(TextButton, '填入示例'));
+        await visible(tester, find.widgetWithText(TextButton, 'Điền ví dụ'));
+        await tester.tap(find.widgetWithText(TextButton, 'Điền ví dụ'));
         expect(
           tester
               .widget<TextField>(find.byType(TextField).last)
@@ -457,7 +459,7 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    final title = tester.getRect(find.text('行为提示词'));
+    final title = tester.getRect(find.text('Prompt hành vi'));
     final source = tester.getRect(find.text('全局'));
     final arrow = tester.getRect(find.byIcon(Icons.chevron_right));
     expect(source.center.dy, closeTo(title.center.dy, 1));
@@ -469,23 +471,25 @@ void main() {
     );
     final inputWidth = tester.getSize(find.byType(AiSandboxField)).width;
     expect(
-      tester.getSize(find.widgetWithText(FilledButton, '开始测试')).width,
+      tester
+          .getSize(find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'))
+          .width,
       closeTo(inputWidth, 1),
     );
-    await tester.tap(find.text('行为提示词'));
+    await tester.tap(find.text('Prompt hành vi'));
     await settle(tester);
     final editor = tester.widget<TextField>(find.byType(TextField));
     expect(editor.style!.fontSize, 15);
     expect(editor.style!.height, 1.8);
     expect(editor.expands, isTrue);
     await tester.enterText(find.byType(TextField), '本次校对规则');
-    await tester.tap(find.text('使用'));
+    await tester.tap(find.text('Sử dụng'));
     await settle(tester);
     expect(
       tester.getCenter(find.text('本次自定义')).dy,
-      closeTo(tester.getCenter(find.text('行为提示词')).dy, 1),
+      closeTo(tester.getCenter(find.text('Prompt hành vi')).dy, 1),
     );
-    expect(find.text('查看本次请求'), findsNothing);
+    expect(find.text('Xem yêu cầu lần này'), findsNothing);
     tester.view.physicalSize = const Size(320, 900);
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.textScaleFactorTestValue = 2;
@@ -507,7 +511,7 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    expect(find.text('AI 测试台'), findsOneWidget);
+    expect(find.text('Bàn thử AI'), findsOneWidget);
     expect(find.textContaining('WebDAV'), findsNothing);
     expect(
       tester
@@ -515,33 +519,33 @@ void main() {
           .value,
       isTrue,
     );
-    await visible(tester, find.text('行为提示词'));
-    await tester.tap(find.text('行为提示词'));
+    await visible(tester, find.text('Prompt hành vi'));
+    await tester.tap(find.text('Prompt hành vi'));
     await settle(tester);
     await tester.enterText(find.byType(TextField), '本次校对规则');
-    await tester.tap(find.text('使用'));
+    await tester.tap(find.text('Sử dụng'));
     await settle(tester);
     expect(find.text('本次自定义'), findsOneWidget);
     expect(settings.global.behaviorPrompt, '全局校对规则');
-    await tester.tap(find.text('行为提示词'));
+    await tester.tap(find.text('Prompt hành vi'));
     await settle(tester);
     await tester.enterText(find.byType(TextField), '');
-    await tester.tap(find.text('使用'));
+    await tester.tap(find.text('Sử dụng'));
     await settle(tester);
-    expect(find.text('提示词不能为空'), findsOneWidget);
-    await tester.tap(find.text('恢复全局'));
+    expect(find.text('Prompt không được để trống'), findsOneWidget);
+    await tester.tap(find.text('Khôi phục toàn cục'));
     await settle(tester);
-    await tester.tap(find.byTooltip('返回'));
+    await tester.tap(find.byTooltip('Quay lại'));
     await settle(tester);
     expect(find.text('本次自定义'), findsOneWidget);
-    await tester.tap(find.text('行为提示词'));
+    await tester.tap(find.text('Prompt hành vi'));
     await settle(tester);
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
       '本次校对规则',
     );
-    await tester.tap(find.text('恢复全局'));
-    await tester.tap(find.text('使用'));
+    await tester.tap(find.text('Khôi phục toàn cục'));
+    await tester.tap(find.text('Sử dụng'));
     await settle(tester);
     expect(find.text('全局'), findsOneWidget);
     await tester.tap(find.byType(AiSandboxRestoreOption));
@@ -575,9 +579,8 @@ void main() {
                 ],
               ),
               builder: (context, child) => MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: TextScaler.linear(2)),
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(2)),
                 child: child!,
               ),
               home: Scaffold(
@@ -593,7 +596,7 @@ void main() {
           );
           await settle(tester);
           expect(find.byType(Tab), findsNWidgets(2));
-          expect(find.text('原始 JSON'), findsNothing);
+          expect(find.text('JSON gốc'), findsNothing);
           final preview = tester.widget<SelectableText>(
             find.byKey(const ValueKey('sandbox-preview')),
           );
@@ -607,7 +610,7 @@ void main() {
           final tabs = tester.widget<TabBar>(find.byType(TabBar));
           expect(tabs.indicatorWeight, 2);
           expect(tabs.labelColor, isNot(tabs.unselectedLabelColor));
-          await tester.tap(find.text('修改详情'));
+          await tester.tap(find.text('Chi tiết chỉnh sửa'));
           await settle(tester);
           expect(find.byKey(const ValueKey('sandbox-preview')), findsNothing);
           final original = tester.widget<SelectableText>(
@@ -642,7 +645,7 @@ void main() {
         ),
       );
       await settle(tester);
-      expect(find.text('校验未通过'), findsOneWidget);
+      expect(find.text('Kiểm tra không đạt'), findsOneWidget);
       expect(find.byType(Tab), findsNothing);
       final raw = tester.widget<SelectableText>(
         find.byKey(const ValueKey('sandbox-raw')),
@@ -666,10 +669,10 @@ void main() {
         find.byType(TextField).last,
         '{"edits":[{"original":"错","replacement":"","category":"删除重复字","reason":"测试删除"}]}',
       );
-      await visible(tester, find.text('校验并预览'));
-      await tester.tap(find.text('校验并预览'));
+      await visible(tester, find.text('Kiểm tra và xem trước'));
+      await tester.tap(find.text('Kiểm tra và xem trước'));
       await settle(tester);
-      expect(find.text('校验通过'), findsOneWidget);
+      expect(find.text('Kiểm tra đạt'), findsOneWidget);
       final preview = tester.widget<SelectableText>(
         find.byKey(const ValueKey('sandbox-preview')),
       );
@@ -677,7 +680,7 @@ void main() {
         preview.textSpan!.toPlainText(includeSemanticsLabels: false),
         '唯一│字。',
       );
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
       expect(
         tester.widget<TextField>(find.byType(TextField)).controller!.text,
@@ -688,13 +691,13 @@ void main() {
         tester.widget<TextField>(find.byType(TextField).first).controller!.text,
         '唯一错字。',
       );
-      expect(find.text('校验通过'), findsOneWidget);
+      expect(find.text('Kiểm tra đạt'), findsOneWidget);
       await tester.enterText(
         find.byType(TextField).last,
         '{"edits":[{"original":"不存在","replacement":"改","category":"自定义类别","reason":"原因"}]}',
       );
-      await visible(tester, find.text('校验并预览'));
-      await tester.tap(find.text('校验并预览'));
+      await visible(tester, find.text('Kiểm tra và xem trước'));
+      await tester.tap(find.text('Kiểm tra và xem trước'));
       await settle(tester);
       expect(find.textContaining('ORIGINAL_NOT_FOUND'), findsOneWidget);
       expect(find.textContaining('第 1 条修改'), findsOneWidget);
@@ -710,7 +713,7 @@ void main() {
       await open(tester, client: client);
       // Keep the Future in a record: returning it directly would await the run.
       late Future<void> done;
-      final button = find.widgetWithText(FilledButton, '开始测试');
+      final button = find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra');
       await visible(tester, button);
       final callback =
           tester.widget<FilledButton>(button).onPressed!
@@ -721,7 +724,7 @@ void main() {
         client.delta('推理', reasoning: true);
       });
       await settle(tester);
-      expect(find.textContaining('思考中'), findsOneWidget);
+      expect(find.textContaining('Đang suy nghĩ'), findsOneWidget);
       expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
       tester.view.physicalSize = const Size(320, 900);
       tester.view.devicePixelRatio = 1;
@@ -732,7 +735,7 @@ void main() {
       await settle(tester);
       final startRect = tester.getRect(find.byType(FilledButton));
       final stopRect = tester.getRect(
-        find.widgetWithText(OutlinedButton, '停止'),
+        find.widgetWithText(OutlinedButton, 'Dừng'),
       );
       expect(
         startRect.width,
@@ -770,8 +773,8 @@ void main() {
           ),
         ),
       );
-      await visible(tester, find.text('查看请求'));
-      await tester.tap(find.text('查看请求'));
+      await visible(tester, find.text('Xem yêu cầu'));
+      await tester.tap(find.text('Xem yêu cầu'));
       await settle(tester);
       expect(
         tester
@@ -783,7 +786,7 @@ void main() {
       );
       expect(find.text(system), findsOneWidget);
       expect(client.aborted.isCompleted, isFalse);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
       const raw = ' { "edits" : [] } ';
       await tester.runAsync(() async {
@@ -792,7 +795,7 @@ void main() {
         await done.timeout(const Duration(seconds: 5));
       });
       await settle(tester);
-      await visible(tester, find.text('测试完成'));
+      await visible(tester, find.text('Kiểm tra hoàn tất'));
       expect(find.text('0 处修改'), findsOneWidget);
       expect(find.text('150 tokens'), findsOneWidget);
       final result = tester
@@ -800,10 +803,10 @@ void main() {
           .result!;
       expect(result.request!.settings.modelId, 'fixture-model');
       expect(result.request!.behaviorSource, '全局提示词');
-      expect(find.text('上次结果'), findsOneWidget);
+      expect(find.text('Kết quả lần trước'), findsOneWidget);
       expect(find.text('fixture-model · 全局提示词 · 去屏蔽词开启'), findsOneWidget);
-      await visible(tester, find.text('查看请求'));
-      await tester.tap(find.text('查看请求'));
+      await visible(tester, find.text('Xem yêu cầu'));
+      await tester.tap(find.text('Xem yêu cầu'));
       await settle(tester);
       expect(
         tester
@@ -814,10 +817,10 @@ void main() {
         'other-model',
       );
       expect(find.textContaining('后来修改的全局规则'), findsOneWidget);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
-      await visible(tester, find.text('查看本次请求'));
-      await tester.tap(find.text('查看本次请求'));
+      await visible(tester, find.text('Xem yêu cầu lần này'));
+      await tester.tap(find.text('Xem yêu cầu lần này'));
       await settle(tester);
       expect(
         tester
@@ -828,14 +831,14 @@ void main() {
         'fixture-model',
       );
       expect(find.text(system), findsOneWidget);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
       await tester.enterText(find.byType(TextField), '下一次的正文');
-      await visible(tester, find.text('行为提示词'));
-      await tester.tap(find.text('行为提示词'));
+      await visible(tester, find.text('Prompt hành vi'));
+      await tester.tap(find.text('Prompt hành vi'));
       await settle(tester);
       await tester.enterText(find.byType(TextField), '下一次自定义规则');
-      await tester.tap(find.text('使用'));
+      await tester.tap(find.text('Sử dụng'));
       await settle(tester);
       await tester.tap(find.byType(AiSandboxRestoreOption));
       await settle(tester);
@@ -848,8 +851,8 @@ void main() {
       expect(result.request!.source, aiSandboxSample);
       expect(result.request!.behavior, '全局校对规则');
       expect(result.request!.restore, isTrue);
-      await visible(tester, find.text('查看请求'));
-      await tester.tap(find.text('查看请求'));
+      await visible(tester, find.text('Xem yêu cầu'));
+      await tester.tap(find.text('Xem yêu cầu'));
       await settle(tester);
       expect(
         find.text(
@@ -864,19 +867,19 @@ void main() {
       await tester.tap(find.text('User'));
       await settle(tester);
       expect(find.text('下一次的正文'), findsOneWidget);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
-      await visible(tester, find.text('查看本次请求'));
-      await tester.tap(find.text('查看本次请求'));
+      await visible(tester, find.text('Xem yêu cầu lần này'));
+      await tester.tap(find.text('Xem yêu cầu lần này'));
       await settle(tester);
       expect(find.text(system), findsOneWidget);
       await tester.tap(find.text('User'));
       await settle(tester);
       expect(find.text(aiSandboxSample), findsOneWidget);
-      await tester.tap(find.byTooltip('返回'));
+      await tester.tap(find.byTooltip('Quay lại'));
       await settle(tester);
-      await visible(tester, find.text('原始 JSON'));
-      await tester.tap(find.text('原始 JSON'));
+      await visible(tester, find.text('JSON gốc'));
+      await tester.tap(find.text('JSON gốc'));
       await settle(tester);
       expect(
         tester
@@ -884,7 +887,7 @@ void main() {
             .data,
         raw,
       );
-      await tester.tap(find.text('用于 JSON 校验'));
+      await tester.tap(find.text('Dùng để kiểm tra JSON'));
       await settle(tester);
       expect(
         tester.widget<TextField>(find.byType(TextField).first).controller!.text,
@@ -906,11 +909,14 @@ void main() {
       final client = (await tester.runAsync(() async => _SseClient()))!;
       await open(tester, client: client);
       late Future<void> done;
-      await visible(tester, find.widgetWithText(FilledButton, '开始测试'));
+      await visible(
+        tester,
+        find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
+      );
       final callback =
           tester
                   .widget<FilledButton>(
-                    find.widgetWithText(FilledButton, '开始测试'),
+                    find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
                   )
                   .onPressed!
               as Future<void> Function();
@@ -920,14 +926,14 @@ void main() {
         client.delta('{"edits":');
       });
       await settle(tester);
-      await tester.tap(find.text('停止'));
+      await tester.tap(find.text('Dừng'));
       await tester.runAsync(() async {
         await client.aborted.future.timeout(const Duration(seconds: 5));
         await done.timeout(const Duration(seconds: 5));
       });
       await settle(tester);
-      expect(find.text('测试已停止'), findsOneWidget);
-      expect(find.text('Token 用量未知'), findsOneWidget);
+      expect(find.text('Đã dừng kiểm tra'), findsOneWidget);
+      expect(find.text('Lượng dùng Token không rõ'), findsOneWidget);
       expect(client.calls, 1);
       expect(
         tester
@@ -946,10 +952,15 @@ void main() {
     final client = (await tester.runAsync(() async => _SseClient()))!;
     await open(tester, client: client);
     late Future<void> done;
-    await visible(tester, find.widgetWithText(FilledButton, '开始测试'));
+    await visible(
+      tester,
+      find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
+    );
     final callback =
         tester
-                .widget<FilledButton>(find.widgetWithText(FilledButton, '开始测试'))
+                .widget<FilledButton>(
+                  find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
+                )
                 .onPressed!
             as Future<void> Function();
     await tester.runAsync(() async {
@@ -959,10 +970,10 @@ void main() {
     await settle(tester);
     await jsonPage(tester);
     expect(client.aborted.isCompleted, isFalse);
-    await tester.tap(find.byTooltip('返回'));
+    await tester.tap(find.byTooltip('Quay lại'));
     await settle(tester);
     expect(client.aborted.isCompleted, isFalse);
-    await tester.tap(find.byTooltip('返回'));
+    await tester.tap(find.byTooltip('Quay lại'));
     await settle(tester);
     await tester.runAsync(() async {
       await client.aborted.future.timeout(const Duration(seconds: 5));
@@ -981,11 +992,14 @@ void main() {
         () => settings.saveGlobal(settings.global.copyWith(enabled: false)),
       );
       await open(tester, client: client);
-      await visible(tester, find.widgetWithText(FilledButton, '开始测试'));
+      await visible(
+        tester,
+        find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
+      );
       final callback =
           tester
                   .widget<FilledButton>(
-                    find.widgetWithText(FilledButton, '开始测试'),
+                    find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
                   )
                   .onPressed!
               as Future<void> Function();
@@ -999,9 +1013,9 @@ void main() {
       expect(result.requests, 0);
       expect(result.request!.settings.modelId, 'fixture-model');
       expect(client.calls, 0);
-      expect(find.text('查看本次请求'), findsNothing);
-      await visible(tester, find.text('查看请求'));
-      await tester.tap(find.text('查看请求'));
+      expect(find.text('Xem yêu cầu lần này'), findsNothing);
+      await visible(tester, find.text('Xem yêu cầu'));
+      await tester.tap(find.text('Xem yêu cầu'));
       await settle(tester);
       expect(
         tester
@@ -1028,12 +1042,15 @@ void main() {
       );
       final observer = (await tester.runAsync(() async => _DialogObserver()))!;
       await open(tester, client: client, observer: observer);
-      await visible(tester, find.widgetWithText(FilledButton, '开始测试'));
+      await visible(
+        tester,
+        find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
+      );
       late Future<void> done;
       final callback =
           tester
                   .widget<FilledButton>(
-                    find.widgetWithText(FilledButton, '开始测试'),
+                    find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
                   )
                   .onPressed!
               as Future<void> Function();
@@ -1042,10 +1059,10 @@ void main() {
         await observer.shown.future.timeout(const Duration(seconds: 5));
       });
       await settle(tester);
-      expect(find.text('本次请求将超出预算'), findsOneWidget);
+      expect(find.text('Yêu cầu lần này sẽ vượt ngân sách'), findsOneWidget);
       expect(client.calls, 0);
-      expect(find.text('查看本次请求'), findsNothing);
-      await tester.tap(find.text('仍然请求'));
+      expect(find.text('Xem yêu cầu lần này'), findsNothing);
+      await tester.tap(find.text('Vẫn yêu cầu'));
       await tester.runAsync(() async {
         await client.received.future.timeout(const Duration(seconds: 5));
         client.delta('{"edits":[]}');
@@ -1053,7 +1070,7 @@ void main() {
         await done.timeout(const Duration(seconds: 5));
       });
       await settle(tester);
-      expect(find.text('测试完成'), findsOneWidget);
+      expect(find.text('Kiểm tra hoàn tất'), findsOneWidget);
       expect(client.calls, 1);
       expect(settings.global.dailyRequestLimit, 0);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -1079,9 +1096,8 @@ void main() {
               mode: AiOutputMode.jsonSchema,
             ),
             providerId: provider.id,
-            endpoint: AiChatCompletionsClient.endpoint(
-              provider.baseUrl,
-            ).toString(),
+            endpoint: AiChatCompletionsClient.endpoint(provider.baseUrl)
+                .toString(),
             apiFamily: 'chat.completions',
             modelId: 'fixture-model',
             outputMode: AiOutputMode.jsonSchema,
@@ -1093,12 +1109,15 @@ void main() {
         );
       });
       await open(tester, client: client);
-      await visible(tester, find.widgetWithText(FilledButton, '开始测试'));
+      await visible(
+        tester,
+        find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
+      );
       late Future<void> done;
       final callback =
           tester
                   .widget<FilledButton>(
-                    find.widgetWithText(FilledButton, '开始测试'),
+                    find.widgetWithText(FilledButton, 'Bắt đầu kiểm tra'),
                   )
                   .onPressed!
               as Future<void> Function();
@@ -1122,7 +1141,7 @@ void main() {
       final system =
           (client.body!['messages'] as List).first['content'] as String;
       expect(system, isNot(contains(kAiJsonObjectProtocol.trim())));
-      expect(find.text('测试失败'), findsOneWidget);
+      expect(find.text('Kiểm tra thất bại'), findsOneWidget);
       expect(find.textContaining('FINISH_REASON_LENGTH'), findsOneWidget);
       expect(
         tester
@@ -1166,9 +1185,8 @@ void main() {
               ],
             ),
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(2)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(2)),
               child: child!,
             ),
             home: const DeveloperToolsPage(),
@@ -1196,11 +1214,11 @@ void main() {
       addTearDown(tester.view.resetViewPadding);
       addTearDown(tester.view.resetViewInsets);
       await settle(tester);
-      await visible(tester, find.text('行为提示词'));
-      await tester.tap(find.text('行为提示词'));
+      await visible(tester, find.text('Prompt hành vi'));
+      await tester.tap(find.text('Prompt hành vi'));
       await settle(tester);
       await tester.enterText(find.byType(TextField), '');
-      await tester.tap(find.text('使用'));
+      await tester.tap(find.text('Sử dụng'));
       await settle(tester);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

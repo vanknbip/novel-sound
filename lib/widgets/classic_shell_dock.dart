@@ -319,9 +319,8 @@ class _ClassicShellDockState extends State<ClassicShellDock> {
         : Colors.white.withValues(alpha: .75);
     final indicatorColor = eink
         ? Colors.black
-        : HomePalette.accentOf(
-            context,
-          ).withValues(alpha: glassDark ? .20 : .12);
+        : HomePalette.accentOf(context)
+              .withValues(alpha: glassDark ? .20 : .12);
     final borderRadius = BorderRadius.circular(_dockRadius);
     final navBar = SizedBox(
       key: const ValueKey('classic-navigation-bar'),
@@ -434,9 +433,8 @@ class _ClassicShellDockState extends State<ClassicShellDock> {
                             offset: const Offset(0, 8),
                           ),
                           BoxShadow(
-                            color: HomePalette.accentOf(
-                              context,
-                            ).withValues(alpha: glassDark ? .06 : .03),
+                            color: HomePalette.accentOf(context)
+                                .withValues(alpha: glassDark ? .06 : .03),
                             blurRadius: 14,
                             offset: const Offset(0, 2),
                           ),

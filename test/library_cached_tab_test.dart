@@ -184,16 +184,16 @@ void main() {
           app(classic: classic, browse: () => browsed++),
         );
         await settle(tester);
-        expect(find.text('书架'), findsWidgets);
-        expect(find.text('浏览历史'), findsOneWidget);
-        expect(find.text('收藏'), findsOneWidget);
+        expect(find.text('Kệ sách'), findsWidgets);
+        expect(find.text('Lịch sử duyệt'), findsOneWidget);
+        expect(find.text('Yêu thích'), findsOneWidget);
         expect(find.text('已缓存'), findsOneWidget);
-        expect(find.text('查看已缓存'), findsOneWidget);
+        expect(find.text('Xem đã cache'), findsOneWidget);
         expect(find.text('查看离线缓存'), findsNothing);
         await tester.tap(find.byKey(const Key('shelf-cached-books-button')));
         await settle(tester);
         expect(find.byType(LibraryCachedView), findsOneWidget);
-        expect(find.text('暂无已缓存内容'), findsOneWidget);
+        expect(find.text('Chưa có nội dung đã cache'), findsOneWidget);
         await tester.tap(cachedChip('video'));
         await pumpReaderAndSettle(tester);
         expect(find.text('暂无已缓存的短剧'), findsOneWidget);
@@ -204,14 +204,14 @@ void main() {
         expect(browsed, 1);
         await tester.drag(find.byType(TabSwipeArea), const Offset(300, 0));
         await settle(tester);
-        expect(find.text('暂无收藏内容'), findsOneWidget);
-        await tester.tap(find.text('浏览历史'));
+        expect(find.text('Chưa có nội dung yêu thích'), findsOneWidget);
+        await tester.tap(find.text('Lịch sử duyệt'));
         await settle(tester);
-        expect(find.text('未找到相关内容'), findsOneWidget);
+        expect(find.text('Không tìm thấy nội dung liên quan'), findsOneWidget);
         await tester.ensureVisible(find.text('已缓存'));
         await tester.tap(find.text('已缓存'));
         await settle(tester);
-        expect(find.text('暂无已缓存内容'), findsOneWidget);
+        expect(find.text('Chưa có nội dung đã cache'), findsOneWidget);
         expect(tester.takeException(), isNull);
         await pumpReaderWidget(tester, const SizedBox.shrink());
       },
@@ -301,8 +301,8 @@ void main() {
         }
         await tester.tap(cachedChip('video'));
         await pumpReaderAndSettle(tester);
-        await tester.ensureVisible(find.text('浏览历史'));
-        await tester.tap(find.text('浏览历史'));
+        await tester.ensureVisible(find.text('Lịch sử duyệt'));
+        await tester.tap(find.text('Lịch sử duyệt'));
         await settle(tester);
         await tester.ensureVisible(find.text('已缓存'));
         await tester.tap(find.text('已缓存'));
@@ -338,14 +338,14 @@ void main() {
         find.byKey(const ValueKey('delete-cached-book:cached:')),
       );
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('取消'));
+      await tester.tap(find.text('Hủy'));
       await pumpReaderAndSettle(tester);
       expect(find.byKey(const ValueKey('cached-book:cached:')), findsOneWidget);
       await tester.tap(
         find.byKey(const ValueKey('delete-cached-book:cached:')),
       );
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('删除').last);
+      await tester.tap(find.text('Xóa').last);
       await settle(tester);
       expect(find.byKey(const ValueKey('cached-book:cached:')), findsNothing);
       expect(find.text('已缓存 1 章 · 64 B'), findsNothing);
@@ -507,12 +507,12 @@ void main() {
     await settle(tester);
     DramaFeaturePreferences.instance.enabled.value = false;
     await settle(tester);
-    expect(find.text('收藏'), findsNothing);
-    expect(find.text('暂无已缓存内容'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsNothing);
+    expect(find.text('Chưa có nội dung đã cache'), findsOneWidget);
     DramaFeaturePreferences.instance.enabled.value = true;
     await settle(tester);
-    expect(find.text('收藏'), findsOneWidget);
-    expect(find.text('暂无已缓存内容'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
+    expect(find.text('Chưa có nội dung đã cache'), findsOneWidget);
     await pumpReaderWidget(tester, const SizedBox.shrink());
   });
 
@@ -523,8 +523,8 @@ void main() {
     await settle(tester);
     await tester.tap(find.byKey(const Key('shelf-cached-books-button')));
     await settle(tester);
-    await tester.ensureVisible(find.text('浏览历史'));
-    await tester.tap(find.text('浏览历史'));
+    await tester.ensureVisible(find.text('Lịch sử duyệt'));
+    await tester.tap(find.text('Lịch sử duyệt'));
     await settle(tester);
     final loads = library.loads;
     library.replace(const CachedLibrarySnapshot([]));

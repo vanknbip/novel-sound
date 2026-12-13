@@ -62,14 +62,23 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await openAndCheck(find.byKey(const ValueKey('audio-speed')), '播放速度');
-    await openAndCheck(find.byKey(const ValueKey('audio_more')), '播放设置');
-    await openAndCheck(find.byKey(const ValueKey('audio_sleep')), '定时关闭');
+    await openAndCheck(
+      find.byKey(const ValueKey('audio-speed')),
+      'Tốc độ phát',
+    );
+    await openAndCheck(
+      find.byKey(const ValueKey('audio_more')),
+      'Cài đặt phát',
+    );
+    await openAndCheck(
+      find.byKey(const ValueKey('audio_sleep')),
+      'Hẹn giờ tắt',
+    );
 
     // #220 之后真人模式的书籍行不再渲染 `audio_book_bar`，目录入口改到
     // 控制行的「目录」；弹层仍然必须是 HomeSheetFrame。
-    await tester.ensureVisible(find.text('目录'));
-    await tester.tap(find.text('目录'));
+    await tester.ensureVisible(find.text('Mục lục'));
+    await tester.tap(find.text('Mục lục'));
     await tester.pumpAndSettle();
     expect(find.byType(HomeSheetFrame), findsOneWidget);
     expect(find.text('目录 · 3 集'), findsOneWidget);
@@ -134,14 +143,16 @@ class _RealSession {
         tones: const AudioToneSet(
           genreType: 1,
           narratorTones: [AudioTone(id: '7239243941252598845', title: '主播：老恒')],
-          ttsTones: [AudioTone(id: '96', title: '多角色对话升级版')],
+          ttsTones: [
+            AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+          ],
         ),
         related: const [
           RelatedWork(
             kind: 'book',
             id: '7180279419959774247',
             title: '原著小说同名作品',
-            label: '原著小说',
+            label: 'Tiểu thuyết nguyên tác',
           ),
         ],
         detail: const BookDetail(

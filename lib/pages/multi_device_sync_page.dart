@@ -60,7 +60,9 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
     try {
       await service.initialize();
     } catch (error) {
-      failure = error is StateError ? 'Dữ liệu trên máy này chưa sẵn sàng, vui lòng thử lại sau' : service.status;
+      failure = error is StateError
+          ? 'Dữ liệu trên máy này chưa sẵn sàng, vui lòng thử lại sau'
+          : service.status;
     }
     if (!mounted) return;
     setState(() {
@@ -76,9 +78,9 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
     });
   }
 
-  void notice(String message) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(message)));
+  void notice(String message) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
 
   Future<void> toggle(bool value) async {
     setState(() {
@@ -92,7 +94,11 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
     } catch (error) {
       if (mounted) {
         setState(() => expanded = store.enabled);
-        notice(error is SyncFailure ? error.message : 'Không lưu được cài đặt, vui lòng thử lại');
+        notice(
+          error is SyncFailure
+              ? error.message
+              : 'Không lưu được cài đặt, vui lòng thử lại',
+        );
       }
     } finally {
       if (mounted) setState(() => updating = false);
@@ -198,7 +204,9 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
             ),
             if (showWebDavReview) ...[
               const SizedBox(height: 16),
-              const Text('Hãy xác nhận địa chỉ và thư mục HTTPS, rồi chuyển sang đồng bộ đa thiết bị.'),
+              const Text(
+                'Hãy xác nhận địa chỉ và thư mục HTTPS, rồi chuyển sang đồng bộ đa thiết bị.',
+              ),
             ],
             if (expanded ||
                 store.enabled ||

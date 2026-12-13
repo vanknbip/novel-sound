@@ -296,7 +296,9 @@ class MinimalReadingOverviewCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            todayMinutes > 0 ? formatReadingDuration(todayMinutes) : 'Chưa bắt đầu',
+            todayMinutes > 0
+                ? formatReadingDuration(todayMinutes)
+                : 'Chưa bắt đầu',
             key: const ValueKey('mine-today-minutes'),
             style: TextStyle(
               fontSize: 28,

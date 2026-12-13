@@ -114,9 +114,9 @@ void main() {
           return null;
         });
 
-    await AiRequestForeground.updateNotification('正在思考…');
-    await AiRequestForeground.updateNotification('正在生成修改…');
-    expect(updates, ['正在思考…', '正在生成修改…']);
+    await AiRequestForeground.updateNotification('Đang suy nghĩ…');
+    await AiRequestForeground.updateNotification('Đang tạo sửa đổi…');
+    expect(updates, ['Đang suy nghĩ…', 'Đang tạo sửa đổi…']);
   });
 
   test(

@@ -180,7 +180,7 @@ void main() {
     download.cancel();
     expect(download.value.running, isFalse);
     expect(download.value.completed, 0);
-    expect(download.value.message, contains('已停止'));
+    expect(download.value.message, contains('Đã dừng'));
 
     // 在途的 loader 回包后，批次必须认出 job 已死：不写盘、不改计数、
     // 不覆盖取消的终态。
@@ -190,6 +190,6 @@ void main() {
     expect(loaderCalls, ['c1', 'c2', 'c3']);
     expect(download.value.completed, 0);
     expect(download.value.running, isFalse);
-    expect(download.value.message, contains('已停止'));
+    expect(download.value.message, contains('Đã dừng'));
   });
 }

@@ -21,7 +21,7 @@ void main() {
     await _pumpDetail(tester);
     expect(find.text('小说详情'), findsOneWidget);
     expect(find.text('图书详情'), findsNothing);
-    expect(find.text('简介'), findsOneWidget);
+    expect(find.text('Giới thiệu'), findsOneWidget);
     expect(find.text('01 / SYNOPSIS'), findsOneWidget);
     expect(find.text('02 / CONTENTS'), findsOneWidget);
     await _dragUntil(
@@ -81,11 +81,11 @@ void main() {
     await _pumpDetail(tester);
     final toggle = find.byKey(const Key('detail-catalogue-order'));
     await _dragUntil(tester, toggle);
-    expect(find.text('正序'), findsOneWidget);
+    expect(find.text('Thứ tự tăng dần'), findsOneWidget);
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(find.text('倒序'), findsOneWidget);
-    expect(find.text('正序'), findsNothing);
+    expect(find.text('Thứ tự ngược'), findsOneWidget);
+    expect(find.text('Thứ tự tăng dần'), findsNothing);
   });
 
   testWidgets('chapter cache marks come from the injected cache', (
@@ -147,9 +147,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('书籍详情'), findsOneWidget);
+    expect(find.text('Chi tiết sách'), findsOneWidget);
     expect(find.text('02 / CONTENTS'), findsOneWidget);
-    expect(find.textContaining('书旗小说'), findsOneWidget);
+    expect(find.textContaining('Truyện Shuqi'), findsOneWidget);
     expect(find.byKey(const ValueKey('shuqi-chapter-0')), findsOneWidget);
     expect(find.text('开始阅读'), findsOneWidget);
   });
@@ -173,7 +173,7 @@ void main() {
       tester,
       extras: const DetailExtras(
         comments: BookCommentPage(
-          comments: [BookComment(id: 'c1', text: '很好看', userName: '读者')],
+          comments: [BookComment(id: 'c1', text: '很好看', userName: 'Độc giả')],
           totalCount: 1,
         ),
       ),
@@ -208,10 +208,10 @@ void main() {
     final toggle = find.byKey(const Key('detail-catalogue-order'));
     await _dragUntil(tester, toggle);
     // Restored from SharedPreferences, not the default 正序.
-    expect(find.text('倒序'), findsOneWidget);
+    expect(find.text('Thứ tự ngược'), findsOneWidget);
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(find.text('正序'), findsOneWidget);
+    expect(find.text('Thứ tự tăng dần'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(CatalogueOrderPreferences.key), isFalse);
 
@@ -219,8 +219,8 @@ void main() {
     CatalogueOrderPreferences.instance.resetForTest();
     await _pumpDetail(tester);
     await _dragUntil(tester, toggle);
-    expect(find.text('正序'), findsOneWidget);
-    expect(find.text('倒序'), findsNothing);
+    expect(find.text('Thứ tự tăng dần'), findsOneWidget);
+    expect(find.text('Thứ tự ngược'), findsNothing);
   });
 
   testWidgets('书旗目录 only builds chapter rows near the viewport', (

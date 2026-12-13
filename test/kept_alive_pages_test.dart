@@ -9,7 +9,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fqapp/models/media_item.dart';
 import 'package:fqapp/services/chapter_cache_store.dart';
 import 'package:fqapp/pages/library_page.dart';
+
 import 'support/fakes.dart';
+
 import 'package:fqapp/pages/reading_statistics_page.dart';
 import 'package:fqapp/services/library_store.dart';
 import 'package:fqapp/services/shelf_store.dart';
@@ -79,8 +81,8 @@ void main() {
     // tab 上验证「下次可见时追上最新数据」。
     index.value = 0;
     await tester.pumpAndSettle();
-    expect(find.text('书架暂无书籍'), findsOneWidget);
-    await tester.tap(find.text('浏览历史'));
+    expect(find.text('Kệ sách chưa có sách'), findsOneWidget);
+    await tester.tap(find.text('Lịch sử duyệt'));
     await tester.pumpAndSettle();
     expect(find.text('最新记录 9'), findsWidgets);
     expect(find.text('10%'), findsOneWidget);
@@ -140,7 +142,7 @@ void main() {
           id: 'carousel-book',
           title: '立体书架的书',
           cover: '',
-          author: '作者',
+          author: 'Tác giả',
           badge: '',
           ep: '',
           kind: 'book',

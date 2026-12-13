@@ -29,16 +29,16 @@ void main() {
     final sheet = tester.widget<BottomSheet>(find.byType(BottomSheet));
     expect(sheet.backgroundColor, const Color(0xFF242424));
     expect(
-      tester.widget<Text>(find.text('字体大小')).style?.color,
+      tester.widget<Text>(find.text('Kích thước phông chữ')).style?.color,
       const Color(0xFFF2F2F2),
     );
     // 选中档（标准）用 ink，未选中档（大号）用 muted。
     expect(
-      tester.widget<Text>(find.text('标准')).style?.color,
+      tester.widget<Text>(find.text('Tiêu chuẩn')).style?.color,
       const Color(0xFFF2F2F2),
     );
     expect(
-      tester.widget<Text>(find.text('大号')).style?.color,
+      tester.widget<Text>(find.text('Cỡ lớn')).style?.color,
       const Color(0xFFB7B7B7),
     );
     expect(

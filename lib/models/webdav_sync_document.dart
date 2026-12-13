@@ -43,10 +43,14 @@ class WebDavSyncDocument {
       if (text.startsWith('\uFEFF')) text = text.substring(1);
       decoded = jsonDecode(text);
     } on FormatException {
-      throw const FormatException('Tệp đồng bộ không phải JSON UTF-8 hoàn chỉnh (DAV_JSON)');
+      throw const FormatException(
+        'Tệp đồng bộ không phải JSON UTF-8 hoàn chỉnh (DAV_JSON)',
+      );
     }
     if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('Nút gốc của tệp đồng bộ phải là đối tượng JSON (DAV_ROOT)');
+      throw const FormatException(
+        'Nút gốc của tệp đồng bộ phải là đối tượng JSON (DAV_ROOT)',
+      );
     }
     final raw = decoded;
     // A portable backup placed at the sync path is a known, validated legacy
@@ -56,17 +60,24 @@ class WebDavSyncDocument {
     }
     try {
       if (raw['format'] != 'fqapp.webdav-sync' || raw['version'] != 1) {
-        throw const FormatException('Không phải tệp đồng bộ FQApp tương thích (DAV_FORMAT)');
+        throw const FormatException(
+          'Không phải tệp đồng bộ FQApp tương thích (DAV_FORMAT)',
+        );
       }
       if (raw['backup'] is! Map<String, dynamic>) {
-        throw const FormatException('Tệp đồng bộ thiếu đối tượng sao lưu kệ sách (DAV_BACKUP)');
+        throw const FormatException(
+          'Tệp đồng bộ thiếu đối tượng sao lưu kệ sách (DAV_BACKUP)',
+        );
       }
       final rawRemoved = raw['removedShelf'];
       if (rawRemoved != null && rawRemoved is! Map<String, dynamic>) {
-        throw const FormatException('Bản ghi loại bỏ khỏi kệ sách phải là đối tượng (DAV_REMOVED)');
+        throw const FormatException(
+          'Bản ghi loại bỏ khỏi kệ sách phải là đối tượng (DAV_REMOVED)',
+        );
       }
       final removed = rawRemoved as Map<String, dynamic>? ?? const {};
-      if (removed.length > 10000) throw const FormatException('Quá nhiều bản ghi gỡ bỏ');
+      if (removed.length > 10000)
+        throw const FormatException('Quá nhiều bản ghi gỡ bỏ');
       final tombstones = <String, int>{};
       for (final entry in removed.entries) {
         if (!entry.key.startsWith(ShelfIdentity.storagePrefix) ||

@@ -300,7 +300,9 @@ class SearchDiscoveryView extends StatelessWidget {
           HotSearchBoard(hot: hot, onSelect: onSearch)
         else if (!historyLoading && visible.isEmpty)
           AppText(
-            filter.isEmpty ? 'Tìm kiếm tên hoặc ID tác phẩm, bắt đầu tìm câu chuyện.' : 'Không có lịch sử tìm kiếm nào khớp',
+            filter.isEmpty
+                ? 'Tìm kiếm tên hoặc ID tác phẩm, bắt đầu tìm câu chuyện.'
+                : 'Không có lịch sử tìm kiếm nào khớp',
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -368,9 +370,8 @@ class _RecentSearches extends StatelessWidget {
                         vertical: 11,
                       ),
                       decoration: BoxDecoration(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: .055),
+                        color: Theme.of(context).colorScheme.onSurface
+                            .withValues(alpha: .055),
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: AppText(

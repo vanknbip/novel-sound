@@ -134,9 +134,9 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
         expectedText: expected.isEmpty ? null : expected,
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Đã lưu phản hồi 「Bỏ sót sửa」')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Đã lưu phản hồi 「Bỏ sót sửa」')),
+      );
       widget.onChanged?.call();
       Navigator.of(context).pop(true);
     } on AiFeedbackConflict catch (error) {
@@ -162,7 +162,11 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
         ),
         if (_snippet.isNotEmpty) ...[
           const SizedBox(height: 8),
-          AiQuoteBlock(label: 'Văn bản gốc đã chọn', text: _snippet, maxLines: 5),
+          AiQuoteBlock(
+            label: 'Văn bản gốc đã chọn',
+            text: _snippet,
+            maxLines: 5,
+          ),
         ],
         if (_selectionError != null) ...[
           const SizedBox(height: 10),
@@ -191,7 +195,12 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
         const SizedBox(height: 14),
         _label(palette, 'Bạn mong muốn sửa thành (tùy chọn)'),
         const SizedBox(height: 6),
-        _field(palette, controller: _expected, hint: 'Ví dụ: không chịu nổi', enabled: !_busy),
+        _field(
+          palette,
+          controller: _expected,
+          hint: 'Ví dụ: không chịu nổi',
+          enabled: !_busy,
+        ),
         const SizedBox(height: 12),
         _label(palette, 'Mô tả bổ sung (tùy chọn)'),
         const SizedBox(height: 6),

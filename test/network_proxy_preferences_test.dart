@@ -71,19 +71,16 @@ void main() {
     },
   );
 
-  test(
-    'corrupt stored proxy fails visibly instead of silently connecting directly',
-    () async {
-      SharedPreferences.setMockInitialValues({
-        NetworkProxyPreferences.key: jsonEncode({
-          'enabled': true,
-          'url': 'invalid',
-        }),
-      });
-      await expectLater(
-        NetworkProxyPreferences.instance.load(),
-        throwsFormatException,
-      );
-    },
-  );
+  test('corrupt stored proxy fails visibly instead of silently connecting directly', () async {
+    SharedPreferences.setMockInitialValues({
+      NetworkProxyPreferences.key: jsonEncode({
+        'enabled': true,
+        'url': 'invalid',
+      }),
+    });
+    await expectLater(
+      NetworkProxyPreferences.instance.load(),
+      throwsFormatException,
+    );
+  });
 }

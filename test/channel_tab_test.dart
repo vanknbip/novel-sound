@@ -16,12 +16,12 @@ void main() {
         'tab_item': [
           {'tab_type': 2, 'title': '推荐'},
           {'tab_type': 4, 'title': '看剧'},
-          {'tab_type': 18, 'title': '最近'},
-          {'tab_type': 30, 'title': '收藏'},
+          {'tab_type': 18, 'title': 'Gần đây'},
+          {'tab_type': 30, 'title': 'Yêu thích'},
         ],
       },
     });
-    expect(tabs.map((tab) => tab.title), ['推荐', '看剧', '最近', '收藏']);
+    expect(tabs.map((tab) => tab.title), ['推荐', '看剧', 'Gần đây', 'Yêu thích']);
     expect(tabs.map((tab) => tab.type), [2, 4, 18, 30]);
   });
 
@@ -33,8 +33,8 @@ void main() {
     expect(ChannelTab.typeOf('推荐'), kChannelVideoFeed);
     expect(ChannelTab.typeOf('看剧'), kChannelVideoEpisode);
     expect(ChannelTab.typeOf('漫剧'), kChannelDynamicComic);
-    expect(ChannelTab.typeOf('最近'), kChannelRecent);
-    expect(ChannelTab.typeOf('收藏'), kChannelFollow);
+    expect(ChannelTab.typeOf('Gần đây'), kChannelRecent);
+    expect(ChannelTab.typeOf('Yêu thích'), kChannelFollow);
     // 表里没有的名字返回 null，调用方自己决定怎么处理。
     expect(ChannelTab.typeOf('不存在的频道'), isNull);
     // 官方枚举的原始值（`BookstoreTabType`）保留成常量，便于对照。
@@ -82,8 +82,11 @@ void main() {
 
   test('recent and follow are client-filled channels', () {
     // 官方这两个频道的数据来自设备自身（历史/书架），不是 feed。
-    expect(ChannelTab(type: kChannelRecent, title: '最近').isLocal, isTrue);
-    expect(ChannelTab(type: kChannelFollow, title: '收藏').isLocal, isTrue);
+    expect(ChannelTab(type: kChannelRecent, title: 'Gần đây').isLocal, isTrue);
+    expect(
+      ChannelTab(type: kChannelFollow, title: 'Yêu thích').isLocal,
+      isTrue,
+    );
     expect(ChannelTab(type: kChannelRecommend, title: '推荐').isLocal, isFalse);
   });
 
@@ -96,7 +99,7 @@ void main() {
         'tab_item': [
           {'tab_type': 16, 'title': '推荐'},
           {'tab_type': 8, 'title': '看剧'},
-          {'tab_type': 18, 'title': '最近'},
+          {'tab_type': 18, 'title': 'Gần đây'},
         ],
       },
     });

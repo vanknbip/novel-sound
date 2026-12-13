@@ -52,9 +52,8 @@ class AiSandboxRequestPage extends StatelessWidget {
     final texts = [
       request.messages.first['content']!,
       request.messages.last['content']!,
-      const JsonEncoder.withIndent(
-        '  ',
-      ).convert(AiChatCompletionsClient.responseFormat(request.mode)),
+      const JsonEncoder.withIndent('  ')
+          .convert(AiChatCompletionsClient.responseFormat(request.mode)),
     ];
     return AppFeaturePage(
       title: 'Xem trước yêu cầu',
@@ -70,7 +69,9 @@ class AiSandboxRequestPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AiSandboxTabs(labels: ['System', 'User', 'Định dạng đầu ra']),
+              const AiSandboxTabs(
+                labels: ['System', 'User', 'Định dạng đầu ra'],
+              ),
               Expanded(
                 child: TabBarView(
                   children: [
@@ -81,7 +82,11 @@ class AiSandboxRequestPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              ['Prompt hệ thống', 'Nội dung User', 'response_format'][index],
+                              [
+                                'Prompt hệ thống',
+                                'Nội dung User',
+                                'response_format',
+                              ][index],
                               style: TextStyle(
                                 fontSize: 13,
                                 color: style.palette.muted,

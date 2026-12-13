@@ -297,7 +297,10 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       if (error.code != 'BUDGET_CONFIRM' || !mounted) rethrow;
       final confirmed = await showAiBudgetDialog(context, error.message);
       if (!confirmed) {
-        throw const AiNetworkException('BUDGET_CANCELLED', 'Đã hủy kiểm tra kết nối lần này');
+        throw const AiNetworkException(
+          'BUDGET_CANCELLED',
+          'Đã hủy kiểm tra kết nối lần này',
+        );
       }
       return _probe(profile, apiKey, model, confirmedOverBudget: true);
     }
@@ -350,7 +353,9 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       setState(() => _testResult = capability);
       aiShowSnack(
         context,
-        capability.ok ? '连接通过，已记录能力' : 'Kết nối thất bại: ${capability.detail ?? 'Nguyên nhân không rõ'}',
+        capability.ok
+            ? '连接通过，已记录能力'
+            : 'Kết nối thất bại: ${capability.detail ?? 'Nguyên nhân không rõ'}',
       );
     } catch (error) {
       if (!mounted) return;
@@ -377,7 +382,10 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       if (_outputMode == AiOutputMode.jsonSchema) {
         final apiKey = await _resolveKey(profile);
         if (apiKey == null) {
-          setState(() => _formError = 'json_schema yêu cầu nhập API Key trước và kiểm tra đạt');
+          setState(
+            () => _formError =
+                'json_schema yêu cầu nhập API Key trước và kiểm tra đạt',
+          );
           return;
         }
         final capability = await _probeWithConfirmation(
@@ -488,7 +496,9 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
                   enableSuggestions: false,
                   decoration: InputDecoration(
                     labelText: 'API Key',
-                    hintText: _keySaved ? 'Đã lưu, để trống giữ nguyên' : 'Dán API Key',
+                    hintText: _keySaved
+                        ? 'Đã lưu, để trống giữ nguyên'
+                        : 'Dán API Key',
                   ),
                 ),
               ),
@@ -559,7 +569,9 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
           if (testResult != null) ...[
             const SizedBox(height: 12),
             AiInfoCard(
-              title: testResult.ok ? 'Kiểm tra kết nối đạt' : 'Kiểm tra kết nối thất bại',
+              title: testResult.ok
+                  ? 'Kiểm tra kết nối đạt'
+                  : 'Kiểm tra kết nối thất bại',
               body: testResult.ok
                   ? '已记录 ${testResult.modelId} 的 ${testResult.outputMode.wire} 能力。'
                   : testResult.detail ?? 'Nguyên nhân không xác định',

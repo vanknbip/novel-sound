@@ -34,9 +34,8 @@ Widget _host(Widget child) => MaterialApp(
   builder: (context, child) => PerformanceScope(
     preferences: const PerformancePreferences(enabled: true),
     child: MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(disableAnimations: true, highContrast: true),
+      data: MediaQuery.of(context)
+          .copyWith(disableAnimations: true, highContrast: true),
       child: child!,
     ),
   ),
@@ -166,7 +165,7 @@ void main() {
           find.byKey(const ValueKey('reader-find-result-0')),
           findsNothing,
         );
-        expect(find.text('完成输入后查找'), findsOneWidget);
+        expect(find.text('Tìm sau khi nhập xong'), findsOneWidget);
         controller.value = const TextEditingValue(text: '中文');
         await tester.pump(const Duration(milliseconds: 179));
         expect(
@@ -314,32 +313,26 @@ void main() {
       await dir.delete(recursive: true);
     });
 
-    test(
-      'serialized add/remove, book isolation, plaintext reopen and notification',
-      () async {
-        await Future.wait([
-          store.add(_at(2)),
-          store.add(_at(1)),
-          store.add(_at(3, bookId: 'other')),
-        ]);
-        expect((await store.loadBook('book')).map((m) => m.sourceOffset), [
-          2,
-          1,
-        ]);
-        expect(store.changes.value, 3);
-        await store.remove(_at(1).key);
-        expect(store.changes.value, 4);
-        await box.close();
-        // Reopen through the original plaintext box without a platform key channel.
-        box = await Hive.openBox<dynamic>('reader_bookmarks_v1');
-        expect((await store.loadBook('book')).single.sourceOffset, 2);
-        final reopened = ReaderBookmarkStore(hive: Hive);
-        addTearDown(reopened.changes.dispose);
-        expect((await reopened.loadBook('other')).single.sourceOffset, 3);
-        expect(await Hive.boxExists('reader_bookmarks_v1'), isTrue);
-        expect(await Hive.boxExists('reader_bookmarks_v1_enc'), isFalse);
-      },
-    );
+    test('serialized add/remove, book isolation, plaintext reopen and notification', () async {
+      await Future.wait([
+        store.add(_at(2)),
+        store.add(_at(1)),
+        store.add(_at(3, bookId: 'other')),
+      ]);
+      expect((await store.loadBook('book')).map((m) => m.sourceOffset), [2, 1]);
+      expect(store.changes.value, 3);
+      await store.remove(_at(1).key);
+      expect(store.changes.value, 4);
+      await box.close();
+      // Reopen through the original plaintext box without a platform key channel.
+      box = await Hive.openBox<dynamic>('reader_bookmarks_v1');
+      expect((await store.loadBook('book')).single.sourceOffset, 2);
+      final reopened = ReaderBookmarkStore(hive: Hive);
+      addTearDown(reopened.changes.dispose);
+      expect((await reopened.loadBook('other')).single.sourceOffset, 3);
+      expect(await Hive.boxExists('reader_bookmarks_v1'), isTrue);
+      expect(await Hive.boxExists('reader_bookmarks_v1_enc'), isFalse);
+    });
 
     test(
       'cap refuses new records but permits same-anchor update; never evicts',
@@ -442,7 +435,10 @@ void main() {
         store.failRead = true;
         store.changes.value++;
         await tester.pumpAndSettle();
-        expect(find.text('书签读取失败，请重试'), findsOneWidget);
+        expect(
+          find.text('Đọc dấu trang thất bại, vui lòng thử lại'),
+          findsOneWidget,
+        );
         expect(find.text(_mark.text), findsOneWidget);
         store.failRead = false;
         await tester.tap(
@@ -451,7 +447,10 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('reader-add-bookmark')));
         await tester.pumpAndSettle();
-        expect(find.text('书签保存失败，请重试'), findsOneWidget);
+        expect(
+          find.text('Lưu dấu trang thất bại, vui lòng thử lại'),
+          findsOneWidget,
+        );
         await tester.tap(
           find.byKey(const ValueKey('reader-bookmarks-retry-action')),
         );
@@ -485,7 +484,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('本书 0 条记录'), findsNothing);
-      expect(find.text('书签读取失败，请重试'), findsOneWidget);
+      expect(
+        find.text('Đọc dấu trang thất bại, vui lòng thử lại'),
+        findsOneWidget,
+      );
       store.failRead = false;
       await tester.tap(
         find.byKey(const ValueKey('reader-bookmarks-retry-read')),
@@ -530,7 +532,10 @@ void main() {
           find.byKey(const ValueKey('reader-bookmark-confirm-delete')),
         );
         await tester.pumpAndSettle();
-        expect(find.text('书签删除失败，请重试'), findsOneWidget);
+        expect(
+          find.text('Xóa dấu trang thất bại, vui lòng thử lại'),
+          findsOneWidget,
+        );
         expect(store.records, hasLength(1));
         store.failDelete = false;
         await tester.tap(

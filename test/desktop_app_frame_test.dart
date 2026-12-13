@@ -7,6 +7,7 @@ import 'package:fqapp/services/app_theme_style.dart';
 import 'package:fqapp/services/desktop_platform.dart';
 import 'package:fqapp/widgets/desktop_app_frame.dart';
 import 'package:fqapp/widgets/desktop_shell_scope.dart';
+
 import 'support/app_ui_host.dart';
 
 void main() {
@@ -36,7 +37,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('什锦铺'), findsOneWidget);
+    expect(find.text('Thập Cẩm Phô'), findsOneWidget);
     expect(find.text('番茄小铺'), findsNothing);
     expect(find.byKey(const Key('desktop-search')), findsOneWidget);
 
@@ -44,7 +45,7 @@ void main() {
     desktopTab.value = 1;
     await tester.pump();
     expect(find.byKey(const Key('desktop-search')), findsNothing);
-    expect(find.text('什锦铺'), findsOneWidget);
+    expect(find.text('Thập Cẩm Phô'), findsOneWidget);
 
     // 切回其它分区，全局搜索恢复。
     desktopTab.value = 0;
@@ -69,11 +70,11 @@ void main() {
       expect(find.byKey(const Key('desktop-window-minimize')), findsOneWidget);
       expect(find.byKey(const Key('desktop-window-maximize')), findsOneWidget);
       expect(find.byKey(const Key('desktop-window-close')), findsOneWidget);
-      expect(find.byTooltip('最大化'), findsOneWidget);
+      expect(find.byTooltip('Phóng to tối đa'), findsOneWidget);
 
       DesktopPlatform.maximized.value = true;
       await tester.pump();
-      expect(find.byTooltip('还原'), findsOneWidget);
+      expect(find.byTooltip('Khôi phục'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());
     } finally {

@@ -42,20 +42,19 @@ class LegadoWebViewResult {
   final int statusCode;
 }
 
-typedef LegadoWebViewHandler =
-    Future<LegadoWebViewResult> Function({
-      required LegadoBookSource source,
-      String? url,
-      String? html,
-      String? method,
-      String? body,
-      String? js,
-      String? sourceRegex,
-      String? title,
-      Map<String, String> headers,
-      String initialCookie,
-      bool interactive,
-    });
+typedef LegadoWebViewHandler = Future<LegadoWebViewResult> Function({
+  required LegadoBookSource source,
+  String? url,
+  String? html,
+  String? method,
+  String? body,
+  String? js,
+  String? sourceRegex,
+  String? title,
+  Map<String, String> headers,
+  String initialCookie,
+  bool interactive,
+});
 
 /// Real native WebView fetch bridge for Legado JSON book sources:
 /// - Routes `java.webView`, `java.webViewGetSource`, `java.webViewGetOverrideUrl`,

@@ -107,7 +107,7 @@ void main() {
 
     final feed = find.byKey(const Key('drama_feed'));
     expect(feed, findsOneWidget);
-    expect(find.text('下拉刷新内容'), findsNothing);
+    expect(find.text('Kéo xuống để làm mới nội dung'), findsNothing);
     final topBarBefore = tester.widget(
       find.byKey(const ValueKey('drama_top_bar')),
     );
@@ -121,7 +121,11 @@ void main() {
     }
 
     // 160px 下拉越过 64px 阈值：提示条进入「正在刷新内容」的就绪态。
-    expect(find.text('正在刷新内容'), findsOneWidget, reason: '下拉越过阈值时要显示官方提示条');
+    expect(
+      find.text('Đang làm mới nội dung'),
+      findsOneWidget,
+      reason: '下拉越过阈值时要显示官方提示条',
+    );
     expect(
       identical(
         tester.widget(find.byKey(const ValueKey('drama_top_bar'))),
@@ -133,8 +137,8 @@ void main() {
 
     await gesture.up();
     await tester.pump();
-    expect(find.text('下拉刷新内容'), findsNothing);
-    expect(find.text('正在刷新内容'), findsNothing);
+    expect(find.text('Kéo xuống để làm mới nội dung'), findsNothing);
+    expect(find.text('Đang làm mới nội dung'), findsNothing);
   });
 }
 

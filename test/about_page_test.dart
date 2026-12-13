@@ -27,21 +27,32 @@ void main() {
   testWidgets('关于页渲染出介绍与全部信息行', (tester) async {
     await pumpAbout(tester);
 
-    expect(find.text('什锦铺'), findsOneWidget);
-    expect(find.text('小说 / 短剧 / 漫剧 / 漫画 / 听书聚合客户端'), findsNothing);
+    expect(find.text('Thập Cẩm Phô'), findsOneWidget);
+    expect(
+      find.text(
+        'Ứng dụng tổng hợp truyện / phim ngắn / truyện tranh động / truyện tranh / nghe sách',
+      ),
+      findsNothing,
+    );
     // 介绍是一段正文，不再是「项目介绍」标题行。
     expect(find.textContaining('所有签名与解密都在你的手机本地完成'), findsOneWidget);
     expect(find.text('项目介绍'), findsNothing);
 
-    expect(find.text('当前版本'), findsOneWidget);
+    expect(find.text('Phiên bản hiện tại'), findsOneWidget);
     expect(find.text(AppBuildInfo.label), findsOneWidget);
-    expect(find.text('检查更新'), findsOneWidget);
-    expect(find.text('前往 GitHub 发布页查看新版本'), findsOneWidget);
-    expect(find.text('开源许可'), findsOneWidget);
-    expect(find.text('GPL-3.0 与第三方组件许可'), findsOneWidget);
+    expect(find.text('Kiểm tra cập nhật'), findsOneWidget);
+    expect(
+      find.text('Đến trang phát hành GitHub để xem phiên bản mới'),
+      findsOneWidget,
+    );
+    expect(find.text('Giấy phép mã nguồn mở'), findsOneWidget);
+    expect(
+      find.text('GPL-3.0 và giấy phép thành phần bên thứ ba'),
+      findsOneWidget,
+    );
     expect(find.text('Source Code'), findsNothing);
-    expect(find.text('源代码'), findsOneWidget);
-    expect(find.text('问题反馈'), findsOneWidget);
+    expect(find.text('Mã nguồn'), findsOneWidget);
+    expect(find.text('Phản hồi vấn đề'), findsOneWidget);
     // 手机关于页在两种外观下共用设置外壳，五个信息行保持独立点按。
     expect(find.byType(SettingsScaffold), findsOneWidget);
     expect(find.byType(SettingsGroupCard), findsNothing);
@@ -52,7 +63,13 @@ void main() {
       find.descendant(of: rows, matching: find.byType(InkWell)),
       findsNWidgets(5),
     );
-    const infoRows = ['当前版本', '检查更新', '开源许可', '源代码', '问题反馈'];
+    const infoRows = [
+      'Phiên bản hiện tại',
+      'Kiểm tra cập nhật',
+      'Giấy phép mã nguồn mở',
+      'Mã nguồn',
+      'Phản hồi vấn đề',
+    ];
     var previousTop = double.negativeInfinity;
     for (final title in infoRows) {
       final row = find.widgetWithText(SettingsRow, title);
@@ -62,9 +79,9 @@ void main() {
       previousTop = top;
     }
 
-    expect(find.text('支持作者'), findsOneWidget);
-    expect(find.text('前往爱发电'), findsOneWidget);
-    expect(find.text('微信赞赏'), findsOneWidget);
+    expect(find.text('Ủng hộ tác giả'), findsOneWidget);
+    expect(find.text('Đến Afdian'), findsOneWidget);
+    expect(find.text('Ủng hộ qua WeChat'), findsOneWidget);
     expect(find.textContaining('仅限个人学习研究使用'), findsOneWidget);
   });
 
@@ -87,16 +104,16 @@ void main() {
     );
 
     await pumpAbout(tester);
-    await tester.tap(find.text('当前版本'));
+    await tester.tap(find.text('Phiên bản hiện tại'));
     await tester.pump();
 
     expect(copied, AppBuildInfo.label);
-    expect(find.text('已复制版本号'), findsOneWidget);
+    expect(find.text('Đã sao chép số phiên bản'), findsOneWidget);
   });
 
   testWidgets('点开源许可打开许可页', (tester) async {
     await pumpAbout(tester);
-    await tester.tap(find.text('开源许可'));
+    await tester.tap(find.text('Giấy phép mã nguồn mở'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -107,16 +124,16 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 600)),
     );
     await tester.pump();
-    expect(find.text('什锦铺'), findsWidgets);
+    expect(find.text('Thập Cẩm Phô'), findsWidgets);
   });
 
   testWidgets('点微信赞赏打开赞赏码弹窗', (tester) async {
     await pumpAbout(tester);
-    await tester.tap(find.text('微信赞赏'));
+    await tester.tap(find.text('Ủng hộ qua WeChat'));
     await tester.pumpAndSettle();
 
     expect(find.byType(Dialog), findsOneWidget);
-    expect(find.text('微信扫一扫，赞赏作者'), findsOneWidget);
+    expect(find.text('Quét WeChat để ủng hộ tác giả'), findsOneWidget);
     final image = tester.widget<Image>(find.byType(Image).last);
     expect(
       (image.image as AssetImage).assetName,

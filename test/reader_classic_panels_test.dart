@@ -55,7 +55,7 @@ void main() {
     resetAppUiTestDiagnostics();
   });
 
-  group('目录', () {
+  group('Mục lục', () {
     testWidgets(
       'classic restores search/order/status/volume rows and AI/cache',
       (tester) async {
@@ -65,7 +65,7 @@ void main() {
           store,
           _directory(chapters: _volumes, cachedIds: const {'c1'}),
         );
-        expect(find.text('目录'), findsOneWidget);
+        expect(find.text('Mục lục'), findsOneWidget);
         expect(find.text('已读 1 / 3 章 · 33.3%'), findsOneWidget);
         expect(find.byTooltip('搜索'), findsOneWidget);
         expect(
@@ -78,7 +78,7 @@ void main() {
         expect(find.text('暮色'), findsNothing);
         await tester.tap(_volume('卷二'));
         await tester.pumpAndSettle();
-        expect(find.text('AI 已校验'), findsOneWidget);
+        expect(find.text('AI đã kiểm chứng'), findsOneWidget);
         expect(
           find.descendant(of: _row(tester, 1), matching: find.byTooltip('未缓存')),
           findsNothing,
@@ -97,9 +97,9 @@ void main() {
         await _searchDirectory(tester, '');
         await tester.tap(_volume('卷二'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('升序'));
+        await tester.tap(find.text('Thứ tự tăng dần'));
         await tester.pumpAndSettle();
-        expect(find.text('降序'), findsOneWidget);
+        expect(find.text('Giảm dần'), findsOneWidget);
         expect(
           tester.getTopLeft(_row(tester, 2)).dy,
           lessThan(tester.getTopLeft(_row(tester, 1)).dy),
@@ -446,9 +446,9 @@ void main() {
     ) async {
       final store = await _style(AppThemeStyle.classic);
       await _launch<int>(tester, store, _directory(chapters: _volumes));
-      await tester.tap(find.text('升序'));
+      await tester.tap(find.text('Thứ tự tăng dần'));
       await tester.pumpAndSettle();
-      expect(find.text('降序'), findsOneWidget);
+      expect(find.text('Giảm dần'), findsOneWidget);
       _expectVolumeGeometry(tester, '卷一', 0, after: true);
       _expectVolumeGeometry(tester, '卷二', 1, after: true);
       expect(
@@ -528,7 +528,7 @@ void main() {
     ) async {
       final store = await _style(AppThemeStyle.archive);
       await _launch<int>(tester, store, _directory(chapters: _volumes));
-      expect(find.text('目录'), findsOneWidget);
+      expect(find.text('Mục lục'), findsOneWidget);
       expect(find.text('目录 · 3 章'), findsNothing);
       expect(find.byTooltip('搜索'), findsOneWidget);
       expect(find.byKey(const ValueKey('reader-chapter-search')), findsNothing);
@@ -558,8 +558,8 @@ void main() {
           size: const Size(320, 700),
           textScale: scale,
         );
-        expect(find.text('AI 已校验'), findsOneWidget);
-        expect(find.text('AI 校对失败'), findsOneWidget);
+        expect(find.text('AI đã kiểm chứng'), findsOneWidget);
+        expect(find.text('Hiệu đính AI thất bại'), findsOneWidget);
         expect(find.byTooltip('未缓存'), findsOneWidget);
         for (final index in [0, 2]) {
           expect(
@@ -570,7 +570,7 @@ void main() {
             findsNothing,
           );
         }
-        final status = tester.getRect(find.text('AI 校对失败'));
+        final status = tester.getRect(find.text('Hiệu đính AI thất bại'));
         final cloud = tester.getRect(find.byTooltip('未缓存'));
         expect(status.right, lessThanOrEqualTo(cloud.left));
         expect(tester.takeException(), isNull);
@@ -639,7 +639,7 @@ void main() {
     });
   });
 
-  group('章内查找', () {
+  group('Tìm trong chương', () {
     testWidgets(
       'classic result list keeps UTF-16 offsets and returns a match',
       (tester) async {
@@ -655,7 +655,7 @@ void main() {
         );
 
         expect(find.byType(ReaderSettingsSheetFrame), findsOneWidget);
-        expect(find.text('章内查找'), findsOneWidget);
+        expect(find.text('Tìm trong chương'), findsOneWidget);
         final field = find.byKey(const ValueKey('reader-find-field'));
         expect(tester.widget<TextField>(field).autofocus, isTrue);
 
@@ -693,7 +693,7 @@ void main() {
       );
       expect(find.byType(ReaderSettingsSheetFrame), findsNothing);
       expect(find.byKey(const ValueKey('reader-find-scroll')), findsOneWidget);
-      expect(find.text('章内查找'), findsOneWidget);
+      expect(find.text('Tìm trong chương'), findsOneWidget);
     });
 
     testWidgets('classic find lands on the exact hit inside replaced text', (
@@ -999,7 +999,7 @@ void main() {
     });
   });
 
-  group('书签', () {
+  group('Dấu trang', () {
     testWidgets('classic rows add/open/delete through the shared store', (
       tester,
     ) async {
@@ -1038,7 +1038,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(ReaderSettingsSheetFrame), findsOneWidget);
-      expect(find.text('还没有书签，点右上角保存当前位置'), findsOneWidget);
+      expect(
+        find.text(
+          'Chưa có dấu trang, nhấn góc trên bên phải để lưu vị trí hiện tại',
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.byKey(const ValueKey('reader-add-bookmark')));
       await tester.pumpAndSettle();
       expect(find.text('本书 1 条记录'), findsOneWidget);
@@ -1236,7 +1241,10 @@ void main() {
       marks.failRead = true;
       marks.changes.value++;
       await tester.pumpAndSettle();
-      expect(find.text('书签读取失败，请重试'), findsOneWidget);
+      expect(
+        find.text('Đọc dấu trang thất bại, vui lòng thử lại'),
+        findsOneWidget,
+      );
       final before = _firstVisibleBookmark(tester, marks.records);
       expect(before, isNotNull);
 
@@ -1251,7 +1259,10 @@ void main() {
       // record still anchored.
       await store.select(AppThemeStyle.classic);
       await tester.pumpAndSettle();
-      expect(find.text('书签读取失败，请重试'), findsOneWidget);
+      expect(
+        find.text('Đọc dấu trang thất bại, vui lòng thử lại'),
+        findsOneWidget,
+      );
       final back = _firstVisibleBookmark(tester, marks.records);
       expect(back!.$1, before.$1);
       expect(back.$2, closeTo(before.$2, 2));
@@ -1283,7 +1294,10 @@ void main() {
         find.byKey(const ValueKey('reader-bookmark-confirm-delete')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('书签删除失败，请重试'), findsOneWidget);
+      expect(
+        find.text('Xóa dấu trang thất bại, vui lòng thử lại'),
+        findsOneWidget,
+      );
       expect(marks.records, hasLength(1));
 
       // Retry re-opens the shared confirm before deleting again.
@@ -1304,7 +1318,7 @@ void main() {
     });
   });
 
-  group('阅读设置', () {
+  group('Cài đặt đọc', () {
     testWidgets('classic one-screen panel drives the same preferences', (
       tester,
     ) async {
@@ -1336,7 +1350,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('reader-font-size')), findsOneWidget);
-      expect(find.text('阅读设置'), findsOneWidget);
+      expect(find.text('Cài đặt đọc'), findsOneWidget);
 
       // Two quick taps move the new default 18 to 20 in unit steps; immediate
       // close must still deliver the final value through the 120ms merge.
@@ -1403,20 +1417,20 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('reader-more-appearance')));
       await tester.pumpAndSettle();
       // The action row below the new sheet still says 更多设置 too.
-      expect(find.text('更多设置'), findsWidgets);
+      expect(find.text('Thêm cài đặt'), findsWidgets);
       final moreScroll = find.descendant(
         of: find.byKey(const ValueKey('reader-more-settings-scroll')),
         matching: find.byType(Scrollable),
       );
       expect(moreScroll, findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('正文替换'),
+        find.text('Thay thế nội dung'),
         240,
         scrollable: moreScroll,
       );
       await tester.pumpAndSettle();
-      expect(find.text('正文替换').hitTestable(), findsOneWidget);
-      await tester.tap(find.text('正文替换'));
+      expect(find.text('Thay thế nội dung').hitTestable(), findsOneWidget);
+      await tester.tap(find.text('Thay thế nội dung'));
       await tester.pumpAndSettle();
       expect(textReplacements, 1);
       expect(
@@ -1575,9 +1589,8 @@ void main() {
           store: store,
           home: Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: const TextScaler.linear(3)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(3)),
               child: Scaffold(
                 body: Center(
                   child: ReaderParagraphMenu(
@@ -1967,9 +1980,8 @@ Future<void> _pumpEmbeddedDirectory(
       store: store,
       home: Builder(
         builder: (context) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: Scaffold(
             body: SizedBox(
               height: height,
@@ -2050,9 +2062,8 @@ Future<_Launched<T>> _launch<T>(
       store: store,
       home: Builder(
         builder: (context) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: Scaffold(
             body: Center(
               child: TextButton(
@@ -2060,9 +2071,8 @@ Future<_Launched<T>> _launch<T>(
                   launched.value = await Navigator.of(context).push<T>(
                     MaterialPageRoute(
                       builder: (context) => MediaQuery(
-                        data: MediaQuery.of(
-                          context,
-                        ).copyWith(textScaler: TextScaler.linear(textScale)),
+                        data: MediaQuery.of(context)
+                            .copyWith(textScaler: TextScaler.linear(textScale)),
                         child: panel,
                       ),
                     ),
@@ -2235,7 +2245,7 @@ Future<void> _closeSettings(WidgetTester tester) async {
   await tester.tap(
     archiveClose.evaluate().isNotEmpty
         ? archiveClose
-        : find.byTooltip('关闭排版设置'),
+        : find.byTooltip('Đóng cài đặt dàn trang'),
   );
   await tester.pumpAndSettle();
 }
@@ -2283,9 +2293,8 @@ Future<void> _mountReader(
       store: store,
       home: Builder(
         builder: (context) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: ReaderPage(
             bookId: 'classic-panels',
             title: '经典面板测试',

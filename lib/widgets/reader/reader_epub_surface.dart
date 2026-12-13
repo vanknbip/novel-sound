@@ -390,7 +390,9 @@ class _ReaderEpubSurfaceState extends State<ReaderEpubSurface> {
             _showImage(url, svg: data['svg']?.toString());
           }
         case 'error':
-          widget.onError?.call(data['message']?.toString() ?? 'Trình bày EPUB thất bại');
+          widget.onError?.call(
+            data['message']?.toString() ?? 'Trình bày EPUB thất bại',
+          );
       }
     });
     _sync(size);
@@ -482,7 +484,9 @@ class _ReaderEpubSurfaceState extends State<ReaderEpubSurface> {
   @override
   Widget build(BuildContext context) {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
-      return const Center(child: Text('Dàn trang sách gốc hiện do công cụ đọc Android cung cấp'));
+      return const Center(
+        child: Text('Dàn trang sách gốc hiện do công cụ đọc Android cung cấp'),
+      );
     }
     return LayoutBuilder(
       builder: (context, constraints) {

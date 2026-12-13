@@ -62,11 +62,11 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     _expectClearScreen();
     expect(selected, isEmpty);
-    await tester.tap(find.text('恢复'));
+    await tester.tap(find.text('Khôi phục'));
     await tester.pump();
-    expect(find.byTooltip('返回'), findsOneWidget);
+    expect(find.byTooltip('Quay lại'), findsOneWidget);
     expect(find.byKey(const ValueKey('video-seek')), findsOneWidget);
-    expect(find.text('恢复'), findsNothing);
+    expect(find.text('Khôi phục'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -128,7 +128,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 4));
     _expectClearScreen();
-    await tester.tap(find.text('恢复'));
+    await tester.tap(find.text('Khôi phục'));
     await tester.pump();
     expect(find.byKey(const ValueKey('video-seek')), findsOneWidget);
     expect(find.text('第2集'), findsOneWidget);
@@ -160,7 +160,7 @@ void main() {
     _expectClearScreen();
     await tester.binding.setSurfaceSize(const Size(800, 450));
     await tester.pump();
-    await tester.tap(find.text('恢复'));
+    await tester.tap(find.text('Khôi phục'));
     await tester.pump();
     expect(find.byKey(const ValueKey('landscape-play')), findsOneWidget);
     expect(find.byKey(const ValueKey('landscape-seek')), findsOneWidget);
@@ -193,7 +193,7 @@ void main() {
         expect(rect.right, lessThanOrEqualTo(280));
         expect(rect.height, greaterThanOrEqualTo(48));
       }
-      await tester.tap(find.text('恢复'));
+      await tester.tap(find.text('Khôi phục'));
       await tester.pump();
       expect(find.byKey(const ValueKey('player-clear-icon')), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -242,13 +242,13 @@ void main() {
       nativeCalls.clear();
 
       await _slide(tester, const Offset(200, 200), const Offset(0, -50));
-      expect(find.textContaining('亮度'), findsOneWidget);
+      expect(find.textContaining('Độ sáng'), findsOneWidget);
       expect(
         nativeCalls.where((call) => call.method == 'setScreenBrightness'),
         isNotEmpty,
       );
       await _slide(tester, const Offset(600, 200), const Offset(0, 60));
-      expect(find.textContaining('音量'), findsOneWidget);
+      expect(find.textContaining('Âm lượng'), findsOneWidget);
       expect(
         nativeCalls.where((call) => call.method == 'setMediaVolume'),
         isNotEmpty,
@@ -274,14 +274,14 @@ void main() {
       textScale: 2.5,
     );
     expect(tester.takeException(), isNull);
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
 }
 
 void _expectClearScreen() {
-  expect(find.byTooltip('返回'), findsNothing);
+  expect(find.byTooltip('Quay lại'), findsNothing);
   expect(find.byKey(const ValueKey('video-controls')), findsNothing);
   expect(find.byKey(const ValueKey('player-catalog-bar')), findsNothing);
   expect(find.byKey(const ValueKey('player-follow-button')), findsNothing);
@@ -293,7 +293,7 @@ void _expectClearScreen() {
     find.byKey(const ValueKey('player-rate-text')).hitTestable(),
     findsOneWidget,
   );
-  expect(find.text('恢复').hitTestable(), findsOneWidget);
+  expect(find.text('Khôi phục').hitTestable(), findsOneWidget);
 }
 
 Future<void> _slide(WidgetTester tester, Offset start, Offset delta) async {
@@ -336,7 +336,7 @@ Future<void> _mount(
   );
   await tester.pumpAndSettle();
   if (landscape) {
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
   }
 }
@@ -350,9 +350,8 @@ Widget _app(
   bool enabled = true,
 }) => MaterialApp(
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(textScaler: TextScaler.linear(textScale)),
+    data: MediaQuery.of(context)
+        .copyWith(textScaler: TextScaler.linear(textScale)),
     child: child!,
   ),
   home: StreamBuilder<bool>(

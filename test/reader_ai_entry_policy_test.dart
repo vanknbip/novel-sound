@@ -84,9 +84,8 @@ void main() {
               store: store,
               home: Builder(
                 builder: (context) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(disableAnimations: true, highContrast: true),
+                  data: MediaQuery.of(context)
+                      .copyWith(disableAnimations: true, highContrast: true),
                   child: PerformanceScope(
                     preferences: const PerformancePreferences(enabled: true),
                     explicitReduceMotion: true,
@@ -272,7 +271,7 @@ Future<void> _expectDirectoryAndAi(
   );
   expect(find.byKey(const ValueKey('reader-book-ai')), findsNothing);
   expect(find.byKey(const ValueKey('reader-ai')), findsNothing);
-  await tester.tap(find.byTooltip('返回'));
+  await tester.tap(find.byTooltip('Quay lại'));
   await _pumpLoading(tester);
   // Finish the route pop without settling the pending chapter's spinner.
   await tester.pump(const Duration(milliseconds: 400));
@@ -292,13 +291,25 @@ Future<void> _expectDirectoryAndAi(
 }
 
 void _expectAiSheet(bool enabled) {
-  expect(find.widgetWithText(SwitchListTile, '本次看原文'), findsOneWidget);
-  expect(find.text(enabled ? '需要同意云端正文传输' : 'AI 阅读优化已关闭'), findsOneWidget);
+  expect(
+    find.widgetWithText(SwitchListTile, 'Xem nguyên văn lần này'),
+    findsOneWidget,
+  );
+  expect(
+    find.text(
+      enabled
+          ? 'Cần đồng ý truyền nội dung lên đám mây'
+          : 'Tối ưu đọc AI đã tắt',
+    ),
+    findsOneWidget,
+  );
 }
 
 Future<void> _closeAiSheet(WidgetTester tester) async {
   Navigator.of(
-    tester.element(find.widgetWithText(SwitchListTile, '本次看原文')),
+    tester.element(
+      find.widgetWithText(SwitchListTile, 'Xem nguyên văn lần này'),
+    ),
   ).pop();
   await pumpReaderAndSettle(tester);
 }
@@ -318,8 +329,14 @@ Future<void> _expectLoadingAiPrompt(WidgetTester tester) async {
   expect(entry.hitTestable(), findsOneWidget);
   await tester.tap(entry);
   await _pumpLoading(tester);
-  expect(find.text('本章还在加载，稍后再打开 AI 校对'), findsOneWidget);
-  expect(find.widgetWithText(SwitchListTile, '本次看原文'), findsNothing);
+  expect(
+    find.text('Chương này vẫn đang tải, hãy mở hiệu đính AI sau'),
+    findsOneWidget,
+  );
+  expect(
+    find.widgetWithText(SwitchListTile, 'Xem nguyên văn lần này'),
+    findsNothing,
+  );
 }
 
 Future<void> _openControls(WidgetTester tester, {bool loading = false}) async {

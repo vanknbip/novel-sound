@@ -132,9 +132,11 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
       return true;
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Lưu cài đặt thất bại, vui lòng thử lại')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Lưu cài đặt thất bại, vui lòng thử lại'),
+          ),
+        );
       }
       return false;
     } finally {
@@ -163,9 +165,8 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
       await SystemTts.preview(prefs: _prefs);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(SystemTts.errorMessage(e))));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(SystemTts.errorMessage(e))));
       }
     } finally {
       if (mounted) setState(() => _previewing = false);
@@ -193,9 +194,8 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
           );
           return;
         }
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(SystemTts.errorMessage(e))));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(SystemTts.errorMessage(e))));
       }
     }
   }
@@ -204,7 +204,9 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
     final voice = _prefs.voice;
     if (voice == null || voice.isEmpty) {
       if (_loadingVoices) return 'Giọng đọc mặc định của engine (đang tải…)';
-      return _voices.isEmpty ? '引擎默认音色' : 'Giọng đọc mặc định của động cơ (tổng ${_voices.length} giọng có thể chọn)';
+      return _voices.isEmpty
+          ? '引擎默认音色'
+          : 'Giọng đọc mặc định của động cơ (tổng ${_voices.length} giọng có thể chọn)';
     }
     for (final v in _voices) {
       if (v.name == voice) return v.displayLabel;
@@ -260,7 +262,9 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                         const SizedBox(height: 12),
                         Center(
                           child: SettingsAction(
-                            label: isLinuxDesktop ? 'Xem hướng dẫn cấu hình giọng nói' : 'Mở cài đặt giọng nói hệ thống',
+                            label: isLinuxDesktop
+                                ? 'Xem hướng dẫn cấu hình giọng nói'
+                                : 'Mở cài đặt giọng nói hệ thống',
                             icon: LucideIcons.settings_2,
                             style: SettingsActionStyle.outlined,
                             expand: true,
@@ -301,7 +305,9 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                         Center(
                           child: SettingsAction(
                             key: const ValueKey('tts-preview-button'),
-                            label: _previewing ? 'Đang nghe thử…' : 'Nghe thử hiệu ứng giọng hiện tại',
+                            label: _previewing
+                                ? 'Đang nghe thử…'
+                                : 'Nghe thử hiệu ứng giọng hiện tại',
                             icon: LucideIcons.volume_2,
                             style: SettingsActionStyle.outlined,
                             expand: true,
@@ -314,7 +320,9 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                       const SizedBox(height: 14),
                       Center(
                         child: SettingsAction(
-                          label: isLinuxDesktop ? 'Xem hướng dẫn cấu hình giọng nói' : 'Mở cài đặt giọng nói hệ thống',
+                          label: isLinuxDesktop
+                              ? 'Xem hướng dẫn cấu hình giọng nói'
+                              : 'Mở cài đặt giọng nói hệ thống',
                           icon: LucideIcons.settings_2,
                           style: SettingsActionStyle.outlined,
                           expand: true,
@@ -343,7 +351,9 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
       return SettingsCardRow(
         classicPadding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: InputDecorator(
-          decoration: const InputDecoration(labelText: 'Công cụ đọc thành tiếng'),
+          decoration: const InputDecoration(
+            labelText: 'Công cụ đọc thành tiếng',
+          ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               key: const ValueKey('tts-engine-classic'),

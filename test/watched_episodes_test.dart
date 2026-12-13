@@ -14,7 +14,11 @@ import 'support/fakes.dart';
 void main() {
   List<Chapter> episodes(int count) => [
     for (var i = 0; i < count; i++)
-      Chapter(itemId: 'v${i + 1}', title: '第 ${i + 1} 集', volumeName: '剧集'),
+      Chapter(
+        itemId: 'v${i + 1}',
+        title: '第 ${i + 1} 集',
+        volumeName: 'Tập phim',
+      ),
   ];
 
   test('marking stores the ids and never the indexes', () async {

@@ -77,9 +77,8 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
 
   void _snack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.maybeOf(
-      context,
-    )?.showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _pickAndBind(PendingLocalBookMarks pending) async {
@@ -249,7 +248,8 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
       title: 'Xóa sạch toàn bộ bản ghi chờ liên kết?',
-      message: 'Tổng cộng dấu liên kết chờ xử lý của ${_pending.length} cuốn sách trên máy, sau khi xóa không thể khôi phục.',
+      message:
+          'Tổng cộng dấu liên kết chờ xử lý của ${_pending.length} cuốn sách trên máy, sau khi xóa không thể khôi phục.',
       confirmLabel: 'Xóa tất cả',
       destructive: true,
     );
@@ -318,7 +318,8 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                       children: [
                         SettingsRow(
                           icon: LucideIcons.circle_check,
-                          title: 'Không có dấu hiệu sách cục bộ nào chờ liên kết',
+                          title:
+                              'Không có dấu hiệu sách cục bộ nào chờ liên kết',
                           subtitle: 'Sau khi khôi phục bản sao lưu chứa sách điện tử local, dấu trang và gạch chân chưa khớp sẽ xuất hiện tại đây.',
                         ),
                       ],

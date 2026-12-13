@@ -32,7 +32,8 @@ String userFacingError(Object error) {
     }
     return 'Tải thất bại, vui lòng thử lại sau';
   }
-  if (error is TimeoutException) return 'Hết thời gian tải, vui lòng kiểm tra mạng rồi thử lại';
+  if (error is TimeoutException)
+    return 'Hết thời gian tải, vui lòng kiểm tra mạng rồi thử lại';
   // The core's own deadline arrives as an abort, not a TimeoutException.
   if (error is BackendRequestAborted && error.timedOut) {
     return 'Hết thời gian tải, vui lòng kiểm tra mạng rồi thử lại';
@@ -42,6 +43,7 @@ String userFacingError(Object error) {
     // connection says nothing about the device's actual connectivity.
     return 'Kết nối mạng bất thường, vui lòng thử lại sau';
   }
-  if (error is FormatException) return 'Phân tích nội dung thất bại, vui lòng thử lại sau';
+  if (error is FormatException)
+    return 'Phân tích nội dung thất bại, vui lòng thử lại sau';
   return 'Tải thất bại, vui lòng thử lại sau';
 }

@@ -104,9 +104,8 @@ void main() {
       });
       final backend = Directory('${support.path}/backend');
       await backend.create(recursive: true);
-      await File(
-        '${backend.path}/imported-core.dll',
-      ).writeAsString('candidate');
+      await File('${backend.path}/imported-core.dll')
+          .writeAsString('candidate');
       await File('${backend.path}/core_library.json').writeAsString(
         jsonEncode({
           'selected': true,

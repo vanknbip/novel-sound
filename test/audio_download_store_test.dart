@@ -161,8 +161,8 @@ void main() {
         cover: 'https://example.invalid/c.jpg',
         toneId: 'toneA',
         chapters: [
-          Chapter(itemId: 'ch1', title: '一', volumeName: ''),
-          Chapter(itemId: 'ch2', title: '二', volumeName: ''),
+          Chapter(itemId: 'ch1', title: 'Một', volumeName: ''),
+          Chapter(itemId: 'ch2', title: 'Hai', volumeName: ''),
         ],
       ),
     );

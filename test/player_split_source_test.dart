@@ -135,9 +135,8 @@ void main() {
 
 Widget _app(NativePlayer? player, PlayerLayoutMode mode) => MaterialApp(
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(padding: const EdgeInsets.only(top: 39, bottom: 16)),
+    data: MediaQuery.of(context)
+        .copyWith(padding: const EdgeInsets.only(top: 39, bottom: 16)),
     child: child!,
   ),
   home: VideoPlayerChrome(

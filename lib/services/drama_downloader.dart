@@ -531,7 +531,9 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
             if (uri == null ||
                 (uri.scheme != 'https' && uri.scheme != 'http') ||
                 uri.host.isEmpty) {
-              throw const DownloadTransferFailure.permanent('Tập này không có địa chỉ phát có thể tải xuống');
+              throw const DownloadTransferFailure.permanent(
+                'Tập này không có địa chỉ phát có thể tải xuống',
+              );
             }
             await transferDownload(
               run: run,
@@ -678,7 +680,9 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
             finalLength != cached.bytes ||
             cached.bytes <= 0 ||
             partLength != null) {
-          throw const DownloadTransferFailure.permanent('Bản ghi đã tải xung đột với tệp');
+          throw const DownloadTransferFailure.permanent(
+            'Bản ghi đã tải xung đột với tệp',
+          );
         }
         run.completedBytes = cached.bytes;
         run.existingCached = cached;
@@ -687,25 +691,33 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
         return true;
       }
       if (finalLength != null) {
-        throw const DownloadTransferFailure.permanent('Xung đột tệp bản cuối chưa đăng ký');
+        throw const DownloadTransferFailure.permanent(
+          'Xung đột tệp bản cuối chưa đăng ký',
+        );
       }
       return false;
     }
     final identity = entry.identity!;
     if (identity.containerId != run.task!.snapshot.seriesId) {
-      throw const DownloadTransferFailure.permanent('Bản ghi điểm ngắt không khớp với mục lục');
+      throw const DownloadTransferFailure.permanent(
+        'Bản ghi điểm ngắt không khớp với mục lục',
+      );
     }
     final full = entry.stage != DownloadResumeStage.receiving;
     if (!full) {
       if (cached != null || finalLength != null) {
-        throw const DownloadTransferFailure.permanent('Bản ghi điểm ngắt xung đột với tệp đã tải xuống');
+        throw const DownloadTransferFailure.permanent(
+          'Bản ghi điểm ngắt xung đột với tệp đã tải xuống',
+        );
       }
       return false;
     }
     if ((partLength == null) == (finalLength == null) ||
         (partLength ?? finalLength) != identity.total ||
         (cached != null && !entry.matchesDrama(cached, files.finalFile.path))) {
-      throw const DownloadTransferFailure.permanent('Tệp khôi phục điểm ngắt hoặc bản ghi xung đột');
+      throw const DownloadTransferFailure.permanent(
+        'Tệp khôi phục điểm ngắt hoặc bản ghi xung đột',
+      );
     }
     run.ownsFinal = finalLength != null;
     if (cached != null && finalLength != null) {
@@ -716,7 +728,9 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
       return true;
     }
     if (cached != null) {
-      throw const DownloadTransferFailure.permanent('Bản ghi đã đăng ký thiếu bản cuối');
+      throw const DownloadTransferFailure.permanent(
+        'Bản ghi đã đăng ký thiếu bản cuối',
+      );
     }
     await _commit(key, run);
     return true;
@@ -746,7 +760,9 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
       run.ownsFinal = true;
     }
     if (await files.length(files.finalFile) != ready.identity!.total) {
-      throw const DownloadTransferFailure.permanent('Xung đột độ dài tệp bản cuối khi gửi');
+      throw const DownloadTransferFailure.permanent(
+        'Xung đột độ dài tệp bản cuối khi gửi',
+      );
     }
     final promoted = ready.at(DownloadResumeStage.promoted);
     await _journal.write(promoted);
@@ -754,7 +770,9 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
     final existing = await _store.episode(run.key.itemId);
     if (existing != null &&
         !promoted.matchesDrama(existing, files.finalFile.path)) {
-      throw const DownloadTransferFailure.permanent('Khi gửi gặp bản ghi tải xuống khác, đã giữ lại');
+      throw const DownloadTransferFailure.permanent(
+        'Khi gửi gặp bản ghi tải xuống khác, đã giữ lại',
+      );
     }
     await _store.saveEpisode(promoted.dramaEpisode(files.finalFile.path));
     run.completedBytes = promoted.identity!.total;
@@ -800,7 +818,9 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
     if (marker.record != null &&
         cached != null &&
         !marker.matchesDrama(cached, files.finalFile.path)) {
-      throw const DownloadTransferFailure.permanent('Khi bỏ và dọn dẹp gặp bản ghi tải xuống khác, đã giữ lại');
+      throw const DownloadTransferFailure.permanent(
+        'Khi bỏ và dọn dẹp gặp bản ghi tải xuống khác, đã giữ lại',
+      );
     }
     if ((finalOwned &&
             finalLength != null &&
@@ -808,16 +828,22 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
         (partLength != null &&
             finalLength != null &&
             marker.identity != null)) {
-      throw const DownloadTransferFailure.permanent('Khi bỏ và dọn dẹp gặp tệp xung đột, đã giữ lại');
+      throw const DownloadTransferFailure.permanent(
+        'Khi bỏ và dọn dẹp gặp tệp xung đột, đã giữ lại',
+      );
     }
     if (!finalOwned && finalLength != null && marker.identity != null) {
-      throw const DownloadTransferFailure.permanent('Khi bỏ và dọn dẹp gặp bản cuối không thuộc lượt này, đã giữ lại');
+      throw const DownloadTransferFailure.permanent(
+        'Khi bỏ và dọn dẹp gặp bản cuối không thuộc lượt này, đã giữ lại',
+      );
     }
     if (marker.record != null || cached == null) {
       await _store.removeEpisode(run.key.itemId);
       final remaining = await _store.episode(run.key.itemId);
       if (remaining != null) {
-        throw const DownloadTransferFailure.permanent('Bản ghi tải xuống chưa được xóa');
+        throw const DownloadTransferFailure.permanent(
+          'Bản ghi tải xuống chưa được xóa',
+        );
       }
     }
     if (finalOwned) await files.delete(files.finalFile);

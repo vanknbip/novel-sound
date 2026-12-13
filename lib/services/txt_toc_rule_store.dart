@@ -146,7 +146,9 @@ class TxtTocRuleStore extends ChangeNotifier {
       }
     }
     if (valid.isEmpty) {
-      throw const FormatException('Không có quy tắc mục lục hợp lệ nào để nhập');
+      throw const FormatException(
+        'Không có quy tắc mục lục hợp lệ nào để nhập',
+      );
     }
     final merged = [..._rules];
     final byId = <String, int>{

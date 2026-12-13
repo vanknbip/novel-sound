@@ -289,53 +289,68 @@ class ReaderParagraphMenu extends StatelessWidget {
     availableActions: availableActions,
   );
 
-  (String, IconData, String) _presentation(
-    ReaderParagraphAction action,
-  ) => switch (action) {
-    ReaderParagraphAction.copy => ('Sao chép', LucideIcons.copy, 'copy'),
-    ReaderParagraphAction.listen => ('Nghe từ đoạn này', LucideIcons.headphones, 'listen'),
-    ReaderParagraphAction.underline => (
-      'Gạch chân',
-      LucideIcons.highlighter,
-      'underline',
-    ),
-    ReaderParagraphAction.removeUnderline => (
-      paragraphScoped ? 'Bỏ gạch chân' : 'Xóa gạch chân',
-      LucideIcons.eraser,
-      'underline',
-    ),
-    ReaderParagraphAction.bookmark => (
-      'Dấu trang',
-      LucideIcons.bookmark_plus,
-      'bookmark',
-    ),
-    ReaderParagraphAction.missedChange => (
-      'Sót chưa sửa',
-      LucideIcons.sparkles,
-      'missed',
-    ),
-    ReaderParagraphAction.ideas => ('Bình luận đoạn', LucideIcons.message_square, 'ideas'),
-    ReaderParagraphAction.replace => ('Thay thế', LucideIcons.replace, 'replace'),
-    ReaderParagraphAction.search => ('搜索', LucideIcons.search, 'search'),
-    ReaderParagraphAction.aiPurify => (
-      'AI 校对',
-      LucideIcons.sparkles,
-      'ai-purify',
-    ),
-    ReaderParagraphAction.sceneIllustration => (
-      'Hình minh họa cảnh',
-      LucideIcons.image,
-      'scene-illustration',
-    ),
-    ReaderParagraphAction.characterCard => (
-      'Thẻ nhân vật',
-      LucideIcons.user,
-      'character-card',
-    ),
-    ReaderParagraphAction.browser => ('Trình duyệt', LucideIcons.globe, 'browser'),
-    ReaderParagraphAction.share => ('Chia sẻ', LucideIcons.share, 'share'),
-    ReaderParagraphAction.edit => ('Chỉnh sửa', LucideIcons.pencil, 'edit'),
-  };
+  (String, IconData, String) _presentation(ReaderParagraphAction action) =>
+      switch (action) {
+        ReaderParagraphAction.copy => ('Sao chép', LucideIcons.copy, 'copy'),
+        ReaderParagraphAction.listen => (
+          'Nghe từ đoạn này',
+          LucideIcons.headphones,
+          'listen',
+        ),
+        ReaderParagraphAction.underline => (
+          'Gạch chân',
+          LucideIcons.highlighter,
+          'underline',
+        ),
+        ReaderParagraphAction.removeUnderline => (
+          paragraphScoped ? 'Bỏ gạch chân' : 'Xóa gạch chân',
+          LucideIcons.eraser,
+          'underline',
+        ),
+        ReaderParagraphAction.bookmark => (
+          'Dấu trang',
+          LucideIcons.bookmark_plus,
+          'bookmark',
+        ),
+        ReaderParagraphAction.missedChange => (
+          'Sót chưa sửa',
+          LucideIcons.sparkles,
+          'missed',
+        ),
+        ReaderParagraphAction.ideas => (
+          'Bình luận đoạn',
+          LucideIcons.message_square,
+          'ideas',
+        ),
+        ReaderParagraphAction.replace => (
+          'Thay thế',
+          LucideIcons.replace,
+          'replace',
+        ),
+        ReaderParagraphAction.search => ('搜索', LucideIcons.search, 'search'),
+        ReaderParagraphAction.aiPurify => (
+          'AI 校对',
+          LucideIcons.sparkles,
+          'ai-purify',
+        ),
+        ReaderParagraphAction.sceneIllustration => (
+          'Hình minh họa cảnh',
+          LucideIcons.image,
+          'scene-illustration',
+        ),
+        ReaderParagraphAction.characterCard => (
+          'Thẻ nhân vật',
+          LucideIcons.user,
+          'character-card',
+        ),
+        ReaderParagraphAction.browser => (
+          'Trình duyệt',
+          LucideIcons.globe,
+          'browser',
+        ),
+        ReaderParagraphAction.share => ('Chia sẻ', LucideIcons.share, 'share'),
+        ReaderParagraphAction.edit => ('Chỉnh sửa', LucideIcons.pencil, 'edit'),
+      };
 
   Color _background(BuildContext context) {
     if (menuSettings?.flag('textSelectionFollowFloatingPalette') == true) {

@@ -73,7 +73,7 @@ void main() {
     // 详情已经拿到，不能因为目录失败而整页报错。
     expect(find.text('忘语'), findsOneWidget);
     expect(find.text('一个普通山村小子'), findsOneWidget);
-    expect(find.text('加载失败，请稍后重试'), findsOneWidget);
+    expect(find.text('Tải thất bại, vui lòng thử lại sau'), findsOneWidget);
     // 「开始阅读」在目录为空时禁用，但详情本身仍然可见。
     expect(find.text('目录未加载'), findsOneWidget);
 
@@ -81,7 +81,7 @@ void main() {
     await pumpReaderAndSettle(tester);
 
     expect(tocCalls, 2);
-    expect(find.text('加载失败，请稍后重试'), findsNothing);
+    expect(find.text('Tải thất bại, vui lòng thử lại sau'), findsNothing);
     expect(find.text('第1章 山边小村'), findsOneWidget);
     expect(find.text('共 1 章'), findsOneWidget);
   });

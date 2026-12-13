@@ -122,7 +122,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('筛选'), findsOneWidget);
+    expect(find.bySemanticsLabel('Lọc'), findsOneWidget);
     final semantics = tester.getSemantics(
       find.byKey(const Key('shelf-filter')),
     );

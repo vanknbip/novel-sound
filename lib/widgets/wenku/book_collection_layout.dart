@@ -437,9 +437,9 @@ class _BookCollectionSliverState extends State<BookCollectionSliver> {
                           style: TextStyle(
                             fontSize: 12,
                             height: 1.4,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
                           ),
                         ),
                       ),

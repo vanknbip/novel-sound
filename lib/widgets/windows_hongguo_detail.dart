@@ -163,7 +163,10 @@ class WindowsHongguoDetail extends StatelessWidget {
                             runSpacing: 8,
                             children: [
                               if (detail.playCount > 0)
-                                _tag('Độ hot ${detail.playLabel}', accent: true),
+                                _tag(
+                                  'Độ hot ${detail.playLabel}',
+                                  accent: true,
+                                ),
                               if (status.isNotEmpty) _tag(status),
                               for (final category in detail.categories)
                                 _tag(category),

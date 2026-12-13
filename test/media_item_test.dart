@@ -11,7 +11,7 @@ void main() {
       'search_tabs': [
         {
           'tab_type': 1,
-          'title': '综合',
+          'title': 'Tổng hợp',
           'data': [
             {'book_id': 'other', 'book_name': '综合结果', 'score': '9.9'},
           ],
@@ -42,7 +42,16 @@ void main() {
   });
 
   test('missing and non-rating scores remain unknown', () {
-    for (final raw in [null, '', '暂无评分', 0, -1, 11, 'NaN', 'Infinity']) {
+    for (final raw in [
+      null,
+      '',
+      'Chưa có điểm đánh giá',
+      0,
+      -1,
+      11,
+      'NaN',
+      'Infinity',
+    ]) {
       expect(
         MediaItem.fromRaw({'book_id': 'book', 'score': raw}).score,
         isNull,
@@ -269,7 +278,7 @@ void main() {
           ],
         },
       }).expand((v) => v).toList();
-      expect(chapters.single.volumeName, '剧集');
+      expect(chapters.single.volumeName, 'Tập phim');
     });
 
     test('the version survives a cache round trip', () {
@@ -541,7 +550,7 @@ void main() {
       'data': {
         'search_tabs': [
           {
-            'title': '综合',
+            'title': 'Tổng hợp',
             'data': [
               {
                 'cell_id': 'profile-cell',
@@ -592,7 +601,7 @@ void main() {
           {
             'title': '书籍',
             'data': [
-              {'book_id': 'b1', 'book_name': '扁平结构作品', 'author': '作者'},
+              {'book_id': 'b1', 'book_name': '扁平结构作品', 'author': 'Tác giả'},
             ],
           },
         ],
@@ -632,8 +641,8 @@ void main() {
       id: 'saved-book',
       title: '已保存作品',
       cover: '/covers/book.jpg',
-      author: '作者',
-      badge: '悬疑',
+      author: 'Tác giả',
+      badge: 'Hồi hộp',
       ep: '120',
       kind: 'book',
     );
@@ -807,7 +816,7 @@ void main() {
             'data': [
               {
                 'cell_name': '相关作品',
-                'category': '悬疑',
+                'category': 'Hồi hộp',
                 'book_data': [
                   {'book_id': 'b1', 'book_name': '作品一'},
                   {'book_id': 'b2', 'book_name': '作品二'},
@@ -821,7 +830,7 @@ void main() {
 
     expect(tabs.single.items.map((item) => item.id), ['b1', 'b2']);
     expect(tabs.single.items.map((item) => item.title), ['作品一', '作品二']);
-    expect(tabs.single.items.map((item) => item.badge), ['悬疑', '悬疑']);
+    expect(tabs.single.items.map((item) => item.badge), ['Hồi hộp', 'Hồi hộp']);
   });
 
   test('keeps a legacy parent ID when book_data contains only metadata', () {
@@ -835,7 +844,7 @@ void main() {
                 'book_id': 'b1',
                 'title': '作品一',
                 'book_data': [
-                  {'author': '作者', 'thumb_url': '/cover.jpg'},
+                  {'author': 'Tác giả', 'thumb_url': '/cover.jpg'},
                 ],
               },
             ],
@@ -845,7 +854,7 @@ void main() {
     });
 
     expect(tabs.single.items.single.id, 'b1');
-    expect(tabs.single.items.single.author, '作者');
+    expect(tabs.single.items.single.author, 'Tác giả');
   });
 
   test('novel cards with audio_thumb_uri stay books', () {
@@ -900,7 +909,7 @@ void main() {
                 'itemId': '7678039365922065433',
                 'item_id': '7678039365922065433',
                 'title': '第81集',
-                'volume_name': '剧集',
+                'volume_name': 'Tập phim',
               },
               {
                 'itemId': '7678039314705419289',
@@ -949,7 +958,7 @@ void main() {
       id: 'b2',
       title: '标签小说',
       cover: 'https://example.test/cover.jpg',
-      author: '作者',
+      author: 'Tác giả',
       badge: '',
       ep: '',
       kind: 'book',

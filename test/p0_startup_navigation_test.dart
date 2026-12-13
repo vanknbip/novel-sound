@@ -195,14 +195,14 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pump();
       expect(exited, 0);
-      expect(find.text('再按一次退出应用'), findsOneWidget);
+      expect(find.text('Nhấn lại lần nữa để thoát ứng dụng'), findsOneWidget);
 
       // 2nd Back press after >2s window -> resets timer, does NOT exit.
       now = now.add(const Duration(seconds: 3));
       await tester.binding.handlePopRoute();
       await tester.pump();
       expect(exited, 0);
-      expect(find.text('再按一次退出应用'), findsOneWidget);
+      expect(find.text('Nhấn lại lần nữa để thoát ứng dụng'), findsOneWidget);
 
       // 3rd Back press within 2s -> exits cleanly.
       now = now.add(const Duration(milliseconds: 900));
@@ -218,11 +218,14 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: SettingsPage()));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('功能设置'));
+      await tester.tap(find.text('Cài đặt tính năng'));
       await tester.pumpAndSettle();
 
-      expect(find.text('启动默认页'), findsOneWidget);
-      expect(find.text('启动时自动打开上次阅读'), findsOneWidget);
+      expect(find.text('Trang mặc định khi khởi động'), findsOneWidget);
+      expect(
+        find.text('Tự động mở lần đọc trước khi khởi động'),
+        findsOneWidget,
+      );
 
       // Selecting drama then disabling drama updates displayed startup page to 书架.
       await StartupPreferences.instance.setDefaultPage(StartupPage.drama);
@@ -231,7 +234,7 @@ void main() {
 
       DramaFeaturePreferences.instance.enabled.value = false;
       await tester.pump();
-      expect(find.text('书架'), findsOneWidget);
+      expect(find.text('Kệ sách'), findsOneWidget);
     },
   );
 }

@@ -165,7 +165,8 @@ class SyncSnapshot {
 
   static void validateKey(String key, Map<String, dynamic>? value) {
     final parts = key.split('|');
-    if (parts.isEmpty) throw const FormatException('Mã định danh bản ghi đồng bộ không hợp lệ');
+    if (parts.isEmpty)
+      throw const FormatException('Mã định danh bản ghi đồng bộ không hợp lệ');
     final tag = parts[0];
     if (tag == 's' || tag == 'h' || tag == 'w') {
       if (parts.length != 3 ||
@@ -173,7 +174,9 @@ class SyncSnapshot {
           (tag == 'w'
               ? !_idPattern.hasMatch(parts[1])
               : !_kinds.contains(parts[1]))) {
-        throw const FormatException('Mã định danh bản ghi đồng bộ không hợp lệ');
+        throw const FormatException(
+          'Mã định danh bản ghi đồng bộ không hợp lệ',
+        );
       }
       if (value == null) return;
       if (tag == 'w') {
@@ -184,7 +187,9 @@ class SyncSnapshot {
       } else if (value['kind'] != parts[1] ||
           (tag == 's' ? value['seriesId'] ?? value['id'] : value['id']) !=
               parts[2]) {
-        throw const FormatException('Nội dung và mã định danh bản ghi đồng bộ không nhất quán');
+        throw const FormatException(
+          'Nội dung và mã định danh bản ghi đồng bộ không nhất quán',
+        );
       }
       return;
     }
@@ -197,7 +202,9 @@ class SyncSnapshot {
       case 'rt':
         if (!_rtIdPattern.hasMatch(id) ||
             !ReadingStatsBackup.isPortableId(id)) {
-          throw const FormatException('Dấu hiệu đồng bộ thống kê đọc không hợp lệ');
+          throw const FormatException(
+            'Dấu hiệu đồng bộ thống kê đọc không hợp lệ',
+          );
         }
       case 'gp':
         if (id.length > 80 || id.startsWith('_')) {
@@ -205,7 +212,9 @@ class SyncSnapshot {
         }
       case 'ga':
         if (ShelfIdentity.parseContentKey(id) == null) {
-          throw const FormatException('Định danh đồng bộ thuộc nhóm không hợp lệ');
+          throw const FormatException(
+            'Định danh đồng bộ thuộc nhóm không hợp lệ',
+          );
         }
       case 'bm':
       case 'up':
@@ -215,7 +224,9 @@ class SyncSnapshot {
         }
       case 'tr':
         if (!_ruleOrPkgIdPattern.hasMatch(id)) {
-          throw const FormatException('Định danh đồng bộ quy tắc thay thế không hợp lệ');
+          throw const FormatException(
+            'Định danh đồng bộ quy tắc thay thế không hợp lệ',
+          );
         }
       case 'trm':
         if (id != 'enabled') throw const FormatException('替换规则状态标识无效');
@@ -223,14 +234,20 @@ class SyncSnapshot {
         if (id != 'meta') throw const FormatException('主题设置同步标识无效');
       case 'thp':
         if (!_ruleOrPkgIdPattern.hasMatch(id)) {
-          throw const FormatException('Mã định danh đồng bộ gói chủ đề giao diện không hợp lệ');
+          throw const FormatException(
+            'Mã định danh đồng bộ gói chủ đề giao diện không hợp lệ',
+          );
         }
       case 'st':
         if (!portableSettingsAllowlist.contains(id)) {
-          throw const FormatException('Định danh đồng bộ mục cài đặt không hợp lệ');
+          throw const FormatException(
+            'Định danh đồng bộ mục cài đặt không hợp lệ',
+          );
         }
       default:
-        throw const FormatException('Mã định danh bản ghi đồng bộ không hợp lệ');
+        throw const FormatException(
+          'Mã định danh bản ghi đồng bộ không hợp lệ',
+        );
     }
   }
 

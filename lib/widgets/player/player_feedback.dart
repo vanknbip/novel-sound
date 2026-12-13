@@ -25,9 +25,14 @@ class PlayerErrorFeedback extends StatelessWidget {
     try {
       final text = await failure.text();
       await Clipboard.setData(ClipboardData(text: text));
-      if (context.mounted) PlayerToast.show(context, 'Đã sao chép chẩn đoán, vui lòng dán vào phản hồi sự cố');
+      if (context.mounted)
+        PlayerToast.show(
+          context,
+          'Đã sao chép chẩn đoán, vui lòng dán vào phản hồi sự cố',
+        );
     } on PlatformException {
-      if (context.mounted) PlayerToast.show(context, 'Sao chép thất bại, vui lòng thử lại');
+      if (context.mounted)
+        PlayerToast.show(context, 'Sao chép thất bại, vui lòng thử lại');
     }
   }
 

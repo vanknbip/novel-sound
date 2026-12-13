@@ -1,4 +1,5 @@
 import 'platform_channel.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -214,14 +215,18 @@ class _Collection {
   void _check() {
     if (request.isCancelled) throw BackendRequestAborted('Đã hủy');
     if (sources.length >= 2000) {
-      throw _CaptureLimit('Đạt giới hạn 2000 phản hồi; đã lưu các phần, có thể giữ lại một phần dữ liệu');
+      throw _CaptureLimit(
+        'Đạt giới hạn 2000 phản hồi; đã lưu các phần, có thể giữ lại một phần dữ liệu',
+      );
     }
   }
 
   Future<void> _add(Map<String, dynamic> source) async {
     final size = utf8.encode(jsonEncode(source)).length;
     if (size > FanqieLibraryCapture.maxBytes - 128 * 1024) {
-      throw _CaptureLimit('Một phản hồi vượt quá giới hạn kích thước quyển; các phản hồi đã lưu khác được giữ lại');
+      throw _CaptureLimit(
+        'Một phản hồi vượt quá giới hạn kích thước quyển; các phản hồi đã lưu khác được giữ lại',
+      );
     }
     if (pending.isNotEmpty && pendingBytes + size > 4 * 1024 * 1024) {
       await _flush();
@@ -351,7 +356,8 @@ class _Collection {
           'bookType': type,
           'folderId': ?folder,
           'status': 'incomplete',
-          'note': 'Thiếu trường phân trang rõ ràng, chưa giả định đã thu thập xong',
+          'note':
+              'Thiếu trường phân trang rõ ràng, chưa giả định đã thu thập xong',
         });
         return;
       }

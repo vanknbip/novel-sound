@@ -145,7 +145,9 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
         ),
         SwitchListTile(
           title: const Text('Trình bày riêng cho cuốn này'),
-          subtitle: const Text('Sau khi đóng lưu kiểu riêng, bật lại có thể khôi phục'),
+          subtitle: const Text(
+            'Sau khi đóng lưu kiểu riêng, bật lại có thể khôi phục',
+          ),
           value:
               store.book(widget.bookId).values['independentReadStyle'] is Map,
           onChanged: (enabled) => run(() async {
@@ -242,7 +244,10 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
                           }
                         }),
                         itemBuilder: (_) => const [
-                          PopupMenuItem(value: 'rename', child: Text('Đổi tên')),
+                          PopupMenuItem(
+                            value: 'rename',
+                            child: Text('Đổi tên'),
+                          ),
                           PopupMenuItem(value: 'copy', child: Text('Sao chép')),
                           PopupMenuItem(value: 'export', child: Text('Xuất')),
                           PopupMenuItem(
@@ -285,7 +290,9 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Khôi phục tất cả preset?'),
-                    content: const Text('Chỉ tạo lại danh sách preset. Nhân vật, quy tắc và kiểu riêng đã lưu cho cuốn này sẽ được giữ lại.'),
+                    content: const Text(
+                      'Chỉ tạo lại danh sách preset. Nhân vật, quy tắc và kiểu riêng đã lưu cho cuốn này sẽ được giữ lại.',
+                    ),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context, false),

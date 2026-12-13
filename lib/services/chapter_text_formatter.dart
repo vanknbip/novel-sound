@@ -359,7 +359,8 @@ class ChapterContent {
     }
     final blocks = <ChapterBlock>[];
     for (final raw in data['blocks'] as List) {
-      if (raw is! Map) throw const FormatException('Nội dung cache chương không hợp lệ');
+      if (raw is! Map)
+        throw const FormatException('Nội dung cache chương không hợp lệ');
       if (raw['type'] == 'text' && raw['text'] is String) {
         // Never infer upstream ids or start times from display order: titles
         // and pictures can shift it. Older caches are refreshed from source.
@@ -856,9 +857,8 @@ String normalizeChapterText(
   for (final node in parseFragment(source).nodes) {
     append(node);
   }
-  return splitChapterParagraphs(
-    _stripContentMarkers(output.toString()),
-  ).join('\n');
+  return splitChapterParagraphs(_stripContentMarkers(output.toString()))
+      .join('\n');
 }
 
 /// Splits plain text from either the network or an existing offline cache.

@@ -61,7 +61,9 @@ Future<ShelfQuickAction?> showShelfBookQuickActions(
               key: const Key('shelf-quick-edit'),
               leading: const Icon(LucideIcons.pencil),
               title: const Text('Chỉnh sửa thông tin sách'),
-              subtitle: const Text('Chỉnh sửa tên sách, tác giả, bìa, thẻ, nhóm và ghi chú'),
+              subtitle: const Text(
+                'Chỉnh sửa tên sách, tác giả, bìa, thẻ, nhóm và ghi chú',
+              ),
               onTap: () =>
                   Navigator.pop(sheetContext, ShelfQuickAction.editInfo),
             ),
@@ -246,7 +248,9 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
     } catch (error) {
       if (mounted) {
         setState(() {
-          _error = error is FormatException ? error.message : 'Chọn bìa thất bại, hãy thử lại';
+          _error = error is FormatException
+              ? error.message
+              : 'Chọn bìa thất bại, hãy thử lại';
         });
       }
     } finally {
@@ -429,7 +433,9 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                                 key: const Key('book-edit-pick-cover'),
                                 onPressed: _pickingCover ? null : _pickCover,
                                 icon: const Icon(LucideIcons.image, size: 15),
-                                label: Text(_pickingCover ? 'Đang chọn…' : 'Bìa cục bộ'),
+                                label: Text(
+                                  _pickingCover ? 'Đang chọn…' : 'Bìa cục bộ',
+                                ),
                               ),
                               TextButton(
                                 key: const Key('book-edit-clear-cover'),
@@ -514,7 +520,8 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                   maxLines: 3,
                   decoration: const InputDecoration(
                     isDense: true,
-                    labelText: 'Ghi chú kệ sách (có thể dùng để tìm kiếm trong kệ)',
+                    labelText:
+                        'Ghi chú kệ sách (có thể dùng để tìm kiếm trong kệ)',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -556,7 +563,9 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                   key: const Key('book-edit-pin-switch'),
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Ghim lên đầu kệ sách'),
-                  subtitle: const Text('Luôn xếp trước sách chưa ghim, không bị ảnh hưởng bởi cách sắp xếp'),
+                  subtitle: const Text(
+                    'Luôn xếp trước sách chưa ghim, không bị ảnh hưởng bởi cách sắp xếp',
+                  ),
                   value: _pinned,
                   onChanged: (value) => setState(() => _pinned = value),
                 ),

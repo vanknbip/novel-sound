@@ -2,6 +2,7 @@ import '../services/drama_feature_preferences.dart';
 import '../widgets/tablet_layout.dart';
 import '../widgets/desktop_chapter_sidebar.dart';
 import '../services/desktop_platform.dart';
+
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -265,15 +266,15 @@ class _DetailPageState extends State<DetailPage> {
     final index = _resumeIndex;
     if (index == null || _allChapters.isEmpty) return _readLabel;
     final chapter = _allChapters[index.clamp(0, _allChapters.length - 1)];
-    if (_isVideo && !chapter.hasKnownIndex) return '$_readLabel · Video hiện tại';
+    if (_isVideo && !chapter.hasKnownIndex)
+      return '$_readLabel · Video hiện tại';
     return '$_readLabel · ${_chapterNumber(chapter.title)}';
   }
 
   /// `第205章 风起` → `第205章`; the mockup CTA carries the number only.
   static String _chapterNumber(String title) {
-    final match = RegExp(
-      r'^第\s*[0-9０-９一二三四五六七八九十百千零两]+\s*[章节回集话]',
-    ).firstMatch(title.trim());
+    final match = RegExp(r'^第\s*[0-9０-９一二三四五六七八九十百千零两]+\s*[章节回集话]')
+        .firstMatch(title.trim());
     return match?.group(0)?.replaceAll(RegExp(r'\s+'), '') ?? title;
   }
 
@@ -291,9 +292,13 @@ class _DetailPageState extends State<DetailPage> {
 
   Future<void> _toggleShelf() async {
     if (!ShelfStore.instance.isReady) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Kệ sách cục bộ tạm thời không khả dụng, vui lòng thử lại')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Kệ sách cục bộ tạm thời không khả dụng, vui lòng thử lại',
+          ),
+        ),
+      );
       return;
     }
     final detail = _bookDetail;
@@ -451,7 +456,9 @@ class _DetailPageState extends State<DetailPage> {
     final detailFuture = _capture(
       offlineVideo
           ? Future<Map<String, dynamic>>.error(
-              const ApiException('Hiện đang offline, chi tiết tạm thời không khả dụng'),
+              const ApiException(
+                'Hiện đang offline, chi tiết tạm thời không khả dụng',
+              ),
             )
           : (widget.detailLoader ?? ApiClient.instance.detail)(
               _contentId,
@@ -562,7 +569,9 @@ class _DetailPageState extends State<DetailPage> {
       });
     } else {
       setState(() {
-        _reviewsError = userFacingError(extras.error ?? 'Tải bình luận sách thất bại');
+        _reviewsError = userFacingError(
+          extras.error ?? 'Tải bình luận sách thất bại',
+        );
       });
     }
   }
@@ -967,7 +976,8 @@ class _DetailPageState extends State<DetailPage> {
           _stateCard(
             icon: LucideIcons.file_question_mark,
             title: 'Tạm thời không hỗ trợ loại nội dung này',
-            message: 'Bạn có thể quay lại tiếp tục khám phá các câu chuyện khác.',
+            message:
+                'Bạn có thể quay lại tiếp tục khám phá các câu chuyện khác.',
           ),
         ] else if (_loading) ...[
           const SizedBox(height: 28),
@@ -1044,7 +1054,10 @@ class _DetailPageState extends State<DetailPage> {
           if (_directoryError != null)
             DetailInlineError(message: _directoryError!, onRetry: _load)
           else if (_allChapters.isEmpty)
-            AppText('Chưa có chương', style: TextStyle(color: scheme.onSurfaceVariant)),
+            AppText(
+              'Chưa có chương',
+              style: TextStyle(color: scheme.onSurfaceVariant),
+            ),
         ],
       ],
     );
@@ -1053,7 +1066,9 @@ class _DetailPageState extends State<DetailPage> {
   /// `5 卷 · 146 章` — the one place the catalogue count appears.
   String get _directoryCountLabel {
     if (_isVideo && !hasCompleteEpisodeCatalogue(_allChapters)) {
-      return _allChapters.isEmpty ? 'Chưa có mục lục' : 'Mục lục đầy đủ tạm thời không khả dụng';
+      return _allChapters.isEmpty
+          ? 'Chưa có mục lục'
+          : 'Mục lục đầy đủ tạm thời không khả dụng';
     }
     final volumes = _volumes.where((volume) => volume.title.isNotEmpty).length;
     return '${volumes > 0 ? '$volumes quyển · ' : ''}${_allChapters.length} $_chapterUnit';
@@ -1368,7 +1383,11 @@ class _DetailPageState extends State<DetailPage> {
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _desktopWorkspaceHeading(palette, title: 'Giới thiệu tác phẩm', kicker: 'SYNOPSIS'),
+          _desktopWorkspaceHeading(
+            palette,
+            title: 'Giới thiệu tác phẩm',
+            kicker: 'SYNOPSIS',
+          ),
           Divider(height: 1, color: palette.line),
           Padding(
             padding: const EdgeInsets.only(top: 14),
@@ -1485,7 +1504,8 @@ class _DetailPageState extends State<DetailPage> {
         ? _stateCard(
             icon: LucideIcons.file_question_mark,
             title: 'Tạm thời không hỗ trợ loại nội dung này',
-            message: 'Bạn có thể quay lại tiếp tục khám phá các câu chuyện khác.',
+            message:
+                'Bạn có thể quay lại tiếp tục khám phá các câu chuyện khác.',
           )
         : _loading
         ? _loadingView(palette)
@@ -1662,7 +1682,8 @@ class _DetailPageState extends State<DetailPage> {
         ? _stateCard(
             icon: LucideIcons.file_question_mark,
             title: 'Tạm thời không hỗ trợ loại nội dung này',
-            message: 'Bạn có thể quay lại tiếp tục khám phá các câu chuyện khác.',
+            message:
+                'Bạn có thể quay lại tiếp tục khám phá các câu chuyện khác.',
           )
         : _loading
         ? _loadingView(palette)
@@ -1891,7 +1912,11 @@ class _DetailPageState extends State<DetailPage> {
           if (!flush)
             const DetailSectionHeader(title: 'Bình luận sách')
           else
-            ArchiveSection(title: 'Bình luận sách', code: '03 / REVIEWS', subtitle: ''),
+            ArchiveSection(
+              title: 'Bình luận sách',
+              code: '03 / REVIEWS',
+              subtitle: '',
+            ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: flush ? 0 : homeGutter),
             child: DetailInlineError(
@@ -2314,7 +2339,9 @@ class _DetailPageState extends State<DetailPage> {
                   key: const Key('detail_download_cached'),
                   icon: LucideIcons.book_open,
                   title: 'Cache offline',
-                  subtitle: cached ? 'Đọc trực tiếp bằng cache toàn bộ sách cục bộ' : 'Chưa có cache cục bộ',
+                  subtitle: cached
+                      ? 'Đọc trực tiếp bằng cache toàn bộ sách cục bộ'
+                      : 'Chưa có cache cục bộ',
                   enabled: cached,
                   onTap: () {
                     Navigator.pop(sheetContext);
@@ -2361,9 +2388,8 @@ class _DetailPageState extends State<DetailPage> {
 
   void _snack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<Map<String, dynamic>?> _readSavedRecord() async {
@@ -2547,7 +2573,11 @@ class _DetailPageState extends State<DetailPage> {
           saved?['chapterId'] != null &&
           restored == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Chương đã nhập hiện không có trong mục lục hiện tại, vui lòng chọn chương có thể đọc trong mục lục')),
+          const SnackBar(
+            content: Text(
+              'Chương đã nhập hiện không có trong mục lục hiện tại, vui lòng chọn chương có thể đọc trong mục lục',
+            ),
+          ),
         );
         return;
       }
@@ -2574,9 +2604,11 @@ class _DetailPageState extends State<DetailPage> {
     ++_historyGeneration;
     if (_opening) setState(() => _opening = false);
     if (_isVideo && !supportsVideoPlayback) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Nền tảng hiện tại tạm thời không hỗ trợ phát video')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Nền tảng hiện tại tạm thời không hỗ trợ phát video'),
+        ),
+      );
       return;
     }
     final index = _allChapters.indexWhere((c) => c.itemId == chapter.itemId);
@@ -2680,9 +2712,11 @@ class _DetailPageState extends State<DetailPage> {
       readerStore: widget.readerStore,
     );
     if (!opened && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Cache đã hết hạn, vui lòng kết nối mạng rồi thử lại')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Cache đã hết hạn, vui lòng kết nối mạng rồi thử lại'),
+        ),
+      );
     }
   }
 }
@@ -2746,7 +2780,9 @@ Future<void> openBookDetail(
         MaterialPageRoute<void>(
           builder: (routeCtx) => Scaffold(
             appBar: AppBar(
-              title: Text(item.title.isNotEmpty ? item.title : 'Chi tiết tác phẩm'),
+              title: Text(
+                item.title.isNotEmpty ? item.title : 'Chi tiết tác phẩm',
+              ),
             ),
             body: PluginSourceUnavailableView(
               featureLabel: 'Chi tiết tác phẩm và mục lục',

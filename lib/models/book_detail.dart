@@ -204,9 +204,8 @@ class BookDetail {
           ? _fallbackAuthor(data)
           : BookAuthor.fromRaw(data['author_info']),
       abstract: _string(data['abstract']),
-      cover: _string(
-        data['detail_page_thumb_url'],
-      ).ifEmpty(_string(data['thumb_url'])),
+      cover: _string(data['detail_page_thumb_url'])
+          .ifEmpty(_string(data['thumb_url'])),
       category: category.isEmpty && tags.isNotEmpty ? tags.first : category,
       creationStatus: _int(data['creation_status'], fallback: -1),
       wordNumber: _int(data['word_number']),

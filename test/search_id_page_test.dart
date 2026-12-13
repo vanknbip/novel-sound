@@ -33,7 +33,7 @@ void main() {
       expect(ids, [_id]);
       expect(keywordCalls, 0);
       expect(find.text('精确漫剧'), findsOneWidget);
-      for (final label in ['综合', '小说', '短剧', '漫剧', '漫画', '听书']) {
+      for (final label in ['Tổng hợp', '小说', '短剧', '漫剧', '漫画', '听书']) {
         expect(searchSegment(label), findsOneWidget);
       }
       expect(find.text('加载更多'), findsNothing);
@@ -41,14 +41,17 @@ void main() {
       await tester.tap(searchSegment('短剧'));
       await tester.pumpAndSettle();
       expect(searchGridTiles, findsNothing);
-      expect(find.text('该分类下没有匹配的作品'), findsOneWidget);
+      expect(
+        find.text('Không có tác phẩm phù hợp trong thể loại này'),
+        findsOneWidget,
+      );
       await tester.tap(searchSegment('漫剧'));
       await tester.pumpAndSettle();
       expect(searchVisibleKinds(tester).single, 'manju');
       expect(ids, [_id]);
       expect(keywordCalls, 0);
 
-      await tester.tap(find.byTooltip('清空'));
+      await tester.tap(find.byTooltip('Xóa sạch'));
       await tester.pumpAndSettle();
       await tester.tap(find.text(_id));
       await tester.pumpAndSettle();
@@ -74,7 +77,7 @@ void main() {
                 keywords.add(query);
                 return [
                   SearchTab(
-                    title: '综合',
+                    title: 'Tổng hợp',
                     items: [_item('other', '数字书名', 'book')],
                     hasMore: false,
                   ),
@@ -91,7 +94,7 @@ void main() {
       expect(keywords, ['1984']);
       expect(ids, ['1984']);
       expect(find.text('数字书名'), findsOneWidget);
-      expect(find.text('按作品 ID 查找'), findsNothing);
+      expect(find.text('Tìm theo ID tác phẩm'), findsNothing);
     },
   );
 
@@ -107,7 +110,7 @@ void main() {
                 keywords.add(query);
                 return [
                   SearchTab(
-                    title: '综合',
+                    title: 'Tổng hợp',
                     items: [_item('book', '关键词命中', 'book')],
                     hasMore: false,
                   ),
@@ -116,14 +119,17 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('未找到该 ID 对应的作品'), findsOneWidget);
+      expect(
+        find.text('Không tìm thấy tác phẩm tương ứng với ID này'),
+        findsOneWidget,
+      );
       expect(searchGridTiles, findsNothing);
       expect(keywords, isEmpty);
-      await tester.tap(find.text('按关键词搜索'));
+      await tester.tap(find.text('Tìm kiếm theo từ khóa'));
       await tester.pumpAndSettle();
       expect(keywords, [_id]);
       expect(find.text('关键词命中'), findsOneWidget);
-      expect(find.text('按作品 ID 查找'), findsNothing);
+      expect(find.text('Tìm theo ID tác phẩm'), findsNothing);
     },
   );
 
@@ -141,7 +147,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text(searchRetry), findsOneWidget);
-    expect(find.text('未找到该 ID 对应的作品'), findsNothing);
+    expect(
+      find.text('Không tìm thấy tác phẩm tương ứng với ID này'),
+      findsNothing,
+    );
     await tester.tap(searchSegment('漫剧'));
     await tester.pumpAndSettle();
     expect(attempts, 1);
@@ -208,7 +217,7 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
     pending.complete([
-      SearchTab(title: '综合', items: [_item('old', '旧关键词结果', 'book')]),
+      SearchTab(title: 'Tổng hợp', items: [_item('old', '旧关键词结果', 'book')]),
     ]);
     await tester.pumpAndSettle();
     expect(find.text('ID 结果'), findsOneWidget);
@@ -229,7 +238,7 @@ void main() {
         ),
       );
       await tester.pump();
-      await tester.tap(find.byTooltip('清空'));
+      await tester.tap(find.byTooltip('Xóa sạch'));
       await tester.pumpAndSettle();
       pending.first.complete(_item(_id, '过期 ID 结果', 'manju'));
       await tester.pumpAndSettle();

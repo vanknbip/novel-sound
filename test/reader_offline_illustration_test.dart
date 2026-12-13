@@ -61,7 +61,7 @@ void main() {
     book: _book,
     loader: (_) async => ChapterContent(
       blocks: const [
-        ChapterParagraph('测试正文'),
+        ChapterParagraph('Nội dung kiểm tra'),
         ChapterImage(url: _url),
       ],
     ).toCacheText(),
@@ -147,7 +147,7 @@ void main() {
       bookId: 'book',
       chapterId: 'chapter',
       title: '正文',
-      text: '章节',
+      text: 'Chương',
       pinned: true,
     );
     expect(
@@ -211,7 +211,7 @@ void main() {
           fetchedChapters.add(chapter.itemId);
           return ChapterContent(
             blocks: [
-              const ChapterParagraph('测试正文'),
+              const ChapterParagraph('Nội dung kiểm tra'),
               ChapterImage(
                 url: 'https://images.example.test/${chapter.itemId}.png',
               ),
@@ -298,7 +298,7 @@ void main() {
         bookId: book,
         chapterId: 'chapter',
         title: '正文',
-        text: '章节',
+        text: 'Chương',
         pinned: true,
       );
       expect(
@@ -315,21 +315,18 @@ void main() {
     expect(await store.offlineIllustration('other', 'chapter', _url), png);
   });
 
-  test(
-    'downloadChapterIllustration times out when send hangs before abort attaches',
-    () async {
-      final hanging = _HangingSendClient();
-      addTearDown(hanging.close);
-      await expectLater(
-        downloadChapterIllustration(
-          hanging,
-          _url,
-          timeout: const Duration(milliseconds: 120),
-        ),
-        throwsA(isA<TimeoutException>()),
-      );
-    },
-  );
+  test('downloadChapterIllustration times out when send hangs before abort attaches', () async {
+    final hanging = _HangingSendClient();
+    addTearDown(hanging.close);
+    await expectLater(
+      downloadChapterIllustration(
+        hanging,
+        _url,
+        timeout: const Duration(milliseconds: 120),
+      ),
+      throwsA(isA<TimeoutException>()),
+    );
+  });
 
   test(
     'downloadChapterIllustration times out on a real stalled body stream',
@@ -366,121 +363,113 @@ void main() {
     },
   );
 
-  test(
-    'offline illustrations are counted separately from text stats and respect total budget',
-    () async {
-      final budgeted = ChapterCacheStore(maxOfflineImageBytes: 200);
-      await budgeted.write(
-        bookId: 'book',
-        chapterId: 'chapter',
-        title: '正文',
-        text: '章节正文',
-        pinned: true,
-      );
-      final textOnlyBytes = (await budgeted.stats(bookId: 'book')).byteCount;
-      expect(textOnlyBytes, greaterThan(0));
+  test('offline illustrations are counted separately from text stats and respect total budget', () async {
+    final budgeted = ChapterCacheStore(maxOfflineImageBytes: 200);
+    await budgeted.write(
+      bookId: 'book',
+      chapterId: 'chapter',
+      title: '正文',
+      text: '章节正文',
+      pinned: true,
+    );
+    final textOnlyBytes = (await budgeted.stats(bookId: 'book')).byteCount;
+    expect(textOnlyBytes, greaterThan(0));
 
-      final imgA = Uint8List.fromList(List.filled(80, 1));
-      final imgB = Uint8List.fromList(List.filled(150, 2));
-      expect(
-        await budgeted.saveOfflineIllustration(
-          'book',
-          'chapter',
-          'https://images.example.test/a.png',
-          imgA,
-        ),
-        isTrue,
-      );
-      expect((await budgeted.stats(bookId: 'book')).byteCount, textOnlyBytes);
-      expect((await budgeted.books()).single.stats.byteCount, textOnlyBytes);
-      expect(
-        (await budgeted.verifiedBooks()).single.stats.byteCount,
-        textOnlyBytes,
-      );
+    final imgA = Uint8List.fromList(List.filled(80, 1));
+    final imgB = Uint8List.fromList(List.filled(150, 2));
+    expect(
+      await budgeted.saveOfflineIllustration(
+        'book',
+        'chapter',
+        'https://images.example.test/a.png',
+        imgA,
+      ),
+      isTrue,
+    );
+    expect((await budgeted.stats(bookId: 'book')).byteCount, textOnlyBytes);
+    expect((await budgeted.books()).single.stats.byteCount, textOnlyBytes);
+    expect(
+      (await budgeted.verifiedBooks()).single.stats.byteCount,
+      textOnlyBytes,
+    );
 
-      // 插图字节不计入 stats，单独由 offlineIllustrationBytes 提供。
-      expect(await budgeted.offlineIllustrationBytes(['book']), {'book': 80});
+    // 插图字节不计入 stats，单独由 offlineIllustrationBytes 提供。
+    expect(await budgeted.offlineIllustrationBytes(['book']), {'book': 80});
 
-      // 80 + 150 > 200 budget -> rejected without overwriting existing bytes.
-      expect(
-        await budgeted.saveOfflineIllustration(
-          'book',
-          'chapter',
-          'https://images.example.test/b.png',
-          imgB,
-        ),
-        isFalse,
-      );
-      expect((await budgeted.stats(bookId: 'book')).byteCount, textOnlyBytes);
+    // 80 + 150 > 200 budget -> rejected without overwriting existing bytes.
+    expect(
+      await budgeted.saveOfflineIllustration(
+        'book',
+        'chapter',
+        'https://images.example.test/b.png',
+        imgB,
+      ),
+      isFalse,
+    );
+    expect((await budgeted.stats(bookId: 'book')).byteCount, textOnlyBytes);
 
-      expect(await budgeted.offlineIllustrationBytes(['book']), {'book': 80});
+    expect(await budgeted.offlineIllustrationBytes(['book']), {'book': 80});
 
-      expect(
-        await budgeted.removeOfflineIllustration(
-          'book',
-          'chapter',
-          'https://images.example.test/a.png',
-        ),
-        isTrue,
-      );
-      expect((await budgeted.stats(bookId: 'book')).byteCount, textOnlyBytes);
-      expect(
-        await budgeted.saveOfflineIllustration(
-          'book',
-          'chapter',
-          'https://images.example.test/b.png',
-          imgB,
-        ),
-        isTrue,
-      );
-      expect((await budgeted.stats(bookId: 'book')).byteCount, textOnlyBytes);
-      expect(await budgeted.offlineIllustrationBytes(['book']), {'book': 150});
-    },
-  );
+    expect(
+      await budgeted.removeOfflineIllustration(
+        'book',
+        'chapter',
+        'https://images.example.test/a.png',
+      ),
+      isTrue,
+    );
+    expect((await budgeted.stats(bookId: 'book')).byteCount, textOnlyBytes);
+    expect(
+      await budgeted.saveOfflineIllustration(
+        'book',
+        'chapter',
+        'https://images.example.test/b.png',
+        imgB,
+      ),
+      isTrue,
+    );
+    expect((await budgeted.stats(bookId: 'book')).byteCount, textOnlyBytes);
+    expect(await budgeted.offlineIllustrationBytes(['book']), {'book': 150});
+  });
 
-  test(
-    'Windows missing HEIF decoder reports explicit extension hint on batch download',
-    () async {
-      const heicChannel = MethodChannel('fqapp/heic_images');
-      final messenger =
-          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      messenger.setMockMethodCallHandler(heicChannel, (_) async {
-        throw MissingPluginException('missing heif');
-      });
-      addTearDown(() => messenger.setMockMethodCallHandler(heicChannel, null));
+  test('Windows missing HEIF decoder reports explicit extension hint on batch download', () async {
+    const heicChannel = MethodChannel('fqapp/heic_images');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(heicChannel, (_) async {
+      throw MissingPluginException('missing heif');
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(heicChannel, null));
 
-      final heifBytes = Uint8List.fromList([
-        0x00, 0x00, 0x00, 0x18,
-        0x66, 0x74, 0x79, 0x70, // 'ftyp'
-        0x68, 0x65, 0x69, 0x63, // 'heic'
-        0x00, 0x00, 0x00, 0x00,
-        0x6d, 0x69, 0x66, 0x31, // 'mif1'
-        0x00, 0x00, 0x00, 0x00,
-      ]);
-      final download = ChapterDownload(
-        cache: store,
-        book: _book,
-        loader: (_) async => ChapterContent(
-          blocks: const [
-            ChapterParagraph('测试正文'),
-            ChapterImage(url: 'https://images.example.test/c.heic'),
-          ],
-        ).toCacheText(),
-      );
-      addTearDown(download.dispose);
+    final heifBytes = Uint8List.fromList([
+      0x00, 0x00, 0x00, 0x18,
+      0x66, 0x74, 0x79, 0x70, // 'ftyp'
+      0x68, 0x65, 0x69, 0x63, // 'heic'
+      0x00, 0x00, 0x00, 0x00,
+      0x6d, 0x69, 0x66, 0x31, // 'mif1'
+      0x00, 0x00, 0x00, 0x00,
+    ]);
+    final download = ChapterDownload(
+      cache: store,
+      book: _book,
+      loader: (_) async => ChapterContent(
+        blocks: const [
+          ChapterParagraph('Nội dung kiểm tra'),
+          ChapterImage(url: 'https://images.example.test/c.heic'),
+        ],
+      ).toCacheText(),
+    );
+    addTearDown(download.dispose);
 
-      await http.runWithClient(
-        () =>
-            download.start(startIndex: 0, count: 1, includeIllustrations: true),
-        () => MockClient((_) async => http.Response.bytes(heifBytes, 200)),
-      );
-      expect(download.value.completed, 1);
-      expect(download.value.incompleteImages, 1);
-      expect(download.value.message, contains('Microsoft Store'));
-      expect(download.value.message, contains('HEIF'));
-    },
-    skip: !Platform.isWindows,
-  );
+    await http.runWithClient(
+      () => download.start(startIndex: 0, count: 1, includeIllustrations: true),
+      () => MockClient((_) async => http.Response.bytes(heifBytes, 200)),
+    );
+    expect(download.value.completed, 1);
+    expect(download.value.incompleteImages, 1);
+    expect(download.value.message, contains('Microsoft Store'));
+    expect(download.value.message, contains('HEIF'));
+  }, skip: !Platform.isWindows);
 
   testWidgets(
     'reopened whole-book sheet shows and retries missing illustrations',
@@ -565,7 +554,7 @@ void main() {
         find.descendant(of: missing, matching: find.text('正文')),
         findsOneWidget,
       );
-      final retry = find.text('补下载缺图');
+      final retry = find.text('Tải bổ sung ảnh còn thiếu');
       await tester.ensureVisible(retry);
       await tapWithImageResponse(retry, 200);
       await _waitFor(tester, () => WholeBookDownload.active == null);
@@ -622,7 +611,7 @@ void main() {
             bookId: 'book',
             chapterId: 'chapter',
             title: '正文',
-            text: '章节',
+            text: 'Chương',
             pinned: true,
           );
           expect(
@@ -669,7 +658,7 @@ void main() {
             ),
           );
 
-          final retry = find.text('重试插图');
+          final retry = find.text('Thử hình minh họa lại');
           final watch = Stopwatch()..start();
           while (retry.evaluate().isEmpty &&
               watch.elapsed < const Duration(seconds: 5)) {
@@ -682,14 +671,16 @@ void main() {
           expect(requests, 0);
 
           if (fullscreen) {
-            await tester.runAsync(() => tester.tap(find.text('插图加载失败')));
+            await tester.runAsync(
+              () => tester.tap(find.text('Tải minh họa thất bại')),
+            );
             await tester.pumpAndSettle();
             expect(
               find.byKey(const ValueKey('reader-illustration-viewer')),
               findsOneWidget,
             );
           }
-          final retryButton = find.text('重试插图');
+          final retryButton = find.text('Thử hình minh họa lại');
           await tester.runAsync(() => tester.tap(retryButton.last));
           final recoveredImage = fullscreen
               ? find.descendant(
@@ -789,8 +780,13 @@ void main() {
 
         try {
           await showImage('chapter', _url);
-          await _waitFor(tester, () => find.text('重试插图').evaluate().isNotEmpty);
-          await tester.runAsync(() => tester.tap(find.text('重试插图')));
+          await _waitFor(
+            tester,
+            () => find.text('Thử hình minh họa lại').evaluate().isNotEmpty,
+          );
+          await tester.runAsync(
+            () => tester.tap(find.text('Thử hình minh họa lại')),
+          );
           expect(delayed.removalStarted.isCompleted, isTrue);
           await showImage(nextChapter, nextUrl);
           await _expectPainted(tester, find.byType(RawImage));
@@ -876,7 +872,7 @@ void main() {
           bookId: 'book',
           chapterId: 'chapter',
           title: '正文',
-          text: '章节',
+          text: 'Chương',
           pinned: true,
         );
         expect(
@@ -907,7 +903,7 @@ void main() {
         ),
       );
 
-      final retry = find.text('重试插图');
+      final retry = find.text('Thử hình minh họa lại');
       final watch = Stopwatch()..start();
       while (retry.evaluate().isEmpty &&
           watch.elapsed < const Duration(seconds: 5)) {
@@ -918,9 +914,9 @@ void main() {
       }
       expect(retry, findsOneWidget);
 
-      await tester.runAsync(() => tester.tap(find.text('复制诊断')));
+      await tester.runAsync(() => tester.tap(find.text('Sao chép chẩn đoán')));
       watch.reset();
-      while (find.text('已复制诊断').evaluate().isEmpty &&
+      while (find.text('Đã sao chép chẩn đoán').evaluate().isEmpty &&
           watch.elapsed < const Duration(seconds: 5)) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 10)),
@@ -929,7 +925,7 @@ void main() {
       }
       expect(copied, contains('阶段：HEIF 解码'));
       expect(copied, contains('加载路径：Windows HEIF 通道'));
-      expect(copied, contains('缓存：由图片提供器管理'));
+      expect(copied, contains('Cache: do trình cung cấp ảnh quản lý'));
 
       await tester.runAsync(() => tester.tap(retry));
       await tester.runAsync(

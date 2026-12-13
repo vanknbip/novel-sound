@@ -510,7 +510,10 @@ class _AudioPlaybackController extends ChangeNotifier
             null;
         if (_closed || generation != _settingsGeneration) return;
         if (savedToneDownloaded) {
-          byId[savedTone] = AudioVoice(id: savedTone, label: 'Đã lưu giọng đọc');
+          byId[savedTone] = AudioVoice(
+            id: savedTone,
+            label: 'Đã lưu giọng đọc',
+          );
         }
       }
       if (!savedToneDownloaded) {
@@ -577,9 +580,8 @@ class _AudioPlaybackController extends ChangeNotifier
     final generation = _settingsGeneration;
     _update(() => _voiceDiscoveryState = VoiceDiscoveryState.loading);
     try {
-      final loaded = await _loadExtras(
-        onTones,
-      ).timeout(const Duration(seconds: 10));
+      final loaded = await _loadExtras(onTones)
+          .timeout(const Duration(seconds: 10));
       if (!_closed && generation == _settingsGeneration) {
         _update(() => _voiceDiscoveryState = VoiceDiscoveryState.ready);
       }

@@ -153,7 +153,9 @@ class _CategoryPageState extends State<CategoryPage> {
       setState(() {
         _tabValue = target;
         _front = front;
-        _error = front.isEmpty ? 'Thể loại tạm thời chưa có nội dung, thử lại sau' : null;
+        _error = front.isEmpty
+            ? 'Thể loại tạm thời chưa có nội dung, thử lại sau'
+            : null;
         _sections = front.isEmpty || visibleChannel == null
             ? const <_Section>[]
             : _sectionsFor(front);
@@ -222,9 +224,9 @@ class _CategoryPageState extends State<CategoryPage> {
   void _scrollToSection(int index) {
     if (!_scroll.hasClients) return;
     setState(() => _selected = index);
-    final target = _sectionOffset(
-      index,
-    ).clamp(0.0, _scroll.position.maxScrollExtent).toDouble();
+    final target = _sectionOffset(index)
+        .clamp(0.0, _scroll.position.maxScrollExtent)
+        .toDouble();
     _programmaticScroll = true;
     _scroll
         .animateTo(

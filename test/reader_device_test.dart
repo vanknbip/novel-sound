@@ -90,42 +90,39 @@ void main() {
     await device.close();
   });
 
-  test(
-    'immersive requests share the cleanup session and cannot reopen after close',
-    () async {
-      final calls = <MethodCall>[];
-      messenger.setMockMethodCallHandler(channel, (call) async {
-        calls.add(call);
-        return null;
-      });
-      final device = ReaderDevice();
-      await device.setImmersive(true, showStatusBar: true);
-      await device.setImmersive(false);
-      await device.setImmersive(true);
-      await device.close();
-      await device.setImmersive(true);
-      expect(calls.map((call) => call.method), [
-        'setImmersive',
-        'setImmersive',
-        'setImmersive',
-        'stop',
-      ]);
-      expect(
-        calls.map((call) => call.arguments['session']).toSet(),
-        hasLength(1),
-      );
-      expect(calls.take(3).map((call) => call.arguments['enabled']), [
-        true,
-        false,
-        true,
-      ]);
-      expect(calls.take(3).map((call) => call.arguments['showStatusBar']), [
-        true,
-        false,
-        false,
-      ]);
-    },
-  );
+  test('immersive requests share the cleanup session and cannot reopen after close', () async {
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return null;
+    });
+    final device = ReaderDevice();
+    await device.setImmersive(true, showStatusBar: true);
+    await device.setImmersive(false);
+    await device.setImmersive(true);
+    await device.close();
+    await device.setImmersive(true);
+    expect(calls.map((call) => call.method), [
+      'setImmersive',
+      'setImmersive',
+      'setImmersive',
+      'stop',
+    ]);
+    expect(
+      calls.map((call) => call.arguments['session']).toSet(),
+      hasLength(1),
+    );
+    expect(calls.take(3).map((call) => call.arguments['enabled']), [
+      true,
+      false,
+      true,
+    ]);
+    expect(calls.take(3).map((call) => call.arguments['showStatusBar']), [
+      true,
+      false,
+      false,
+    ]);
+  });
 
   test(
     'unavailable battery values remain unknown instead of displaying zero',

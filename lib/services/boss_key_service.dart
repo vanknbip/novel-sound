@@ -233,11 +233,17 @@ class BossKeyService {
         backend: 'missing',
         registered: false,
         clearActiveShortcut: true,
-        errorMessage: 'Môi trường desktop hiện tại chưa kết nối kênh phím tắt toàn cục',
+        errorMessage:
+            'Môi trường desktop hiện tại chưa kết nối kênh phím tắt toàn cục',
       );
       return;
     } catch (error, stack) {
-      AppLog.w('boss-key', 'Truy vấn khả năng phím ẩn nhanh thất bại', error: error, stack: stack);
+      AppLog.w(
+        'boss-key',
+        'Truy vấn khả năng phím ẩn nhanh thất bại',
+        error: error,
+        stack: stack,
+      );
     }
 
     if (BossKeyPreferences.instance.enabled.value && _recordingDepth == 0) {
@@ -272,7 +278,9 @@ class BossKeyService {
   /// session never leaves the switch enabled without a working recovery key.
   Future<BossKeyApplyResult> setEnabled(bool enabled) => _serialize(() async {
     if (!_platformSupported()) {
-      return const BossKeyApplyResult.failure('Nền tảng hiện tại không hỗ trợ phím boss');
+      return const BossKeyApplyResult.failure(
+        'Nền tảng hiện tại không hỗ trợ phím boss',
+      );
     }
     if (!_initialized) {
       await _ensureInitializedInsideQueue();
@@ -284,7 +292,12 @@ class BossKeyService {
       try {
         await _bridge.unregister();
       } catch (error, stack) {
-        AppLog.w('boss-key', 'Hủy đăng ký phím ẩn nhanh thất bại', error: error, stack: stack);
+        AppLog.w(
+          'boss-key',
+          'Hủy đăng ký phím ẩn nhanh thất bại',
+          error: error,
+          stack: stack,
+        );
       }
       final saved = await prefs.setEnabled(false);
       status.value = status.value.copyWith(
@@ -293,7 +306,9 @@ class BossKeyService {
         clearErrorMessage: true,
       );
       if (!saved) {
-        return const BossKeyApplyResult.failure('Phím sếp đã tắt nhưng không lưu được cài đặt');
+        return const BossKeyApplyResult.failure(
+          'Phím sếp đã tắt nhưng không lưu được cài đặt',
+        );
       }
       return const BossKeyApplyResult.success();
     }
@@ -321,7 +336,12 @@ class BossKeyService {
       await _bridge.register(shortcut);
     } catch (error, stack) {
       final message = _describeError(error, shortcut);
-      AppLog.w('boss-key', 'Bật phím sếp thất bại: $message', error: error, stack: stack);
+      AppLog.w(
+        'boss-key',
+        'Bật phím sếp thất bại: $message',
+        error: error,
+        stack: stack,
+      );
       final isUnsupported =
           error is PlatformException && error.code == 'UNSUPPORTED_DISPLAY';
       status.value = status.value.copyWith(
@@ -345,7 +365,9 @@ class BossKeyService {
         clearActiveShortcut: true,
         errorMessage: 'Không thể lưu trạng thái công tắc phím ẩn nhanh',
       );
-      return const BossKeyApplyResult.failure('Không thể lưu trạng thái công tắc phím ẩn nhanh');
+      return const BossKeyApplyResult.failure(
+        'Không thể lưu trạng thái công tắc phím ẩn nhanh',
+      );
     }
 
     status.value = status.value.copyWith(
@@ -410,7 +432,9 @@ class BossKeyService {
               } catch (_) {}
             }
           }
-          return const BossKeyApplyResult.failure('Không thể lưu cài đặt phím tắt mới');
+          return const BossKeyApplyResult.failure(
+            'Không thể lưu cài đặt phím tắt mới',
+          );
         }
 
         if (enabled && _platformSupported()) {
@@ -432,7 +456,12 @@ class BossKeyService {
       try {
         await _bridge.unregister();
       } catch (error, stack) {
-        AppLog.w('boss-key', 'Tạm dừng phím boss trước khi ghi thất bại', error: error, stack: stack);
+        AppLog.w(
+          'boss-key',
+          'Tạm dừng phím boss trước khi ghi thất bại',
+          error: error,
+          stack: stack,
+        );
       }
       status.value = status.value.copyWith(
         registered: false,
@@ -470,7 +499,12 @@ class BossKeyService {
       return const BossKeyApplyResult.success();
     } catch (error, stack) {
       final message = _describeError(error, shortcut);
-      AppLog.w('boss-key', 'Khôi phục đăng ký phím boss thất bại: $message', error: error, stack: stack);
+      AppLog.w(
+        'boss-key',
+        'Khôi phục đăng ký phím boss thất bại: $message',
+        error: error,
+        stack: stack,
+      );
       status.value = status.value.copyWith(
         registered: false,
         clearActiveShortcut: true,
@@ -507,7 +541,12 @@ class BossKeyService {
         try {
           visible = await _windowControl.isVisible();
         } catch (error, stack) {
-          AppLog.w('boss-key', 'Kiểm tra khả năng hiển thị cửa sổ thất bại', error: error, stack: stack);
+          AppLog.w(
+            'boss-key',
+            'Kiểm tra khả năng hiển thị cửa sổ thất bại',
+            error: error,
+            stack: stack,
+          );
           visible = true;
         }
       }
@@ -529,7 +568,12 @@ class BossKeyService {
         status.value = status.value.copyWith(hidden: false);
       }
     } catch (error, stack) {
-      AppLog.w('boss-key', 'Phím sếp chuyển trạng thái cửa sổ thất bại', error: error, stack: stack);
+      AppLog.w(
+        'boss-key',
+        'Phím sếp chuyển trạng thái cửa sổ thất bại',
+        error: error,
+        stack: stack,
+      );
     } finally {
       _toggling = false;
     }
@@ -543,7 +587,12 @@ class BossKeyService {
       try {
         await _bridge.unregister();
       } catch (error, stack) {
-        AppLog.w('boss-key', 'Hủy đăng ký phím sếp trước khi thoát thất bại', error: error, stack: stack);
+        AppLog.w(
+          'boss-key',
+          'Hủy đăng ký phím sếp trước khi thoát thất bại',
+          error: error,
+          stack: stack,
+        );
       }
     }
     _initialized = false;
@@ -582,19 +631,34 @@ class BossKeyService {
       try {
         await override();
       } catch (error, stack) {
-        AppLog.w('boss-key', 'Callback tạm dừng phát của phím sếp thất bại', error: error, stack: stack);
+        AppLog.w(
+          'boss-key',
+          'Callback tạm dừng phát của phím sếp thất bại',
+          error: error,
+          stack: stack,
+        );
       }
       return;
     }
     try {
       await pauseAudioScope?.call();
     } catch (error, stack) {
-      AppLog.w('boss-key', 'Phím sếp tạm dừng nghe sách/đọc thành tiếng thất bại', error: error, stack: stack);
+      AppLog.w(
+        'boss-key',
+        'Phím sếp tạm dừng nghe sách/đọc thành tiếng thất bại',
+        error: error,
+        stack: stack,
+      );
     }
     try {
       await NativePlayer.pauseOthers();
     } catch (error, stack) {
-      AppLog.w('boss-key', 'Phím sếp tạm dừng trình phát video/âm thanh thất bại', error: error, stack: stack);
+      AppLog.w(
+        'boss-key',
+        'Phím sếp tạm dừng trình phát video/âm thanh thất bại',
+        error: error,
+        stack: stack,
+      );
     }
   }
 

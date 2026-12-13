@@ -85,9 +85,12 @@ String aiFeedbackProtectionSummary(AiFeedbackCase feedback) {
 
 String aiFeedbackKindDescription(AiFeedbackKind kind) => switch (kind) {
   AiFeedbackKind.good => 'Khóa cách sửa được công nhận lần này',
-  AiFeedbackKind.shouldNotChange => 'Khóa đoạn văn bản gốc này, không cho phép AI sửa nữa',
-  AiFeedbackKind.wrongChange => 'Ghi lại chỗ sửa sai lần này, không khóa hiển thị',
-  AiFeedbackKind.missedChange => 'Ghi lại vấn đề AI bỏ sót, không khóa hiển thị',
+  AiFeedbackKind.shouldNotChange =>
+    'Khóa đoạn văn bản gốc này, không cho phép AI sửa nữa',
+  AiFeedbackKind.wrongChange =>
+    'Ghi lại chỗ sửa sai lần này, không khóa hiển thị',
+  AiFeedbackKind.missedChange =>
+    'Ghi lại vấn đề AI bỏ sót, không khóa hiển thị',
 };
 
 /// 反馈时间：同年只显示月日，跨年补年份。

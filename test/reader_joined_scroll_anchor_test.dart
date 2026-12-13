@@ -44,7 +44,7 @@ void main() {
       );
       expect(
         tester.getBottomLeft(comments).dy,
-        lessThanOrEqualTo(tester.getTopLeft(find.text('本章完')).dy),
+        lessThanOrEqualTo(tester.getTopLeft(find.text('Hết chương này')).dy),
       );
       await tester.tap(comments);
       await tester.pumpAndSettle();

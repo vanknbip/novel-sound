@@ -137,7 +137,8 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
       keyboardType: TextInputType.text,
       decoration: InputDecoration(
         labelText: label,
-        helperText: 'Mã phím cách nhau bằng dấu phẩy, để trống dùng phím mặc định',
+        helperText:
+            'Mã phím cách nhau bằng dấu phẩy, để trống dùng phím mặc định',
       ),
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: (text) =>
@@ -165,12 +166,16 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
   List<Widget> _pageSettings() => [
     if (widget.pageSettings != null) widget.pageSettings!,
     const ReaderSettingsSectionHeader(title: 'Bố cục trang'),
-    _choice('Ngang màn hình và chia cột máy tính bảng', 'doubleHorizontalPage', const {
-      '0': 'Luôn một trang',
-      '1': 'Luôn hai trang',
-      '2': 'Hai trang ngang màn hình',
-      '3': 'Máy tính bảng hoặc màn hình ngang hai trang',
-    }),
+    _choice(
+      'Ngang màn hình và chia cột máy tính bảng',
+      'doubleHorizontalPage',
+      const {
+        '0': 'Luôn một trang',
+        '1': 'Luôn hai trang',
+        '2': 'Hai trang ngang màn hình',
+        '3': 'Máy tính bảng hoặc màn hình ngang hai trang',
+      },
+    ),
     const ReaderSettingsSectionHeader(title: 'Nhấn phím lật trang'),
     _flag('Nhấn giữ phím để lật trang liên tục', 'keyPageOnLongPress'),
     _keys('Mã phím trang trước', 'prevKeyCodes'),
@@ -188,7 +193,9 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
             ListTile(
               contentPadding: ReaderPanelStyle.rowPadding,
               title: const Text('Thanh công cụ dưới'),
-              subtitle: Text('Đã hiển thị ${_settings.bottomTools.length}/8 công cụ'),
+              subtitle: Text(
+                'Đã hiển thị ${_settings.bottomTools.length}/8 công cụ',
+              ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
                 await showReaderMenuSettingsSheet(

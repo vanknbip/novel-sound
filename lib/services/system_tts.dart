@@ -191,7 +191,8 @@ class SystemTts {
 
   static String errorMessage(Object error) => switch (error) {
     PlatformException(:final message) => message ?? 'Đọc thành tiếng bằng hệ thống thất bại, vui lòng kiểm tra cấu hình engine',
-    MissingPluginException() => 'Nền tảng hiện tại không hỗ trợ đọc thành tiếng của hệ thống',
+    MissingPluginException() =>
+      'Nền tảng hiện tại không hỗ trợ đọc thành tiếng của hệ thống',
     TimeoutException() => 'Phản hồi đọc thành tiếng hết thời gian chờ, vui lòng thử lại hoặc đổi công cụ',
     StateError(:final message) => message,
     _ => 'Không thể tải nội dung chính hoặc công cụ đọc thành tiếng, vui lòng thử lại',
@@ -250,9 +251,8 @@ class SystemTtsPreferences {
       engine: sp.getString('system_tts_engine'),
       voice: voice != null && voice.isNotEmpty ? voice : null,
       volume: sp.containsKey('system_tts_volume')
-          ? SystemTtsPreferences(
-              volume: sp.getDouble('system_tts_volume'),
-            ).safeVolume
+          ? SystemTtsPreferences(volume: sp.getDouble('system_tts_volume'))
+                .safeVolume
           : null,
       rate: rate.isFinite ? rate.clamp(0.5, 3.0).toDouble() : 1.0,
       pitch: pitch.isFinite ? pitch.clamp(0.5, 2.0).toDouble() : 1.0,
@@ -382,7 +382,8 @@ class SystemTtsBook {
     if (loader != null) {
       return ChapterContent.fromCacheText(await loader(chapter));
     }
-    if (request?.isCancelled ?? false) throw BackendRequestAborted('Đã dừng đọc thành tiếng');
+    if (request?.isCancelled ?? false)
+      throw BackendRequestAborted('Đã dừng đọc thành tiếng');
     return ApiClient.instance.withCancellation(
       request ?? BackendRequest(),
       () => ApiClient.instance.chapterContent(chapter.itemId),
@@ -846,7 +847,8 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
           .whereType<ChapterParagraph>()
           .map((p) => p.text)
           .join('\n');
-      if (_text.trim().isEmpty) throw StateError('Chương này không có văn bản để đọc thành tiếng');
+      if (_text.trim().isEmpty)
+        throw StateError('Chương này không có văn bản để đọc thành tiếng');
       _offset = _safeOffset(_offset.clamp(0, _text.length));
       loading = false;
       unawaited(_persistProgress());
@@ -1024,7 +1026,9 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
       return;
     }
     if (value['type'] == 'engine_stopped') {
-      unawaited(_fail(StateError('Công cụ đọc thành tiếng đã dừng, vui lòng thử lại')));
+      unawaited(
+        _fail(StateError('Công cụ đọc thành tiếng đã dừng, vui lòng thử lại')),
+      );
       return;
     }
     if (value['type'] == 'focus_resume') {
@@ -1078,7 +1082,13 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
         }
         _schedulePump(_generation);
       case 'error':
-        unawaited(_fail(StateError('Động cơ đọc thành tiếng thất bại, vui lòng kiểm tra giọng đọc hoặc mạng rồi thử lại')));
+        unawaited(
+          _fail(
+            StateError(
+              'Động cơ đọc thành tiếng thất bại, vui lòng kiểm tra giọng đọc hoặc mạng rồi thử lại',
+            ),
+          ),
+        );
     }
   }
 

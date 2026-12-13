@@ -103,7 +103,7 @@ void main() {
   });
 
   test('durations read as days, hours and minutes', () {
-    expect(formatReadingDuration(0), '0分钟');
+    expect(formatReadingDuration(0), '0 phút');
     expect(formatReadingDuration(59.6), '1小时');
     expect(formatReadingDuration(24 * 60 + 61), '1天1小时1分钟');
   });

@@ -184,9 +184,9 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       await _store.clear(bookId: book?.id);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Dọn dẹp thất bại, vui lòng thử lại')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Dọn dẹp thất bại, vui lòng thử lại')),
+        );
       }
     }
   }
@@ -205,9 +205,9 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       if (!opened && mounted) await _reload();
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Không thể mở cache, vui lòng thử lại')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Không thể mở cache, vui lòng thử lại')),
+        );
       }
     } finally {
       _openingBook = false;
@@ -220,7 +220,9 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
         'fanqie',
       );
       if (plugin == null || !plugin.supportsChapters) {
-        throw StateError('Plugin nguồn truyện chính thức mặc định chưa được bật hoặc đã gỡ, không thể lấy mục lục qua mạng, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước');
+        throw StateError(
+          'Plugin nguồn truyện chính thức mặc định chưa được bật hoặc đã gỡ, không thể lấy mục lục qua mạng, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước',
+        );
       }
       final list = await PluginManager.instance.chapters(plugin, bookId);
       return list
@@ -270,7 +272,9 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
           'fanqie',
         );
         if (plugin == null || !plugin.supportsContent) {
-          throw StateError('Chương này chưa có cache và plugin nguồn truyện chính thức mặc định chưa được bật, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước');
+          throw StateError(
+            'Chương này chưa có cache và plugin nguồn truyện chính thức mặc định chưa được bật, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước',
+          );
         }
         final res = await PluginManager.instance.content(
           plugin,
@@ -294,7 +298,9 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
     if (_export != null) return;
     final shuqiId = shuqiBookIdFromReaderId(book.id);
     if (book.id.startsWith('shuqi:') && shuqiId == null) {
-      _snack('Mã định danh cache Shuqi không hợp lệ, vui lòng xóa rồi cache lại');
+      _snack(
+        'Mã định danh cache Shuqi không hợp lệ, vui lòng xóa rồi cache lại',
+      );
       return;
     }
     late final BookTxtExport export;

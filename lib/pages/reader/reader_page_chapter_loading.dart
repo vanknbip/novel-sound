@@ -267,11 +267,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     }());
   }
 
-  void _scheduleTranslationRetry(
-    String chapterId,
-    String key,
-    Duration delay,
-  ) {
+  void _scheduleTranslationRetry(String chapterId, String key, Duration delay) {
     _translationRetryTimer?.cancel();
     _translationRetryTimer = Timer(delay, () {
       if (mounted) unawaited(_onTranslationReady(chapterId, key));
@@ -411,7 +407,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     if (!mounted) return null;
     if (result?.needsBudgetConfirmation == true) {
       if (!showBudgetPrompt) {
-        _showMessage('Ngân sách đã đạt giới hạn, mở bảng hiệu đính AI để xác nhận yêu cầu này');
+        _showMessage(
+          'Ngân sách đã đạt giới hạn, mở bảng hiệu đính AI để xác nhận yêu cầu này',
+        );
         return result;
       }
       final confirmed = await showAiBudgetDialog(
@@ -721,7 +719,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
           loaded.text;
       final content = ChapterContent.fromCacheText(text);
       if (!_nativeEpub && content.withoutLeadingTitle(chapter.title).isEmpty) {
-        throw const ApiException('Chương này hiện không có nội dung để hiển thị, bạn có thể chuyển sang chương tiếp theo hoặc chọn chương khác từ mục lục');
+        throw const ApiException(
+          'Chương này hiện không có nội dung để hiển thị, bạn có thể chuyển sang chương tiếp theo hoặc chọn chương khác từ mục lục',
+        );
       }
       final replacement = await _replaceContent(content, chapter.title);
       if (!mounted || generation != _loadGeneration) return;
@@ -770,7 +770,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         unawaited(EinkRefreshService.instance.requestRefresh());
       }
       if (replacement.error != null) {
-        _showMessage('Thay thế chương này thất bại, đã hiển thị nguyên văn: ${replacement.error}');
+        _showMessage(
+          'Thay thế chương này thất bại, đã hiển thị nguyên văn: ${replacement.error}',
+        );
       }
       unawaited(_prefetchAround(_index));
       unawaited(
@@ -866,9 +868,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
       );
       if (cached != null &&
           cached.trim().isNotEmpty &&
-          !ChapterContent.fromCacheText(
-            cached,
-          ).withoutLeadingTitle(chapter.title).isEmpty) {
+          !ChapterContent.fromCacheText(cached)
+              .withoutLeadingTitle(chapter.title)
+              .isEmpty) {
         return cached;
       }
     } catch (_) {
@@ -926,14 +928,18 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     if (loader == null) {
       if (widget.bookId.startsWith('shuqi:') ||
           ImportedBookStore.isLocalBookId(widget.bookId)) {
-        throw const ApiException('Chương từ nguồn này chưa có cache, vui lòng mở lại từ chi tiết sách');
+        throw const ApiException(
+          'Chương từ nguồn này chưa có cache, vui lòng mở lại từ chi tiết sách',
+        );
       }
       if (PluginManager.instance.sourceSeparationEnabled) {
         final plugin = PluginManager.instance.resolvePluginForItemSource(
           _shelfEntry.source,
         );
         if (plugin == null || !plugin.supportsContent) {
-          throw const ApiException('Plugin nguồn truyện chính thức mặc định chưa được bật hoặc đã gỡ, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước');
+          throw const ApiException(
+            'Plugin nguồn truyện chính thức mặc định chưa được bật hoặc đã gỡ, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước',
+          );
         }
         final res = await PluginManager.instance.content(
           plugin,
@@ -962,7 +968,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
           : ChapterContent.fromPlainText(text, illustrationsChecked: true);
     }
     if (content.withoutLeadingTitle(chapter.title).isEmpty) {
-      throw const ApiException('Chương này hiện không có nội dung để hiển thị, bạn có thể chuyển sang chương tiếp theo hoặc chọn chương khác từ mục lục');
+      throw const ApiException(
+        'Chương này hiện không có nội dung để hiển thị, bạn có thể chuyển sang chương tiếp theo hoặc chọn chương khác từ mục lục',
+      );
     }
     return content.toCacheText();
   }

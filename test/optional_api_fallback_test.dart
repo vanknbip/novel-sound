@@ -81,7 +81,7 @@ void main() {
         'code': 0,
         'data': {
           'summary_item_data': [
-            {'item_id': 'chapter', 'summary': '正文预览'},
+            {'item_id': 'chapter', 'summary': 'Xem trước nội dung'},
           ],
         },
       },
@@ -92,7 +92,7 @@ void main() {
       success: {
         'code': 0,
         'data': {
-          'video_data': {'series_id_str': 'series', 'series_title': '剧集'},
+          'video_data': {'series_id_str': 'series', 'series_title': 'Tập phim'},
         },
       },
     ),

@@ -129,8 +129,8 @@ void main() {
       var returns = 0;
       var listens = 0;
       await mount(tester, onReturn: () => returns++, onListen: () => listens++);
-      expect(find.text('原进度'), findsOneWidget);
-      expect(find.text('从本页听'), findsOneWidget);
+      expect(find.text('Tiến độ gốc'), findsOneWidget);
+      expect(find.text('Nghe từ trang này'), findsOneWidget);
       expect(find.byKey(const ValueKey('reader_sync_pill')), findsOneWidget);
 
       await tester.tap(
@@ -163,18 +163,18 @@ void main() {
       tester,
     ) async {
       await mount(tester, width: 360);
-      expect(find.text('原进度'), findsNothing);
+      expect(find.text('Tiến độ gốc'), findsNothing);
       expect(
         find.byKey(const ValueKey('reader_sync_return_original')),
         findsOneWidget,
       );
       // 右边保留文字。
-      expect(find.text('从本页听'), findsOneWidget);
+      expect(find.text('Nghe từ trang này'), findsOneWidget);
     });
 
     testWidgets('375dp keeps the 原进度 text', (tester) async {
       await mount(tester, width: 375);
-      expect(find.text('原进度'), findsOneWidget);
+      expect(find.text('Tiến độ gốc'), findsOneWidget);
     });
 
     testWidgets('text and divider follow the reader theme color', (
@@ -182,7 +182,7 @@ void main() {
     ) async {
       const preset = ReaderThemePreset.parchment;
       await mount(tester, preset: preset);
-      final label = tester.widget<Text>(find.text('原进度'));
+      final label = tester.widget<Text>(find.text('Tiến độ gốc'));
       expect(label.style!.color, preset.playerText);
       final icon = tester.widget<Icon>(find.byIcon(Icons.replay));
       expect(icon.color, preset.playerText);

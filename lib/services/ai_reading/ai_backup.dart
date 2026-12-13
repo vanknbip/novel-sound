@@ -68,10 +68,13 @@ class AiBackupPayload {
   };
 
   static AiBackupPayload fromJson(Object? raw) {
-    if (raw is! Map) throw const FormatException('Cấu trúc phân đoạn sao lưu AI không hợp lệ');
+    if (raw is! Map)
+      throw const FormatException('Cấu trúc phân đoạn sao lưu AI không hợp lệ');
     final map = raw.map((key, value) => MapEntry('$key', value));
     if (map['format'] != 'fqapp.ai-backup' || map['version'] != 1) {
-      throw const FormatException('Không phải phân đoạn sao lưu AI được hỗ trợ');
+      throw const FormatException(
+        'Không phải phân đoạn sao lưu AI được hỗ trợ',
+      );
     }
     // Feedback, prompt history and candidates are user assets. A truncated
     // file must be rejected before any box is touched.
@@ -83,13 +86,16 @@ class AiBackupPayload {
     List<Map<String, dynamic>> maps(String key) {
       final value = map[key];
       if (value == null) return const [];
-      if (value is! List) throw FormatException('Trường sao lưu AI $key không hợp lệ');
+      if (value is! List)
+        throw FormatException('Trường sao lưu AI $key không hợp lệ');
       return [
         for (final entry in value)
           if (entry is Map)
             entry.map((k, v) => MapEntry('$k', v))
           else
-            throw FormatException('Trường sao lưu AI $key chứa mục không hợp lệ'),
+            throw FormatException(
+              'Trường sao lưu AI $key chứa mục không hợp lệ',
+            ),
       ];
     }
 
@@ -126,7 +132,9 @@ class AiBackupPayload {
           if (AiPromptCandidate.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('Sao lưu AI chứa ứng viên prompt bị hỏng'),
+            throw const FormatException(
+              'Sao lưu AI chứa ứng viên prompt bị hỏng',
+            ),
       ],
       trials: [
         for (final entry in maps('trials'))
@@ -150,21 +158,27 @@ class AiBackupPayload {
               createdAt: parsed.createdAt,
             )
           else
-            throw const FormatException('Sao lưu AI chứa phán định thử nghiệm bị hỏng'),
+            throw const FormatException(
+              'Sao lưu AI chứa phán định thử nghiệm bị hỏng',
+            ),
       ],
       usage: [
         for (final entry in maps('usage'))
           if (AiBudgetProjection.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('Sao lưu AI chứa tổng hợp lượng dùng bị hỏng'),
+            throw const FormatException(
+              'Sao lưu AI chứa tổng hợp lượng dùng bị hỏng',
+            ),
       ],
       pending: [
         for (final entry in maps('pending'))
           if (AiPendingBinding.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('Sao lưu AI chứa tài sản chờ liên kết bị hỏng'),
+            throw const FormatException(
+              'Sao lưu AI chứa tài sản chờ liên kết bị hỏng',
+            ),
       ],
       createdAt: DateTime.fromMillisecondsSinceEpoch(
         map['createdAt'] is int
@@ -180,7 +194,9 @@ class AiBackupPayload {
           if (AiRateProfile.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('Sao lưu AI chứa cấu hình biểu phí bị hỏng'),
+            throw const FormatException(
+              'Sao lưu AI chứa cấu hình biểu phí bị hỏng',
+            ),
       ],
     );
   }
@@ -551,7 +567,9 @@ class AiBackupService {
     }
     final current = _settings.bookOverrides(bookId)['behaviorPrompt'];
     if (current is String && current.trim().isNotEmpty && current != prompt) {
-      throw StateError('Cuốn này đã có prompt, vui lòng xử lý trước trong cài đặt prompt');
+      throw StateError(
+        'Cuốn này đã có prompt, vui lòng xử lý trước trong cài đặt prompt',
+      );
     }
     await _settings.setBehaviorPrompt(bookId, prompt);
     await _store.deletePending(binding.id);

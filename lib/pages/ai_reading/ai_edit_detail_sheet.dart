@@ -95,7 +95,10 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: preset.panelColor,
-        title: Text('Thay thế cách sửa đã công nhận cũ?', style: TextStyle(color: preset.textColor)),
+        title: Text(
+          'Thay thế cách sửa đã công nhận cũ?',
+          style: TextStyle(color: preset.textColor),
+        ),
         content: Text(
           'Tại đây đã có một khóa 「Sửa tốt」. Tiếp tục sẽ đánh dấu cách sửa cũ là lịch sử, chuyển sang cách sửa hiện tại này.',
           style: TextStyle(color: preset.mutedTextColor, height: 1.5),

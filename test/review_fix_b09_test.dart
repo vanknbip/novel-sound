@@ -30,9 +30,11 @@ void main() {
   });
 
   test('a br inside an inline wrapper does not duplicate the paragraph id', () {
-    List<int?> ids(String source) => parseChapterContent(
-      source,
-    ).blocks.whereType<ChapterParagraph>().map((p) => p.paraIndex).toList();
+    List<int?> ids(String source) =>
+        parseChapterContent(source).blocks
+            .whereType<ChapterParagraph>()
+            .map((p) => p.paraIndex)
+            .toList();
     expect(ids('<p idx="1"><span>a<br></span>b</p>'), [1, null]);
     expect(ids('<p idx="1"><span><em>a<br></em>b</span>c</p>'), [1, null]);
     // Without a break every inline child still belongs to the one upstream id.
@@ -58,15 +60,14 @@ void main() {
     ).withoutLeadingTitle('第一章');
     expect(
       body.blocks.whereType<ChapterParagraph>().map((p) => p.text).toList(),
-      ['插图', '正文'],
+      ['Minh họa', '正文'],
     );
-    expect(splitChapterParagraphs(body.legacyText), ['插图', '正文']);
+    expect(splitChapterParagraphs(body.legacyText), ['Minh họa', '正文']);
   });
 
   test('a non-leading paragraph equal to the title is kept', () {
-    final body = parseChapterContent(
-      '<p>序</p><p>第一章</p><p>正文</p>',
-    ).withoutLeadingTitle('第一章');
+    final body = parseChapterContent('<p>序</p><p>第一章</p><p>正文</p>')
+        .withoutLeadingTitle('第一章');
     expect(
       body.blocks.whereType<ChapterParagraph>().map((p) => p.text).toList(),
       ['序', '第一章', '正文'],
@@ -101,13 +102,12 @@ void main() {
     final content = parseChapterContent(
       '<img src="javascript:alert(1)" alt="插图"/><h1>第一章</h1><p>正文</p>',
     );
-    final body = ChapterContent.fromCacheText(
-      content.toCacheText(),
-    ).withoutLeadingTitle('第一章');
+    final body = ChapterContent.fromCacheText(content.toCacheText())
+        .withoutLeadingTitle('第一章');
     expect(
       body.blocks.whereType<ChapterParagraph>().map((p) => p.text).toList(),
-      ['插图', '正文'],
+      ['Minh họa', '正文'],
     );
-    expect(splitChapterParagraphs(body.legacyText), ['插图', '正文']);
+    expect(splitChapterParagraphs(body.legacyText), ['Minh họa', '正文']);
   });
 }

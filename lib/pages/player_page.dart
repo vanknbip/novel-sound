@@ -149,7 +149,11 @@ class _DramaDisabledPlayerState extends State<PlayerPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('短剧')),
-    body: const Center(child: Text('Tính năng phim ngắn đã tắt, có thể bật trong cài đặt giao diện.')),
+    body: const Center(
+      child: Text(
+        'Tính năng phim ngắn đã tắt, có thể bật trong cài đặt giao diện.',
+      ),
+    ),
   );
 }
 
@@ -285,17 +289,15 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
         .registerFlushHandler(_persistProgress);
     if (!isWindowsDesktop) {
       unawaited(
-        NativePlayer.setKeepScreenOn(true).catchError((
-          Object error,
-          StackTrace stack,
-        ) {
-          AppLog.w(
-            'player-awake',
-            'PlayerPage keep screen on failed',
-            error: error,
-            stack: stack,
-          );
-        }),
+        NativePlayer.setKeepScreenOn(true)
+            .catchError((Object error, StackTrace stack) {
+              AppLog.w(
+                'player-awake',
+                'PlayerPage keep screen on failed',
+                error: error,
+                stack: stack,
+              );
+            }),
       );
     }
     if (isAndroidPlatform) unawaited(_loadPictureInPictureSupport());
@@ -418,17 +420,15 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
     _unregisterFairMemoryFlush = null;
     if (!isWindowsDesktop) {
       unawaited(
-        NativePlayer.setKeepScreenOn(false).catchError((
-          Object error,
-          StackTrace stack,
-        ) {
-          AppLog.w(
-            'player-awake',
-            'PlayerPage release failed',
-            error: error,
-            stack: stack,
-          );
-        }),
+        NativePlayer.setKeepScreenOn(false)
+            .catchError((Object error, StackTrace stack) {
+              AppLog.w(
+                'player-awake',
+                'PlayerPage release failed',
+                error: error,
+                stack: stack,
+              );
+            }),
       );
     }
     _serviceRetryTimer?.cancel();
@@ -663,10 +663,9 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
     }();
     // Every new session waits for all previously detached players, even if a
     // later request supersedes the request which initiated their teardown.
-    _releases = Future.wait([
-      _releases,
-      release,
-    ]).then<void>((_) {}).catchError((Object _) {});
+    _releases = Future.wait([_releases, release])
+        .then<void>((_) {})
+        .catchError((Object _) {});
     return _releases;
   }
 
@@ -1386,7 +1385,10 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
         onQualitySelected: widget.shortSeries
             ? (variant) {
                 // 官方 `bgw`：切换的 Toast 立即出，不等换流完成。
-                PlayerToast.show(context, 'Đã chuyển độ phân giải thành công sang ${variant.name}');
+                PlayerToast.show(
+                  context,
+                  'Đã chuyển độ phân giải thành công sang ${variant.name}',
+                );
                 unawaited(_switchVariant(variant));
               }
             : null,

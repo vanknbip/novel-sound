@@ -77,7 +77,11 @@ void main() {
       throwsA(
         isA<BackendRequestAborted>()
             .having((e) => e.timedOut, 'timedOut', isTrue)
-            .having((e) => e.message, 'message', contains('本地服务启动超时')),
+            .having(
+              (e) => e.message,
+              'message',
+              contains('Khởi động dịch vụ cục bộ quá thời gian'),
+            ),
       ),
     );
   });
@@ -106,7 +110,11 @@ void main() {
         error,
         isA<BackendRequestAborted>()
             .having((e) => e.timedOut, 'timedOut', isTrue)
-            .having((e) => e.message, 'message', contains('本地服务启动超时')),
+            .having(
+              (e) => e.message,
+              'message',
+              contains('Khởi động dịch vụ cục bộ quá thời gian'),
+            ),
       );
     });
   });
@@ -128,7 +136,7 @@ void main() {
         isA<BackendRequestAborted>().having(
           (e) => e.message,
           'message',
-          contains('请求已取消'),
+          contains('Yêu cầu đã hủy'),
         ),
       ),
     );

@@ -272,21 +272,29 @@ class _ProjectionBuilder {
     _verifyParsed(parsed);
     final sources = layout.projectionSourceBlocks;
     if (sources.isEmpty) {
-      throw const ReaderEpubProjectionException('Trình đọc không có mô tả khối nguồn');
+      throw const ReaderEpubProjectionException(
+        'Trình đọc không có mô tả khối nguồn',
+      );
     }
     final used = <int>{};
     for (final block in sources.where((block) => block.sourceIndex != null)) {
       final index = block.sourceIndex!;
       if (index < 0 || index >= _blocks.length || !used.add(index)) {
-        throw const ReaderEpubProjectionException('Mã định danh khối nguồn không khớp với sách gốc');
+        throw const ReaderEpubProjectionException(
+          'Mã định danh khối nguồn không khớp với sách gốc',
+        );
       }
       final original = _blocks[index];
       if (_kind(block.block) != original.kind) {
-        throw ReaderEpubProjectionException('Loại khối ${index + 1} không khớp với sách gốc');
+        throw ReaderEpubProjectionException(
+          'Loại khối ${index + 1} không khớp với sách gốc',
+        );
       }
       if (original.text != block.sourceText &&
           !(allowEditedSource && original.kind == 'paragraph')) {
-        throw ReaderEpubProjectionException('Văn bản nguồn của khối ${index + 1} đã thay đổi');
+        throw ReaderEpubProjectionException(
+          'Văn bản nguồn của khối ${index + 1} đã thay đổi',
+        );
       }
       _bind(original, block);
     }
@@ -300,7 +308,9 @@ class _ProjectionBuilder {
           _blocks[omitted.single].kind != 'paragraph' ||
           _blocks[omitted.single].text.replaceAll(RegExp(r'\s+'), '') !=
               title.sourceText.replaceAll(RegExp(r'\s+'), '')) {
-        throw const ReaderEpubProjectionException('Sách gốc có khối nội dung chưa được đối ứng');
+        throw const ReaderEpubProjectionException(
+          'Sách gốc có khối nội dung chưa được đối ứng',
+        );
       }
       _bind(_blocks[omitted.single], title);
     } else if (title.sourceText.isNotEmpty) {
@@ -332,7 +342,10 @@ class _ProjectionBuilder {
       if (parent is! dom.Element || !_belongsToBody(slot.node)) continue;
       final siblings = parent.nodes.whereType<dom.Text>().toList();
       final ordinal = siblings.indexOf(slot.node);
-      if (ordinal < 0) throw const ReaderEpubProjectionException('Nút văn bản đã tách khỏi sách gốc');
+      if (ordinal < 0)
+        throw const ReaderEpubProjectionException(
+          'Nút văn bản đã tách khỏi sách gốc',
+        );
       final text = slot.output.toString();
       slot.runs.sort((a, b) {
         final position = a[0].compareTo(b[0]);
@@ -644,7 +657,9 @@ class _ProjectionBuilder {
 
   void _verifyParsed(ChapterContent parsed) {
     if (parsed.blocks.length != _blocks.length) {
-      throw const ReaderEpubProjectionException('Số khối của DOM và trình phân tích chương không khớp');
+      throw const ReaderEpubProjectionException(
+        'Số khối của DOM và trình phân tích chương không khớp',
+      );
     }
     for (var i = 0; i < _blocks.length; i++) {
       final block = parsed.blocks[i];
@@ -661,7 +676,9 @@ class _ProjectionBuilder {
         ChapterTableBlock() => 'table',
       };
       if (actual.kind != kind || actual.text != block.readerText) {
-        throw ReaderEpubProjectionException('Khối ${i + 1} không thể khôi phục chính xác văn bản sách gốc');
+        throw ReaderEpubProjectionException(
+          'Khối ${i + 1} không thể khôi phục chính xác văn bản sách gốc',
+        );
       }
     }
   }
@@ -714,7 +731,9 @@ class _ProjectionBuilder {
       ];
     }
     if (units.length != block.sourceText.length) {
-      throw const ReaderEpubProjectionException('Độ dài nguồn ký tự nội dung không nhất quán');
+      throw const ReaderEpubProjectionException(
+        'Độ dài nguồn ký tự nội dung không nhất quán',
+      );
     }
     for (final slot
         in original.units.map((unit) => unit.slot).whereType<_TextSlot>()) {
@@ -732,7 +751,9 @@ class _ProjectionBuilder {
         bias: TextBoundaryBias.end,
       );
       if (start < block.sourceStart || end > block.sourceEnd || end < start) {
-        throw const ReaderEpubProjectionException('Ký tự hiển thị vượt qua ranh giới khối nguồn');
+        throw const ReaderEpubProjectionException(
+          'Ký tự hiển thị vượt qua ranh giới khối nguồn',
+        );
       }
       final sourceLocal = (start - block.sourceStart).clamp(0, units.length);
       final unit = sourceLocal < units.length ? units[sourceLocal] : null;
@@ -798,10 +819,15 @@ class _ProjectionBuilder {
       final image = block.illustration!;
       final resolve = mediaSourceResolver;
       if (resolve == null) {
-        throw const ReaderEpubProjectionException('Ảnh minh họa nội dung thiếu địa chỉ tài nguyên để EPUB đọc');
+        throw const ReaderEpubProjectionException(
+          'Ảnh minh họa nội dung thiếu địa chỉ tài nguyên để EPUB đọc',
+        );
       }
       final url = resolve(image.url);
-      if (url.isEmpty) throw const ReaderEpubProjectionException('Tài nguyên ảnh minh họa nội dung không khả dụng');
+      if (url.isEmpty)
+        throw const ReaderEpubProjectionException(
+          'Tài nguyên ảnh minh họa nội dung không khả dụng',
+        );
       final anchor = layout.sourceOffsetForDisplay(block.start);
       final binding = _bindings
           .where((binding) => binding.source.displayEnd <= block.start)
@@ -818,7 +844,9 @@ class _ProjectionBuilder {
                       binding.domBlock.element,
                     )),
           )) {
-        throw const ReaderEpubProjectionException('Ảnh minh họa nội dung không có điểm neo đoạn sách gốc độc lập và duy nhất');
+        throw const ReaderEpubProjectionException(
+          'Ảnh minh họa nội dung không có điểm neo đoạn sách gốc độc lập và duy nhất',
+        );
       }
       var previous = binding.domBlock.element;
       previous = insertions[previous] ?? previous;
@@ -828,7 +856,9 @@ class _ProjectionBuilder {
         ..attributes['data-fq-epub-generated'] = 'true';
       final parent = previous.parent;
       if (parent == null) {
-        throw const ReaderEpubProjectionException('Điểm neo của ảnh minh họa nội dung đã rời khỏi DOM');
+        throw const ReaderEpubProjectionException(
+          'Điểm neo của ảnh minh họa nội dung đã rời khỏi DOM',
+        );
       }
       parent.nodes.insert(parent.nodes.indexOf(previous) + 1, element);
       insertions[binding.domBlock.element] = element;
@@ -873,7 +903,9 @@ class _ProjectionBuilder {
         if (resolved == null) continue;
         final url = mediaSourceResolver?.call(resolved) ?? raw;
         if (url.isEmpty) {
-          throw const ReaderEpubProjectionException('Tài nguyên hình ảnh của sách gốc không khả dụng');
+          throw const ReaderEpubProjectionException(
+            'Tài nguyên hình ảnh của sách gốc không khả dụng',
+          );
         }
         if (tag == 'img') {
           media.attributes['src'] = url;
@@ -954,7 +986,9 @@ class _ProjectionBuilder {
                   other != binding &&
                   _isWithin(other.domBlock.element, binding.domBlock.element),
             ))) {
-      throw const ReaderEpubProjectionException('Tiêu đề sách gốc dùng chung vùng chứa với nội dung khác, không thể đặt tiêu đề riêng');
+      throw const ReaderEpubProjectionException(
+        'Tiêu đề sách gốc dùng chung vùng chứa với nội dung khác, không thể đặt tiêu đề riêng',
+      );
     }
     return {
       'element': binding?.domBlock.element.attributes['data-fq-epub-node'],
@@ -1029,7 +1063,9 @@ class _ProjectionBuilder {
 
     visit(span, base);
     if (plain.toString() != text) {
-      throw const ReaderEpubProjectionException('Phạm vi kiểu chữ không khớp với nội dung chính cuối cùng');
+      throw const ReaderEpubProjectionException(
+        'Phạm vi kiểu chữ không khớp với nội dung chính cuối cùng',
+      );
     }
     return result;
   }
@@ -1052,7 +1088,9 @@ class _ProjectionBuilder {
           Uri.file(rule.config.text('fontPath')).toString(),
         );
         if (fontSource == null || fontSource.isEmpty) {
-          throw const ReaderEpubProjectionException('Phông chữ quy tắc thiếu địa chỉ tài nguyên sách gốc');
+          throw const ReaderEpubProjectionException(
+            'Phông chữ quy tắc thiếu địa chỉ tài nguyên sách gốc',
+          );
         }
       }
     }

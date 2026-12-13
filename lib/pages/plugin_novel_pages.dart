@@ -149,7 +149,9 @@ class _PluginNovelSearchPageState extends State<PluginNovelSearchPage> {
                 : _results.isEmpty
                 ? Center(
                     child: Text(
-                      _searched ? 'Không tìm thấy kết quả' : 'Nhập từ khóa rồi nhấn tìm kiếm',
+                      _searched
+                          ? 'Không tìm thấy kết quả'
+                          : 'Nhập từ khóa rồi nhấn tìm kiếm',
                       style: TextStyle(color: palette.muted),
                     ),
                   )
@@ -424,15 +426,21 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
     final added = await ShelfStore.instance.toggle(_buildShelfItem());
     if (!mounted) return;
     setState(() => _inShelf = added);
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(added ? 'Đã thêm vào kệ sách' : 'Đã đưa ra khỏi kệ sách')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(added ? 'Đã thêm vào kệ sách' : 'Đã đưa ra khỏi kệ sách'),
+      ),
+    );
   }
 
   void _openInMainReader(int index) {
     if (!widget.plugin.supportsContent) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Nguồn truyện hiện tại «${widget.plugin.name}» chưa khai báo tính năng «Nội dung» (đã hạ cấp)')),
+        SnackBar(
+          content: Text(
+            'Nguồn truyện hiện tại «${widget.plugin.name}» chưa khai báo tính năng «Nội dung» (đã hạ cấp)',
+          ),
+        ),
       );
       return;
     }
@@ -519,7 +527,10 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('Tải chi tiết thất bại: $_error', textAlign: TextAlign.center),
+                    Text(
+                      'Tải chi tiết thất bại: $_error',
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 12),
                     FilledButton.tonal(
                       onPressed: _load,
@@ -640,9 +651,9 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                               '#$tag',
                                               style: TextStyle(
                                                 fontSize: 11.5,
-                                                color: Theme.of(
-                                                  context,
-                                                ).colorScheme.primary,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .primary,
                                               ),
                                             ),
                                         ],
@@ -700,7 +711,11 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                     : Icons.bookmark_border,
                                 size: 18,
                               ),
-                              label: Text(_inShelf ? 'Đã có trong kệ sách' : 'Thêm vào kệ sách'),
+                              label: Text(
+                                _inShelf
+                                    ? 'Đã có trong kệ sách'
+                                    : 'Thêm vào kệ sách',
+                              ),
                             ),
                             OutlinedButton.icon(
                               onPressed: () {
@@ -786,7 +801,11 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                   () => _reverseOrder = !_reverseOrder,
                                 ),
                                 icon: const Icon(Icons.swap_vert, size: 17),
-                                label: Text(_reverseOrder ? 'Thứ tự ngược' : 'Thứ tự tăng dần'),
+                                label: Text(
+                                  _reverseOrder
+                                      ? 'Thứ tự ngược'
+                                      : 'Thứ tự tăng dần',
+                                ),
                               ),
                           ],
                         ),

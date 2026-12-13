@@ -106,9 +106,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(players.single.isPlaying, true);
       expect(players.single.rate, 1.25);
-      await tester.tap(find.byTooltip('全屏'));
+      await tester.tap(find.byTooltip('Toàn màn hình'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('下一集'));
+      await tester.tap(find.byTooltip('Tập tiếp theo'));
       await tester.pump();
       // Broadcast-stream cancellation may complete on the real event loop.
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
@@ -126,7 +126,7 @@ void main() {
       expect(players, hasLength(2));
       expect(players.last.isPlaying, true);
       expect(players.last.rate, 1.25);
-      expect(find.byTooltip('退出全屏'), findsOneWidget);
+      expect(find.byTooltip('Thoát toàn màn hình'), findsOneWidget);
       expect(store.entry?['episode'], 1);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));

@@ -32,7 +32,7 @@ void main() {
 
   testWidgets('an empty list renders nothing at all', (tester) async {
     await tester.pumpWidget(app(const []));
-    expect(find.text('热评'), findsNothing);
+    expect(find.text('Bình luận nổi bật'), findsNothing);
     expect(find.byType(DecoratedBox), findsNothing);
   });
 
@@ -89,12 +89,12 @@ void main() {
   testWidgets('the role prefix follows playlet_role_type', (tester) async {
     // 官方 roleType 0=主演、1=演员、其他=热评（z2()）；无角色条目不带前缀。
     await tester.pumpWidget(app([comment('lead', roleType: 0)]));
-    expect(find.textContaining('主演说：'), findsOneWidget);
+    expect(find.textContaining('Diễn viên chính nói:'), findsOneWidget);
     await tester.pumpWidget(app([comment('actor', roleType: 1)]));
-    expect(find.textContaining('演员说：'), findsOneWidget);
+    expect(find.textContaining('Diễn viên nói:'), findsOneWidget);
     await tester.pumpWidget(app([comment('plain', roleType: 5)]));
-    expect(find.textContaining('热评：'), findsNothing);
-    expect(find.text('热评'), findsOneWidget);
+    expect(find.textContaining('Bình luận nổi bật:'), findsNothing);
+    expect(find.text('Bình luận nổi bật'), findsOneWidget);
     expect(find.text('内容plain'), findsOneWidget);
   });
 
@@ -103,7 +103,7 @@ void main() {
   ) async {
     // 单行内容不显示「展开」（官方 l2() 的 StaticLayout 折行判定）。
     await tester.pumpWidget(app([comment('c1')]));
-    expect(find.text('展开'), findsNothing);
+    expect(find.text('Mở rộng'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -128,9 +128,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(2.5)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(2.5)),
           child: child!,
         ),
         home: Scaffold(
@@ -149,8 +148,8 @@ void main() {
       ),
     );
     expect(tester.takeException(), isNull);
-    expect(find.text('展开').hitTestable(), findsOneWidget);
-    await tester.tap(find.text('展开'));
+    expect(find.text('Mở rộng').hitTestable(), findsOneWidget);
+    await tester.tap(find.text('Mở rộng'));
     expect(tapped, ['long']);
   });
 

@@ -58,13 +58,12 @@ void main() {
             onOpenRelatedSeries: () => actions.add('related'),
             onOpenListenMode: () => actions.add('listen'),
             onOpenDownload: () => actions.add('download'),
-            commentLoader:
-                ({
-                  required int sort,
-                  required int count,
-                  required String cursor,
-                  required String tag,
-                }) async => PlayletCommentPage(totalCount: loadedTotal),
+            commentLoader: ({
+              required int sort,
+              required int count,
+              required String cursor,
+              required String tag,
+            }) async => PlayletCommentPage(totalCount: loadedTotal),
           ),
         ),
       ),
@@ -176,8 +175,8 @@ void main() {
     await mount(tester);
     expect(find.byKey(const ValueKey('player-split-panel')), findsOneWidget);
     // B 站式分页：顶部只剩「简介 / 评论」，集数入口收进简介页。
-    expect(find.text('简介'), findsOneWidget);
-    expect(find.text('选集'), findsOneWidget);
+    expect(find.text('Giới thiệu'), findsOneWidget);
+    expect(find.text('Chọn tập'), findsOneWidget);
     expect(find.text('测试短剧'), findsOneWidget);
     expect(find.text('更新至第3集 · 连载中 · 全40集'), findsOneWidget);
     expect(find.text('一句简介'), findsOneWidget);
@@ -186,7 +185,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('第3/40集'), findsOneWidget);
-    for (final label in ['作品详情', '同系列', '听剧', '下载']) {
+    for (final label in ['Chi tiết tác phẩm', 'Cùng loạt', 'Nghe phim', '下载']) {
       expect(
         find.byKey(ValueKey('player-split-action-$label')),
         findsOneWidget,
@@ -233,8 +232,8 @@ void main() {
     // 嵌入态隐藏「剧评」头部，但保留筛选行与空态。
     expect(find.text('剧评'), findsNothing);
     expect(find.text('全部'), findsOneWidget);
-    expect(find.text('最新'), findsOneWidget);
-    expect(find.text('无相关剧评'), findsOneWidget);
+    expect(find.text('Mới nhất'), findsOneWidget);
+    expect(find.text('Không có bình luận phim liên quan'), findsOneWidget);
     expect(find.text('评论 12'), findsOneWidget);
 
     // 评论页独占 Tab 行以下的全部高度：剧信息头部只在简介页，
@@ -303,7 +302,7 @@ void main() {
       find.byKey(const ValueKey('player-split-comments-series-1')),
       findsOneWidget,
     );
-    expect(find.text('无相关剧评'), findsOneWidget);
+    expect(find.text('Không có bình luận phim liên quan'), findsOneWidget);
 
     await tester.fling(
       find.byKey(const ValueKey('player-split-pager')),
@@ -358,7 +357,7 @@ void main() {
     );
     // 加载中/失败时不能显示「第1/0集」，空态由网格自己说明。
     expect(find.text('第1/0集'), findsNothing);
-    expect(find.text('暂无剧集'), findsWidgets);
+    expect(find.text('Chưa có tập phim'), findsWidgets);
   });
 
   testWidgets('a squeezed panel keeps the synopsis tab from overflowing', (
@@ -387,7 +386,7 @@ void main() {
     await mount(tester, window: const Size(124, 300));
 
     expect(tester.takeException(), isNull);
-    expect(find.text('简介'), findsOneWidget);
+    expect(find.text('Giới thiệu'), findsOneWidget);
     expect(find.text('评论 12'), findsOneWidget);
     // 缩的是内容而不是条带：Tab 仍在 42 高的行里，两个标签都放得下。
     final first = tester.getRect(

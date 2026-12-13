@@ -45,10 +45,12 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text('启动失败'), findsOneWidget);
+        expect(find.text('Khởi động thất bại'), findsOneWidget);
         await tester.tap(
           find.text(
-            platform == TargetPlatform.linux ? '重置代理为默认连接并重试' : '重置代理为直连并重试',
+            platform == TargetPlatform.linux
+                ? 'Đặt lại proxy thành kết nối mặc định và thử lại'
+                : 'Đặt lại proxy thành kết nối trực tiếp và thử lại',
           ),
         );
         await tester.pump();
@@ -61,7 +63,7 @@ void main() {
         // 成功路径不再有整屏等待提示：本地服务在后台重启，界面已经出来
         // （#318），所以既没有「正在启动本地服务...」，也没有失败页。
         expect(find.text('正在启动本地服务...'), findsNothing);
-        expect(find.text('启动失败'), findsNothing);
+        expect(find.text('Khởi động thất bại'), findsNothing);
         expect(find.byType(HomePage), findsOneWidget);
         await tester.pumpWidget(const SizedBox());
         pending.complete();
@@ -100,9 +102,12 @@ void main() {
         final supported =
             platform == TargetPlatform.windows ||
             platform == TargetPlatform.linux;
-        expect(find.text('代理设置'), supported ? findsOneWidget : findsNothing);
+        expect(
+          find.text('Cài đặt proxy'),
+          supported ? findsOneWidget : findsNothing,
+        );
         if (supported) {
-          await tester.tap(find.text('代理设置'));
+          await tester.tap(find.text('Cài đặt proxy'));
           await tester.pumpAndSettle();
           expect(find.byType(ProxySettingsPage), findsOneWidget);
         }

@@ -115,8 +115,10 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             : switch (error) {
                 FormatException() => error.message,
                 StateError() => error.message,
-                PlatformException() => error.message ?? 'Thao tác tệp thất bại, vui lòng thử lại',
-                MissingPluginException() => 'Môi trường chạy hiện tại không hỗ trợ bộ chọn tệp hệ thống',
+                PlatformException() =>
+                  error.message ?? 'Thao tác tệp thất bại, vui lòng thử lại',
+                MissingPluginException() =>
+                  'Môi trường chạy hiện tại không hỗ trợ bộ chọn tệp hệ thống',
                 _ => 'Không thể hoàn thành thao tác, vui lòng xác nhận dữ liệu trên máy đã tải, dung lượng lưu trữ đủ rồi thử lại',
               };
       });
@@ -250,20 +252,23 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
     });
   }
 
-  Future<void> _pick() => _run('Hãy chọn tệp sao lưu, sau khi đọc sẽ hiển thị bản xem trước…', () async {
-    setState(() => _preview = null);
-    final backup = await _service.pick();
-    if (!mounted) return;
-    if (backup == null) {
-      setState(() => _message = 'Đã hủy lựa chọn');
-      return;
-    }
-    final marks = await _service.previewReadingMarks(backup);
-    if (!mounted) return;
-    setState(() {
-      _preview = (backup: backup, marks: marks);
-    });
-  });
+  Future<void> _pick() => _run(
+    'Hãy chọn tệp sao lưu, sau khi đọc sẽ hiển thị bản xem trước…',
+    () async {
+      setState(() => _preview = null);
+      final backup = await _service.pick();
+      if (!mounted) return;
+      if (backup == null) {
+        setState(() => _message = 'Đã hủy lựa chọn');
+        return;
+      }
+      final marks = await _service.previewReadingMarks(backup);
+      if (!mounted) return;
+      setState(() {
+        _preview = (backup: backup, marks: marks);
+      });
+    },
+  );
 
   Future<void> _restore() async {
     final backup = _preview?.backup;
@@ -394,7 +399,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
               icon: CupertinoIcons.bookmark,
               classicIcon: LucideIcons.bookmark,
               title: 'Dấu sách cục bộ chờ liên kết',
-              subtitle: 'Dấu trang hoặc gạch chân của $_pendingLocalMarksBooks cuốn sách cục bộ đang chờ liên kết',
+              subtitle:
+                  'Dấu trang hoặc gạch chân của $_pendingLocalMarksBooks cuốn sách cục bộ đang chờ liên kết',
               enabled: enabled,
               onPressed: () {
                 Navigator.push(
@@ -512,7 +518,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
                         'Quy tắc thay thế': rules.rules.length,
                       if (preview.themes case final th?)
                         'Chủ đề giao diện tùy chỉnh': th.packages.length,
-                      if (preview.settings case final st?) 'Cài đặt di động': st.count,
+                      if (preview.settings case final st?)
+                        'Cài đặt di động': st.count,
                     },
                   ),
                   const SizedBox(height: 14),

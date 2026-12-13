@@ -30,9 +30,8 @@ class SearchSuggestion {
     if (v2 is List) {
       for (final entry in v2) {
         if (entry is! Map) continue;
-        final text = _string(
-          entry['name'],
-        ).ifEmpty(_string(entry['display_words']));
+        final text = _string(entry['name'])
+            .ifEmpty(_string(entry['display_words']));
         if (text.isEmpty) continue;
         final display = entry['display_high_light'];
         if (display is List) {
@@ -205,9 +204,9 @@ class SearchCue {
     final seen = <String>{};
     for (final entry in dataV1) {
       if (entry is! Map) continue;
-      final text = _string(
-        entry['display_text_v2'],
-      ).ifEmpty(_string(entry['display_text'])).ifEmpty(_string(entry['text']));
+      final text = _string(entry['display_text_v2'])
+          .ifEmpty(_string(entry['display_text']))
+          .ifEmpty(_string(entry['text']));
       if (text.isEmpty || !seen.add(text)) continue;
       words.add(text);
     }

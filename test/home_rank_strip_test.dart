@@ -31,7 +31,7 @@ void main() {
 
   HomeCell rankCell({bool withBoards = true}) => HomeCell(
     showType: 511,
-    name: '排行榜',
+    name: 'Bảng xếp hạng',
     id: withBoards ? '7098235271900037133' : '',
     style: const {},
     extra: withBoards
@@ -123,10 +123,10 @@ void main() {
     );
 
     // 没有榜名条时退回标题行，不再有可点的榜名。
-    expect(find.text('排行榜'), findsOneWidget);
+    expect(find.text('Bảng xếp hạng'), findsOneWidget);
     expect(find.text('推荐榜'), findsNothing);
 
-    await tester.tap(find.text('完整榜单'));
+    await tester.tap(find.text('Bảng xếp hạng đầy đủ'));
     await tester.pumpAndSettle();
 
     expect(moreTaps, 1);
@@ -162,7 +162,7 @@ void main() {
   group('rank rail', () {
     HomeCell twelveBookCell() => HomeCell(
       showType: 511,
-      name: '排行榜',
+      name: 'Bảng xếp hạng',
       id: '',
       style: const {},
       items: const [],

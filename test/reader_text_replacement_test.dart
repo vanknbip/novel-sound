@@ -1,11 +1,14 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fqapp/models/media_item.dart';
 import 'package:fqapp/pages/reader_page.dart';
 import 'package:fqapp/widgets/chapter_cache_sheet.dart';
 import 'package:fqapp/services/text_replacement_store.dart';
+
 import 'support/fakes.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fqapp/models/text_replacement_rule.dart';
 import 'package:fqapp/services/chapter_text_formatter.dart';
@@ -180,8 +183,11 @@ void main() {
       ),
     );
     await pumpReaderAndSettle(tester);
-    expect(find.text('本章正文已被替换规则清空'), findsOneWidget);
-    await tester.tap(find.text('停用正文替换'));
+    expect(
+      find.text('Nội dung chương này đã bị quy tắc thay thế xóa sạch'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Tắt thay thế nội dung'));
     await pumpReaderAndSettle(tester);
     expect(find.textContaining('body'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -313,38 +319,35 @@ void main() {
       );
     },
   );
-  test(
-    'deleted paragraph keeps following fallback identity and scroll stays valid',
-    () async {
-      final source = ChapterContent.fromPlainText('remove\nkeep');
-      final result = await TextReplacementEngine.instance.transform(
-        source: source,
-        chapterTitle: '',
-        snapshot: TextReplacementSnapshot(
-          enabled: true,
-          revision: 1,
-          rules: [
-            const TextReplacementRule(
-              id: '1',
-              pattern: 'remove',
-              replacement: '',
-            ),
-          ],
-        ),
-      );
-      final layout = ReaderChapterLayout(
-        title: '',
-        content: source,
-        spec: spec(),
-        replacement: result,
-      );
-      expect(layout.blocks[1].lines, isEmpty);
-      expect(layout.blocks[2].textId, -2);
-      expect(layout.scrollForTextOffset(0), isNonNegative);
-      expect(layout.pages, isNotEmpty);
-      expect(layout.displayOffsetForSource(3), layout.blocks[2].start);
-    },
-  );
+  test('deleted paragraph keeps following fallback identity and scroll stays valid', () async {
+    final source = ChapterContent.fromPlainText('remove\nkeep');
+    final result = await TextReplacementEngine.instance.transform(
+      source: source,
+      chapterTitle: '',
+      snapshot: TextReplacementSnapshot(
+        enabled: true,
+        revision: 1,
+        rules: [
+          const TextReplacementRule(
+            id: '1',
+            pattern: 'remove',
+            replacement: '',
+          ),
+        ],
+      ),
+    );
+    final layout = ReaderChapterLayout(
+      title: '',
+      content: source,
+      spec: spec(),
+      replacement: result,
+    );
+    expect(layout.blocks[1].lines, isEmpty);
+    expect(layout.blocks[2].textId, -2);
+    expect(layout.scrollForTextOffset(0), isNonNegative);
+    expect(layout.pages, isNotEmpty);
+    expect(layout.displayOffsetForSource(3), layout.blocks[2].start);
+  });
 }
 
 class _DelayedReplacementEngine extends TextReplacementEngine {

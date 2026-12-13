@@ -158,12 +158,19 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
   }
 
   Future<void> _deleteEpisode(CachedEpisode episode) async {
-    if (!await _confirm('Xóa tập này', 'Sau khi kết nối mạng có thể cache lại.')) return;
+    if (!await _confirm(
+      'Xóa tập này',
+      'Sau khi kết nối mạng có thể cache lại.',
+    ))
+      return;
     await _store.removeEpisode(episode.itemId);
   }
 
   Future<void> _clearAll() async {
-    if (!await _confirm('Xóa sạch toàn bộ cache offline', 'Tất cả tập đã tải sẽ bị xóa khỏi thiết bị, khi có mạng có thể cache lại.')) {
+    if (!await _confirm(
+      'Xóa sạch toàn bộ cache offline',
+      'Tất cả tập đã tải sẽ bị xóa khỏi thiết bị, khi có mạng có thể cache lại.',
+    )) {
       return;
     }
     for (final summary in _dramas) {

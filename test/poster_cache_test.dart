@@ -154,66 +154,63 @@ void main() {
     },
   );
 
-  test(
-    'PosterCacheFileService times out stalled body without indexing partial bytes',
-    () async {
-      TestWidgetsFlutterBinding.ensureInitialized();
-      final savedOverrides = HttpOverrides.current;
-      HttpOverrides.global = null;
-      addTearDown(() => HttpOverrides.global = savedOverrides);
+  test('PosterCacheFileService times out stalled body without indexing partial bytes', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final savedOverrides = HttpOverrides.current;
+    HttpOverrides.global = null;
+    addTearDown(() => HttpOverrides.global = savedOverrides);
 
-      const pathProvider = MethodChannel('plugins.flutter.io/path_provider');
-      final messenger =
-          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      messenger.setMockMethodCallHandler(pathProvider, (_) async => root.path);
-      addTearDown(() => messenger.setMockMethodCallHandler(pathProvider, null));
+    const pathProvider = MethodChannel('plugins.flutter.io/path_provider');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(pathProvider, (_) async => root.path);
+    addTearDown(() => messenger.setMockMethodCallHandler(pathProvider, null));
 
-      final stalledBody = Completer<void>();
-      var requests = 0;
-      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-      addTearDown(() async {
-        if (!stalledBody.isCompleted) stalledBody.complete();
-        await server.close(force: true);
-      });
-      server.listen((request) async {
-        requests++;
-        request.response.statusCode = HttpStatus.ok;
-        request.response.headers.contentType = ContentType('image', 'png');
-        if (requests == 1) {
-          request.response.add(_healthyPng.sublist(0, 8));
-          await request.response.flush();
-          await stalledBody.future;
-          return;
-        }
-        request.response.add(_healthyPng);
-        await request.response.close();
-      });
-
-      final cache = PosterCache.withConfig(
-        Config(
-          'poster_timeout_body',
-          repo: JsonCacheInfoRepository(path: '${root.path}/body.json'),
-          fileService: PosterCacheFileService(
-            responseTimeout: const Duration(seconds: 2),
-            chunkTimeout: const Duration(milliseconds: 250),
-          ),
-        ),
-      );
-      try {
-        final url = 'http://127.0.0.1:${server.port}/hung-body.png';
-        await expectLater(
-          cache.getSingleFile(url),
-          throwsA(isA<TimeoutException>()),
-        );
-        expect(requests, 1);
-        expect(await cache.getFileFromCache(url), isNull);
-
-        final file = await cache.getSingleFile(url);
-        expect(requests, 2);
-        expect(await file.readAsBytes(), _healthyPng);
-      } finally {
-        await cache.dispose();
+    final stalledBody = Completer<void>();
+    var requests = 0;
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() async {
+      if (!stalledBody.isCompleted) stalledBody.complete();
+      await server.close(force: true);
+    });
+    server.listen((request) async {
+      requests++;
+      request.response.statusCode = HttpStatus.ok;
+      request.response.headers.contentType = ContentType('image', 'png');
+      if (requests == 1) {
+        request.response.add(_healthyPng.sublist(0, 8));
+        await request.response.flush();
+        await stalledBody.future;
+        return;
       }
-    },
-  );
+      request.response.add(_healthyPng);
+      await request.response.close();
+    });
+
+    final cache = PosterCache.withConfig(
+      Config(
+        'poster_timeout_body',
+        repo: JsonCacheInfoRepository(path: '${root.path}/body.json'),
+        fileService: PosterCacheFileService(
+          responseTimeout: const Duration(seconds: 2),
+          chunkTimeout: const Duration(milliseconds: 250),
+        ),
+      ),
+    );
+    try {
+      final url = 'http://127.0.0.1:${server.port}/hung-body.png';
+      await expectLater(
+        cache.getSingleFile(url),
+        throwsA(isA<TimeoutException>()),
+      );
+      expect(requests, 1);
+      expect(await cache.getFileFromCache(url), isNull);
+
+      final file = await cache.getSingleFile(url);
+      expect(requests, 2);
+      expect(await file.readAsBytes(), _healthyPng);
+    } finally {
+      await cache.dispose();
+    }
+  });
 }

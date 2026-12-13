@@ -123,7 +123,10 @@ void main() {
             }
 
             // The stored prompt never absorbs program-owned headings.
-            expect(_behavior, isNot(contains('【用户定义的行为提示词】')));
+            expect(
+              _behavior,
+              isNot(contains('【Prompt hành vi do người dùng định nghĩa】')),
+            );
             expect(_behavior, isNot(contains('【提示词优先级】')));
           },
         );

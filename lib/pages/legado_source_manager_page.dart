@@ -13,8 +13,9 @@ import '../services/legado_source_store.dart';
 /// Optional custom validator callback so Stage 2's full rule/JS engine can plug
 /// directly into batch validation while Stage 1 provides real HTTP reachability
 /// & rule-structure verification out of the box.
-typedef LegadoSourceValidator =
-    Future<LegadoSourceCheckResult> Function(LegadoBookSource source);
+typedef LegadoSourceValidator = Future<LegadoSourceCheckResult> Function(
+  LegadoBookSource source,
+);
 
 /// Book Source Manager for Legado JSON book sources:
 /// - Import via File / Clipboard / URL / QR Code Image
@@ -189,7 +190,9 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
     }
     final json = LegadoSourceIo.exportToJsonString(targets);
     await Clipboard.setData(ClipboardData(text: json));
-    _snack('Đã sao chép JSON của ${targets.length} nguồn truyện vào bộ nhớ tạm');
+    _snack(
+      'Đã sao chép JSON của ${targets.length} nguồn truyện vào bộ nhớ tạm',
+    );
   }
 
   Future<void> _exportAllToFile() async {
@@ -393,7 +396,11 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                 await _exportAllToFile();
               } else if (v == 'disable_failed') {
                 final n = await _store.disableFailedSources();
-                _snack(n > 0 ? 'Đã tắt $n nguồn truyện không hợp lệ và đưa vào nhóm 「Không hợp lệ」' : 'Chưa có nguồn truyện hỏng đã xác minh');
+                _snack(
+                  n > 0
+                      ? 'Đã tắt $n nguồn truyện không hợp lệ và đưa vào nhóm 「Không hợp lệ」'
+                      : 'Chưa có nguồn truyện hỏng đã xác minh',
+                );
               }
             },
             itemBuilder: (_) => const [
@@ -405,7 +412,10 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                 value: 'export_file',
                 child: Text('Xuất danh sách hiện tại thành tệp JSON'),
               ),
-              PopupMenuItem(value: 'disable_failed', child: Text('Tắt nguồn lỗi bằng một chạm')),
+              PopupMenuItem(
+                value: 'disable_failed',
+                child: Text('Tắt nguồn lỗi bằng một chạm'),
+              ),
             ],
           ),
         ],
@@ -548,9 +558,9 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                                   Expanded(
                                     child: Text(
                                       src.bookSourceName,
-                                      style: Theme.of(
-                                        ctx,
-                                      ).textTheme.titleMedium,
+                                      style: Theme.of(ctx)
+                                          .textTheme
+                                          .titleMedium,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -655,7 +665,9 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                                       ),
                                       PopupMenuItem(
                                         value: 'clear_session',
-                                        child: Text('Xóa trạng thái đăng nhập riêng và Cookie'),
+                                        child: Text(
+                                          'Xóa trạng thái đăng nhập riêng và Cookie',
+                                        ),
                                       ),
                                       PopupMenuItem(
                                         value: 'delete',

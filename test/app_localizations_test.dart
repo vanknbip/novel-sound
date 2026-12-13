@@ -11,9 +11,9 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('main.dart keeps the Chinese localization wiring (#79)', () {
     // 源码扫描只关心接线是否还在，不关心 dart format 怎么折行：先归一化空白。
-    final source = File(
-      'lib/main.dart',
-    ).readAsStringSync().replaceAll(RegExp(r'\s+'), ' ');
+    final source = File('lib/main.dart')
+        .readAsStringSync()
+        .replaceAll(RegExp(r'\s+'), ' ');
     expect(
       source,
       contains('package:material_ui/material_ui.dart'),
@@ -50,7 +50,7 @@ void main() {
     );
 
     expect(localizations.pasteButtonLabel, '粘贴');
-    expect(localizations.copyButtonLabel, '复制');
-    expect(localizations.selectAllButtonLabel, '全选');
+    expect(localizations.copyButtonLabel, 'Sao chép');
+    expect(localizations.selectAllButtonLabel, 'Chọn tất cả');
   });
 }

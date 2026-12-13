@@ -132,7 +132,12 @@ class AudioToneSet {
     const groups = [
       {'Bản nâng cấp đối thoại đa nhân vật', 'Nâng cấp đối thoại đa nhân vật'},
       {'多角色对话经典版', 'Đối thoại đa nhân vật kinh điển', '多角色对话'},
-      {'Bản nâng cấp chú trưởng thành', 'Bản nâng cấp giọng chú trưởng thành', 'Chú trưởng thành nâng cấp', 'Giọng chú trưởng thành nâng cấp'},
+      {
+        'Bản nâng cấp chú trưởng thành',
+        'Bản nâng cấp giọng chú trưởng thành',
+        'Chú trưởng thành nâng cấp',
+        'Giọng chú trưởng thành nâng cấp',
+      },
       {'成熟大叔', '成熟大叔音'},
     ];
     String nameOf(AudioTone tone) {
@@ -204,10 +209,19 @@ RelatedWork? _relatedNovel(Map<String, dynamic> data) {
   if (id == null) return null;
   for (final entry in entries) {
     if (_string(entry['book_id']) == id) {
-      return RelatedWork._work(entry, kind: 'book', label: 'Tiểu thuyết nguyên tác');
+      return RelatedWork._work(
+        entry,
+        kind: 'book',
+        label: 'Tiểu thuyết nguyên tác',
+      );
     }
   }
-  return RelatedWork(kind: 'book', id: id, title: '', label: 'Tiểu thuyết nguyên tác');
+  return RelatedWork(
+    kind: 'book',
+    id: id,
+    title: '',
+    label: 'Tiểu thuyết nguyên tác',
+  );
 }
 
 String? _decimalBookId(dynamic raw) {
@@ -346,14 +360,22 @@ class RelatedWork {
       final books = cell['book_data'];
       if (books is List) {
         for (final entry in books) {
-          final work = _work(entry, kind: 'book', label: 'Tiểu thuyết nguyên tác');
+          final work = _work(
+            entry,
+            kind: 'book',
+            label: 'Tiểu thuyết nguyên tác',
+          );
           if (work != null) works.add(work);
         }
       }
       final videos = cell['video_data'];
       if (videos is List) {
         for (final entry in videos) {
-          final work = _work(entry, kind: 'video', label: 'Phim ngắn chuyển thể');
+          final work = _work(
+            entry,
+            kind: 'video',
+            label: 'Phim ngắn chuyển thể',
+          );
           if (work != null) works.add(work);
         }
       }

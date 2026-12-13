@@ -100,7 +100,7 @@ void main() {
     );
     expect(find.text('当前书源不支持「榜单」'), findsOneWidget);
     expect(find.textContaining('测试精简书源'), findsOneWidget);
-    expect(find.text('切回内置默认'), findsOneWidget);
+    expect(find.text('Chuyển về mặc định tích hợp sẵn'), findsOneWidget);
   });
 
   testWidgets('BookSourceSwitcherChip renders default source label', (
@@ -114,6 +114,6 @@ void main() {
         home: Scaffold(body: Center(child: BookSourceSwitcherChip())),
       ),
     );
-    expect(find.text('默认书源'), findsOneWidget);
+    expect(find.text('Nguồn truyện mặc định'), findsOneWidget);
   });
 }

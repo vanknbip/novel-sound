@@ -140,90 +140,84 @@ void main() {
     }
   });
 
-  test(
-    'strict separation defaults activeSourceId==null to official plugin, detects disabled/missing/corrupted, and recovers cleanly',
-    () async {
-      final mgr = PluginManager.instance;
-      wireBundledMocks(mgr);
-      await mgr.init();
+  test('strict separation defaults activeSourceId==null to official plugin, detects disabled/missing/corrupted, and recovers cleanly', () async {
+    final mgr = PluginManager.instance;
+    wireBundledMocks(mgr);
+    await mgr.init();
 
-      // Seamless upgrade: activeSourceId is null, yet effectiveActivePlugin is
-      // automatically the built-in official full-media plugin.
-      expect(mgr.activeSourceId, isNull);
-      expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
-      expect(
-        mgr.effectiveActivePlugin?.id,
-        PluginManager.defaultOfficialPluginId,
-      );
-      expect(
-        mgr.resolvePluginForItemSource('fanqie')?.id,
-        PluginManager.defaultOfficialPluginId,
-      );
+    // Seamless upgrade: activeSourceId is null, yet effectiveActivePlugin is
+    // automatically the built-in official full-media plugin.
+    expect(mgr.activeSourceId, isNull);
+    expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
+    expect(
+      mgr.effectiveActivePlugin?.id,
+      PluginManager.defaultOfficialPluginId,
+    );
+    expect(
+      mgr.resolvePluginForItemSource('fanqie')?.id,
+      PluginManager.defaultOfficialPluginId,
+    );
 
-      // 1. Disabling official plugin blocks fallback (effectiveActivePlugin == null).
-      await mgr.setEnabled(PluginManager.defaultOfficialPluginId, false);
-      expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.disabled);
-      expect(mgr.effectiveActivePlugin, isNull);
-      expect(mgr.resolvePluginForItemSource('fanqie'), isNull);
+    // 1. Disabling official plugin blocks fallback (effectiveActivePlugin == null).
+    await mgr.setEnabled(PluginManager.defaultOfficialPluginId, false);
+    expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.disabled);
+    expect(mgr.effectiveActivePlugin, isNull);
+    expect(mgr.resolvePluginForItemSource('fanqie'), isNull);
 
-      // One-tap recovery re-enables official plugin.
-      final reEnabled = await mgr.recoverDefaultOfficialPlugin();
-      expect(reEnabled?.id, PluginManager.defaultOfficialPluginId);
-      expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
-      expect(
-        mgr.effectiveActivePlugin?.id,
-        PluginManager.defaultOfficialPluginId,
-      );
+    // One-tap recovery re-enables official plugin.
+    final reEnabled = await mgr.recoverDefaultOfficialPlugin();
+    expect(reEnabled?.id, PluginManager.defaultOfficialPluginId);
+    expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
+    expect(
+      mgr.effectiveActivePlugin?.id,
+      PluginManager.defaultOfficialPluginId,
+    );
 
-      // 2. Corrupting official plugin on disk (deleted ZIP) marks corrupted
-      //    and blocks fallback until explicit recovery restores bundled asset.
-      final zipFile = File(mgr.effectiveActivePlugin!.zipPath);
-      await zipFile.delete();
-      expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.corrupted);
-      expect(mgr.effectiveActivePlugin, isNull);
+    // 2. Corrupting official plugin on disk (deleted ZIP) marks corrupted
+    //    and blocks fallback until explicit recovery restores bundled asset.
+    final zipFile = File(mgr.effectiveActivePlugin!.zipPath);
+    await zipFile.delete();
+    expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.corrupted);
+    expect(mgr.effectiveActivePlugin, isNull);
 
-      final repaired = await mgr.recoverDefaultOfficialPlugin();
-      expect(repaired?.id, PluginManager.defaultOfficialPluginId);
-      expect(await zipFile.exists(), isTrue);
-      expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
+    final repaired = await mgr.recoverDefaultOfficialPlugin();
+    expect(repaired?.id, PluginManager.defaultOfficialPluginId);
+    expect(await zipFile.exists(), isTrue);
+    expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
 
-      // 3. Uninstalling official plugin marks missing and blocks fallback.
-      await mgr.uninstall(PluginManager.defaultOfficialPluginId);
-      expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.missing);
-      expect(mgr.effectiveActivePlugin, isNull);
+    // 3. Uninstalling official plugin marks missing and blocks fallback.
+    await mgr.uninstall(PluginManager.defaultOfficialPluginId);
+    expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.missing);
+    expect(mgr.effectiveActivePlugin, isNull);
 
-      final restored = await mgr.recoverDefaultOfficialPlugin();
-      expect(restored?.id, PluginManager.defaultOfficialPluginId);
-      expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
-    },
-  );
+    final restored = await mgr.recoverDefaultOfficialPlugin();
+    expect(restored?.id, PluginManager.defaultOfficialPluginId);
+    expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
+  });
 
-  test(
-    'bundled official plugin auto-upgrades older installed version while preserving enabled state',
-    () async {
-      final mgr = PluginManager.instance;
-      wireBundledMocks(mgr);
-      // Seed an older v1.2.2 copy on disk before restart.
-      final oldZip = File(p.join(tempDir.path, 'old_v122.zip'));
-      await oldZip.writeAsString('legacy:v1.2.2');
-      await mgr.init();
-      await mgr.installZip(oldZip.path);
-      await mgr.setEnabled(PluginManager.defaultOfficialPluginId, false);
-      expect(
-        mgr.findById(PluginManager.defaultOfficialPluginId)?.version,
-        '1.2.2',
-      );
+  test('bundled official plugin auto-upgrades older installed version while preserving enabled state', () async {
+    final mgr = PluginManager.instance;
+    wireBundledMocks(mgr);
+    // Seed an older v1.2.2 copy on disk before restart.
+    final oldZip = File(p.join(tempDir.path, 'old_v122.zip'));
+    await oldZip.writeAsString('legacy:v1.2.2');
+    await mgr.init();
+    await mgr.installZip(oldZip.path);
+    await mgr.setEnabled(PluginManager.defaultOfficialPluginId, false);
+    expect(
+      mgr.findById(PluginManager.defaultOfficialPluginId)?.version,
+      '1.2.2',
+    );
 
-      // Simulate restart with newer v1.2.3 bundled in APK.
-      mgr.resetForTest();
-      wireBundledMocks(mgr);
-      await mgr.init();
-      final upgraded = mgr.findById(PluginManager.defaultOfficialPluginId);
-      expect(upgraded?.version, '1.2.3');
-      // User's disabled toggle must be preserved across auto-upgrade.
-      expect(upgraded?.enabled, isFalse);
-    },
-  );
+    // Simulate restart with newer v1.2.3 bundled in APK.
+    mgr.resetForTest();
+    wireBundledMocks(mgr);
+    await mgr.init();
+    final upgraded = mgr.findById(PluginManager.defaultOfficialPluginId);
+    expect(upgraded?.version, '1.2.3');
+    // User's disabled toggle must be preserved across auto-upgrade.
+    expect(upgraded?.enabled, isFalse);
+  });
 
   testWidgets(
     'HomePage and PluginDramaTabPage never hit legacy direct HomeNotifier when official plugin is disabled, and one-tap recovery restores access',
@@ -247,15 +241,24 @@ void main() {
       // Strict separation: legacy direct HomeNotifier must NOT be called!
       expect(spyHome.loadCalls, 0);
       expect(find.byType(PluginSourceUnavailableView), findsOneWidget);
-      expect(find.text('默认官方书源插件已禁用'), findsOneWidget);
-      expect(find.text('一键启用官方书源插件'), findsOneWidget);
-      expect(find.text('书源未就绪'), findsOneWidget);
+      expect(
+        find.text('Plugin nguồn truyện chính thức mặc định đã bị tắt'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Bật plugin nguồn truyện chính thức bằng một chạm'),
+        findsOneWidget,
+      );
+      expect(find.text('Nguồn truyện chưa sẵn sàng'), findsOneWidget);
 
       // Also verify BookSourceSwitcherSheet never offers direct built-in Fanqie.
       await tester.tap(find.byType(BookSourceSwitcherChip));
       await tester.pumpAndSettle();
-      expect(find.text('内置默认（番茄）'), findsNothing);
-      expect(find.text('官方全媒体书源（已禁用）'), findsOneWidget);
+      expect(find.text('Mặc định tích hợp sẵn (Fanqie)'), findsNothing);
+      expect(
+        find.text('Nguồn truyện đa phương tiện chính thức (đã tắt)'),
+        findsOneWidget,
+      );
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
@@ -263,10 +266,15 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: PluginDramaTabPage()));
       await tester.pumpAndSettle();
       expect(find.byType(PluginSourceUnavailableView), findsOneWidget);
-      expect(find.text('默认官方书源插件已禁用'), findsOneWidget);
+      expect(
+        find.text('Plugin nguồn truyện chính thức mặc định đã bị tắt'),
+        findsOneWidget,
+      );
 
       // Tap one-tap enable -> official plugin immediately recovers.
-      await tester.tap(find.text('一键启用官方书源插件'));
+      await tester.tap(
+        find.text('Bật plugin nguồn truyện chính thức bằng một chạm'),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
@@ -290,16 +298,26 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: PluginSourceUnavailableView(featureLabel: '书城首页'),
+            body: PluginSourceUnavailableView(
+              featureLabel: 'Trang chủ tiệm sách',
+            ),
           ),
         ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('默认官方书源插件已损坏'), findsOneWidget);
-      expect(find.text('修复并恢复默认官方插件'), findsOneWidget);
+      expect(
+        find.text('Plugin nguồn truyện chính thức mặc định đã hỏng'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Sửa chữa và khôi phục plugin chính thức mặc định'),
+        findsOneWidget,
+      );
 
-      await tester.tap(find.text('修复并恢复默认官方插件'));
+      await tester.tap(
+        find.text('Sửa chữa và khôi phục plugin chính thức mặc định'),
+      );
       await tester.pump();
       for (
         var i = 0;
@@ -362,7 +380,9 @@ void main() {
       expect(find.byType(DetailPage), findsNothing);
 
       // Re-enable official plugin -> routes to PluginNovelDetailPage (not DetailPage).
-      await tester.tap(find.text('一键启用官方书源插件'));
+      await tester.tap(
+        find.text('Bật plugin nguồn truyện chính thức bằng một chạm'),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       expect(find.byType(PluginNovelDetailPage), findsOneWidget);
@@ -405,36 +425,33 @@ void main() {
     },
   );
 
-  test(
-    'book_updates and comparePluginSemver enforce strict separation without direct ApiClient fallback',
-    () async {
-      expect(comparePluginSemver('1.2.2', '1.2.3'), lessThan(0));
-      expect(comparePluginSemver('1.2.3', '1.2.3'), 0);
-      expect(comparePluginSemver('2.0.0', '1.2.3'), greaterThan(0));
+  test('book_updates and comparePluginSemver enforce strict separation without direct ApiClient fallback', () async {
+    expect(comparePluginSemver('1.2.2', '1.2.3'), lessThan(0));
+    expect(comparePluginSemver('1.2.3', '1.2.3'), 0);
+    expect(comparePluginSemver('2.0.0', '1.2.3'), greaterThan(0));
 
-      final mgr = PluginManager.instance;
-      wireBundledMocks(mgr);
-      await mgr.init();
-      await mgr.setEnabled(PluginManager.defaultOfficialPluginId, false);
+    final mgr = PluginManager.instance;
+    wireBundledMocks(mgr);
+    await mgr.init();
+    await mgr.setEnabled(PluginManager.defaultOfficialPluginId, false);
 
-      expect(await loadBookChapterCount('7123456'), 0);
-      await expectLater(
-        () => loadBookDirectory('7123456'),
-        throwsA(isA<StateError>()),
-      );
+    expect(await loadBookChapterCount('7123456'), 0);
+    await expectLater(
+      () => loadBookDirectory('7123456'),
+      throwsA(isA<StateError>()),
+    );
 
-      // Disabling a non-default active plugin cleanly resets activeSourceId.
-      await mgr.setEnabled(PluginManager.defaultOfficialPluginId, true);
-      await mgr.setActiveSource('org.fqapp.short_drama_discover');
-      expect(mgr.activeSourceId, 'org.fqapp.short_drama_discover');
-      await mgr.setEnabled('org.fqapp.short_drama_discover', false);
-      expect(mgr.activeSourceId, isNull);
-      expect(
-        mgr.effectiveActivePlugin?.id,
-        PluginManager.defaultOfficialPluginId,
-      );
-    },
-  );
+    // Disabling a non-default active plugin cleanly resets activeSourceId.
+    await mgr.setEnabled(PluginManager.defaultOfficialPluginId, true);
+    await mgr.setActiveSource('org.fqapp.short_drama_discover');
+    expect(mgr.activeSourceId, 'org.fqapp.short_drama_discover');
+    await mgr.setEnabled('org.fqapp.short_drama_discover', false);
+    expect(mgr.activeSourceId, isNull);
+    expect(
+      mgr.effectiveActivePlugin?.id,
+      PluginManager.defaultOfficialPluginId,
+    );
+  });
 
   testWidgets(
     'openBookSourceSearch blocks direct SearchPage when disabled and routes to LegadoSearchPage when Legado is active',
@@ -464,7 +481,9 @@ void main() {
       expect(find.byType(PluginSourceUnavailableView), findsOneWidget);
       expect(find.byType(SearchPage), findsNothing);
 
-      await tester.tap(find.text('一键启用官方书源插件'));
+      await tester.tap(
+        find.text('Bật plugin nguồn truyện chính thức bằng một chạm'),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(PluginNovelSearchPage), findsOneWidget);
@@ -512,7 +531,7 @@ void main() {
         const MaterialApp(
           home: Scaffold(
             body: PluginSourceUnavailableView(
-              featureLabel: '书城首页',
+              featureLabel: 'Trang chủ tiệm sách',
               reserveBottomDockClearance: true,
             ),
           ),
@@ -520,9 +539,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final primaryRect = tester.getRect(find.text('一键启用官方书源插件'));
-      final switchRect = tester.getRect(find.text('切换其他书源'));
-      final manageRect = tester.getRect(find.text('插件管理'));
+      final primaryRect = tester.getRect(
+        find.text('Bật plugin nguồn truyện chính thức bằng một chạm'),
+      );
+      final switchRect = tester.getRect(
+        find.text('Chuyển sang nguồn truyện khác'),
+      );
+      final manageRect = tester.getRect(find.text('Quản lý plugin'));
       // All 3 actions must sit above the ~96px floating bottom dock clearance.
       expect(primaryRect.bottom, lessThanOrEqualTo(420 - 88));
       expect(switchRect.bottom, lessThanOrEqualTo(420 - 88));
@@ -532,7 +555,7 @@ void main() {
       tester.view.physicalSize = const Size(390, 700);
       await tester.pumpAndSettle();
       expect(
-        tester.getRect(find.text('插件管理')).bottom,
+        tester.getRect(find.text('Quản lý plugin')).bottom,
         lessThanOrEqualTo(700 - 88),
       );
     },
@@ -551,10 +574,10 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: PluginManagerPage()));
       await tester.pumpAndSettle();
 
-      expect(find.text('文件损坏'), findsOneWidget);
-      expect(find.text('修复恢复'), findsOneWidget);
+      expect(find.text('Tệp bị hỏng'), findsOneWidget);
+      expect(find.text('Sửa chữa và khôi phục'), findsOneWidget);
 
-      await tester.tap(find.text('修复恢复'));
+      await tester.tap(find.text('Sửa chữa và khôi phục'));
       await tester.pump();
       for (
         var i = 0;
@@ -569,7 +592,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(mgr.defaultOfficialPluginStatus, DefaultPluginStatus.ready);
-      expect(find.text('文件损坏'), findsNothing);
+      expect(find.text('Tệp bị hỏng'), findsNothing);
       expect(find.textContaining('已修复并恢复'), findsOneWidget);
     },
   );

@@ -65,7 +65,7 @@ List<String> searchVisibleKinds(WidgetTester tester) => [
 ];
 
 /// Upstream `FeedFooter` end marker.
-const searchEndOfResults = '已经到底了';
+const searchEndOfResults = 'Đã đến cuối rồi';
 
 /// Upstream `FeedFooter` continuation button label.
 const searchLoadMore = '加载更多';
@@ -74,7 +74,7 @@ const searchLoadMore = '加载更多';
 const searchRetry = '重试';
 
 /// Recent-searches heading (shown only when history exists, as upstream).
-const searchRecentHeading = '最近搜索';
+const searchRecentHeading = 'Tìm kiếm gần đây';
 
 /// The vertical results list (not the segmented tab row).
 Finder get searchResultsScrollable => find

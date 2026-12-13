@@ -123,7 +123,9 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                       child: Padding(
                         padding: const EdgeInsets.only(right: 12),
                         child: Text(
-                          reader.title.trim().isNotEmpty ? reader.title : 'Thập Cẩm Phô',
+                          reader.title.trim().isNotEmpty
+                              ? reader.title
+                              : 'Thập Cẩm Phô',
                           key: const Key('desktop-reader-title'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -222,7 +224,9 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                     padding: const EdgeInsets.only(left: 2),
                     child: _TitleBarIconButton(
                       key: const Key('desktop-sidebar-toggle'),
-                      tooltip: widget.sidebarExpanded ? 'Thu gọn thanh điều hướng' : 'Mở rộng thanh điều hướng',
+                      tooltip: widget.sidebarExpanded
+                          ? 'Thu gọn thanh điều hướng'
+                          : 'Mở rộng thanh điều hướng',
                       icon: LucideIcons.panel_left,
                       color: palette.ink,
                       hoverColor: hoverColor,

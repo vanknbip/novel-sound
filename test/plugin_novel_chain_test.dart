@@ -12,7 +12,7 @@ void main() {
         'bookId': '123',
         'title': '测试小说',
         'author': '作者甲',
-        'intro': '简介',
+        'intro': 'Giới thiệu',
         'category': '玄幻',
         'status': 'ongoing',
         'wordCount': 100000,

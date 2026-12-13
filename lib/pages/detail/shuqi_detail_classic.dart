@@ -214,7 +214,10 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
     final chapters = toc?.chapters ?? const <ShuqiChapter>[];
     final metrics = <({String value, String label})>[
       if (book.wordCount.isNotEmpty)
-        (value: book.wordCount, label: book.status.isEmpty ? 'Số chữ' : book.status)
+        (
+          value: book.wordCount,
+          label: book.status.isEmpty ? 'Số chữ' : book.status,
+        )
       else if (book.status.isNotEmpty)
         (value: book.status, label: '状态'),
       if (book.kind.isNotEmpty) (value: book.kind, label: '分类'),

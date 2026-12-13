@@ -180,9 +180,12 @@ void main() {
         tester.getTopLeft(find.text('第一章')).dy,
         lessThan(tester.getTopLeft(find.text('第二章')).dy),
       );
-      expect(find.text('书签'), findsNWidgets(3)); // Filter and two records.
-      expect(find.text('段落划线'), findsOneWidget);
-      expect(find.text('选文划线'), findsOneWidget);
+      expect(
+        find.text('Dấu trang'),
+        findsNWidgets(3),
+      ); // Filter and two records.
+      expect(find.text('Gạch chân đoạn văn'), findsOneWidget);
+      expect(find.text('Gạch chân văn bản đã chọn'), findsOneWidget);
       expect(find.textContaining('1970/'), findsWidgets);
       await _tap(tester, _open('bookmark', _bookmark.key));
       expect(selected, same(_bookmark));
@@ -222,9 +225,9 @@ void main() {
       expect(find.text('paragraph excerpt'), findsNothing);
       expect(find.text('range excerpt'), findsNothing);
       expect(find.text('outside excerpt'), findsOneWidget);
-      expect(find.text('目录外章节'), findsOneWidget);
+      expect(find.text('Chương ngoài mục lục'), findsOneWidget);
       expect(find.text('Misleading saved chapter'), findsNothing);
-      expect(find.text('时间未记录'), findsOneWidget);
+      expect(find.text('Thời gian chưa ghi lại'), findsOneWidget);
     },
   );
 
@@ -271,7 +274,10 @@ void main() {
         );
       }
       expect(underlines.deleted, [_paragraph.key, _range.key]);
-      expect(find.text('本书还没有书签或划线'), findsOneWidget);
+      expect(
+        find.text('Cuốn này chưa có dấu trang hoặc gạch chân'),
+        findsOneWidget,
+      );
     },
   );
 
@@ -281,8 +287,14 @@ void main() {
       bookmarks.failRead = true;
       await tester.pumpWidget(_host(bookmarks, underlines));
       await tester.pumpAndSettle();
-      expect(find.text('阅读记录读取失败，请重试'), findsOneWidget);
-      expect(find.text('本书还没有书签或划线'), findsNothing);
+      expect(
+        find.text('Đọc lịch sử đọc thất bại, vui lòng thử lại'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Cuốn này chưa có dấu trang hoặc gạch chân'),
+        findsNothing,
+      );
       bookmarks.failRead = false;
       await _tap(
         tester,
@@ -292,7 +304,10 @@ void main() {
       underlines.failRead = true;
       underlines.changes.value++;
       await tester.pumpAndSettle();
-      expect(find.text('阅读记录读取失败，请重试'), findsOneWidget);
+      expect(
+        find.text('Đọc lịch sử đọc thất bại, vui lòng thử lại'),
+        findsOneWidget,
+      );
       expect(find.text('bookmark excerpt'), findsOneWidget);
       expect(find.text('paragraph excerpt'), findsOneWidget);
       underlines.failRead = false;
@@ -301,8 +316,14 @@ void main() {
       underlines.ranges.clear();
       bookmarks.changes.value++;
       await tester.pumpAndSettle();
-      expect(find.text('本书还没有书签或划线'), findsOneWidget);
-      expect(find.text('阅读记录读取失败，请重试'), findsNothing);
+      expect(
+        find.text('Cuốn này chưa có dấu trang hoặc gạch chân'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Đọc lịch sử đọc thất bại, vui lòng thử lại'),
+        findsNothing,
+      );
     },
   );
 
@@ -319,7 +340,10 @@ void main() {
       oldRead.complete([_bookmark]);
       await tester.pumpAndSettle();
       expect(find.text('bookmark excerpt'), findsNothing);
-      expect(find.text('本书还没有书签或划线'), findsOneWidget);
+      expect(
+        find.text('Cuốn này chưa có dấu trang hoặc gạch chân'),
+        findsOneWidget,
+      );
       final lateRead = Completer<List<ReaderBookmark>>();
       bookmarks.loader = (_) => lateRead.future;
       bookmarks.changes.value++;

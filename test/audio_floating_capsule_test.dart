@@ -204,7 +204,7 @@ void main() {
     app.navigator.currentState!.pop();
     await _flush(tester);
     expect(find.byType(AudioPage), findsNothing);
-    expect(find.text('书架'), findsOneWidget);
+    expect(find.text('Kệ sách'), findsOneWidget);
   });
 
   testWidgets('buffering keeps pause available, as on the listening page', (
@@ -234,7 +234,7 @@ void main() {
     app.players.single.emitPosition(const Duration(seconds: 12));
     app.players.single.errors.add(StateError('decoder'));
     await _flush(tester);
-    expect(find.text('播放出错，请稍后重试'), findsOneWidget);
+    expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsOneWidget);
     expect(find.byKey(toggle), findsOneWidget);
 
     await tester.tap(find.byKey(toggle));
@@ -384,7 +384,7 @@ Future<_Harness> _mount(
           child: child!,
         ),
       ),
-      home: const Scaffold(body: Text('书架')),
+      home: const Scaffold(body: Text('Kệ sách')),
     ),
   );
   return app;

@@ -310,14 +310,16 @@ class TextReplacementRule {
     String readOptionalString(String key) {
       final item = value[key];
       if (item == null) return '';
-      if (item is! String) throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
+      if (item is! String)
+        throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
       return item.trim();
     }
 
     bool readOptionalBool(String key, bool fallback) {
       final item = value[key];
       if (item == null) return fallback;
-      if (item is! bool) throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
+      if (item is! bool)
+        throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
       return item;
     }
 
@@ -376,17 +378,23 @@ class TextReplacementRule {
       throw const FormatException('Nội dung khớp không được trống');
     }
     if (pattern.length > 2048 || replacement.length > 2048) {
-      throw const FormatException('Nội dung khớp và nội dung thay thế mỗi mục không được vượt quá 2048 ký tự');
+      throw const FormatException(
+        'Nội dung khớp và nội dung thay thế mỗi mục không được vượt quá 2048 ký tự',
+      );
     }
     if (name.length > 200 ||
         group.length > 200 ||
         scope.length > 4096 ||
         excludeScope.length > 4096) {
-      throw const FormatException('Tên quy tắc, nhóm hoặc phạm vi vượt giới hạn độ dài');
+      throw const FormatException(
+        'Tên quy tắc, nhóm hoặc phạm vi vượt giới hạn độ dài',
+      );
     }
     if (!crossParagraph &&
         RegExp(r'[\r\n\u0085\u2028\u2029]').hasMatch(replacement)) {
-      throw const FormatException('Nội dung thay thế không thể chứa xuống dòng');
+      throw const FormatException(
+        'Nội dung thay thế không thể chứa xuống dòng',
+      );
     }
   }
 }
@@ -412,7 +420,9 @@ class TextReplacementCodec {
     try {
       decoded = jsonDecode(cleaned);
     } on FormatException {
-      throw const FormatException('Không phải định dạng quy tắc thay thế JSON hợp lệ');
+      throw const FormatException(
+        'Không phải định dạng quy tắc thay thế JSON hợp lệ',
+      );
     }
 
     List<Object?> rawItems;
@@ -431,10 +441,14 @@ class TextReplacementCodec {
         rawItems = [decoded];
         isLegadoBatch = true;
       } else {
-        throw const FormatException('Cấu trúc JSON quy tắc thay thế không nhận diện được');
+        throw const FormatException(
+          'Cấu trúc JSON quy tắc thay thế không nhận diện được',
+        );
       }
     } else {
-      throw const FormatException('Cấu trúc JSON quy tắc thay thế không nhận diện được');
+      throw const FormatException(
+        'Cấu trúc JSON quy tắc thay thế không nhận diện được',
+      );
     }
 
     final parsed = <TextReplacementRule>[];

@@ -175,7 +175,10 @@ class _PlayletHotCommentBarState extends State<PlayletHotCommentBar>
             height: 16,
           ),
           const SizedBox(width: 2),
-          const Text('Bình luận nổi bật', style: TextStyle(fontSize: 14, color: Colors.white)),
+          const Text(
+            'Bình luận nổi bật',
+            style: TextStyle(fontSize: 14, color: Colors.white),
+          ),
           Container(
             width: 1,
             height: 14,
@@ -221,7 +224,8 @@ class _PlayletHotCommentBarState extends State<PlayletHotCommentBar>
     }
 
     const fixed = 16.0 + 2.0 + 13.0;
-    final reserved = fixed + measure('Bình luận nổi bật') + 6.0 + measure('Mở rộng');
+    final reserved =
+        fixed + measure('Bình luận nổi bật') + 6.0 + measure('Mở rộng');
     final painter = TextPainter(
       text: TextSpan(text: _label(comment), style: style),
       textDirection: TextDirection.ltr,

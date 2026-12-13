@@ -169,7 +169,8 @@ class CommentReplyPage {
   bool get isEmpty => replies.isEmpty;
   bool get isNotEmpty => replies.isNotEmpty;
 
-  String get headerLabel => totalCount > 0 ? 'Tổng cộng $totalCount phản hồi' : 'Trả lời';
+  String get headerLabel =>
+      totalCount > 0 ? 'Tổng cộng $totalCount phản hồi' : 'Trả lời';
 
   static CommentReplyPage fromPayload(Map<String, dynamic> payload) {
     final code = payload['code'];

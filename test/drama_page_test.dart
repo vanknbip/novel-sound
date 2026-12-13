@@ -36,6 +36,7 @@ import 'package:fqapp/widgets/video_player_chrome.dart';
 import 'package:fqapp/widgets/dock_auto_hide.dart';
 import 'package:fqapp/widgets/shell_dock.dart';
 import 'package:fqapp/widgets/wenku/wenku_ui.dart';
+
 import 'support/controlled_player.dart';
 
 MediaItem _item(
@@ -281,7 +282,7 @@ void main() {
         child: MaterialApp(
           home: seams.page(
             directoryLoader: (id, tab) async => [
-              [Chapter(itemId: '$id-1', title: '第1集', volumeName: '剧集')],
+              [Chapter(itemId: '$id-1', title: '第1集', volumeName: 'Tập phim')],
             ],
           ),
         ),
@@ -291,7 +292,7 @@ void main() {
     expect(find.byKey(const Key('drama_follow_button')), findsNothing);
     expect(find.byKey(const Key('drama_like_button')), findsNothing);
     expect(find.text('追剧'), findsNothing);
-    expect(find.text('点赞'), findsNothing);
+    expect(find.text('Thích'), findsNothing);
     await tester.tap(find.byKey(const Key('drama_episode_pill')));
     await _flush(tester);
     await tester.pump(const Duration(milliseconds: 400));
@@ -357,8 +358,8 @@ void main() {
       '推荐',
       '看剧',
       '漫剧',
-      '最近',
-      '收藏',
+      'Gần đây',
+      'Yêu thích',
     ]);
     // 推荐 = BookstoreTabType.video_feed(16), 看剧 = video_episode(8),
     // 漫剧 = dynamic_comic(24); the last two are device-local lists.
@@ -430,7 +431,7 @@ void main() {
         child: MaterialApp(
           home: seams.page(
             directoryLoader: (id, tab) async => [
-              [Chapter(itemId: '$id-1', title: '第1集', volumeName: '剧集')],
+              [Chapter(itemId: '$id-1', title: '第1集', volumeName: 'Tập phim')],
             ],
           ),
         ),
@@ -472,7 +473,7 @@ void main() {
         child: MaterialApp(
           home: seams.page(
             directoryLoader: (id, tab) async => [
-              [Chapter(itemId: '$id-1', title: '第1集', volumeName: '剧集')],
+              [Chapter(itemId: '$id-1', title: '第1集', volumeName: 'Tập phim')],
             ],
           ),
         ),
@@ -529,7 +530,7 @@ void main() {
         child: MaterialApp(
           home: seams.page(
             directoryLoader: (id, tab) async => [
-              [Chapter(itemId: '$id-1', title: '第1集', volumeName: '剧集')],
+              [Chapter(itemId: '$id-1', title: '第1集', volumeName: 'Tập phim')],
             ],
           ),
         ),
@@ -580,7 +581,10 @@ void main() {
 
     // Top bar: the official search hint and the channel strip (官方六个频道，
     // 顺序同截图；顶栏按 `ap4.xml` 根背景 @null 透明压在视频流上)。
-    expect(find.text('请输入短剧名或主演名'), findsOneWidget);
+    expect(
+      find.text('Hãy nhập tên phim ngắn hoặc tên diễn viên chính'),
+      findsOneWidget,
+    );
     expect(find.text('推荐'), findsOneWidget);
     expect(find.text('漫剧'), findsOneWidget);
     // 频道 tag 的按压反馈也走圆角，不再是一块方角高亮。
@@ -603,22 +607,22 @@ void main() {
     expect(find.text('追剧'), findsNothing);
     expect(find.byKey(const Key('drama_like_button')), findsNothing);
     expect(find.text('观看完整短剧'), findsNothing);
-    expect(find.text('查看剧集'), findsNothing);
+    expect(find.text('Xem tập phim'), findsNothing);
     // 官方卡片底部唯一的一颗按钮是居中的「观看全集」药丸（`ad9.xml`，文案
     // `nk3.c.d()` 用集数填）。夹具的 ep='全12集' 不是纯数字，按官方 ≤1 的
     // 分支退到 `@string/e7w`=「观看全片」。圆形全屏钮只在横版解码尺寸下出现。
     expect(find.byKey(const Key('drama_episode_pill')), findsOneWidget);
-    expect(find.text('观看全片'), findsOneWidget);
+    expect(find.text('Xem toàn bộ phim'), findsOneWidget);
     expect(find.byKey(const Key('drama_fullscreen_button')), findsNothing);
     // 官方 feed 的上滑提示是 `@string/eal`=「上滑查看更多视频」（14sp，底 #CC222222，
     // 距底 94dp）。官方 `pp3.f` 是 300ms 淡入后 **8 次 1s 计数**才淡出
     // （第二轮笔记的「1s 后消失」是误读），且每台设备只弹一次。
-    expect(find.text('上滑查看更多视频'), findsOneWidget);
+    expect(find.text('Vuốt lên để xem thêm video'), findsOneWidget);
     // 提示条也是圆角（与 in-feed 的倍速提示一致），不是方角黑块。
     final hintBox = tester.widget<DecoratedBox>(
       find
           .ancestor(
-            of: find.text('上滑查看更多视频'),
+            of: find.text('Vuốt lên để xem thêm video'),
             matching: find.byType(DecoratedBox),
           )
           .first,
@@ -630,11 +634,11 @@ void main() {
     expect(find.text('16-1 作品'), findsNothing);
     // 8 秒内一直在。
     await tester.pump(const Duration(seconds: 5));
-    expect(find.text('上滑查看更多视频'), findsOneWidget);
+    expect(find.text('Vuốt lên để xem thêm video'), findsOneWidget);
     // 计满 8s（从 300ms 淡入结束起算）后 300ms 淡出、再从树上摘掉：
     // 挂载在 8.3s 结束，这里泵到 8.7s。
     await tester.pump(const Duration(seconds: 3, milliseconds: 700));
-    expect(find.text('上滑查看更多视频'), findsNothing);
+    expect(find.text('Vuốt lên để xem thêm video'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -735,7 +739,7 @@ void main() {
       _scope(perTab: 1, child: MaterialApp(home: _Seams().page())),
     );
     await _flush(tester);
-    const labels = ['推荐', '看剧', '漫剧', '最近', '收藏'];
+    const labels = ['推荐', '看剧', '漫剧', 'Gần đây', 'Yêu thích'];
     for (final width in [360.0, 430.0]) {
       await tester.binding.setSurfaceSize(Size(width, 800));
       await tester.pumpAndSettle();
@@ -842,9 +846,8 @@ void main() {
         perTab: 1,
         child: MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: const TextScaler.linear(2)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
             child: child!,
           ),
           home: _Seams().page(),
@@ -886,8 +889,14 @@ void main() {
     expect(find.text('24-0 作品'), findsOneWidget);
     expect(find.text('16-0 作品'), findsNothing);
     // 搜索占位跟着频道语境走（漫剧频道搜漫剧）。
-    expect(find.text('请输入漫剧名或主演名'), findsOneWidget);
-    expect(find.text('请输入短剧名或主演名'), findsNothing);
+    expect(
+      find.text('Hãy nhập tên truyện tranh động hoặc tên diễn viên chính'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Hãy nhập tên phim ngắn hoặc tên diễn viên chính'),
+      findsNothing,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -906,7 +915,10 @@ void main() {
     await _flush(tester);
 
     expect(find.text('16-0 作品'), findsOneWidget);
-    expect(find.text('请输入短剧名或主演名'), findsOneWidget);
+    expect(
+      find.text('Hãy nhập tên phim ngắn hoặc tên diễn viên chính'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -929,9 +941,8 @@ void main() {
           // 2 倍字号、240dp 窄视口下：不滚的话
           // 恢复到的「漫剧」会卡在视口外。
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: const TextScaler.linear(2)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
             child: child!,
           ),
           home: _Seams().page(),
@@ -1020,20 +1031,20 @@ void main() {
       _scope(perTab: 1, child: MaterialApp(home: _Seams().page())),
     );
     await tester.pump();
-    expect(find.text('上滑查看更多视频'), findsOneWidget);
+    expect(find.text('Vuốt lên để xem thêm video'), findsOneWidget);
     expect(SwipeGuideStore.instance.shown, isTrue);
 
     // 官方横向频道 pager 一滚动就收（`onPageScrolled` → `pp3.f.m()`）；
     // 这里等价于点频道。300ms 淡出后从树上摘掉。
     await tester.tap(find.text('看剧'));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('上滑查看更多视频'), findsNothing);
+    expect(find.text('Vuốt lên để xem thêm video'), findsNothing);
 
     // 回到推荐频道也不再弹（标记已写回）。
     await tester.tap(find.text('推荐'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('上滑查看更多视频'), findsNothing);
+    expect(find.text('Vuốt lên để xem thêm video'), findsNothing);
     // 冲刷页面里 markShown 留下的真实异步写，别把它带进 tearDown 的 Hive.close。
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     expect(tester.takeException(), isNull);
@@ -1049,7 +1060,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('上滑查看更多视频'), findsNothing);
+    expect(find.text('Vuốt lên để xem thêm video'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -1122,14 +1133,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('网络异常，请稍后再试'), findsOneWidget);
-    expect(find.text('点击重试'), findsOneWidget);
+    expect(find.text('Mạng bất thường, vui lòng thử lại sau'), findsOneWidget);
+    expect(find.text('Nhấn để thử lại'), findsOneWidget);
 
     failing = false;
-    await tester.tap(find.text('点击重试'));
+    await tester.tap(find.text('Nhấn để thử lại'));
     await tester.pumpAndSettle();
-    expect(find.text('暂无符合条件的短剧'), findsOneWidget);
-    expect(find.text('网络异常，请稍后再试'), findsNothing);
+    expect(find.text('Chưa có phim ngắn phù hợp điều kiện'), findsOneWidget);
+    expect(find.text('Mạng bất thường, vui lòng thử lại sau'), findsNothing);
 
     expect(tester.takeException(), isNull);
   });
@@ -1155,7 +1166,13 @@ void main() {
               // tap starts is held so the loading overlay stays observable.
               if (calls.length == 1) {
                 return Future.value([
-                  [Chapter(itemId: '$id-1', title: '第 1 集', volumeName: '剧集')],
+                  [
+                    Chapter(
+                      itemId: '$id-1',
+                      title: '第 1 集',
+                      volumeName: 'Tập phim',
+                    ),
+                  ],
                 ]);
               }
               return pending.future;
@@ -1177,12 +1194,17 @@ void main() {
     await _flush(tester);
     expect(calls, ['16-0:短剧', '16-0:短剧']);
     expect(inline.disposed, isTrue);
-    expect(find.text('视频加载中，请稍后'), findsOneWidget);
+    expect(find.text('Video đang tải, vui lòng chờ'), findsOneWidget);
 
-    pending.completeError(const ApiException('剧集列表暂时无法加载'));
+    pending.completeError(
+      const ApiException('Danh sách tập phim tạm thời không thể tải'),
+    );
     await tester.pumpAndSettle();
-    expect(find.textContaining('剧集列表暂时无法加载'), findsOneWidget);
-    expect(find.text('视频加载中，请稍后'), findsNothing);
+    expect(
+      find.textContaining('Danh sách tập phim tạm thời không thể tải'),
+      findsOneWidget,
+    );
+    expect(find.text('Video đang tải, vui lòng chờ'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -1200,7 +1222,13 @@ void main() {
             // The inline session needs a directory before it can create a
             // player; the real client would reach the backend.
             directoryLoader: (id, tab) async => [
-              [Chapter(itemId: '$id-1', title: '第 1 集', volumeName: '剧集')],
+              [
+                Chapter(
+                  itemId: '$id-1',
+                  title: '第 1 集',
+                  volumeName: 'Tập phim',
+                ),
+              ],
             ],
           ),
         ),
@@ -1221,7 +1249,7 @@ void main() {
     expect(inline.isPlaying, isFalse);
     expect(inline.calls, contains('pause'));
     expect(seams.contentCalls, ['16-0-1:短剧']);
-    expect(find.text('视频加载中，请稍后'), findsNothing);
+    expect(find.text('Video đang tải, vui lòng chờ'), findsNothing);
 
     // 再点一次继续播放。
     await tester.tap(find.byKey(const ValueKey('drama_card_video_16-0')));
@@ -1248,17 +1276,17 @@ void main() {
     await tester.pumpAndSettle();
 
     // 药丸：夹具 ep='全12集' 不是纯数字，按官方 ≤1 分支显示「观看全片」。
-    expect(find.text('观看全片'), findsOneWidget);
+    expect(find.text('Xem toàn bộ phim'), findsOneWidget);
     // 即使回包仍有追剧人数，短剧也不再显示追剧入口或计数。
     expect(find.text('4.6万'), findsNothing);
     // 分类 chip（`d6f.xml` 的 `hdm` 行，12sp 白字 #33FFFFFF 底）。
     expect(find.text('喜剧'), findsOneWidget);
     // 简言行默认 2 行截断，带「展开」；点开后全文显示、「展开」消失。
     expect(find.textContaining('第1集丨一个长生却会老的穿越者'), findsOneWidget);
-    expect(find.text('展开'), findsOneWidget);
-    await tester.tap(find.text('展开'));
+    expect(find.text('Mở rộng'), findsOneWidget);
+    await tester.tap(find.text('Mở rộng'));
     await tester.pumpAndSettle();
-    expect(find.text('展开'), findsNothing);
+    expect(find.text('Mở rộng'), findsNothing);
     expect(find.textContaining('展开按钮'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -1287,8 +1315,8 @@ void main() {
 
     final home = tester.getCenter(navLabel('首页')).dx;
     final drama = tester.getCenter(navLabel('短剧')).dx;
-    final library = tester.getCenter(navLabel('书架')).dx;
-    final mine = tester.getCenter(navLabel('我的')).dx;
+    final library = tester.getCenter(navLabel('Kệ sách')).dx;
+    final mine = tester.getCenter(navLabel('Của tôi')).dx;
     expect(home, lessThan(drama));
     expect(drama, lessThan(library));
     expect(library, lessThan(mine));
@@ -1388,7 +1416,7 @@ void main() {
         _scope(perTab: 1, child: MaterialApp(home: _Seams().page())),
       );
       await _flush(tester);
-      await tester.tap(find.text('最近'));
+      await tester.tap(find.text('Gần đây'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('drama_最近_grid')), findsOneWidget);
       expect(find.text('全部'), findsOneWidget);
@@ -1447,12 +1475,12 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byKey(const Key('drama_recent_filter')),
-          matching: find.text('其他视频'),
+          matching: find.text('Video khác'),
         ),
       );
       await _flush(tester);
       expect(find.byKey(const Key('drama_最近_grid')), findsNothing);
-      expect(find.text('暂无浏览历史'), findsOneWidget);
+      expect(find.text('Chưa có lịch sử duyệt'), findsOneWidget);
       expect(find.byKey(const Key('drama_recent_filter')), findsOneWidget);
       // 没有可编辑的记录就不给「编辑」：编辑头只在有记录时出现，
       // 点进去就没有「完成」可按了。
@@ -1520,7 +1548,7 @@ void main() {
       // 先把条带往左滚再点（真机上手指也会这么做）。
       await tester.drag(find.text('推荐'), const Offset(-120, 0));
       await _flush(tester);
-      await tester.tap(find.text('收藏'));
+      await tester.tap(find.text('Yêu thích'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('drama_收藏_grid')), findsOneWidget);
 
@@ -1549,7 +1577,7 @@ void main() {
       // 触发这个 Timer，避免测试收尾时报 Timer 挂起。
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pumpAndSettle();
-      expect(find.text('暂无收藏内容'), findsOneWidget);
+      expect(find.text('Chưa có nội dung yêu thích'), findsOneWidget);
       expect(ShelfStore.instance.records(), isEmpty);
       expect(tester.takeException(), isNull);
     },
@@ -1582,7 +1610,7 @@ void main() {
     expect(find.text('看剧'), findsOneWidget);
     expect(find.text('看过'), findsOneWidget);
     // 本地表里没被服务端下发的频道不该再出现。
-    expect(find.text('收藏'), findsNothing);
+    expect(find.text('Yêu thích'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -1716,7 +1744,7 @@ void main() {
     );
     await _flush(tester);
     // 本地兜底里「收藏」在，服务端专用名不在。
-    expect(find.text('收藏'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
     expect(find.text('精选'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -1736,7 +1764,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    expect(find.text('收藏'), findsOneWidget, reason: '失败要退回本地频道表');
+    expect(find.text('Yêu thích'), findsOneWidget, reason: '失败要退回本地频道表');
     expect(tester.takeException(), isNull);
   });
 
@@ -1759,7 +1787,7 @@ void main() {
     await _flush(tester);
     // 一条频道顶掉整栏会把用户锁死在单一频道，所以仍然用本地表。
     expect(find.text('精选'), findsNothing);
-    expect(find.text('收藏'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -1788,8 +1816,8 @@ void main() {
     // 整栏换上去会把频道条塌成 看剧/视频 并收走最近/收藏 —— 必须保留本地表。
     expect(find.text('推荐'), findsOneWidget);
     expect(find.text('漫剧'), findsOneWidget);
-    expect(find.text('最近'), findsOneWidget);
-    expect(find.text('收藏'), findsOneWidget);
+    expect(find.text('Gần đây'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
     expect(find.text('视频'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -1818,7 +1846,7 @@ void main() {
     await _flush(tester);
     // `video` 能映射到「看剧」，所以三者都留；但 `收藏` 不该出现。
     expect(find.text('推荐'), findsOneWidget);
-    expect(find.text('收藏'), findsNothing);
+    expect(find.text('Yêu thích'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -2021,8 +2049,16 @@ void main() {
               directoryCalls++;
               return [
                 [
-                  Chapter(itemId: '$id-1', title: '第1集', volumeName: '剧集'),
-                  Chapter(itemId: '$id-2', title: '第2集', volumeName: '剧集'),
+                  Chapter(
+                    itemId: '$id-1',
+                    title: '第1集',
+                    volumeName: 'Tập phim',
+                  ),
+                  Chapter(
+                    itemId: '$id-2',
+                    title: '第2集',
+                    volumeName: 'Tập phim',
+                  ),
                 ],
               ];
             },
@@ -2146,7 +2182,7 @@ void main() {
         child: MaterialApp(
           home: seams.page(
             directoryLoader: (id, tab) async => [
-              [Chapter(itemId: '$id-1', title: '第1集', volumeName: '剧集')],
+              [Chapter(itemId: '$id-1', title: '第1集', volumeName: 'Tập phim')],
             ],
           ),
         ),
@@ -2213,7 +2249,7 @@ void main() {
         child: MaterialApp(
           home: seams.page(
             directoryLoader: (id, tab) async => [
-              [Chapter(itemId: '$id-1', title: '第1集', volumeName: '剧集')],
+              [Chapter(itemId: '$id-1', title: '第1集', volumeName: 'Tập phim')],
             ],
           ),
         ),
@@ -2262,8 +2298,8 @@ void main() {
       find.byKey(const Key('windows-hongguo-player-drawer')),
       findsNothing,
     );
-    expect(find.byTooltip('收起面板'), findsNothing);
-    expect(find.widgetWithText(TextButton, '选集'), findsOneWidget);
+    expect(find.byTooltip('Thu gọn bảng'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Chọn tập'), findsOneWidget);
     expect(find.text('1 / 2'), findsOneWidget);
     expect(find.text('16-0 作品'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());

@@ -40,7 +40,7 @@ void main() {
     await tester.tap(find.byKey(const Key('detail_cover_button')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('detail_cover_viewer')), findsOneWidget);
-    await tester.tap(find.byTooltip('关闭封面'));
+    await tester.tap(find.byTooltip('Đóng bìa'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('detail_cover_viewer')), findsNothing);
     expect(find.byKey(const Key('detail_read_button')), findsOneWidget);
@@ -86,10 +86,10 @@ void main() {
     final search = find.byKey(const Key('detail_directory_search'));
     await tester.enterText(search, '不存在的章节');
     await tester.pumpAndSettle();
-    expect(find.text('没有找到匹配章节'), findsOneWidget);
-    await tester.tap(find.byTooltip('清空搜索'));
+    expect(find.text('Không tìm thấy chương khớp'), findsOneWidget);
+    await tester.tap(find.byTooltip('Xóa sạch tìm kiếm'));
     await tester.pumpAndSettle();
-    expect(find.text('全部章节'), findsOneWidget);
+    expect(find.text('Tất cả chương'), findsOneWidget);
     await tester.enterText(search, '终卷');
     await tester.pumpAndSettle();
     expect(find.text('找到 73 章'), findsOneWidget);

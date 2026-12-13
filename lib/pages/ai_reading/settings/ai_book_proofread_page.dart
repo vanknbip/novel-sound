@@ -67,7 +67,11 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
         if (!mounted) return;
         _sourceChapters = volumes.expand((volume) => volume).toList();
       } catch (_) {
-        if (mounted) setState(() => _loadError = 'Đọc mục lục thất bại, vui lòng kết nối mạng rồi thử lại');
+        if (mounted)
+          setState(
+            () => _loadError =
+                'Đọc mục lục thất bại, vui lòng kết nối mạng rồi thử lại',
+          );
       }
     }
     try {
@@ -79,7 +83,10 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
       );
       await _attachRunner();
     } catch (_) {
-      if (mounted) setState(() => _loadError = 'Đọc thứ tự mục lục thất bại, vui lòng thử lại');
+      if (mounted)
+        setState(
+          () => _loadError = 'Đọc thứ tự mục lục thất bại, vui lòng thử lại',
+        );
     }
     try {
       await AiReadingController.instance.init();
@@ -112,9 +119,8 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
   /// 这本书上次读到的章节；找不到返回 -1。
   Future<int> _loadCurrentIndex([List<Chapter>? chapters]) async {
     try {
-      final saved = await ReaderHistory(
-        LibraryStore.instance,
-      ).load(widget.bookId);
+      final saved = await ReaderHistory(LibraryStore.instance)
+          .load(widget.bookId);
       final id = saved?['chapterId']?.toString() ?? '';
       if (id.isEmpty) return -1;
       return (chapters ?? _chapters).indexWhere(
@@ -165,7 +171,11 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(fromCurrent && startIndex > 0 ? 'Hiệu đính từ chương hiện tại' : 'Hiệu đính toàn bộ sách'),
+        title: Text(
+          fromCurrent && startIndex > 0
+              ? 'Hiệu đính từ chương hiện tại'
+              : 'Hiệu đính toàn bộ sách',
+        ),
         content: Text(
           fromCurrent && startIndex > 0
               ? 'Sẽ bắt đầu từ chương ${startIndex + 1} hiệu đính $count chương, tính phí theo mô hình hiện tại,'
@@ -187,9 +197,13 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
     );
     if (confirmed != true || !mounted) return;
     if (reversed != ReaderChapterOrder.instance.isReversed(widget.bookId)) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Thứ tự mục lục đã thay đổi, vui lòng xác nhận lại phạm vi hiệu đính')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Thứ tự mục lục đã thay đổi, vui lòng xác nhận lại phạm vi hiệu đính',
+          ),
+        ),
+      );
       return;
     }
     unawaited(
@@ -201,9 +215,9 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
           )
           .catchError((Object error) {
             if (!mounted) return;
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text('Hiệu đính chưa bắt đầu: $error')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Hiệu đính chưa bắt đầu: $error')),
+            );
           }),
     );
   }
@@ -288,7 +302,8 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
   String _hint() {
     if (_loading) return 'Đang đọc mục lục…';
     if (_loadError != null) return _loadError!;
-    if (_checked && !_aiReady) return 'Chưa bật đọc AI: vui lòng cấu hình mô hình trong 「Cài đặt → Đọc AI」 trước.';
+    if (_checked && !_aiReady)
+      return 'Chưa bật đọc AI: vui lòng cấu hình mô hình trong 「Cài đặt → Đọc AI」 trước.';
     return 'Rà soát toàn bộ nội dung theo từng chương (cùng bộ với rà soát trong trình đọc), chỉ ghi kết quả, không ghi đè nội dung.';
   }
 
@@ -307,7 +322,9 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
     if (entries.isEmpty) {
       return Center(
         child: Text(
-          _aiReady ? 'Nhấn “Bắt đầu hiệu đính toàn bộ” để kiểm tra từng chương của cả cuốn' : 'Đọc AI chưa sẵn sàng',
+          _aiReady
+              ? 'Nhấn “Bắt đầu hiệu đính toàn bộ” để kiểm tra từng chương của cả cuốn'
+              : 'Đọc AI chưa sẵn sàng',
           style: theme.textTheme.bodyMedium,
         ),
       );

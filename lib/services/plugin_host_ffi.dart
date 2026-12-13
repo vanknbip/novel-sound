@@ -14,18 +14,16 @@ typedef _LoadDart = Pointer<Utf8> Function(Pointer<Utf8> zipPath);
 typedef _UnloadNative = Int32 Function(Pointer<Utf8> pluginId);
 typedef _UnloadDart = int Function(Pointer<Utf8> pluginId);
 
-typedef _InvokeNative =
-    Pointer<Utf8> Function(
-      Pointer<Utf8> pluginId,
-      Pointer<Utf8> op,
-      Pointer<Utf8> reqJson,
-    );
-typedef _InvokeDart =
-    Pointer<Utf8> Function(
-      Pointer<Utf8> pluginId,
-      Pointer<Utf8> op,
-      Pointer<Utf8> reqJson,
-    );
+typedef _InvokeNative = Pointer<Utf8> Function(
+  Pointer<Utf8> pluginId,
+  Pointer<Utf8> op,
+  Pointer<Utf8> reqJson,
+);
+typedef _InvokeDart = Pointer<Utf8> Function(
+  Pointer<Utf8> pluginId,
+  Pointer<Utf8> op,
+  Pointer<Utf8> reqJson,
+);
 
 typedef _LogsNative = Pointer<Utf8> Function(Pointer<Utf8> pluginId);
 typedef _LogsDart = Pointer<Utf8> Function(Pointer<Utf8> pluginId);
@@ -39,38 +37,38 @@ typedef _SetCoreProxyDart = int Function(Pointer<Utf8> baseUrl);
 typedef _SetStorageRootNative = Int32 Function(Pointer<Utf8> rootDir);
 typedef _SetStorageRootDart = int Function(Pointer<Utf8> rootDir);
 
-typedef _ClearPrivateDataNative =
-    Int32 Function(Pointer<Utf8> pluginId, Pointer<Utf8> publisherKey);
-typedef _ClearPrivateDataDart =
-    int Function(Pointer<Utf8> pluginId, Pointer<Utf8> publisherKey);
+typedef _ClearPrivateDataNative = Int32 Function(
+  Pointer<Utf8> pluginId,
+  Pointer<Utf8> publisherKey,
+);
+typedef _ClearPrivateDataDart = int Function(
+  Pointer<Utf8> pluginId,
+  Pointer<Utf8> publisherKey,
+);
 
-typedef _KvSetNative =
-    Int32 Function(
-      Pointer<Utf8> pluginId,
-      Pointer<Utf8> publisherKey,
-      Pointer<Utf8> key,
-      Pointer<Utf8> value,
-    );
-typedef _KvSetDart =
-    int Function(
-      Pointer<Utf8> pluginId,
-      Pointer<Utf8> publisherKey,
-      Pointer<Utf8> key,
-      Pointer<Utf8> value,
-    );
+typedef _KvSetNative = Int32 Function(
+  Pointer<Utf8> pluginId,
+  Pointer<Utf8> publisherKey,
+  Pointer<Utf8> key,
+  Pointer<Utf8> value,
+);
+typedef _KvSetDart = int Function(
+  Pointer<Utf8> pluginId,
+  Pointer<Utf8> publisherKey,
+  Pointer<Utf8> key,
+  Pointer<Utf8> value,
+);
 
-typedef _KvGetNative =
-    Pointer<Utf8> Function(
-      Pointer<Utf8> pluginId,
-      Pointer<Utf8> publisherKey,
-      Pointer<Utf8> key,
-    );
-typedef _KvGetDart =
-    Pointer<Utf8> Function(
-      Pointer<Utf8> pluginId,
-      Pointer<Utf8> publisherKey,
-      Pointer<Utf8> key,
-    );
+typedef _KvGetNative = Pointer<Utf8> Function(
+  Pointer<Utf8> pluginId,
+  Pointer<Utf8> publisherKey,
+  Pointer<Utf8> key,
+);
+typedef _KvGetDart = Pointer<Utf8> Function(
+  Pointer<Utf8> pluginId,
+  Pointer<Utf8> publisherKey,
+  Pointer<Utf8> key,
+);
 
 /// Dart FFI binding to the native `wasmi` plugin host (`fq_plugin_host`).
 class PluginHostFfi {

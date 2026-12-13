@@ -114,7 +114,9 @@ class UgcStoriesNotifier extends Notifier<UgcStoryState> {
       if (!_isActive(generation)) return;
       final nextOffset = page.nextOffset;
       if (page.hasMore && (nextOffset == null || nextOffset <= offset)) {
-        throw const FormatException('Con trỏ phân trang truyện ngắn không tiến lên, vui lòng thử lại sau');
+        throw const FormatException(
+          'Con trỏ phân trang truyện ngắn không tiến lên, vui lòng thử lại sau',
+        );
       }
       final merged = [...state.items];
       for (final item in page.items) {
@@ -168,7 +170,9 @@ class UgcStoriesNotifier extends Notifier<UgcStoryState> {
       );
       if (!_isActive(generation)) return;
       if (page.hasMore && (page.nextOffset == null || page.nextOffset! <= 0)) {
-        throw const FormatException('Con trỏ phân trang màn hình đầu truyện ngắn không tiến lên, vui lòng thử lại sau');
+        throw const FormatException(
+          'Con trỏ phân trang màn hình đầu truyện ngắn không tiến lên, vui lòng thử lại sau',
+        );
       }
       _nextOffset = page.nextOffset ?? 0;
       _sessionId = page.sessionId;

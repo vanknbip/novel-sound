@@ -97,7 +97,12 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
       } on FormatException {
         await _quarantine(box, raw);
       } catch (error, stack) {
-        AppLog.w('shelf_group', 'Đọc thể loại kệ sách thất bại, xử lý như trống', error: error, stack: stack);
+        AppLog.w(
+          'shelf_group',
+          'Đọc thể loại kệ sách thất bại, xử lý như trống',
+          error: error,
+          stack: stack,
+        );
         await _quarantine(box, raw);
       }
       if (valid != null) _adopt(valid);
@@ -120,7 +125,12 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
       try {
         await box.close();
       } catch (error, stack) {
-        AppLog.w('shelf_group', 'Đóng hộp thể loại thất bại', error: error, stack: stack);
+        AppLog.w(
+          'shelf_group',
+          'Đóng hộp thể loại thất bại',
+          error: error,
+          stack: stack,
+        );
       }
     }
     await init();
@@ -131,9 +141,17 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
       final stamp = DateTime.now().millisecondsSinceEpoch;
       await box.put('$documentKey.corrupt-$stamp', raw);
       await box.flush();
-      AppLog.w('shelf_group', 'Tài liệu thể loại bị hỏng, văn bản gốc đã được giữ thành $documentKey.corrupt-$stamp');
+      AppLog.w(
+        'shelf_group',
+        'Tài liệu thể loại bị hỏng, văn bản gốc đã được giữ thành $documentKey.corrupt-$stamp',
+      );
     } catch (error, stack) {
-      AppLog.w('shelf_group', 'Tài liệu thể loại bị hỏng và bản sao không thể giữ lại', error: error, stack: stack);
+      AppLog.w(
+        'shelf_group',
+        'Tài liệu thể loại bị hỏng và bản sao không thể giữ lại',
+        error: error,
+        stack: stack,
+      );
     }
   }
 
@@ -207,7 +225,9 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
       }
       if (groups.length >= maxVisibleGroups ||
           _groups.length >= maxGroupRecords) {
-        throw const FormatException('Bản ghi thể loại đã đầy, vui lòng hợp nhất các thể loại hiện có');
+        throw const FormatException(
+          'Bản ghi thể loại đã đầy, vui lòng hợp nhất các thể loại hiện có',
+        );
       }
       final next = _copyOrganization(exportOrganization());
       final at = _stamp();
@@ -288,7 +308,9 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
       }
       if (!changed) return;
       if (assignments.length > maxAssignments) {
-        throw const FormatException('Bản ghi thể loại đã đầy, vui lòng hợp nhất các thể loại hiện có');
+        throw const FormatException(
+          'Bản ghi thể loại đã đầy, vui lòng hợp nhất các thể loại hiện có',
+        );
       }
       await _commit(box, next);
     });
@@ -401,7 +423,9 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
       if (visibleGroups > maxVisibleGroups ||
           nextGroups.length > maxGroupRecords ||
           nextAssignments.length > maxAssignments) {
-        throw const FormatException('Bản ghi thể loại đã đầy, vui lòng hợp nhất các thể loại hiện có');
+        throw const FormatException(
+          'Bản ghi thể loại đã đầy, vui lòng hợp nhất các thể loại hiện có',
+        );
       }
 
       if (addedGroups == 0 && addedAssignments == 0) {
@@ -630,7 +654,9 @@ class ShelfGroupStore implements ShelfCategoryMatcher {
           '${random.nextInt(0x100000000).toRadixString(36)}';
       if (!_groups.containsKey(id)) return id;
     }
-    throw const FormatException('Tạo định danh thể loại thất bại, vui lòng thử lại');
+    throw const FormatException(
+      'Tạo định danh thể loại thất bại, vui lòng thử lại',
+    );
   }
 
   static Map<String, dynamic> _copyOrganization(Map<String, dynamic> value) => {

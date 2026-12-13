@@ -69,7 +69,9 @@ Future<List<Chapter>> loadVideoCatalogue({
   if (loader == null && await videoNetworkIsOffline()) {
     final local = await fallback();
     if (local.isNotEmpty) return local;
-    throw const ApiException('Hiện đang offline và không có mục lục tập khả dụng');
+    throw const ApiException(
+      'Hiện đang offline và không có mục lục tập khả dụng',
+    );
   }
   try {
     final volumes =

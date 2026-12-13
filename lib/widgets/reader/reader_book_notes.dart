@@ -338,7 +338,8 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                   switch (widget.underlinesOnly
                       ? _NotesFilter.underlines
                       : _filter) {
-                    _NotesFilter.all => 'Cuốn này chưa có dấu trang hoặc gạch chân',
+                    _NotesFilter.all =>
+                      'Cuốn này chưa có dấu trang hoặc gạch chân',
                     _NotesFilter.bookmarks => 'Cuốn này chưa có dấu trang',
                     _NotesFilter.underlines => 'Cuốn này chưa có gạch chân',
                   },
@@ -469,7 +470,9 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            note.text.trim().isEmpty ? 'Vị trí đọc đã lưu' : note.text,
+                            note.text.trim().isEmpty
+                                ? 'Vị trí đọc đã lưu'
+                                : note.text,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

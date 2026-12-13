@@ -197,7 +197,9 @@ String formatMineTopBookMeta(Map<String, dynamic> entry) {
   return [
     homeKindLabel(kind),
     if (episode != null)
-      isVideoKind(kind) ? '看到第${episode + 1}集' : 'Đọc đến chương ${episode + 1}',
+      isVideoKind(kind)
+          ? '看到第${episode + 1}集'
+          : 'Đọc đến chương ${episode + 1}',
     if (time > 0) 'Gần đây tháng ${opened.month}, ngày ${opened.day}',
   ].join(' · ');
 }

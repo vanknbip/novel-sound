@@ -96,14 +96,14 @@ void main() {
         padding: const EdgeInsets.all(24),
         child: TextButton(
           onPressed: () => Navigator.pop(sheet, true),
-          child: const Text('确定'),
+          child: const Text('Xác nhận'),
         ),
       ),
     );
-    expect(find.text('确定'), findsOneWidget);
-    await tester.tap(find.text('确定'));
+    expect(find.text('Xác nhận'), findsOneWidget);
+    await tester.tap(find.text('Xác nhận'));
     await tester.pumpAndSettle();
-    expect(find.text('确定'), findsNothing);
+    expect(find.text('Xác nhận'), findsNothing);
     expect(await confirmed, isTrue);
 
     final cancelled = await _openSheet<bool>(
@@ -481,16 +481,16 @@ void main() {
     );
     final first = showGlassMenu<void>(
       context: context,
-      builder: (_) => const SizedBox(height: 80, child: Text('一')),
+      builder: (_) => const SizedBox(height: 80, child: Text('Một')),
     );
     final second = await showGlassMenu<Object?>(
       context: context,
-      builder: (_) => const SizedBox(height: 80, child: Text('二')),
+      builder: (_) => const SizedBox(height: 80, child: Text('Hai')),
     );
     expect(second, isNull);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('一'), findsOneWidget);
+    expect(find.text('Một'), findsOneWidget);
     Navigator.of(context).pop();
     await tester.pumpAndSettle();
     await first;
@@ -572,19 +572,19 @@ void main() {
         height: 120,
         child: Column(
           children: [
-            GlassMenuItem(label: '当前', selected: true, onPressed: () {}),
-            GlassMenuItem(label: '其他', onPressed: () {}),
+            GlassMenuItem(label: 'Hiện tại', selected: true, onPressed: () {}),
+            GlassMenuItem(label: 'Khác', onPressed: () {}),
           ],
         ),
       ),
     );
     expect(
-      tester.getSemantics(find.text('当前')),
-      isSemantics(isSelected: true, label: '当前'),
+      tester.getSemantics(find.text('Hiện tại')),
+      isSemantics(isSelected: true, label: 'Hiện tại'),
     );
     expect(
-      tester.getSemantics(find.text('其他')),
-      isSemantics(isSelected: false, label: '其他'),
+      tester.getSemantics(find.text('Khác')),
+      isSemantics(isSelected: false, label: 'Khác'),
     );
     semantics.dispose();
   });
@@ -607,7 +607,7 @@ void main() {
               onPressed: () => presses.add('first'),
             ),
             GlassMenuItem(
-              label: '设置',
+              label: 'Cài đặt',
               order: 1,
               onPressed: () => presses.add('second'),
             ),
@@ -650,20 +650,20 @@ void main() {
         child: Column(
           children: [
             GlassMenuItem(
-              label: '当前',
+              label: 'Hiện tại',
               selected: true,
               autofocus: true,
               order: 0,
               onPressed: () {},
             ),
-            GlassMenuItem(label: '其他', order: 1, onPressed: () {}),
+            GlassMenuItem(label: 'Khác', order: 1, onPressed: () {}),
           ],
         ),
       ),
     );
     await tester.pumpAndSettle();
     final item = find.ancestor(
-      of: find.text('当前'),
+      of: find.text('Hiện tại'),
       matching: find.byType(GlassMenuItem),
     );
     final row = tester
@@ -682,7 +682,7 @@ void main() {
     expect(border.top.color, isNot(decoration.color));
     expect(
       border.top.color,
-      Theme.of(tester.element(find.text('当前'))).colorScheme.surface,
+      Theme.of(tester.element(find.text('Hiện tại'))).colorScheme.surface,
     );
     Navigator.of(tester.element(find.byKey(const Key('anchor')))).pop();
     await tester.pumpAndSettle();
@@ -701,31 +701,34 @@ void main() {
         child: Column(
           children: [
             GlassMenuItem(
-              label: '清空历史',
+              label: 'Xóa sạch lịch sử',
               enabled: false,
               autofocus: true,
               order: 0,
               onPressed: () => pressed++,
             ),
-            GlassMenuItem(label: '导入', order: 1, onPressed: () {}),
+            GlassMenuItem(label: 'Nhập', order: 1, onPressed: () {}),
           ],
         ),
       ),
     );
     await tester.pumpAndSettle();
     final opacity = tester.widget<Opacity>(
-      find.ancestor(of: find.text('清空历史'), matching: find.byType(Opacity)),
+      find.ancestor(
+        of: find.text('Xóa sạch lịch sử'),
+        matching: find.byType(Opacity),
+      ),
     );
     expect(opacity.opacity, lessThan(1));
     expect(
-      tester.getSemantics(find.text('清空历史')),
+      tester.getSemantics(find.text('Xóa sạch lịch sử')),
       isSemantics(hasEnabledState: true, isEnabled: false),
     );
     // `autofocus: true` must not win focus while disabled.
-    final node = Focus.maybeOf(tester.element(find.text('清空历史')));
+    final node = Focus.maybeOf(tester.element(find.text('Xóa sạch lịch sử')));
     expect(node, isNotNull);
     expect(node!.hasFocus, isFalse);
-    await tester.tap(find.text('清空历史'));
+    await tester.tap(find.text('Xóa sạch lịch sử'));
     await tester.pump();
     expect(pressed, 0);
     semantics.dispose();

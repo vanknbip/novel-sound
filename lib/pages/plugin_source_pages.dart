@@ -449,7 +449,9 @@ class _PluginSourceHomeBodyState extends State<PluginSourceHomeBody> {
                 if (_items.isEmpty)
                   const SliverFillRemaining(
                     hasScrollBody: false,
-                    child: Center(child: Text('Kênh hiện tại chưa có nội dung')),
+                    child: Center(
+                      child: Text('Kênh hiện tại chưa có nội dung'),
+                    ),
                   )
                 else
                   SliverPadding(
@@ -530,9 +532,8 @@ class _PluginSourceBanner extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Nguồn truyện hiện tại: ${plugin.name} (v${plugin.version}) · $caps',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: palette.ink),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: palette.ink),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -553,7 +554,9 @@ class _PluginSourceBanner extends StatelessWidget {
                   plugin.supportsSearch ? Icons.search : Icons.block,
                   size: 16,
                 ),
-                label: Text(plugin.supportsSearch ? '搜索' : 'Tìm kiếm (chưa hỗ trợ)'),
+                label: Text(
+                  plugin.supportsSearch ? '搜索' : 'Tìm kiếm (chưa hỗ trợ)',
+                ),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -572,7 +575,9 @@ class _PluginSourceBanner extends StatelessWidget {
                       : Icons.block,
                   size: 16,
                 ),
-                label: Text(plugin.supportsCategories ? '分类' : 'Thể loại (chưa hỗ trợ)'),
+                label: Text(
+                  plugin.supportsCategories ? '分类' : 'Thể loại (chưa hỗ trợ)',
+                ),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -589,7 +594,11 @@ class _PluginSourceBanner extends StatelessWidget {
                       : Icons.block,
                   size: 16,
                 ),
-                label: Text(plugin.supportsRankings ? '榜单' : 'Bảng xếp hạng (chưa hỗ trợ)'),
+                label: Text(
+                  plugin.supportsRankings
+                      ? '榜单'
+                      : 'Bảng xếp hạng (chưa hỗ trợ)',
+                ),
                 onPressed: () {
                   Navigator.push(
                     context,

@@ -105,16 +105,16 @@ void main() {
       Offset(track.left + track.width * .1, track.center.dy),
       Offset(track.width / 3, 0),
     );
-    await tester.tap(find.byTooltip('快进10秒'));
+    await tester.tap(find.byTooltip('Tua nhanh 10 giây'));
     await tester.pumpAndSettle();
     expect(player.calls, contains('seek:70'));
     player.currentPosition = const Duration(seconds: 116);
     player.positions.add(player.currentPosition);
     await tester.pump();
-    await tester.tap(find.byTooltip('快进10秒'));
+    await tester.tap(find.byTooltip('Tua nhanh 10 giây'));
     await tester.pumpAndSettle();
     expect(player.calls.last, 'seek:120');
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
     // 通用播放器没有底栏当前档：面板里留一行倍速入口，点开档位弹层。
     await tester.tap(find.byKey(const ValueKey('player-more-rate-row')));
@@ -138,7 +138,7 @@ void main() {
       await tester.pumpWidget(_app(player, shortSeries: true));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('video-controls')), findsNothing);
-      expect(find.byTooltip('快进10秒'), findsNothing);
+      expect(find.byTooltip('Tua nhanh 10 giây'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('video-surface')));
       // 双击点赞已移除，但仍识别双击以吞掉其单击事件；单击要等
       // 手势识别窗口过去才确认，必须推进假时钟。
@@ -157,8 +157,8 @@ void main() {
       await _rotateToLandscape(tester);
       expect(find.byKey(const ValueKey('landscape-play')), findsOneWidget);
       expect(find.byKey(const ValueKey('landscape-episodes')), findsOneWidget);
-      expect(find.byTooltip('退出全屏'), findsNothing);
-      expect(find.byTooltip('快进10秒'), findsNothing);
+      expect(find.byTooltip('Thoát toàn màn hình'), findsNothing);
+      expect(find.byTooltip('Tua nhanh 10 giây'), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());
       await player.dispose();
     },
@@ -281,15 +281,15 @@ void main() {
       await tester.pumpAndSettle();
 
       // 浏览态：竖屏常驻，没有隐藏计时器（官方竖屏新底栏行为，保持不变）。
-      expect(find.text('全屏观看'), findsOneWidget);
+      expect(find.text('Xem toàn màn hình'), findsOneWidget);
       await tester.pump(const Duration(seconds: 4));
-      expect(find.text('全屏观看'), findsOneWidget);
+      expect(find.text('Xem toàn màn hình'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('player-fullscreen-pill')));
       await tester.pump();
       await tester.pump(const Duration(seconds: 4));
       // 进全屏后整层控件（含「全屏观看」按钮与剧名/选集信息带）都收起。
-      expect(find.text('全屏观看'), findsNothing);
+      expect(find.text('Xem toàn màn hình'), findsNothing);
       // 横版片源（本用例的默认尺寸 1920x1080）进全屏请求横屏。
       expect(rotations.last, [
         'DeviceOrientation.landscapeLeft',
@@ -300,7 +300,7 @@ void main() {
       final paused = player.calls.where((call) => call == 'pause').length;
       await tester.tap(find.byKey(const ValueKey('video-surface')));
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('退出全屏'), findsOneWidget);
+      expect(find.text('Thoát toàn màn hình'), findsOneWidget);
       expect(find.byKey(const ValueKey('player-catalog-bar')), findsNothing);
       expect(player.calls.where((call) => call == 'pause').length, paused);
 
@@ -405,7 +405,7 @@ void main() {
             kind: 'book',
             id: '42',
             title: '恐怖噩梦：我有一双鬼眼',
-            label: '原著小说',
+            label: 'Tiểu thuyết nguyên tác',
           ),
         ),
       );
@@ -437,7 +437,7 @@ void main() {
       expect(player.calls, contains('pause'));
       await tester.tap(find.byKey(const ValueKey('player-clear-screen')));
       await tester.pump();
-      expect(find.text('恢复').hitTestable(), findsOneWidget);
+      expect(find.text('Khôi phục').hitTestable(), findsOneWidget);
       expect(find.byKey(const ValueKey('player-comment-button')), findsNothing);
     });
   }
@@ -458,9 +458,9 @@ void main() {
     await tester.pump();
     await _rotateToLandscape(tester);
     expect(find.byKey(const ValueKey('video-controls')), findsNothing);
-    expect(find.byTooltip('上一集'), findsNothing);
-    expect(find.byTooltip('快退10秒'), findsNothing);
-    expect(find.byTooltip('快进10秒'), findsNothing);
+    expect(find.byTooltip('Tập trước'), findsNothing);
+    expect(find.byTooltip('Tua lại 10 giây'), findsNothing);
+    expect(find.byTooltip('Tua nhanh 10 giây'), findsNothing);
     expect(find.byKey(const ValueKey('landscape-play')), findsOneWidget);
     expect(find.byKey(const ValueKey('landscape-next')), findsOneWidget);
     expect(find.byKey(const ValueKey('landscape-rate')), findsOneWidget);
@@ -569,7 +569,7 @@ void main() {
     await tester.pumpAndSettle();
     // W7 → T7(true)：清屏态压掉控制行与热评行。
     expect(find.byKey(const ValueKey('player-comment-button')), findsNothing);
-    expect(find.text('热评'), findsNothing);
+    expect(find.text('Bình luận nổi bật'), findsNothing);
     // 面板行是官方给的全部出口（jm3.a 与底栏样式无关）：清屏后底栏仍留
     // 「设置」出口（顶栏 ⋮ 被清屏压掉了），打开见「退出清屏」。
     await tester.tap(find.byKey(const ValueKey('player-settings-text')));
@@ -642,7 +642,7 @@ void main() {
     }
     // 行集按官方布局对齐后按拍板裁剪（举报/投屏/不感兴趣移除）；取消/
     // 画面撑满/默认静音是深色 V2 布局的内容，浅色布局里没有。
-    expect(find.text('取消'), findsNothing);
+    expect(find.text('Hủy'), findsNothing);
     expect(find.byKey(const ValueKey('player-more-fill-row')), findsNothing);
     expect(find.byKey(const ValueKey('player-more-mute-row')), findsNothing);
     expect(find.text('举报'), findsNothing);
@@ -664,7 +664,7 @@ void main() {
     );
     // 字体大小行尾注当前档名（官方 jk3/b.f()），chrome 恒接字号出口。
     expect(
-      find.descendant(of: panel, matching: find.text('标准')),
+      find.descendant(of: panel, matching: find.text('Tiêu chuẩn')),
       findsOneWidget,
     );
     // 底栏的清晰度/倍速文字各自开自己的档位弹层——面板挡着时底栏不在场
@@ -692,7 +692,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('player-more-light-panel')), findsNothing);
-    expect(find.text('离线缓存暂未支持'), findsOneWidget);
+    expect(find.text('Cache offline chưa được hỗ trợ'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await player.dispose();
   });
@@ -740,7 +740,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('player-more-light-panel')),
-        matching: find.text('大号'),
+        matching: find.text('Cỡ lớn'),
       ),
       findsOneWidget,
     );
@@ -779,7 +779,7 @@ void main() {
     // 官方 jm3.u 语义：面板收起并打开下载弹窗（这里以回调记录代替）。
     expect(opened, 1);
     expect(find.byKey(const ValueKey('player-more-light-panel')), findsNothing);
-    expect(find.text('离线缓存暂未支持'), findsNothing);
+    expect(find.text('Cache offline chưa được hỗ trợ'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     await player.dispose();
   });
@@ -834,7 +834,7 @@ void main() {
     await _rotateToLandscape(tester);
     await tester.tap(find.byKey(const ValueKey('landscape-next')));
     await tester.pump();
-    expect(find.text('当前已在最后一集'), findsOneWidget);
+    expect(find.text('Đã ở tập cuối'), findsOneWidget);
     expect(selected, isEmpty);
     // 通知是画面偏下的紧凑胶囊，不是通栏 SnackBar；2 秒后自摘。
     expect(find.byType(SnackBar), findsNothing);
@@ -842,7 +842,7 @@ void main() {
     expect(toast.width, lessThan(800 * .8));
     expect(toast.center.dx, closeTo(400, .5));
     await tester.pump(const Duration(seconds: 3));
-    expect(find.text('当前已在最后一集'), findsNothing);
+    expect(find.text('Đã ở tập cuối'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     await player.dispose();
   });
@@ -856,7 +856,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('player-fullscreen-pill')));
     await tester.pump();
     await _rotateToLandscape(tester);
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
     await tester.tap(
@@ -927,7 +927,7 @@ void main() {
           kind: 'book',
           id: '42',
           title: '从宿舍逃杀开始',
-          label: '原著小说',
+          label: 'Tiểu thuyết nguyên tác',
         ),
         onOpenOriginalBook: () => opened++,
       ),
@@ -982,7 +982,7 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('player-catalog-bar')), findsNothing);
     expect(find.byKey(const ValueKey('player-clear-icon')), findsNothing);
-    expect(find.text('恢复'), findsOneWidget);
+    expect(find.text('Khôi phục'), findsOneWidget);
     expect(clearAction.hitTestable(), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await player.dispose();
@@ -1010,7 +1010,11 @@ void main() {
                 : PlayerLayoutMode.immersive,
             splitPanel: configuration.split ? const SizedBox.expand() : null,
             danmaku: const [
-              PlayletComment(id: 'gesture', text: '弹幕', offsetMs: 30000),
+              PlayletComment(
+                id: 'gesture',
+                text: 'Bình luận chạy',
+                offsetMs: 30000,
+              ),
             ],
             onSeeked: seeked.add,
           ),
@@ -1286,7 +1290,7 @@ void main() {
       );
       await tester.pump();
       expect(find.byKey(const ValueKey('landscape-play')), findsNothing);
-      expect(find.bySemanticsLabel('解锁屏幕'), findsOneWidget);
+      expect(find.bySemanticsLabel('Mở khóa màn hình'), findsOneWidget);
       await previousEpisode.dispose();
       // 锁定后单击画面不暂停；可见锁会被收起。
       await tester.tap(find.byKey(const ValueKey('video-surface')));
@@ -1352,7 +1356,7 @@ void main() {
       await tester.pumpAndSettle();
       player.positions.add(const Duration(seconds: 30));
       await tester.pump();
-      expect(find.text('左右滑动可调整进度'), findsOneWidget);
+      expect(find.text('Vuốt trái/phải có thể chỉnh tiến độ'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('player-fullscreen-pill')));
       await tester.pump();
       await _rotateToLandscape(tester);
@@ -1417,11 +1421,11 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 600));
       expect(player.rate, 2);
-      expect(find.text('2× 加速中'), findsOneWidget);
+      expect(find.text('Đang tăng tốc 2×'), findsOneWidget);
       await gesture.up();
       await tester.pump();
       expect(player.rate, 1.5);
-      await tester.tap(find.text('选集'));
+      await tester.tap(find.text('Chọn tập'));
       // 面板开着时当前集的循环声波 Lottie 永不定帧，用固定 pump 等开合动画。
       // 首段带时长的 pump 是 ticker 首个 tick（elapsed 被起点吃掉），要再给
       // 足时长把 200ms 动画推完，补一帧 flush 收尾 setState。
@@ -1452,7 +1456,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('player-clear-screen')));
     await tester.pump();
     expect(find.text('1.5x'), findsOneWidget);
-    expect(find.text('恢复'), findsOneWidget);
+    expect(find.text('Khôi phục'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('player-rate-text')));
     await tester.pumpAndSettle();
     // 底栏「倍速」开的是档位弹层，不再是视频设置。
@@ -1477,7 +1481,7 @@ void main() {
         // 入口（这套夹具的竖屏底栏不显示当前档），点开的是同一张档位弹层。
         // 档位索引对应 `PlayerPreferences.playbackRates`（0.75/1/1.25/1.5/2/3）。
         Future<void> pickRate(int index) async {
-          await tester.tap(find.byTooltip('更多'));
+          await tester.tap(find.byTooltip('Thêm'));
           await tester.pumpAndSettle();
           await tester.tap(find.byKey(const ValueKey('player-more-rate-row')));
           await tester.pumpAndSettle();
@@ -1519,12 +1523,12 @@ void main() {
       final player = FakeNativePlayer()..isPlaying = true;
       await tester.pumpWidget(_app(player));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('全屏'));
+      await tester.tap(find.byTooltip('Toàn màn hình'));
       await tester.pump();
-      expect(find.byTooltip('退出全屏'), findsOneWidget);
+      expect(find.byTooltip('Thoát toàn màn hình'), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pump();
-      expect(find.byTooltip('全屏'), findsOneWidget);
+      expect(find.byTooltip('Toàn màn hình'), findsOneWidget);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       await tester.pump();
       expect(player.isPlaying, false);
@@ -1577,7 +1581,7 @@ void main() {
       await gesture.cancel();
       await tester.pump();
       expect(player.rate, 1.5);
-      expect(find.text('2× 加速中'), findsNothing);
+      expect(find.text('Đang tăng tốc 2×'), findsNothing);
       expect(await PlayerPreferences.loadPlaybackRate(), 1.5);
       expect(player.isPlaying, true);
     } finally {
@@ -1641,7 +1645,7 @@ void main() {
         await gesture.cancel();
         await tester.pump();
         expect(second.rate, 1.5);
-        expect(find.text('2× 加速中'), findsNothing);
+        expect(find.text('Đang tăng tốc 2×'), findsNothing);
       } finally {
         await tester.pumpWidget(const SizedBox.shrink());
         await first.dispose();
@@ -1723,7 +1727,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('选集'));
+    await tester.tap(find.text('Chọn tập'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -1774,7 +1778,9 @@ void main() {
           shortSeries: true,
           pictureInPictureMode: pipService.inPictureInPicture,
           showPictureInPictureButton: true,
-          danmaku: const [PlayletComment(id: 'pip-danmaku', text: '弹幕')],
+          danmaku: const [
+            PlayletComment(id: 'pip-danmaku', text: 'Bình luận chạy'),
+          ],
           layoutMode: PlayerLayoutMode.split,
           splitPanel: const ColoredBox(
             key: ValueKey('pip-test-split-panel'),
@@ -1938,7 +1944,7 @@ void main() {
     expect(find.text('深夜噩梦｜第1集'), findsOneWidget);
     expect(find.text('全2集 · 已完结'), findsOneWidget);
     // 横屏顶栏只剩 返回 / 标题 / 更多：评论入口已移除（竖屏右栏仍在）。
-    expect(find.byTooltip('更多'), findsOneWidget);
+    expect(find.byTooltip('Thêm'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('landscape-comment-button')),
       findsNothing,
@@ -1994,7 +2000,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const ValueKey('player-gesture-label')))
           .data,
-      '亮度',
+      'Độ sáng',
     );
     await gesture.up();
     await tester.pump();
@@ -2015,7 +2021,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const ValueKey('player-gesture-label')))
           .data,
-      '音量',
+      'Âm lượng',
     );
     await gesture.up();
     await tester.pump();
@@ -2049,7 +2055,7 @@ void main() {
       findsNothing,
     );
 
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     // 先起一帧让路由动画开始，再走满 200ms 滑入（否则量到的是入场位移）。
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
@@ -2107,7 +2113,7 @@ void main() {
     await tester.pump();
 
     Future<void> openMore() async {
-      await tester.tap(find.byTooltip('更多'));
+      await tester.tap(find.byTooltip('Thêm'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
     }
@@ -2167,7 +2173,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('danmaku-settings-reset')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    expect(find.text('设置成功'), findsOneWidget);
+    expect(find.text('Cài đặt thành công'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.byKey(const ValueKey('player-side-panel-close')));
     await tester.pump();
@@ -2179,7 +2185,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const ValueKey('player-more-font-value')))
           .data,
-      '标准',
+      'Tiêu chuẩn',
     );
     await tester.tap(find.byKey(const ValueKey('player-more-font')));
     await tester.pump();
@@ -2198,7 +2204,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const ValueKey('player-more-font-value')))
           .data,
-      '大号',
+      'Cỡ lớn',
     );
     await tester.tap(find.byKey(const ValueKey('player-side-panel-close')));
     await tester.pump();
@@ -2269,7 +2275,7 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('landscape-play')), findsOneWidget);
     expect(tester.takeException(), isNull);
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.byKey(const ValueKey('player-more-panel')), findsOneWidget);
@@ -2319,7 +2325,7 @@ void main() {
           .getCenter(
             find.descendant(
               of: find.byKey(const ValueKey('story-episode-drawer')),
-              matching: find.text('选集'),
+              matching: find.text('Chọn tập'),
             ),
           )
           .dx,
@@ -2328,7 +2334,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('story-drawer-close')));
     await tester.pump(const Duration(milliseconds: 300));
 
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
     final panel = tester.getRect(
@@ -2339,7 +2345,7 @@ void main() {
     expect(panel.top, closeTo(drawer.top, .5));
     expect(panel.bottom, closeTo(drawer.bottom, .5));
     // 标题行与选集抽屉同为 64dp：并排切换面板时标题/✕ 不跳。
-    expect(find.text('视频设置'), findsOneWidget);
+    expect(find.text('Cài đặt video'), findsOneWidget);
     expect(
       tester
           .getCenter(find.byKey(const ValueKey('player-side-panel-close')))
@@ -2352,7 +2358,10 @@ void main() {
       find.byKey(const ValueKey('player-side-panel-close')),
     );
     expect(close.center.dx, closeTo(panel.left + 24, 1));
-    expect(tester.getCenter(find.text('视频设置')).dx, closeTo(panel.center.dx, 1));
+    expect(
+      tester.getCenter(find.text('Cài đặt video')).dx,
+      closeTo(panel.center.dx, 1),
+    );
     // 宫格块：三列均分面板宽，图标与文案都落在块中线；第一列贴着 12dp
     // 内边距起排，不再有「有的行有图标、有的行没有」的错位。
     final first = tester.getRect(
@@ -2365,7 +2374,10 @@ void main() {
     expect(first.left, closeTo(panel.left + 12, .5));
     expect(first.width, closeTo(tileWidth, .5));
     expect(second.width, closeTo(tileWidth, .5));
-    expect(tester.getCenter(find.text('弹幕')).dx, closeTo(first.center.dx, 1));
+    expect(
+      tester.getCenter(find.text('Bình luận chạy')).dx,
+      closeTo(first.center.dx, 1),
+    );
     // 底条倍速：直接开档位面板，与抽屉/视频设置贴同一右缘。
     await tester.tap(find.byKey(const ValueKey('player-side-panel-close')));
     await tester.pump();
@@ -2664,9 +2676,8 @@ Widget _app(
   Widget? splitPanel,
 }) => MaterialApp(
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(textScaler: textScaler, padding: padding),
+    data: MediaQuery.of(context)
+        .copyWith(textScaler: textScaler, padding: padding),
     child: child!,
   ),
   home: StreamBuilder<bool>(

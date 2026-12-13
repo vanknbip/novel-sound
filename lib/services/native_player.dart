@@ -924,7 +924,8 @@ class NativePlayer {
         'speed': settings?['rate'] ?? speed,
       });
     } on PlatformException catch (error) {
-      if (isLinuxDesktop) AppLog.w('media', 'Phiên media Linux không khả dụng: ${error.code}');
+      if (isLinuxDesktop)
+        AppLog.w('media', 'Phiên media Linux không khả dụng: ${error.code}');
     } catch (_) {
       // Optional platform integration.
     }
@@ -940,7 +941,8 @@ class NativePlayer {
             : null,
       );
     } on PlatformException catch (error) {
-      if (isLinuxDesktop) AppLog.w('media', 'Phiên media Linux không khả dụng: ${error.code}');
+      if (isLinuxDesktop)
+        AppLog.w('media', 'Phiên media Linux không khả dụng: ${error.code}');
     } catch (_) {
       // Optional platform integration.
     }

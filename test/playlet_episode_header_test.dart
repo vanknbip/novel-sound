@@ -19,7 +19,7 @@ import 'package:fqapp/widgets/player/story_player_panel.dart';
 void main() {
   List<Chapter> episodes(int count) => [
     for (var i = 0; i < count; i++)
-      Chapter(itemId: 'v$i', title: '第 ${i + 1} 集', volumeName: '剧集'),
+      Chapter(itemId: 'v$i', title: '第 ${i + 1} 集', volumeName: 'Tập phim'),
   ];
 
   Future<void> pump(
@@ -124,7 +124,7 @@ void main() {
           currentIndex: 0,
           unrealShortPlay: true,
         ),
-        '暂未上线',
+        'Chưa ra mắt',
       );
     });
 
@@ -178,7 +178,7 @@ void main() {
         find.byKey(const ValueKey('story-panel-free-badge')),
         findsOneWidget,
       );
-      expect(find.text('免费观看'), findsOneWidget);
+      expect(find.text('Xem miễn phí'), findsOneWidget);
     });
 
     testWidgets('the header disappears when there is nothing to show', (
@@ -212,8 +212,8 @@ void main() {
       await tester.pump();
       expect(opens, 1);
       expect(find.byKey(const ValueKey('story-panel-collect')), findsNothing);
-      expect(find.text('收藏'), findsNothing);
-      expect(find.text('已收藏'), findsNothing);
+      expect(find.text('Yêu thích'), findsNothing);
+      expect(find.text('Đã yêu thích'), findsNothing);
     });
 
     testWidgets('without callbacks the header has no arrow and no collect', (

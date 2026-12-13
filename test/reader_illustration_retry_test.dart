@@ -107,11 +107,16 @@ void main() {
           ),
         );
 
-        final retry = find.text('重试插图');
+        final retry = find.text('Thử hình minh họa lại');
         await _waitFor(tester, () => retry.evaluate().isNotEmpty);
         expect(requests, 0);
-        await tester.runAsync(() => tester.tap(find.text('复制诊断')));
-        await _waitFor(tester, () => find.text('已复制诊断').evaluate().isNotEmpty);
+        await tester.runAsync(
+          () => tester.tap(find.text('Sao chép chẩn đoán')),
+        );
+        await _waitFor(
+          tester,
+          () => find.text('Đã sao chép chẩn đoán').evaluate().isNotEmpty,
+        );
         expect(copied, contains(AppBuildInfo.label));
         expect(copied, contains('尝试次数：1'));
         expect(copied, contains('地址后缀提示：PNG'));
@@ -209,7 +214,7 @@ void main() {
         ),
       );
 
-      final retry = find.text('重试插图');
+      final retry = find.text('Thử hình minh họa lại');
       await _waitFor(tester, () => retry.evaluate().isNotEmpty);
       expect(requests, 0);
 
@@ -372,12 +377,17 @@ void main() {
           ),
         );
 
-        final retry = find.text('重试插图');
+        final retry = find.text('Thử hình minh họa lại');
         await _waitFor(tester, () => retry.evaluate().isNotEmpty);
         expect(requests, 1);
 
-        await tester.runAsync(() => tester.tap(find.text('复制诊断')));
-        await _waitFor(tester, () => find.text('已复制诊断').evaluate().isNotEmpty);
+        await tester.runAsync(
+          () => tester.tap(find.text('Sao chép chẩn đoán')),
+        );
+        await _waitFor(
+          tester,
+          () => find.text('Đã sao chép chẩn đoán').evaluate().isNotEmpty,
+        );
         expect(copied, contains('阶段：下载超时'));
 
         await tester.runAsync(() => tester.tap(retry));

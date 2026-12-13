@@ -123,7 +123,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 20));
 
     expect(find.text('导出 1/2 章'), findsOneWidget);
-    expect(find.byTooltip('取消导出'), findsOneWidget);
+    expect(find.byTooltip('Hủy xuất'), findsOneWidget);
 
     await tester.tap(exportButton);
     await tester.pump();
@@ -134,7 +134,7 @@ void main() {
 
     expect(sink.calls, isEmpty);
     expect(find.text('导出 1/2 章'), findsNothing);
-    expect(find.byTooltip('导出 TXT 文件'), findsOneWidget);
+    expect(find.byTooltip('Xuất tệp TXT'), findsOneWidget);
   });
 
   testWidgets('上游取不到目录时报告失败而不是写出空书', (tester) async {
@@ -226,7 +226,7 @@ void main() {
     expect(find.byType(ClassicFeaturePage), findsOneWidget);
     expect(tester.state(find.byType(CachedBooksPage)), same(state));
     expect(find.text('导出 1/2 章'), findsOneWidget);
-    expect(find.byTooltip('取消导出'), findsOneWidget);
+    expect(find.byTooltip('Hủy xuất'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('cached_book_export_book-1')));
     await tester.pump();
@@ -299,7 +299,7 @@ void main() {
     expect(tester.state(find.byType(CachedBooksPage)), same(pageState));
     expect(directoryCalls, 1);
     expect(find.text('导出 1/2 章'), findsOneWidget);
-    expect(find.byTooltip('取消导出'), findsOneWidget);
+    expect(find.byTooltip('Hủy xuất'), findsOneWidget);
     final after = _firstVisibleExportBook(tester, list);
     expect(after, isNotNull);
     expect(after!.id, before!.id);

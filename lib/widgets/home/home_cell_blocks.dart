@@ -22,7 +22,11 @@ export 'home_stream_footer.dart';
 
 /// 「完整榜单」入口。
 class HomeBlockMore extends StatelessWidget {
-  const HomeBlockMore({super.key, required this.onTap, this.label = 'Bảng xếp hạng đầy đủ'});
+  const HomeBlockMore({
+    super.key,
+    required this.onTap,
+    this.label = 'Bảng xếp hạng đầy đủ',
+  });
 
   final VoidCallback onTap;
   final String label;
@@ -71,8 +75,10 @@ String homeRankId(HomeCell cell) => cell.id;
 ///
 /// Injected so the block stays testable; the page wires it to
 /// `ApiClient.rankBoard`.
-typedef HomeRankLoader =
-    Future<List<MediaItem>> Function(String rankId, int algo);
+typedef HomeRankLoader = Future<List<MediaItem>> Function(
+  String rankId,
+  int algo,
+);
 
 /// `RankCellV3`(511) entry point for the renderer registry.
 Widget buildRankCell(

@@ -131,221 +131,194 @@ void main() {
     }
   });
 
-  test(
-    'default ThemeContainerBackgroundSpec is uncustomized for legacy compatibility',
-    () {
-      const untouched = ThemeContainerBackgroundSpec();
-      expect(untouched.opacity, 1.0);
-      expect(untouched.hasCustomization, isFalse);
-      expect(const ThemeContainersSpec().toJson(), isEmpty);
-    },
-  );
+  test('default ThemeContainerBackgroundSpec is uncustomized for legacy compatibility', () {
+    const untouched = ThemeContainerBackgroundSpec();
+    expect(untouched.opacity, 1.0);
+    expect(untouched.hasCustomization, isFalse);
+    expect(const ThemeContainersSpec().toJson(), isEmpty);
+  });
 
-  test(
-    'mergeExtensions clears removed phase 2 fields while preserving unknown keys',
-    () {
-      final initial =
-          const ThemePresentation(
-            covers: ThemeCoverSpec(
-              defaultCoverPath: '/tmp/a.png',
-              albumPaths: ['/tmp/b.png'],
-              rotateAlbum: true,
-            ),
-            navigation: ThemeNavigationSpec(
-              customIcons: {'home': '/tmp/h.png'},
-              launcherIcon: 'study',
-            ),
-            typography: ThemeTypographySpec(
-              customFontPath: '/tmp/f.ttf',
-              customFontFamily: 'theme-font-1234',
-            ),
-            containers: ThemeContainersSpec(
-              detail: ThemeContainerBackgroundSpec(
-                path: '/tmp/d.png',
-                opacity: 0.8,
-                glassBlur: 8,
-              ),
-            ),
-          ).mergeExtensions({
-            'futureRoot': 1,
-            'presentation': {
-              'futureKey': 'keep',
-              'covers': {'futureCover': true},
-              'navigation': {'futureNav': 'ok'},
-              'typography': {'futureTypo': 7},
-            },
-          });
-
-      final cleared = const ThemePresentation().mergeExtensions(initial);
-      final pres = cleared['presentation'] as Map<String, dynamic>;
-      expect(cleared['futureRoot'], 1);
-      expect(pres['futureKey'], 'keep');
-      expect((pres['covers'] as Map)['futureCover'], isTrue);
-      expect((pres['covers'] as Map).containsKey('defaultCoverPath'), isFalse);
-      expect((pres['covers'] as Map).containsKey('albumPaths'), isFalse);
-      expect((pres['navigation'] as Map)['futureNav'], 'ok');
-      expect((pres['navigation'] as Map).containsKey('customIcons'), isFalse);
-      expect((pres['typography'] as Map)['futureTypo'], 7);
-      expect(
-        (pres['typography'] as Map).containsKey('customFontPath'),
-        isFalse,
-      );
-      expect(pres.containsKey('containers'), isFalse);
-    },
-  );
-
-  test(
-    'native fqapp-theme JSON embeds and round-trips all phase 2 images and font without leaking paths',
-    () async {
-      final bgDir = Directory(
-        '${tempDir.path}${Platform.pathSeparator}theme-backgrounds',
-      );
-      await bgDir.create(recursive: true);
-
-      Future<String> writePng(String hex, {int r = 40}) async {
-        final f = File('${bgDir.path}${Platform.pathSeparator}theme-$hex.png');
-        await f.writeAsBytes(_samplePng(r: r));
-        return f.path;
-      }
-
-      final dayBg = await writePng('00000000000000000000000000000001', r: 20);
-      final defaultCover = await writePng(
-        '00000000000000000000000000000002',
-        r: 60,
-      );
-      final album1 = await writePng('00000000000000000000000000000003', r: 90);
-      final album2 = await writePng('00000000000000000000000000000004', r: 120);
-      final detailBg = await writePng(
-        '00000000000000000000000000000005',
-        r: 150,
-      );
-      final panelBg = await writePng(
-        '00000000000000000000000000000006',
-        r: 170,
-      );
-      final searchBg = await writePng(
-        '00000000000000000000000000000007',
-        r: 190,
-      );
-      final drawerBg = await writePng(
-        '00000000000000000000000000000008',
-        r: 210,
-      );
-      final homeIcon = await writePng(
-        '00000000000000000000000000000009',
-        r: 230,
-      );
-      final fontFile = File(
-        '${bgDir.path}${Platform.pathSeparator}theme-font-0000000000000000000000000000000a.ttf',
-      );
-      await fontFile.writeAsBytes(_sampleFont());
-
-      final presentation = ThemePresentation(
-        dayBackground: ThemeBackgroundSpec(path: dayBg, blur: 4, dim: 0.2),
-        covers: ThemeCoverSpec(
-          shape: 'rounded',
-          overlay: true,
-          defaultCoverPath: defaultCover,
-          albumPaths: [album1, album2],
-          rotateAlbum: true,
-        ),
-        containers: ThemeContainersSpec(
-          detail: ThemeContainerBackgroundSpec(
-            path: detailBg,
-            opacity: 0.78,
-            glassBlur: 12,
+  test('mergeExtensions clears removed phase 2 fields while preserving unknown keys', () {
+    final initial =
+        const ThemePresentation(
+          covers: ThemeCoverSpec(
+            defaultCoverPath: '/tmp/a.png',
+            albumPaths: ['/tmp/b.png'],
+            rotateAlbum: true,
           ),
-          panel: ThemeContainerBackgroundSpec(
-            path: panelBg,
-            opacity: 0.80,
-            glassBlur: 8,
+          navigation: ThemeNavigationSpec(
+            customIcons: {'home': '/tmp/h.png'},
+            launcherIcon: 'study',
           ),
-          search: ThemeContainerBackgroundSpec(
-            path: searchBg,
-            opacity: 0.82,
-            glassBlur: 6,
+          typography: ThemeTypographySpec(
+            customFontPath: '/tmp/f.ttf',
+            customFontFamily: 'theme-font-1234',
           ),
-          drawer: ThemeContainerBackgroundSpec(
-            path: drawerBg,
-            opacity: 0.76,
-            glassBlur: 10,
+          containers: ThemeContainersSpec(
+            detail: ThemeContainerBackgroundSpec(
+              path: '/tmp/d.png',
+              opacity: 0.8,
+              glassBlur: 8,
+            ),
           ),
-        ),
-        navigation: ThemeNavigationSpec(
-          iconSet: 'rounded',
-          customIcons: {'home': homeIcon},
-          launcherIcon: 'study',
-        ),
-        typography: ThemeTypographySpec(
-          fontFamily: 'Home Serif',
-          customFontPath: fontFile.path,
-          customFontFamily: 'theme-font-000000000000',
-        ),
-      );
-      final original = ThemePackage(
-        id: 'custom.json.phase2',
-        name: '自有JSON二期测试',
-        baseStyle: AppThemeStyle.classic,
-        light: ThemeColors.fromSeed(
-          seed: const Color(0xFF3E6A72),
-          brightness: Brightness.light,
-        ),
-        dark: ThemeColors.fromSeed(
-          seed: const Color(0xFF3E6A72),
-          brightness: Brightness.dark,
-        ),
-        radius: 16,
-        extensions: presentation.mergeExtensions({
-          'futureTag': 'preserved',
-          'presentation': {'futureOption': 99},
-        }),
-      );
+        ).mergeExtensions({
+          'futureRoot': 1,
+          'presentation': {
+            'futureKey': 'keep',
+            'covers': {'futureCover': true},
+            'navigation': {'futureNav': 'ok'},
+            'typography': {'futureTypo': 7},
+          },
+        });
 
-      final encodedBytes = await files.encodePackage(original);
-      final encodedText = utf8.decode(encodedBytes);
-      // Zero device-local paths may leak into exported JSON.
-      for (final leakedPath in [
-        dayBg,
-        defaultCover,
-        album1,
-        album2,
-        detailBg,
-        panelBg,
-        searchBg,
-        drawerBg,
-        homeIcon,
-        fontFile.path,
-      ]) {
-        expect(encodedText, isNot(contains(leakedPath)));
-      }
-      expect(encodedText, contains('"defaultCoverImage"'));
-      expect(encodedText, contains('"albumImages"'));
-      expect(encodedText, contains('"customIconImages"'));
-      expect(encodedText, contains('"customFont"'));
+    final cleared = const ThemePresentation().mergeExtensions(initial);
+    final pres = cleared['presentation'] as Map<String, dynamic>;
+    expect(cleared['futureRoot'], 1);
+    expect(pres['futureKey'], 'keep');
+    expect((pres['covers'] as Map)['futureCover'], isTrue);
+    expect((pres['covers'] as Map).containsKey('defaultCoverPath'), isFalse);
+    expect((pres['covers'] as Map).containsKey('albumPaths'), isFalse);
+    expect((pres['navigation'] as Map)['futureNav'], 'ok');
+    expect((pres['navigation'] as Map).containsKey('customIcons'), isFalse);
+    expect((pres['typography'] as Map)['futureTypo'], 7);
+    expect((pres['typography'] as Map).containsKey('customFontPath'), isFalse);
+    expect(pres.containsKey('containers'), isFalse);
+  });
 
-      final restored = await files.decodePackage(encodedBytes);
-      expect(restored.extensions['futureTag'], 'preserved');
-      final pres = restored.presentation(Brightness.light);
-      expect(pres.dayBackground.path, isNotNull);
-      expect(File(pres.dayBackground.path!).existsSync(), isTrue);
-      expect(pres.covers.defaultCoverPath, isNotNull);
-      expect(File(pres.covers.defaultCoverPath!).existsSync(), isTrue);
-      expect(pres.covers.albumPaths.length, 2);
-      expect(pres.covers.rotateAlbum, isTrue);
-      for (final slot in ThemeContainersSpec.slots) {
-        final spec = pres.containers.forSlot(slot);
-        expect(spec.path, isNotNull, reason: 'slot $slot path');
-        expect(File(spec.path!).existsSync(), isTrue);
-        expect(spec.glassBlur, greaterThan(0));
-      }
-      expect(pres.navigation.customIcons['home'], isNotNull);
-      expect(File(pres.navigation.customIcons['home']!).existsSync(), isTrue);
-      expect(pres.navigation.launcherIcon, 'study');
-      expect(pres.typography.customFontPath, isNotNull);
-      expect(File(pres.typography.customFontPath!).existsSync(), isTrue);
-      expect(pres.typography.customFontFamily, startsWith('theme-font-'));
-    },
-  );
+  test('native fqapp-theme JSON embeds and round-trips all phase 2 images and font without leaking paths', () async {
+    final bgDir = Directory(
+      '${tempDir.path}${Platform.pathSeparator}theme-backgrounds',
+    );
+    await bgDir.create(recursive: true);
+
+    Future<String> writePng(String hex, {int r = 40}) async {
+      final f = File('${bgDir.path}${Platform.pathSeparator}theme-$hex.png');
+      await f.writeAsBytes(_samplePng(r: r));
+      return f.path;
+    }
+
+    final dayBg = await writePng('00000000000000000000000000000001', r: 20);
+    final defaultCover = await writePng(
+      '00000000000000000000000000000002',
+      r: 60,
+    );
+    final album1 = await writePng('00000000000000000000000000000003', r: 90);
+    final album2 = await writePng('00000000000000000000000000000004', r: 120);
+    final detailBg = await writePng('00000000000000000000000000000005', r: 150);
+    final panelBg = await writePng('00000000000000000000000000000006', r: 170);
+    final searchBg = await writePng('00000000000000000000000000000007', r: 190);
+    final drawerBg = await writePng('00000000000000000000000000000008', r: 210);
+    final homeIcon = await writePng('00000000000000000000000000000009', r: 230);
+    final fontFile = File(
+      '${bgDir.path}${Platform.pathSeparator}theme-font-0000000000000000000000000000000a.ttf',
+    );
+    await fontFile.writeAsBytes(_sampleFont());
+
+    final presentation = ThemePresentation(
+      dayBackground: ThemeBackgroundSpec(path: dayBg, blur: 4, dim: 0.2),
+      covers: ThemeCoverSpec(
+        shape: 'rounded',
+        overlay: true,
+        defaultCoverPath: defaultCover,
+        albumPaths: [album1, album2],
+        rotateAlbum: true,
+      ),
+      containers: ThemeContainersSpec(
+        detail: ThemeContainerBackgroundSpec(
+          path: detailBg,
+          opacity: 0.78,
+          glassBlur: 12,
+        ),
+        panel: ThemeContainerBackgroundSpec(
+          path: panelBg,
+          opacity: 0.80,
+          glassBlur: 8,
+        ),
+        search: ThemeContainerBackgroundSpec(
+          path: searchBg,
+          opacity: 0.82,
+          glassBlur: 6,
+        ),
+        drawer: ThemeContainerBackgroundSpec(
+          path: drawerBg,
+          opacity: 0.76,
+          glassBlur: 10,
+        ),
+      ),
+      navigation: ThemeNavigationSpec(
+        iconSet: 'rounded',
+        customIcons: {'home': homeIcon},
+        launcherIcon: 'study',
+      ),
+      typography: ThemeTypographySpec(
+        fontFamily: 'Home Serif',
+        customFontPath: fontFile.path,
+        customFontFamily: 'theme-font-000000000000',
+      ),
+    );
+    final original = ThemePackage(
+      id: 'custom.json.phase2',
+      name: '自有JSON二期测试',
+      baseStyle: AppThemeStyle.classic,
+      light: ThemeColors.fromSeed(
+        seed: const Color(0xFF3E6A72),
+        brightness: Brightness.light,
+      ),
+      dark: ThemeColors.fromSeed(
+        seed: const Color(0xFF3E6A72),
+        brightness: Brightness.dark,
+      ),
+      radius: 16,
+      extensions: presentation.mergeExtensions({
+        'futureTag': 'preserved',
+        'presentation': {'futureOption': 99},
+      }),
+    );
+
+    final encodedBytes = await files.encodePackage(original);
+    final encodedText = utf8.decode(encodedBytes);
+    // Zero device-local paths may leak into exported JSON.
+    for (final leakedPath in [
+      dayBg,
+      defaultCover,
+      album1,
+      album2,
+      detailBg,
+      panelBg,
+      searchBg,
+      drawerBg,
+      homeIcon,
+      fontFile.path,
+    ]) {
+      expect(encodedText, isNot(contains(leakedPath)));
+    }
+    expect(encodedText, contains('"defaultCoverImage"'));
+    expect(encodedText, contains('"albumImages"'));
+    expect(encodedText, contains('"customIconImages"'));
+    expect(encodedText, contains('"customFont"'));
+
+    final restored = await files.decodePackage(encodedBytes);
+    expect(restored.extensions['futureTag'], 'preserved');
+    final pres = restored.presentation(Brightness.light);
+    expect(pres.dayBackground.path, isNotNull);
+    expect(File(pres.dayBackground.path!).existsSync(), isTrue);
+    expect(pres.covers.defaultCoverPath, isNotNull);
+    expect(File(pres.covers.defaultCoverPath!).existsSync(), isTrue);
+    expect(pres.covers.albumPaths.length, 2);
+    expect(pres.covers.rotateAlbum, isTrue);
+    for (final slot in ThemeContainersSpec.slots) {
+      final spec = pres.containers.forSlot(slot);
+      expect(spec.path, isNotNull, reason: 'slot $slot path');
+      expect(File(spec.path!).existsSync(), isTrue);
+      expect(spec.glassBlur, greaterThan(0));
+    }
+    expect(pres.navigation.customIcons['home'], isNotNull);
+    expect(File(pres.navigation.customIcons['home']!).existsSync(), isTrue);
+    expect(pres.navigation.launcherIcon, 'study');
+    expect(pres.typography.customFontPath, isNotNull);
+    expect(File(pres.typography.customFontPath!).existsSync(), isTrue);
+    expect(pres.typography.customFontFamily, startsWith('theme-font-'));
+  });
 
   test(
     'native JSON import rolls back created files when embedded font is invalid',
@@ -424,7 +397,7 @@ void main() {
         id: 'book-alpha',
         title: '无封面书A',
         cover: '',
-        author: '作者',
+        author: 'Tác giả',
         badge: '',
         ep: '',
         kind: 'book',
@@ -489,7 +462,7 @@ void main() {
               id: 'b1',
               title: '详情测试书',
               cover: '',
-              author: '作者',
+              author: 'Tác giả',
               badge: '',
               ep: '',
               kind: 'book',
@@ -543,7 +516,7 @@ void main() {
           style: AppThemeStyle.classic,
           package: pkg,
           home: const Scaffold(
-            body: HomeSheetFrame(title: '面板测试', children: [Text('内容')]),
+            body: HomeSheetFrame(title: '面板测试', children: [Text('Nội dung')]),
           ),
         ),
       );
@@ -676,7 +649,7 @@ void main() {
           package: pkg,
           eink: true,
           home: const Scaffold(
-            body: HomeSheetFrame(title: '墨水屏面板', children: [Text('内容')]),
+            body: HomeSheetFrame(title: '墨水屏面板', children: [Text('Nội dung')]),
           ),
         ),
       );

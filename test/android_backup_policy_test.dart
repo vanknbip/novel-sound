@@ -4,9 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('release builds disable cloud backup and device-to-device copies', () {
-    final manifest = File(
-      'android/app/src/main/AndroidManifest.xml',
-    ).readAsStringSync();
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
     expect(manifest, contains('android:allowBackup="false"'));
     expect(manifest, contains('android:fullBackupContent="@xml/backup_rules"'));
     expect(
@@ -14,9 +13,8 @@ void main() {
       contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
     );
 
-    final backup = File(
-      'android/app/src/main/res/xml/backup_rules.xml',
-    ).readAsStringSync();
+    final backup = File('android/app/src/main/res/xml/backup_rules.xml')
+        .readAsStringSync();
     expect(backup, contains('<full-backup-content>'));
     expect(backup, contains('<exclude domain="file" path="."'));
 

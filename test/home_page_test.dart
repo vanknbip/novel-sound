@@ -166,7 +166,7 @@ void main() {
                     cells: [
                       HomeCell(
                         showType: 511,
-                        name: '排行榜',
+                        name: 'Bảng xếp hạng',
                         id: '',
                         style: const {},
                         items: const [],
@@ -221,7 +221,7 @@ void main() {
 
     // 排行榜标题在；卡片流合并进一个「为你推荐」段落，上游的「猜你喜欢」
     // 这个名字不再出现。
-    expect(find.text('排行榜'), findsWidgets);
+    expect(find.text('Bảng xếp hạng'), findsWidgets);
     expect(find.text('猜你喜欢'), findsNothing);
     expect(find.text('为你推荐'), findsOneWidget);
     // 排行榜预览是立体书架：书脊阵列由 CustomPainter 画，书名和翻页器
@@ -410,9 +410,8 @@ void main() {
           ],
           child: MaterialApp(
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(scale)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
               child: child!,
             ),
             home: const HomePage(),
@@ -466,9 +465,8 @@ void main() {
         ],
         child: MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: const TextScaler.linear(1.8)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.8)),
             child: child!,
           ),
           home: const HomePage(),
@@ -502,7 +500,7 @@ void main() {
     await tester.tap(find.text('重试'));
     await tester.pumpAndSettle();
     expect(homepageRequests, 2);
-    expect(find.text('暂无内容'), findsOneWidget);
+    expect(find.text('Chưa có nội dung'), findsOneWidget);
     expect(find.text(message), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -560,7 +558,7 @@ void main() {
     expect(offsets, [0, 1]);
     // Cold first load paints the `cmc.xml` skeleton, not a spinner.
     expect(find.byType(HomeSkeleton), findsOneWidget);
-    expect(find.text('暂无内容'), findsNothing);
+    expect(find.text('Chưa có nội dung'), findsNothing);
 
     secondPage.complete(
       HomepagePage(items: [], nextOffset: 2, sessionId: 'session'),
@@ -573,7 +571,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(offsets, [0, 1, 2]);
     expect(find.text('后续小说'), findsOneWidget);
-    expect(find.text('暂无内容'), findsNothing);
+    expect(find.text('Chưa có nội dung'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -867,7 +865,7 @@ void main() {
       expect(find.text('novel-0'), findsWidgets);
       expect(find.text('novel-10'), findsWidgets);
       expect(find.text('加载失败，点击重试'), findsNothing);
-      expect(find.text('已经到底了').hitTestable(), findsOneWidget);
+      expect(find.text('Đã đến cuối rồi').hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

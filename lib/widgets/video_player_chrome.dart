@@ -1505,9 +1505,8 @@ class _VideoPlayerChromeState extends State<VideoPlayerChrome>
                   // 弹幕不受官方字号档影响（弹幕有自己的字号配置）：
                   // 还原外层 textScaler。
                   child: MediaQuery(
-                    data: MediaQuery.of(
-                      context,
-                    ).copyWith(textScaler: outerScaler),
+                    data: MediaQuery.of(context)
+                        .copyWith(textScaler: outerScaler),
                     child: PlayletDanmakuLayer(
                       key: const ValueKey('player-danmaku-layer'),
                       entries: widget.danmaku,
@@ -1725,7 +1724,9 @@ class _VideoPlayerChromeState extends State<VideoPlayerChrome>
               left: 0,
               right: 0,
               child: const Center(
-                child: IgnorePointer(child: Chip(label: Text('Đang tăng tốc 2×'))),
+                child: IgnorePointer(
+                  child: Chip(label: Text('Đang tăng tốc 2×')),
+                ),
               ),
             ),
           // 分屏盒没有面板语义（见 `_buildStage` 开头）：不拦会随 stage 换父级重建、双 attach。

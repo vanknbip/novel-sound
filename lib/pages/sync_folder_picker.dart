@@ -147,7 +147,9 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
         .where((folder) => !shortcutIds.contains(folder.id))
         .toList();
     if (!showShortcuts && remaining.isEmpty) {
-      return const Center(child: Text('Trong thư mục này không có thư mục con'));
+      return const Center(
+        child: Text('Trong thư mục này không có thư mục con'),
+      );
     }
     return ListView(
       padding: const EdgeInsets.all(16),

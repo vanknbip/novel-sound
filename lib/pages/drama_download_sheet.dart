@@ -203,7 +203,9 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: const Text('Nhắc nhở lưu lượng'),
-          content: const Text('Hiện không phải môi trường WI-FI, tải xuống sẽ tốn dữ liệu di động, có tiếp tục không?'),
+          content: const Text(
+            'Hiện không phải môi trường WI-FI, tải xuống sẽ tốn dữ liệu di động, có tiếp tục không?',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
@@ -366,7 +368,9 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
                             }
                           }),
                     child: Text(
-                      _groupAllSelected(groupEpisodes) ? 'Bỏ chọn tất cả' : 'Chọn tất cả',
+                      _groupAllSelected(groupEpisodes)
+                          ? 'Bỏ chọn tất cả'
+                          : 'Chọn tất cả',
                     ),
                   ),
                   const Spacer(),
@@ -476,7 +480,10 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Row(
         children: [
-          Text('Chất lượng hình ảnh', style: TextStyle(fontSize: 13, color: palette.muted)),
+          Text(
+            'Chất lượng hình ảnh',
+            style: TextStyle(fontSize: 13, color: palette.muted),
+          ),
           const SizedBox(width: 10),
           for (final option in options)
             Padding(

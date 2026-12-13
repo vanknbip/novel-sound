@@ -48,12 +48,12 @@ void main() {
       await _flush(tester);
       expect(player.position, const Duration(milliseconds: 37500));
       expect(session.store.entry?['position'], 37.5);
-      await tester.tap(find.byTooltip('暂停'));
+      await tester.tap(find.byTooltip('Tạm dừng'));
       await _flush(tester);
       expect(player.isPlaying, false);
       expect(session.store.entry?['kind'], 'audio');
       expect(session.store.entry?['id'], 'audio:book');
-      await tester.tap(find.byTooltip('播放'));
+      await tester.tap(find.byTooltip('Phát'));
       await _flush(tester);
       expect(player.isPlaying, true);
     },
@@ -154,7 +154,7 @@ void main() {
       final session = _Session();
       await _mount(tester, session);
       session.players.single.emitPosition(const Duration(seconds: 22));
-      await tester.tap(find.byTooltip('目录'));
+      await tester.tap(find.byTooltip('Mục lục'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), '3');
       await tester.pump();
@@ -196,8 +196,11 @@ void main() {
     expect(session.players.last.isPlaying, false);
     expect(session.store.entry?['completed'], true);
     expect(session.store.entry?['position'], 120);
-    expect(find.text('已播完最新章节，去听听其它内容吧'), findsOneWidget);
-    await tester.tap(find.byTooltip('播放'));
+    expect(
+      find.text('Đã phát xong chương mới nhất, đi nghe nội dung khác nhé'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byTooltip('Phát'));
     await _flush(tester);
     expect(session.players.last.position, Duration.zero);
     expect(session.players.last.isPlaying, true);
@@ -209,7 +212,7 @@ void main() {
       final session = _Session();
       await _mount(tester, session);
       // The official page keeps 自动下一章 in the overflow sheet.
-      await tester.tap(find.byTooltip('更多'));
+      await tester.tap(find.byTooltip('Thêm'));
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byKey(const ValueKey('audio-auto-next')));
       await tester.tap(find.byKey(const ValueKey('audio-auto-next')));
@@ -243,7 +246,7 @@ void main() {
       session,
       theme: AppTheme.createTheme(Brightness.dark, oledMode: true),
     );
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
 
     final sheet = tester.widget<BottomSheet>(find.byType(BottomSheet));
@@ -273,7 +276,7 @@ void main() {
       await _mount(tester, session);
       expect(session.players.single.isPlaying, false);
       expect(session.players.single.position, const Duration(seconds: 120));
-      await tester.tap(find.byTooltip('播放'));
+      await tester.tap(find.byTooltip('Phát'));
       await _flush(tester);
       expect(session.players.single.position, Duration.zero);
       expect(session.players.single.isPlaying, true);
@@ -494,7 +497,7 @@ void main() {
       await _mount(tester, session);
       expect(session.requests.single, '1:2');
       expect(session.players.single.rate, 1.5);
-      await tester.tap(find.byTooltip('暂停'));
+      await tester.tap(find.byTooltip('Tạm dừng'));
       await _flush(tester);
       await tester.ensureVisible(find.byKey(const ValueKey('audio-voice')));
       await tester.tap(find.byKey(const ValueKey('audio-voice')));
@@ -517,8 +520,8 @@ void main() {
       // An unplayed replacement voice must not replace a playable saved one.
       expect(session.store.entry?['toneId'], '2');
       expect(session.store.entry?['position'], 45);
-      await tester.ensureVisible(find.byTooltip('播放'));
-      await tester.tap(find.byTooltip('播放'));
+      await tester.ensureVisible(find.byTooltip('Phát'));
+      await tester.tap(find.byTooltip('Phát'));
       await _flush(tester);
       expect(session.store.entry?['toneId'], '3');
       expect(session.players.first.disposed, false);
@@ -535,7 +538,7 @@ void main() {
         extras: (_) async => const AudioExtras(
           tones: AudioToneSet(
             ttsTones: [
-              AudioTone(id: '96', title: '多角色对话升级版'),
+              AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
               AudioTone(id: '64', title: '成熟大叔音'),
             ],
           ),
@@ -576,18 +579,20 @@ void main() {
         extras: (_) async => const AudioExtras(
           tones: AudioToneSet(
             genreType: 1,
-            ttsTones: [AudioTone(id: '96', title: '多角色对话升级版')],
+            ttsTones: [
+              AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+            ],
           ),
         ),
       );
       await _mount(tester, session);
-      expect(find.text('暂无可选音色'), findsOneWidget);
-      expect(find.text('多角色对话升级版'), findsNothing);
+      expect(find.text('Chưa có giọng đọc để chọn'), findsOneWidget);
+      expect(find.text('Bản nâng cấp đối thoại đa nhân vật'), findsNothing);
       await tester.ensureVisible(find.byKey(const ValueKey('audio-voice')));
       await tester.tap(find.byKey(const ValueKey('audio-voice')));
       await tester.pumpAndSettle();
       // The sheet must not offer it either.
-      expect(find.text('多角色对话升级版'), findsNothing);
+      expect(find.text('Bản nâng cấp đối thoại đa nhân vật'), findsNothing);
     },
   );
 
@@ -641,7 +646,9 @@ void main() {
       final session = _Session(
         extras: (_) async => const AudioExtras(
           tones: AudioToneSet(
-            ttsTones: [AudioTone(id: '96', title: '多角色对话升级版')],
+            ttsTones: [
+              AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+            ],
           ),
         ),
       );
@@ -649,7 +656,7 @@ void main() {
       await tester.ensureVisible(find.byKey(const ValueKey('audio-voice')));
       await tester.tap(find.byKey(const ValueKey('audio-voice')));
       await tester.pumpAndSettle();
-      expect(find.text('多角色对话升级版'), findsNWidgets(2));
+      expect(find.text('Bản nâng cấp đối thoại đa nhân vật'), findsNWidgets(2));
     },
   );
 
@@ -662,7 +669,9 @@ void main() {
       extras: (_) async => const AudioExtras(
         tones: AudioToneSet(
           genreType: 1,
-          ttsTones: [AudioTone(id: '96', title: '多角色对话升级版')],
+          ttsTones: [
+            AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+          ],
           narratorTones: [AudioTone(id: '7239243941252598845', title: '主播：老恒')],
         ),
       ),
@@ -671,12 +680,12 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('audio-voice')),
-        matching: find.text('声音'),
+        matching: find.text('Âm thanh'),
       ),
       findsOneWidget,
     );
     expect(find.text('主播：老恒'), findsOneWidget);
-    expect(find.text('暂无可选音色'), findsNothing);
+    expect(find.text('Chưa có giọng đọc để chọn'), findsNothing);
   });
 
   testWidgets('a chosen speed is applied to later chapters and saved', (
@@ -700,8 +709,8 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('audio-speed-slider')), findsNothing);
-    await tester.ensureVisible(find.byTooltip('下一章'));
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.ensureVisible(find.byTooltip('Chương tiếp theo'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await _flush(tester);
     expect(session.players, hasLength(2));
     expect(session.players.first.disposed, isTrue);
@@ -723,9 +732,9 @@ void main() {
         },
       );
       await _mount(tester, session);
-      await tester.tap(find.byTooltip('下一章'));
+      await tester.tap(find.byTooltip('Chương tiếp theo'));
       await _flush(tester);
-      await tester.tap(find.byTooltip('下一章'));
+      await tester.tap(find.byTooltip('Chương tiếp theo'));
       await _flush(tester);
       expect(session.requests, ['1:0', '2:0', '3:0']);
       third.complete(_source('3', '0'));
@@ -757,7 +766,7 @@ void main() {
         if (!release.isCompleted) release.complete();
       });
       await _mount(tester, session);
-      await tester.tap(find.byTooltip('下一章'));
+      await tester.tap(find.byTooltip('Chương tiếp theo'));
       await _flush(tester);
       expect(session.requests, ['1:0', '2:0']);
       expect(session.players, hasLength(1));
@@ -822,11 +831,11 @@ void main() {
       },
     );
     // Trigger remote action through AudioPage's handler
-    await tester.tap(find.byTooltip('暂停'));
+    await tester.tap(find.byTooltip('Tạm dừng'));
     await _flush(tester);
     expect(session.players.single.isPlaying, false);
 
-    await tester.tap(find.byTooltip('播放'));
+    await tester.tap(find.byTooltip('Phát'));
     await _flush(tester);
     expect(session.players.single.isPlaying, true);
   });
@@ -837,7 +846,7 @@ void main() {
     expect(session.players.single.isPlaying, true);
 
     // Simulate headphone unplug / bluetooth becoming noisy
-    await tester.tap(find.byTooltip('暂停'));
+    await tester.tap(find.byTooltip('Tạm dừng'));
     await _flush(tester);
     expect(session.players.single.isPlaying, false);
   });
@@ -859,8 +868,8 @@ void main() {
       // 否则点击会落在面板的遮罩上。
       await tester.tapAt(const Offset(20, 20));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byTooltip('下一章'));
-      await tester.tap(find.byTooltip('下一章'));
+      await tester.ensureVisible(find.byTooltip('Chương tiếp theo'));
+      await tester.tap(find.byTooltip('Chương tiếp theo'));
       await _flush(tester);
       expect(session.players, hasLength(2));
       expect(session.players.last.rate, 1.5);
@@ -963,7 +972,7 @@ void main() {
         );
         await _mount(tester, session);
         session.players.first.emitPosition(const Duration(seconds: 73));
-        await tester.tap(find.byTooltip('下一章'));
+        await tester.tap(find.byTooltip('Chương tiếp theo'));
         await _flush(tester);
         expect(session.players.last.isCreated, true);
         expect(session.players.last.isPlaying, false);
@@ -1007,7 +1016,7 @@ void main() {
       );
       await _mount(tester, session);
       session.players.first.emitPosition(const Duration(seconds: 73));
-      await tester.tap(find.byTooltip('下一章'));
+      await tester.tap(find.byTooltip('Chương tiếp theo'));
       await _flush(tester);
       final next = session.players.last as _BufferingAudioPlayer;
       expect(session.store.entry?['chapterId'], '1');
@@ -1042,7 +1051,7 @@ void main() {
   ) async {
     final session = _Session(chapters: const []);
     await _mount(tester, session);
-    expect(find.text('暂无可播放章节'), findsOneWidget);
+    expect(find.text('Chưa có chương phát được'), findsOneWidget);
     expect(session.players, isEmpty);
     expect(session.requests, isEmpty);
   });
@@ -1053,12 +1062,12 @@ void main() {
     final session = _Session();
     await _mount(tester, session);
     expect(find.byKey(const ValueKey('audio_chapter_comment')), findsOneWidget);
-    expect(find.text('章评'), findsOneWidget);
+    expect(find.text('Bình luận chương'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('audio_chapter_comment')));
     await tester.pumpAndSettle();
     // Without an injected comment loader the sheet states the outage rather
     // than reaching for the network.
-    expect(find.text('暂时无法加载书评'), findsOneWidget);
+    expect(find.text('Tạm thời không thể tải bình luận sách'), findsOneWidget);
   });
 
   testWidgets('the shelf action toggles and persists its state', (
@@ -1066,14 +1075,14 @@ void main() {
   ) async {
     final session = _Session();
     await _mount(tester, session);
-    expect(find.text('加入书架'), findsOneWidget);
+    expect(find.text('Thêm vào kệ sách'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('audio_shelf')));
     await _flush(tester);
-    expect(find.text('已在书架'), findsOneWidget);
+    expect(find.text('Đã có trong kệ sách'), findsOneWidget);
     expect(session.store.entry?['inShelf'], true);
     await tester.tap(find.byKey(const ValueKey('audio_shelf')));
     await _flush(tester);
-    expect(find.text('加入书架'), findsOneWidget);
+    expect(find.text('Thêm vào kệ sách'), findsOneWidget);
     expect(session.store.entry?['inShelf'], false);
   });
 

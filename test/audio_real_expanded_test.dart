@@ -58,10 +58,10 @@ void main() {
       find.byType(AudioTransportRow),
     );
     expect(transport.bare, isTrue);
-    expect(find.text('目录'), findsNothing);
-    expect(find.text('定时'), findsNothing);
-    expect(find.byTooltip('目录'), findsOneWidget);
-    expect(find.byTooltip('定时'), findsOneWidget);
+    expect(find.text('Mục lục'), findsNothing);
+    expect(find.text('Hẹn giờ'), findsNothing);
+    expect(find.byTooltip('Mục lục'), findsOneWidget);
+    expect(find.byTooltip('Hẹn giờ'), findsOneWidget);
     // 页内全文出现，且是页内而不是弹层。
     expect(find.byKey(const Key('audio_real_expanded')), findsOneWidget);
     expect(
@@ -219,7 +219,10 @@ void main() {
     expect(
       tester
           .getRect(
-            find.descendant(of: expandedBody, matching: find.byTooltip('目录')),
+            find.descendant(
+              of: expandedBody,
+              matching: find.byTooltip('Mục lục'),
+            ),
           )
           .height,
       closeTo(
@@ -365,7 +368,9 @@ class _ExpandedSession {
         tones: AudioToneSet(
           genreType: 1,
           narratorTones: [AudioTone(id: '7239243941252598845', title: '主播：老恒')],
-          ttsTones: [AudioTone(id: '96', title: '多角色对话升级版')],
+          ttsTones: [
+            AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+          ],
         ),
         detail: BookDetail(
           bookId: 'book',

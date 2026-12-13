@@ -1,5 +1,6 @@
 import '../widgets/tablet_layout.dart';
 import '../widgets/theme_backdrop.dart';
+
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -450,7 +451,10 @@ class _MinePageState extends State<MinePage> {
       return WenkuPage(
         header: const Align(
           alignment: Alignment.centerLeft,
-          child: ArchiveMasthead(title: 'Của tôi', code: '04 / PERSONAL ARCHIVE'),
+          child: ArchiveMasthead(
+            title: 'Của tôi',
+            code: '04 / PERSONAL ARCHIVE',
+          ),
         ),
         child: Padding(
           padding: EdgeInsets.only(top: featurePadding(context).top),
@@ -469,9 +473,8 @@ class _MinePageState extends State<MinePage> {
           constraints: const BoxConstraints(maxWidth: 760),
           child: ListView(
             key: const PageStorageKey('my-page'),
-            padding: featurePadding(
-              context,
-            ).copyWith(bottom: DockLayout.scrollPaddingOf(context)),
+            padding: featurePadding(context)
+                .copyWith(bottom: DockLayout.scrollPaddingOf(context)),
             children: [
               const _LocalIdentityPanel(),
               SizedBox(height: style.sectionGap),

@@ -33,9 +33,8 @@ void main() {
 
     // The manifest is unreadable from now on; the cached one still resolves
     // the chapter file, so a per-chapter reader is not blocked mid-book.
-    await File(
-      '${imported.directory}${Platform.pathSeparator}book.json',
-    ).writeAsString('{broken', encoding: utf8);
+    await File('${imported.directory}${Platform.pathSeparator}book.json')
+        .writeAsString('{broken', encoding: utf8);
     expect(await store.chapterText(imported.id, first.itemId), contains('正文一'));
   });
 
@@ -78,16 +77,14 @@ void main() {
 
       // 第一本最久未被读取，第九本入缓存时把它挤了出去：损坏第一本的清单后
       // 再读它必须重新解析（失败），而刚读过的最后一本仍走缓存。
-      await File(
-        '${books.first.directory}${Platform.pathSeparator}book.json',
-      ).writeAsString('{broken', encoding: utf8);
+      await File('${books.first.directory}${Platform.pathSeparator}book.json')
+          .writeAsString('{broken', encoding: utf8);
       await expectLater(
         store.chapterText(books.first.id, books.first.chapters.single.itemId),
         throwsA(isA<FileSystemException>()),
       );
-      await File(
-        '${books.last.directory}${Platform.pathSeparator}book.json',
-      ).writeAsString('{broken', encoding: utf8);
+      await File('${books.last.directory}${Platform.pathSeparator}book.json')
+          .writeAsString('{broken', encoding: utf8);
       expect(
         await store.chapterText(
           books.last.id,

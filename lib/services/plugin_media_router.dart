@@ -42,9 +42,13 @@ Future<void> openPluginMediaCard(
   // Novel channel opens the polished plugin detail page (which leads into ReaderPage).
   if (kind == 'book') {
     if (!plugin.supportsDetail) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Nguồn truyện hiện tại «${plugin.name}» chưa khai báo tính năng «Chi tiết»')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Nguồn truyện hiện tại «${plugin.name}» chưa khai báo tính năng «Chi tiết»',
+          ),
+        ),
+      );
       return;
     }
     await Navigator.push(
@@ -119,7 +123,11 @@ Future<void> openPluginMediaCard(
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Không lấy được từ 「${plugin.name}」 mục lục phát của 「${item.title}」')),
+      SnackBar(
+        content: Text(
+          'Không lấy được từ 「${plugin.name}」 mục lục phát của 「${item.title}」',
+        ),
+      ),
     );
     return;
   }

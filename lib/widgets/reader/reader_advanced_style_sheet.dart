@@ -96,9 +96,8 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
 
   void _message(Object value) {
     if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('$value')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('$value')));
     }
   }
 
@@ -136,7 +135,9 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
                       ? _list([
                           Text('Đọc quy tắc tô sáng thất bại: $_loadError'),
                           const SizedBox(height: 12),
-                          const Text('File quy tắc hiện có đã được giữ lại. Hãy sửa file hoặc khôi phục bản sao lưu rồi thử lại.'),
+                          const Text(
+                            'File quy tắc hiện có đã được giữ lại. Hãy sửa file hoặc khôi phục bản sao lưu rồi thử lại.',
+                          ),
                           OutlinedButton(
                             onPressed: _load,
                             child: const Text('重试'),
@@ -184,12 +185,16 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
     return _list([
       SwitchListTile(
         title: const Text('Đầu trang và chân trang tùy chỉnh'),
-        subtitle: const Text('Sau khi đóng sử dụng thông tin đọc đơn giản / chi tiết ban đầu'),
+        subtitle: const Text(
+          'Sau khi đóng sử dụng thông tin đọc đơn giản / chi tiết ban đầu',
+        ),
         value: readerHasConfiguredTips(style),
         onChanged: (on) => _apply({'tipsConfigured': on}),
       ),
       SwitchListTile(
-        title: Text('Hiển thị thông tin ${header ? 'Đầu trang' : 'Chân trang'}'),
+        title: Text(
+          'Hiển thị thông tin ${header ? 'Đầu trang' : 'Chân trang'}',
+        ),
         value: enabled,
         onChanged: (on) => _apply({
           '${area}Mode': header ? (on ? 1 : 2) : (on ? 0 : 1),
@@ -203,7 +208,11 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
         ),
       for (final position in ['Left', 'Middle', 'Right'])
         _choice(
-          {'Left': 'Nội dung bên trái', 'Middle': 'Nội dung ở giữa', 'Right': 'Nội dung bên phải'}[position]!,
+          {
+            'Left': 'Nội dung bên trái',
+            'Middle': 'Nội dung ở giữa',
+            'Right': 'Nội dung bên phải',
+          }[position]!,
           style.integer(
             '$prefix$position',
             position == 'Left'
@@ -218,7 +227,12 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
       const Divider(),
       for (final edge in ['Top', 'Bottom', 'Left', 'Right'])
         _slider(
-          {'Top': 'Lề trên', 'Bottom': 'Lề dưới', 'Left': 'Lề trái', 'Right': 'Lề phải'}[edge]!,
+          {
+            'Top': 'Lề trên',
+            'Bottom': 'Lề dưới',
+            'Left': 'Lề trái',
+            'Right': 'Lề phải',
+          }[edge]!,
           style.number(
             '${area}Padding$edge',
             edge == 'Left' || edge == 'Right'
@@ -435,8 +449,12 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
             ? ReaderPanelSections(
                 children: _panelRows([
                   SwitchListTile(
-                    title: const Text('Chỉ dùng các quy tắc liên kết với preset hiện tại'),
-                    subtitle: const Text('Khi đóng sử dụng tất cả quy tắc đã bật; nội dung quy tắc dùng chung giữa các preset'),
+                    title: const Text(
+                      'Chỉ dùng các quy tắc liên kết với preset hiện tại',
+                    ),
+                    subtitle: const Text(
+                      'Khi đóng sử dụng tất cả quy tắc đã bật; nội dung quy tắc dùng chung giữa các preset',
+                    ),
                     value: linkedOnly,
                     onChanged: (value) =>
                         _apply({'useLinkedHighlightRules': value}),
@@ -472,7 +490,9 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Một số tài nguyên quy tắc tải thất bại'),
+                            const Text(
+                              'Một số tài nguyên quy tắc tải thất bại',
+                            ),
                             const Text(
                               'Phông chữ dùng phông chữ đọc, ảnh nền tạm thời không vẽ, SVG tạm dùng nét liền. Chọn lại tài nguyên hợp lệ rồi lưu, hoặc thử tải lại.',
                             ),
@@ -498,7 +518,9 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
                   if (_store.rules.isEmpty)
                     const Padding(
                       padding: EdgeInsets.all(24),
-                      child: Text('Chưa có quy tắc. Tạo biểu thức chính quy khớp văn bản, đặt màu, phông chữ, ảnh nền và gạch chân cho văn bản khớp.'),
+                      child: Text(
+                        'Chưa có quy tắc. Tạo biểu thức chính quy khớp văn bản, đặt màu, phông chữ, ảnh nền và gạch chân cho văn bản khớp.',
+                      ),
                     ),
                 ]),
               )
@@ -513,7 +535,9 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
       children: [
         ListTile(
           title: Text(
-            _store.rules[i].name.isEmpty ? 'Quy tắc chưa đặt tên' : _store.rules[i].name,
+            _store.rules[i].name.isEmpty
+                ? 'Quy tắc chưa đặt tên'
+                : _store.rules[i].name,
           ),
           subtitle: Text(
             _store.rules[i].pattern,
@@ -684,7 +708,9 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Đã sao chép quy tắc'),
-        content: Text('Đã sao chép JSON của ${_store.rules.length} quy tắc, có thể dán sang thiết bị khác để nhập.'),
+        content: Text(
+          'Đã sao chép JSON của ${_store.rules.length} quy tắc, có thể dán sang thiết bị khác để nhập.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -713,7 +739,9 @@ class _AdvancedStyleSheetState extends State<_AdvancedStyleSheet> {
       ).saveTo(location.path);
       _message('Đã xuất quy tắc');
     } catch (error) {
-      _message('Nền tảng này không thể lưu tệp riêng, JSON đã được giữ trong bộ nhớ tạm: $error');
+      _message(
+        'Nền tảng này không thể lưu tệp riêng, JSON đã được giữ trong bộ nhớ tạm: $error',
+      );
     }
   }
 
@@ -812,7 +840,11 @@ class _RuleEditorState extends State<_RuleEditor> {
               ),
               children: [
                 _textField('Tên quy tắc', 'name'),
-                _textField('Khớp biểu thức chính quy', 'pattern', multiline: true),
+                _textField(
+                  'Khớp biểu thức chính quy',
+                  'pattern',
+                  multiline: true,
+                ),
                 if (_error != null)
                   Text(
                     _error!,
@@ -831,11 +863,16 @@ class _RuleEditorState extends State<_RuleEditor> {
                   onChanged: (value) =>
                       _change({'matchAcrossParagraphs': value}),
                 ),
-                _choice('Phạm vi tác dụng', config.integer('targetScope'), const {
-                  0: 'Tiêu đề và nội dung',
-                  1: 'Chỉ tiêu đề',
-                  2: 'Chỉ nội dung',
-                }, (value) => _change({'targetScope': value})),
+                _choice(
+                  'Phạm vi tác dụng',
+                  config.integer('targetScope'),
+                  const {
+                    0: 'Tiêu đề và nội dung',
+                    1: 'Chỉ tiêu đề',
+                    2: 'Chỉ nội dung',
+                  },
+                  (value) => _change({'targetScope': value}),
+                ),
                 _textField('Chữ kiểm tra', 'sampleText', multiline: true),
                 if (config.text('sampleText').isNotEmpty) _sample(),
                 const Divider(),
@@ -858,7 +895,11 @@ class _RuleEditorState extends State<_RuleEditor> {
                     _choice(
                       'Chế độ ${_colorName(key)}',
                       _rule.nightColorMode(key),
-                      const {0: 'Theo chế độ ban ngày', 1: '自定义', 2: 'Không cài đặt'},
+                      const {
+                        0: 'Theo chế độ ban ngày',
+                        1: '自定义',
+                        2: 'Không cài đặt',
+                      },
                       (value) => _setNightColorMode(key, value),
                     ),
                   if (!_night ||
@@ -875,14 +916,19 @@ class _RuleEditorState extends State<_RuleEditor> {
                     ),
                 ],
                 const Divider(),
-                _choice('Kiểu gạch chân', config.integer('underlineMode'), const {
-                  0: 'Không',
-                  1: 'Nét liền',
-                  2: 'Nét đứt',
-                  3: 'Đường lượn sóng',
-                  4: 'Hai dòng',
-                  5: 'Đường dẫn SVG',
-                }, (value) => _change({'underlineMode': value})),
+                _choice(
+                  'Kiểu gạch chân',
+                  config.integer('underlineMode'),
+                  const {
+                    0: 'Không',
+                    1: 'Nét liền',
+                    2: 'Nét đứt',
+                    3: 'Đường lượn sóng',
+                    4: 'Hai dòng',
+                    5: 'Đường dẫn SVG',
+                  },
+                  (value) => _change({'underlineMode': value}),
+                ),
                 _slider(
                   'Độ rộng gạch chân',
                   config.number('underlineWidth', 1),
@@ -937,12 +983,17 @@ class _RuleEditorState extends State<_RuleEditor> {
                     ],
                   ),
                 ),
-                _choice('Cách lấp đầy ảnh nền', config.integer('bgImageFit'), const {
-                  0: 'Lát kín',
-                  1: 'Kéo giãn',
-                  2: 'Ghi đè',
-                  3: 'Nine-slice',
-                }, (value) => _change({'bgImageFit': value})),
+                _choice(
+                  'Cách lấp đầy ảnh nền',
+                  config.integer('bgImageFit'),
+                  const {
+                    0: 'Lát kín',
+                    1: 'Kéo giãn',
+                    2: 'Ghi đè',
+                    3: 'Nine-slice',
+                  },
+                  (value) => _change({'bgImageFit': value}),
+                ),
                 _slider(
                   'Thu phóng ảnh nền',
                   config.number('bgImageScale', 1),
@@ -1019,8 +1070,11 @@ class _RuleEditorState extends State<_RuleEditor> {
     );
   }
 
-  String _colorName(String key) =>
-      {'textColor': 'Màu chữ', 'bgColor': 'Màu nền', 'underlineColor': 'Màu gạch chân'}[key]!;
+  String _colorName(String key) => {
+    'textColor': 'Màu chữ',
+    'bgColor': 'Màu nền',
+    'underlineColor': 'Màu gạch chân',
+  }[key]!;
 
   Widget _textField(String label, String key, {bool multiline = false}) =>
       Padding(
@@ -1203,9 +1257,8 @@ Widget _readerColorTile(
         '$label · Hệ thập lục phân RGB / ARGB',
         '#${color.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}',
         validator: (value) =>
-            RegExp(
-              r'^#?(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{8})$',
-            ).hasMatch(value.trim())
+            RegExp(r'^#?(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{8})$')
+                .hasMatch(value.trim())
             ? null
             : 'Hãy nhập giá trị màu RGB 6 ký tự hoặc ARGB 8 ký tự',
       );

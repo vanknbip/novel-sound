@@ -326,9 +326,8 @@ class _ReaderAppearanceSheetState
       await _deleteUnusedBackgroundImage(previousPath);
     } catch (_) {
       if (mounted && !_closing) {
-        ScaffoldMessenger.maybeOf(
-          context,
-        )?.showSnackBar(const SnackBar(content: Text('Nhập ảnh thất bại')));
+        ScaffoldMessenger.maybeOf(context)
+            ?.showSnackBar(const SnackBar(content: Text('Nhập ảnh thất bại')));
       }
     }
   }
@@ -443,8 +442,14 @@ class _ReaderAppearanceSheetState
               const ReaderSettingsDivider(),
               ReaderTurnSettings(value: value, onChanged: _apply),
               _spacingRow(),
-              ReaderSettingsNavRow(label: 'Bố cục và tiêu đề chi tiết', onTap: _openTypography),
-              ReaderSettingsNavRow(label: 'Màu sắc và nền của ba chế độ', onTap: _openColors),
+              ReaderSettingsNavRow(
+                label: 'Bố cục và tiêu đề chi tiết',
+                onTap: _openTypography,
+              ),
+              ReaderSettingsNavRow(
+                label: 'Màu sắc và nền của ba chế độ',
+                onTap: _openColors,
+              ),
               ..._styleEntries(),
               const ReaderSettingsDivider(),
               _classicActionsRow(),
@@ -564,7 +569,8 @@ class _ReaderAppearanceSheetState
         divisions: 30,
         onChanged: change,
         onChangeEnd: (level) => change(level, finish: true),
-        semanticFormatterCallback: (level) => 'Làm tối nội dung ${(level * 100).round()}%',
+        semanticFormatterCallback: (level) =>
+            'Làm tối nội dung ${(level * 100).round()}%',
       ),
     );
   }
@@ -600,7 +606,9 @@ class _ReaderAppearanceSheetState
   Widget _classicBackgroundLockNotice(ReaderThemePreset preset) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
     child: Text(
-      widget.einkOverride ? 'Chế độ màn hình mực toàn cục đã bật, nền theo cài đặt toàn cục' : 'Chế độ đen tuyền OLED toàn cục đã bật, nền theo cài đặt toàn cục',
+      widget.einkOverride
+          ? 'Chế độ màn hình mực toàn cục đã bật, nền theo cài đặt toàn cục'
+          : 'Chế độ đen tuyền OLED toàn cục đã bật, nền theo cài đặt toàn cục',
       style: TextStyle(
         color: preset.paletteOf(context).mutedTextColor,
         fontSize: 12,
@@ -833,7 +841,9 @@ class _ReaderAppearanceSheetState
           icon: widget.autoTurnActive
               ? LucideIcons.sliders_horizontal
               : LucideIcons.circle_play,
-          label: widget.autoTurnActive ? 'Quản lý đọc tự động' : 'Tự động lật trang',
+          label: widget.autoTurnActive
+              ? 'Quản lý đọc tự động'
+              : 'Tự động lật trang',
           onTap: widget.onAutoTurn == null
               ? null
               : () => _close(widget.onAutoTurn),
@@ -1078,7 +1088,9 @@ class _ReaderAppearanceSheetState
         'operations',
         'Thao tác',
         CupertinoIcons.hand_draw,
-        isLinuxDesktop ? 'Vùng nhấn · Thay thế nội dung' : 'Vùng nhấn · Phím âm lượng · Thay thế nội dung',
+        isLinuxDesktop
+            ? 'Vùng nhấn · Thay thế nội dung'
+            : 'Vùng nhấn · Phím âm lượng · Thay thế nội dung',
       ),
       if (widget.onMarks != null)
         const ReaderSettingsCategory(
@@ -1469,7 +1481,9 @@ class _ReaderAppearanceSheetState
   Widget _autoTurn() => _adjustment(
     ReaderSettingsNavRow(
       key: const ValueKey('reader-auto-turn'),
-      label: widget.autoTurnActive ? 'Quản lý đọc tự động' : 'Tự động lật trang',
+      label: widget.autoTurnActive
+          ? 'Quản lý đọc tự động'
+          : 'Tự động lật trang',
       icon: widget.autoTurnActive
           ? LucideIcons.sliders_horizontal
           : LucideIcons.circle_play,

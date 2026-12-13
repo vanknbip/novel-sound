@@ -216,7 +216,8 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
           : userFacingError(failure);
       await _showScopeNotice(
         title: 'Tạm thời không thể mở',
-        message: '$message\n\nCó thể đến trang chính thức để đọc, phạm vi đầy đủ lấy trang chính thức làm chuẩn.',
+        message:
+            '$message\n\nCó thể đến trang chính thức để đọc, phạm vi đầy đủ lấy trang chính thức làm chuẩn.',
         item: item,
         detail: null,
         allowRelatedBook: false,
@@ -417,14 +418,22 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
         body = classic
             ? ClassicHomeFeedEmpty(
                 title: 'Chưa có truyện ngắn',
-                message: canContinue ? 'Đã kiểm tra nhiều trang, tạm thời không có truyện ngắn có thể hiển thị' : 'Làm mới sau, xem những câu chuyện mới đến',
-                actionLabel: canContinue ? 'Tiếp tục tải truyện ngắn' : 'Làm mới truyện ngắn',
+                message: canContinue
+                    ? 'Đã kiểm tra nhiều trang, tạm thời không có truyện ngắn có thể hiển thị'
+                    : 'Làm mới sau, xem những câu chuyện mới đến',
+                actionLabel: canContinue
+                    ? 'Tiếp tục tải truyện ngắn'
+                    : 'Làm mới truyện ngắn',
                 onRefresh: canContinue ? _continueEmptyLoadMore : _refresh,
               )
             : HomeFeedEmpty(
                 title: 'Chưa có truyện ngắn',
-                message: canContinue ? 'Đã kiểm tra nhiều trang, tạm thời không có truyện ngắn có thể hiển thị' : 'Làm mới sau, xem những câu chuyện mới đến',
-                actionLabel: canContinue ? 'Tiếp tục tải truyện ngắn' : 'Làm mới truyện ngắn',
+                message: canContinue
+                    ? 'Đã kiểm tra nhiều trang, tạm thời không có truyện ngắn có thể hiển thị'
+                    : 'Làm mới sau, xem những câu chuyện mới đến',
+                actionLabel: canContinue
+                    ? 'Tiếp tục tải truyện ngắn'
+                    : 'Làm mới truyện ngắn',
                 onRefresh: canContinue ? _continueEmptyLoadMore : _refresh,
               );
       }
@@ -558,7 +567,9 @@ class _UgcStoryCard extends StatelessWidget {
     final palette = HomePalette.of(context);
     final tokens = AppStyleTokens.of(context);
     final radius = BorderRadius.circular(tokens.isClassic ? 14 : 16);
-    final title = item.title.trim().isEmpty ? 'Truyện ngắn chưa đặt tên' : item.title.trim();
+    final title = item.title.trim().isEmpty
+        ? 'Truyện ngắn chưa đặt tên'
+        : item.title.trim();
     final summary = item.summary.replaceAll(RegExp(r'\s+'), ' ').trim();
     final author = item.author.trim();
     final imageWidth = (MediaQuery.sizeOf(context).width * 0.24).clamp(
@@ -570,7 +581,9 @@ class _UgcStoryCard extends StatelessWidget {
     return HomePressable(
       onTap: onOpen,
       borderRadius: radius,
-      semanticLabel: author.isEmpty ? '$title, truyện ngắn' : '$title, tác giả $author, truyện ngắn',
+      semanticLabel: author.isEmpty
+          ? '$title, truyện ngắn'
+          : '$title, tác giả $author, truyện ngắn',
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: palette.surface,
@@ -687,7 +700,9 @@ class _UgcStoryCard extends StatelessWidget {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            busy ? 'Đang xác nhận phạm vi nội dung' : 'Xem đọc thử và sách liên quan',
+                            busy
+                                ? 'Đang xác nhận phạm vi nội dung'
+                                : 'Xem đọc thử và sách liên quan',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

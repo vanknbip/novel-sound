@@ -20,8 +20,9 @@ import 'eink_image_provider.dart';
 import 'heif_illustration_provider.dart';
 import 'reader_illustration_diagnostics.dart';
 
-typedef ReaderImageProviderFactory =
-    ImageProvider<Object> Function(ChapterImage image);
+typedef ReaderImageProviderFactory = ImageProvider<Object> Function(
+  ChapterImage image,
+);
 
 class ReaderIllustrationBookScope extends InheritedWidget {
   const ReaderIllustrationBookScope({
@@ -496,9 +497,8 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
       if (mounted) setState(() => _copying = false);
     }
     if (mounted) {
-      ScaffoldMessenger.maybeOf(
-        context,
-      )?.showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -604,7 +604,9 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
                 TextButton.icon(
                   onPressed: _retrying || _copying ? null : _retry,
                   icon: const Icon(LucideIcons.rotate_ccw, size: 16),
-                  label: Text(_retrying ? 'Đang thử lại' : 'Thử hình minh họa lại'),
+                  label: Text(
+                    _retrying ? 'Đang thử lại' : 'Thử hình minh họa lại',
+                  ),
                 ),
               if (failed)
                 TextButton.icon(
@@ -792,7 +794,10 @@ class _EpubResourceImageProvider
   ) async {
     final id = key.bookId;
     if (id == null) {
-      throw const ReaderImageFailure('Thiếu ngữ cảnh tài nguyên sách EPUB', retryable: false);
+      throw const ReaderImageFailure(
+        'Thiếu ngữ cảnh tài nguyên sách EPUB',
+        retryable: false,
+      );
     }
     final file = await ImportedBookStore.instance.epubResourceFile(id, key.url);
     return decode(

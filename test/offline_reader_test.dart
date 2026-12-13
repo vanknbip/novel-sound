@@ -19,7 +19,7 @@ void main() {
   group('openRecentBook', () {
     final item = MediaItem(
       id: 'recent',
-      title: '最近阅读',
+      title: 'Đọc gần đây',
       cover: '',
       author: '',
       badge: '',
@@ -42,7 +42,7 @@ void main() {
         await cache.saveBook(
           CachedBook(
             id: 'recent',
-            title: '最近阅读',
+            title: 'Đọc gần đây',
             chapters: [
               Chapter(itemId: '1', title: '第一章', volumeName: ''),
               Chapter(itemId: '2', title: '第二章', volumeName: ''),

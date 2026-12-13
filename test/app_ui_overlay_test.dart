@@ -82,9 +82,8 @@ void main() {
       expect(initializations, 1);
       final route = ModalRoute.of(tester.element(probe));
       expect(
-        Theme.of(
-          tester.element(find.text('probe:archive')),
-        ).scaffoldBackgroundColor,
+        Theme.of(tester.element(find.text('probe:archive')))
+            .scaffoldBackgroundColor,
         ReaderThemePreset.parchment.backgroundColor,
       );
 
@@ -176,12 +175,12 @@ void main() {
         mainAxisSize: MainAxisSize.min,
         children: [
           GlassMenuItem(
-            label: '一',
+            label: 'Một',
             order: 0,
             onPressed: () => Navigator.pop(menu, 'one'),
           ),
           GlassMenuItem(
-            label: '二',
+            label: 'Hai',
             order: 1,
             onPressed: () => Navigator.pop(menu, 'two'),
           ),
@@ -191,7 +190,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    final route = ModalRoute.of(tester.element(find.text('一')));
+    final route = ModalRoute.of(tester.element(find.text('Một')));
     expect(find.byType(GlassMenuStretch), findsOneWidget);
     expect(_anchorOpacity(tester), 0);
 
@@ -200,16 +199,16 @@ void main() {
 
     // Same route; the archive morph and hidden trigger are gone, and the menu
     // is an ordinary Material popup.
-    expect(ModalRoute.of(tester.element(find.text('一'))), same(route));
+    expect(ModalRoute.of(tester.element(find.text('Một'))), same(route));
     expect(find.byType(GlassMenuStretch), findsNothing);
     expect(find.byType(GlassMenuContents), findsNothing);
     expect(_anchorOpacity(tester), 1);
     expect(
-      find.ancestor(of: find.text('二'), matching: find.byType(InkWell)),
+      find.ancestor(of: find.text('Hai'), matching: find.byType(InkWell)),
       findsOneWidget,
     );
 
-    await tester.tap(find.text('二'));
+    await tester.tap(find.text('Hai'));
     await tester.pumpAndSettle();
     expect(await result, 'two');
     expect(tester.takeException(), isNull);
@@ -292,7 +291,7 @@ void main() {
       context,
       title: '删除记录',
       message: '删除后不可恢复。',
-      confirmLabel: '删除',
+      confirmLabel: 'Xóa',
       confirmKey: const Key('confirm'),
       cancelKey: const Key('cancel'),
     );
@@ -361,9 +360,9 @@ void main() {
 
     final future = confirmArchiveAction(
       context,
-      title: '清空历史',
+      title: 'Xóa sạch lịch sử',
       message: '全部清除。',
-      confirmLabel: '清空',
+      confirmLabel: 'Xóa sạch',
       confirmKey: const Key('confirm'),
       cancelKey: const Key('cancel'),
     );
@@ -407,7 +406,7 @@ void main() {
                     context,
                     MaterialPageRoute<void>(
                       builder: (_) => const AppFeaturePage(
-                        title: '标题',
+                        title: 'Tiêu đề',
                         code: 'SYSTEM / TEST',
                         child: Text('正文'),
                       ),
@@ -434,7 +433,7 @@ void main() {
     expect(find.byType(SettingsScaffold), findsOneWidget);
     expect(find.byType(HomeBackButton), findsOneWidget);
     expect(find.text('正文'), findsOneWidget);
-    expect(find.text('标题'), findsOneWidget);
+    expect(find.text('Tiêu đề'), findsOneWidget);
 
     await tester.tap(find.byType(HomeBackButton));
     await tester.pumpAndSettle();
@@ -456,7 +455,7 @@ void main() {
           key: nestedKey,
           onGenerateRoute: (_) => MaterialPageRoute<void>(
             builder: (_) => const SettingsArchivePage(
-              title: '外观',
+              title: 'Giao diện',
               code: 'SYSTEM / APPEARANCE',
               child: Text('设置正文'),
             ),
@@ -495,20 +494,20 @@ void main() {
     final categories = [
       SettingsCategory(
         icon: LucideIcons.palette,
-        title: '外观',
+        title: 'Giao diện',
         subtitle: '外观说明',
         pageBuilder: (_) => const SettingsArchivePage(
-          title: '外观',
+          title: 'Giao diện',
           code: 'SYSTEM / APPEARANCE',
           child: Text('外观正文'),
         ),
       ),
       SettingsCategory(
         icon: LucideIcons.book,
-        title: '阅读',
+        title: 'Đọc',
         subtitle: '阅读说明',
         pageBuilder: (_) => const SettingsArchivePage(
-          title: '阅读',
+          title: 'Đọc',
           code: 'SYSTEM / READING',
           child: Text('阅读正文'),
         ),
@@ -524,7 +523,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('外观正文'), findsOneWidget);
 
-    await tester.tap(find.text('阅读'));
+    await tester.tap(find.text('Đọc'));
     await tester.pumpAndSettle();
     expect(find.text('阅读正文'), findsOneWidget);
     final nested = tester.state<NavigatorState>(
@@ -642,7 +641,7 @@ void main() {
                   context,
                   MaterialPageRoute<void>(
                     builder: (_) => AppFeaturePage(
-                      title: '标题',
+                      title: 'Tiêu đề',
                       code: 'SYSTEM / TEST',
                       child: _DraftProbe(
                         onInit: () => inits++,
@@ -707,7 +706,7 @@ void main() {
                   context,
                   MaterialPageRoute<void>(
                     builder: (_) => SettingsArchivePage(
-                      title: '外观',
+                      title: 'Giao diện',
                       code: 'SYSTEM / APPEARANCE',
                       child: _DraftProbe(
                         onInit: () => inits++,
@@ -889,7 +888,7 @@ void main() {
       context,
       title: '删除记录',
       message: '删除后不可恢复。',
-      confirmLabel: '删除',
+      confirmLabel: 'Xóa',
       confirmKey: const Key('confirm'),
       cancelKey: const Key('cancel'),
     );
@@ -974,7 +973,7 @@ void main() {
       nestedContext,
       title: '嵌套确认',
       message: '确认后继续。',
-      confirmLabel: '继续',
+      confirmLabel: 'Tiếp tục',
       confirmKey: const Key('nested-confirm'),
     );
     await tester.pump();
@@ -1027,7 +1026,7 @@ void main() {
       context,
       title: '删除记录',
       message: '删除后不可恢复。',
-      confirmLabel: '删除',
+      confirmLabel: 'Xóa',
       confirmKey: const Key('confirm'),
       cancelKey: const Key('cancel'),
     );
@@ -1085,9 +1084,9 @@ void main() {
     ).join('\n');
     final future = confirmArchiveAction(
       context,
-      title: '清空历史',
+      title: 'Xóa sạch lịch sử',
       message: message,
-      confirmLabel: '清空',
+      confirmLabel: 'Xóa sạch',
       confirmKey: const Key('confirm'),
       cancelKey: const Key('cancel'),
     );
@@ -1205,15 +1204,15 @@ void main() {
 
     final future = confirmArchiveAction(
       context,
-      title: '清空历史',
+      title: 'Xóa sạch lịch sử',
       message: '全部清除。',
-      confirmLabel: '清空',
+      confirmLabel: 'Xóa sạch',
       confirmKey: const Key('confirm'),
       cancelKey: const Key('cancel'),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    final route = ModalRoute.of(tester.element(find.text('清空历史')))!;
+    final route = ModalRoute.of(tester.element(find.text('Xóa sạch lịch sử')))!;
     expect(_barrierAlpha(tester), closeTo(.16, .001));
     expect(route.barrierColor, Colors.black.withValues(alpha: .16));
 

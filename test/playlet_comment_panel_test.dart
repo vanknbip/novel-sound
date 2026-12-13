@@ -145,28 +145,29 @@ void main() {
   ) async {
     await pumpPanel(
       tester,
-      loader:
-          ({
-            required sort,
-            required count,
-            required cursor,
-            required tag,
-          }) async => const PlayletCommentPage(totalCount: 0),
+      loader: ({
+        required sort,
+        required count,
+        required cursor,
+        required tag,
+      }) async => const PlayletCommentPage(totalCount: 0),
     );
-    expect(find.text('期待你的第一条剧评'), findsOneWidget);
+    expect(
+      find.text('Mong chờ bình luận phim đầu tiên của bạn'),
+      findsOneWidget,
+    );
     await tester.pumpWidget(const SizedBox.shrink());
 
     await pumpPanel(
       tester,
-      loader:
-          ({
-            required sort,
-            required count,
-            required cursor,
-            required tag,
-          }) async => const PlayletCommentPage(totalCount: 7),
+      loader: ({
+        required sort,
+        required count,
+        required cursor,
+        required tag,
+      }) async => const PlayletCommentPage(totalCount: 7),
     );
-    expect(find.text('无相关剧评'), findsOneWidget);
+    expect(find.text('Không có bình luận phim liên quan'), findsOneWidget);
   });
 
   testWidgets('a failed load offers a retry that refetches', (tester) async {

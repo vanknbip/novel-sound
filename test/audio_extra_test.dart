@@ -6,8 +6,8 @@ void main() {
   test('a chosen default voice comes before the usual fallback order', () {
     const tones = AudioToneSet(
       ttsTones: [
-        AudioTone(id: '96', title: '多角色对话升级版'),
-        AudioTone(id: '74', title: '成熟大叔升级版'),
+        AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+        AudioTone(id: '74', title: 'Bản nâng cấp chú trưởng thành'),
         AudioTone(id: '64', title: '成熟大叔'),
       ],
     );
@@ -59,7 +59,7 @@ void main() {
           },
           {
             'id': 74,
-            'title': '成熟大叔音升级版',
+            'title': 'Bản nâng cấp giọng chú trưởng thành',
             'description': '超自然',
             'badge': '',
             'tone_gender': 1,
@@ -97,7 +97,7 @@ void main() {
         'data': {
           'req_book_genre_type': 1,
           'tts_tones': [
-            {'id': 96, 'title': '多角色对话升级版'},
+            {'id': 96, 'title': 'Bản nâng cấp đối thoại đa nhân vật'},
           ],
         },
       });
@@ -341,7 +341,7 @@ void main() {
 
     test('sorts cues that arrive out of order', () {
       final track = SubtitleTrack.parse('[900,0]<900,0,0>二\n[100,0]<100,0,0>一');
-      expect(track.cues.map((cue) => cue.text).toList(), ['一', '二']);
+      expect(track.cues.map((cue) => cue.text).toList(), ['Một', 'Hai']);
     });
 
     test('reads speech_text from the envelope', () {
@@ -378,12 +378,12 @@ void main() {
       final works = RelatedWork.fromPayload(payload);
       expect(works, hasLength(2));
       expect(works[0].kind, 'book');
-      expect(works[0].label, '原著小说');
+      expect(works[0].label, 'Tiểu thuyết nguyên tác');
       expect(works[0].id, '7521039556003499070');
       expect(works[0].title, '穿书黄毛？！我真没想当渣男啊！');
       expect(works[0].cover, 'https://example.test/b.jpg');
       expect(works[1].kind, 'video');
-      expect(works[1].label, '改编短剧');
+      expect(works[1].label, 'Phim ngắn chuyển thể');
       expect(works[1].id, '7599595550698114073');
     });
 

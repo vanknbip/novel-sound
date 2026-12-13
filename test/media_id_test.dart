@@ -53,7 +53,7 @@ void main() {
         'book_name': '作品名称',
         'genre': sample.genre,
         'genre_type': sample.genreType,
-        'author': '作者',
+        'author': 'Tác giả',
         'thumb_url': 'https://example.com/cover.jpg',
         'serial_count': '63',
       };
@@ -78,7 +78,7 @@ void main() {
         expect(item.id, id);
         expect(item.kind, sample.kind);
         expect(item.title, '作品名称');
-        expect(item.author, '作者');
+        expect(item.author, 'Tác giả');
         expect(item.ep, '63');
         expect(
           item.seriesId,
@@ -120,7 +120,7 @@ void main() {
         {
           'data': {
             'item_data_list': [
-              {'item_id': id, 'title': '章节标题'},
+              {'item_id': id, 'title': 'Tiêu đề chương'},
             ],
           },
         },

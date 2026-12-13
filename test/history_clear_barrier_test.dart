@@ -109,9 +109,8 @@ void main() {
     test(
       '$kind legacy progress copy cannot cross the clear boundary',
       () async {
-        await Hive.box(
-          'history',
-        ).put('old', {'id': 'old', 'kind': kind, 'position': 12, 'time': 1});
+        await Hive.box('history')
+            .put('old', {'id': 'old', 'kind': kind, 'position': 12, 'time': 1});
         final pending = scopedHistoryStore(
           store,
           kind,
@@ -166,9 +165,8 @@ void main() {
   test(
     'history clearing does not interrupt legacy time preservation',
     () async {
-      await Hive.box(
-        'history',
-      ).put('shared', {'id': 'shared', 'kind': 'audio', 'time': 1});
+      await Hive.box('history')
+          .put('shared', {'id': 'shared', 'kind': 'audio', 'time': 1});
       await Hive.box('read_time').put('shared', {'2026-9-16': 23.0});
 
       final accumulating = store.accumulateReadTime('shared', 'book', 7);

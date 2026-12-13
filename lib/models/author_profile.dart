@@ -135,9 +135,8 @@ class AuthorProfile {
       name: _string(data['user_name']),
       avatar: _string(data['user_avatar']),
       // `description` carries the bio; `author_desc` is often blank.
-      description: _string(
-        data['description'],
-      ).ifEmpty(_string(data['author_desc'])),
+      description: _string(data['description'])
+          .ifEmpty(_string(data['author_desc'])),
       level: _level(data['user_title_infos']),
       followerCount: _int(data['fans_num']),
       workCount: _int(data['author_book_num']),

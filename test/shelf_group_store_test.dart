@@ -110,7 +110,7 @@ void main() {
 
   group('assignments', () {
     test('a batch writes once, dedupes series ids and can unfile', () async {
-      final id = await store.addGroup('剧集');
+      final id = await store.addGroup('Tập phim');
       var notifications = 0;
       void listener() => notifications++;
       store.listenable.addListener(listener);
@@ -490,9 +490,9 @@ void main() {
         expect(store.groups.values, isNot(contains('在读')));
         expect(notifications, 0, reason: 'a failed write must not notify');
         final box = Hive.box<dynamic>(ShelfGroupStore.boxName);
-        final stored =
-            jsonDecode(box.get(ShelfGroupStore.documentKey) as String)
-                as Map<String, dynamic>;
+        final stored = jsonDecode(
+          box.get(ShelfGroupStore.documentKey) as String,
+        ) as Map<String, dynamic>;
         expect(stored, before);
 
         // The failed write does not poison the serialized queue.
@@ -510,7 +510,7 @@ MediaItem _item(
   String kind = 'book',
   String? seriesId,
   String source = 'fanqie',
-  String author = '作者',
+  String author = 'Tác giả',
 }) => MediaItem(
   id: id,
   title: 'T-$id',

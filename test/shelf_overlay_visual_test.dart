@@ -136,9 +136,8 @@ void main() {
             ],
           ),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(size: const Size(390, 844), disableAnimations: true),
+            data: MediaQuery.of(context)
+                .copyWith(size: const Size(390, 844), disableAnimations: true),
             child: child!,
           ),
           home: LibraryPage(cacheStore: MemoryChapterCache()),
@@ -158,10 +157,10 @@ void main() {
         find.byKey(Key(classic ? 'shelf-group-chip' : 'shelf-category')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('书籍分类'), findsOneWidget);
+      expect(find.text('Thể loại sách'), findsOneWidget);
       expect(find.text('新建分类'), findsOneWidget);
       final firstLabel = tester.getRect(find.text('全部书籍').last);
-      for (final label in ['未分类', '按作者分类']) {
+      for (final label in ['未分类', 'Phân loại theo tác giả']) {
         expect(tester.getRect(find.text(label)).left, firstLabel.left);
       }
       final allRow = tester.getRect(
@@ -211,11 +210,16 @@ void main() {
             .left,
     ];
     final labelLefts = [
-      for (final label in ['宫格', '双列', '列表'])
+      for (final label in ['Lưới', 'Hai cột', 'Danh sách'])
         tester
             .getRect(
               find.descendant(
-                of: layoutItems[['宫格', '双列', '列表'].indexOf(label)],
+                of:
+                    layoutItems[[
+                      'Lưới',
+                      'Hai cột',
+                      'Danh sách',
+                    ].indexOf(label)],
                 matching: find.text(label),
               ),
             )
@@ -225,8 +229,8 @@ void main() {
     expect(iconLefts[2], iconLefts[0]);
     expect(labelLefts[1], labelLefts[0]);
     expect(labelLefts[2], labelLefts[0]);
-    for (final label in ['宫格', '双列', '列表']) {
-      final item = layoutItems[['宫格', '双列', '列表'].indexOf(label)];
+    for (final label in ['Lưới', 'Hai cột', 'Danh sách']) {
+      final item = layoutItems[['Lưới', 'Hai cột', 'Danh sách'].indexOf(label)];
       expect(
         tester
             .getRect(find.descendant(of: item, matching: find.text(label)))

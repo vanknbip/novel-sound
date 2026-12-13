@@ -25,7 +25,7 @@ void main() {
 
   testWidgets('无任何记录时显示尚未开始记录', (tester) async {
     await pump(tester, ReadingStats.empty);
-    expect(find.text('尚未开始记录'), findsOneWidget);
+    expect(find.text('Chưa bắt đầu ghi lại'), findsOneWidget);
     expect(find.text('—'), findsOneWidget);
     expect(_metricValue(tester, 'mine-metric-week'), '0');
   });
@@ -38,10 +38,13 @@ void main() {
       },
     );
     await pump(tester, stats);
-    expect(find.text('尚未开始记录'), findsNothing);
+    expect(find.text('Chưa bắt đầu ghi lại'), findsNothing);
     expect(find.textContaining('近 16 周活跃占比 0%'), findsOneWidget);
     expect(find.textContaining('活跃日平均 0分钟'), findsOneWidget);
-    expect(find.text('让下一次翻页成为起点'), findsOneWidget);
+    expect(
+      find.text('Hãy để lần lật trang tiếp theo trở thành điểm bắt đầu'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('洞察与本周指标使用同一份窗口数据', (tester) async {

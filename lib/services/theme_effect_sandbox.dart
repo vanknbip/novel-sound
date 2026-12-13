@@ -76,11 +76,15 @@ class ThemeEffectSandboxValidator {
 
   static ThemeEffectValidationResult validate(ThemeEffectDescriptor effect) {
     if (!allowedKinds.contains(effect.kind)) {
-      return ThemeEffectValidationResult.rejected('Loại hiệu ứng đặc biệt không được hỗ trợ: ${effect.kind}');
+      return ThemeEffectValidationResult.rejected(
+        'Loại hiệu ứng đặc biệt không được hỗ trợ: ${effect.kind}',
+      );
     }
     final byteLen = utf8.encode(effect.source).length;
     if (byteLen == 0 || byteLen > maxPayloadBytes) {
-      return const ThemeEffectValidationResult.rejected('Nội dung hiệu ứng trống hoặc vượt giới hạn an toàn 64 KB');
+      return const ThemeEffectValidationResult.rejected(
+        'Nội dung hiệu ứng trống hoặc vượt giới hạn an toàn 64 KB',
+      );
     }
     for (final (pattern, reason) in _forbiddenPatterns) {
       if (pattern.hasMatch(effect.source)) {
@@ -135,13 +139,17 @@ class ThemeEffectCircuitBreaker {
   void recordFrameDuration(Duration elapsed) {
     if (_tripped) return;
     if (elapsed > hardFrameTimeout) {
-      _trip('Hết thời gian kết xuất một khung hình (${elapsed.inMilliseconds} ms)');
+      _trip(
+        'Hết thời gian kết xuất một khung hình (${elapsed.inMilliseconds} ms)',
+      );
       return;
     }
     if (elapsed > softFrameBudget) {
       _consecutiveFrameOverruns++;
       if (_consecutiveFrameOverruns >= maxConsecutiveViolations) {
-        _trip('Liên tục $maxConsecutiveViolations khung vượt ngân sách kết xuất');
+        _trip(
+          'Liên tục $maxConsecutiveViolations khung vượt ngân sách kết xuất',
+        );
       }
     } else {
       _consecutiveFrameOverruns = 0;
@@ -155,7 +163,9 @@ class ThemeEffectCircuitBreaker {
     if (!fps.isFinite || fps < minFps) {
       _consecutiveLowFps++;
       if (_consecutiveLowFps >= maxConsecutiveViolations) {
-        _trip('Tốc độ khung hình liên tục thấp hơn ${minFps.toStringAsFixed(0)} fps');
+        _trip(
+          'Tốc độ khung hình liên tục thấp hơn ${minFps.toStringAsFixed(0)} fps',
+        );
       }
     } else {
       _consecutiveLowFps = 0;

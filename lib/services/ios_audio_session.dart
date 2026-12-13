@@ -129,7 +129,10 @@ class IosAudioSession {
         _identity,
       );
     } catch (error) {
-      AppLog.w('audio-session', 'Xin hạn mức đổi chương nền iOS thất bại: $error');
+      AppLog.w(
+        'audio-session',
+        'Xin hạn mức đổi chương nền iOS thất bại: $error',
+      );
       return null;
     }
   }
@@ -188,7 +191,10 @@ class IosAudioSession {
       });
     } on PlatformException catch (error) {
       // 媒体卡片是增强项：失败只记日志，不该影响播放本身。
-      AppLog.w('audio-session', 'Cập nhật thẻ phương tiện thất bại: ${error.message ?? error.code}');
+      AppLog.w(
+        'audio-session',
+        'Cập nhật thẻ phương tiện thất bại: ${error.message ?? error.code}',
+      );
     } on MissingPluginException {
       // 旧版本包或未链接桥接时静默降级。
     }
@@ -204,7 +210,10 @@ class IosAudioSession {
     try {
       await _channel.invokeMethod<void>('stop', identity);
     } on PlatformException catch (error) {
-      AppLog.w('audio-session', 'Dọn thẻ phương tiện thất bại: ${error.message ?? error.code}');
+      AppLog.w(
+        'audio-session',
+        'Dọn thẻ phương tiện thất bại: ${error.message ?? error.code}',
+      );
     } on MissingPluginException {
       // 同上。
     }

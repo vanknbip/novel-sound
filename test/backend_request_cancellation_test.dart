@@ -34,7 +34,7 @@ class _RecordingTransport implements BackendTransport {
   }) async {
     seen.add(request);
     if (request != null && request.isCancelled) {
-      throw BackendRequestAborted('请求已取消');
+      throw BackendRequestAborted('Yêu cầu đã hủy');
     }
     if (gate != null) {
       // Model the real transports: the cancellation handle races the wait.
@@ -45,11 +45,11 @@ class _RecordingTransport implements BackendTransport {
           gate!.future.then((_) => false),
           request.whenCancelled.then((_) => true),
         ]);
-        if (cancelled) throw BackendRequestAborted('请求已取消');
+        if (cancelled) throw BackendRequestAborted('Yêu cầu đã hủy');
       }
     }
     if (request != null && request.isCancelled) {
-      throw BackendRequestAborted('请求已取消');
+      throw BackendRequestAborted('Yêu cầu đã hủy');
     }
     return (respond ?? () => BackendResponse(200, Uint8List(0), ''))();
   }

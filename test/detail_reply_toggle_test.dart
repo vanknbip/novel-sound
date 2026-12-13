@@ -73,12 +73,12 @@ void main() {
 
     expect(find.text('折叠书评正文'), findsNothing);
     expect(find.byType(CommentImages), findsNothing);
-    await tester.tap(find.text('展开折叠评论'));
+    await tester.tap(find.text('Mở rộng bình luận đã thu gọn'));
     await tester.pumpAndSettle();
 
     expect(find.text('折叠书评正文'), findsOneWidget);
     expect(find.byType(CommentImages), findsOneWidget);
-    await tester.tap(find.text('收起评论'));
+    await tester.tap(find.text('Thu gọn bình luận'));
     await tester.pumpAndSettle();
 
     expect(find.text('折叠书评正文'), findsNothing);
@@ -100,6 +100,6 @@ void main() {
     // 不能把「回复 48」改写成「回复 0」，也不该谎报「暂无回复」。
     expect(find.text('回复 48'), findsOneWidget);
     expect(find.byKey(const ValueKey('detail_reply_error_c1')), findsOneWidget);
-    expect(find.text('暂无回复'), findsNothing);
+    expect(find.text('Chưa có phản hồi'), findsNothing);
   });
 }

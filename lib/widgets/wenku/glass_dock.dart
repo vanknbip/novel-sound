@@ -54,7 +54,11 @@ class GlassDock extends StatefulWidget {
     this.itemWidth = DockLayout.itemWidth,
     this.items = const [
       GlassDockItem(CupertinoIcons.house, 'Khám phá'),
-      GlassDockItem(CupertinoIcons.book, 'Kệ sách', symbol: ArchiveSymbol.shelf),
+      GlassDockItem(
+        CupertinoIcons.book,
+        'Kệ sách',
+        symbol: ArchiveSymbol.shelf,
+      ),
       GlassDockItem(CupertinoIcons.settings, 'Cài đặt'),
     ],
   }) : assert(items.length >= 2 && items.length <= 5),
@@ -425,9 +429,9 @@ class _GlassDockState extends State<GlassDock> with TickerProviderStateMixin {
                               onTapUp: (details) {
                                 if (!_dragging && !_pointerCancelled) {
                                   _commit(
-                                    _fingerPosition(
-                                      details.localPosition.dx,
-                                    ).round().clamp(0, widget.items.length - 1),
+                                    _fingerPosition(details.localPosition.dx)
+                                        .round()
+                                        .clamp(0, widget.items.length - 1),
                                   );
                                 }
                               },

@@ -33,7 +33,7 @@ void main() {
         await cache.write(
           bookId: 'book',
           chapterId: '${scenario.start}',
-          title: '当前章节',
+          title: 'Chương hiện tại',
           text: currentText,
         );
       }
@@ -329,7 +329,7 @@ void main() {
       await tester.pump();
       expect(requested, ['3']);
       expect(find.text('正在缓存 1 / 2 章'), findsOneWidget);
-      await tester.tap(find.text('停止缓存'));
+      await tester.tap(find.text('Dừng cache'));
       await tester.pump();
       pending.complete('不应在停止后保存的正文');
       await tester.pumpAndSettle();

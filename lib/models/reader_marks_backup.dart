@@ -86,17 +86,24 @@ class ReaderMarksBackup {
   };
 
   factory ReaderMarksBackup.fromJson(Object? raw) {
-    if (raw is! Map) throw const FormatException('Phân đoạn dấu đọc trong bản sao lưu không hợp lệ');
+    if (raw is! Map)
+      throw const FormatException(
+        'Phân đoạn dấu đọc trong bản sao lưu không hợp lệ',
+      );
     final rawLocalBooks = raw['localBooks'];
     final localBooks = <String, LocalBookMarksInfo>{};
     if (rawLocalBooks != null) {
       if (rawLocalBooks is! List || rawLocalBooks.length > 2000) {
-        throw const FormatException('Định dạng siêu thông tin sách cục bộ trong bản sao lưu không hợp lệ');
+        throw const FormatException(
+          'Định dạng siêu thông tin sách cục bộ trong bản sao lưu không hợp lệ',
+        );
       }
       for (final entry in rawLocalBooks) {
         final info = LocalBookMarksInfo.fromJson(entry);
         if (info == null || localBooks.containsKey(info.sourceBookId)) {
-          throw const FormatException('Siêu thông tin sách cục bộ trong bản sao lưu không hợp lệ hoặc bị trùng');
+          throw const FormatException(
+            'Siêu thông tin sách cục bộ trong bản sao lưu không hợp lệ hoặc bị trùng',
+          );
         }
         localBooks[info.sourceBookId] = info;
       }
@@ -133,14 +140,18 @@ class ReaderMarksBackup {
     String Function(T) key,
   ) {
     if (raw is! List || raw.length > 10000) {
-      throw const FormatException('Số lượng hoặc định dạng dấu đọc trong bản sao lưu không hợp lệ');
+      throw const FormatException(
+        'Số lượng hoặc định dạng dấu đọc trong bản sao lưu không hợp lệ',
+      );
     }
     final result = <T>[];
     final seen = <String>{};
     for (final entry in raw) {
       final item = parse(entry);
       if (item == null || !seen.add(key(item))) {
-        throw const FormatException('Trong bản sao lưu có dấu đọc không hợp lệ hoặc bị trùng');
+        throw const FormatException(
+          'Trong bản sao lưu có dấu đọc không hợp lệ hoặc bị trùng',
+        );
       }
       result.add(item);
     }

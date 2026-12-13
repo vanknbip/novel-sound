@@ -76,9 +76,9 @@ void main() {
     await mount(tester, cues: long, position: const Duration(seconds: 1));
     final current = find.byKey(const Key('audio_real_subtitle_current'));
     final size = tester.getSize(current);
-    expect(tester.widget<Text>(current).data, '一' * 21);
+    expect(tester.widget<Text>(current).data, 'Một' * 21);
     expect(size.height, lessThan(30));
-    final remainder = '二' * 5;
+    final remainder = 'Hai' * 5;
     final next = find.text(remainder);
     expect(next, findsOneWidget);
     expect(
@@ -143,7 +143,10 @@ void main() {
     await mount(tester, cues: SubtitleTrack.empty, position: Duration.zero);
     expect(find.byKey(const Key('audio_real_subtitle')), findsOneWidget);
     expect(find.byKey(const Key('audio_real_subtitle_status')), findsOneWidget);
-    expect(find.text('本章暂无同步字幕'), findsOneWidget);
+    expect(
+      find.text('Chương này hiện không có phụ đề đồng bộ'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('keeps the same slot when a populated track becomes empty', (
@@ -157,7 +160,10 @@ void main() {
       before,
     );
     expect(find.byType(AudioSubtitleScroller), findsNothing);
-    expect(find.text('本章暂无同步字幕'), findsOneWidget);
+    expect(
+      find.text('Chương này hiện không có phụ đề đồng bộ'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('uses a 238dp slot with 20dp horizontal padding', (tester) async {

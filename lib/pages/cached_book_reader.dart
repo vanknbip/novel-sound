@@ -75,9 +75,8 @@ Future<bool> openRecentBook(
           );
     if (index == null) return false;
     if (!isManga &&
-        !(await store.cachedChapterIds(
-          readerId,
-        )).contains(book.chapters[index].itemId)) {
+        !(await store.cachedChapterIds(readerId))
+            .contains(book.chapters[index].itemId)) {
       return false;
     }
   } catch (_) {
@@ -244,7 +243,9 @@ class _RecentBookReaderState extends State<_RecentBookReader>
                     return res.paragraphs.join('\n');
                   }
                 : (_) => Future<String>.error(
-                    StateError('Chương này chưa có cache và plugin nguồn truyện chính thức chưa được bật, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước'),
+                    StateError(
+                      'Chương này chưa có cache và plugin nguồn truyện chính thức chưa được bật, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước',
+                    ),
                   ))
           : null,
     );
@@ -274,7 +275,9 @@ Future<bool> openCachedBook(
   final store = cache ?? ChapterCacheStore.instance;
   final shuqiId = shuqiBookIdFromReaderId(book.id);
   if (book.id.startsWith('shuqi:') && shuqiId == null) {
-    throw StateError('Mã định danh cache Shuqi không hợp lệ, vui lòng xóa rồi cache lại');
+    throw StateError(
+      'Mã định danh cache Shuqi không hợp lệ, vui lòng xóa rồi cache lại',
+    );
   }
   final historyStore = readerStore ?? LibraryStore.instance;
   final sourceItem = shuqiId == null
@@ -333,7 +336,11 @@ Future<bool> openCachedBook(
         // This is an offline entry. A missing chapter must never fall through
         // to the default Fanqie loader or silently become a network request.
         chapterLoader: shuqiId != null
-            ? (_) => Future<String>.error(StateError('Chương Shuqi này chưa có cache, vui lòng kết nối mạng rồi mở từ chi tiết Shuqi'))
+            ? (_) => Future<String>.error(
+                StateError(
+                  'Chương Shuqi này chưa có cache, vui lòng kết nối mạng rồi mở từ chi tiết Shuqi',
+                ),
+              )
             : separated
             ? (plugin != null && plugin.supportsContent
                   ? (chapter) async {
@@ -345,7 +352,9 @@ Future<bool> openCachedBook(
                       return res.paragraphs.join('\n');
                     }
                   : (_) => Future<String>.error(
-                      StateError('Chương này chưa có cache và plugin nguồn truyện chính thức chưa được bật, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước'),
+                      StateError(
+                        'Chương này chưa có cache và plugin nguồn truyện chính thức chưa được bật, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước',
+                      ),
                     ))
             : null,
       ),

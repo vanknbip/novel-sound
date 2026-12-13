@@ -182,7 +182,12 @@ class ShelfViewStore extends ChangeNotifier {
           // A failed migration keeps the in-memory result and must not take
           // the page down; the next launch retries from the untouched legacy
           // key.
-          AppLog.w('shelf_view', 'Ghi chuyển đổi bố cục kệ sách cũ thất bại', error: error, stack: stack);
+          AppLog.w(
+            'shelf_view',
+            'Ghi chuyển đổi bố cục kệ sách cũ thất bại',
+            error: error,
+            stack: stack,
+          );
         }
       }
     } catch (error, stack) {
@@ -190,7 +195,12 @@ class ShelfViewStore extends ChangeNotifier {
       // later loads keep the current in-memory state (D-M3).
       _isLoaded = true;
       if (!wasLoaded) notifyListeners();
-      AppLog.w('shelf_view', 'Đọc tùy chọn hiển thị kệ sách thất bại, giữ giá trị hiện tại', error: error, stack: stack);
+      AppLog.w(
+        'shelf_view',
+        'Đọc tùy chọn hiển thị kệ sách thất bại, giữ giá trị hiện tại',
+        error: error,
+        stack: stack,
+      );
     }
   }
 
@@ -301,13 +311,15 @@ class ShelfViewStore extends ChangeNotifier {
   Future<void> _writeString(String key, String value) => _enqueue(() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = await prefs.setString(key, value);
-    if (!saved) throw const FormatException('Lưu tùy chọn hiển thị kệ sách thất bại');
+    if (!saved)
+      throw const FormatException('Lưu tùy chọn hiển thị kệ sách thất bại');
   });
 
   Future<void> _writeBool(String key, bool value) => _enqueue(() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = await prefs.setBool(key, value);
-    if (!saved) throw const FormatException('Lưu tùy chọn hiển thị kệ sách thất bại');
+    if (!saved)
+      throw const FormatException('Lưu tùy chọn hiển thị kệ sách thất bại');
   });
 
   /// Serializes writes; a failed write must not poison the queue behind it.

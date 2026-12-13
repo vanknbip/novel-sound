@@ -296,7 +296,9 @@ Future<({bool saved, double? value})> showAiCostDialog(
             }
             final parsed = double.tryParse(text);
             if (parsed == null || !parsed.isFinite || parsed < 0) {
-              setState(() => error = 'Hãy nhập số không nhỏ hơn 0, để trống nghĩa là không giới hạn');
+              setState(
+                () => error = 'Hãy nhập số không nhỏ hơn 0, để trống nghĩa là không giới hạn',
+              );
               return;
             }
             Navigator.pop(dialogContext, (saved: true, value: parsed));
@@ -314,7 +316,8 @@ Future<({bool saved, double? value})> showAiCostDialog(
               decoration: InputDecoration(
                 labelText: label,
                 prefixText: '$currency ',
-                helperText: helper ?? 'Để trống nghĩa là không đặt giới hạn chi phí',
+                helperText:
+                    helper ?? 'Để trống nghĩa là không đặt giới hạn chi phí',
                 errorText: error,
               ),
               onSubmitted: (_) => submit(),

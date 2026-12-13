@@ -1,16 +1,36 @@
 import 'package:flutter/widgets.dart';
 
 enum PerformanceEffect {
-  glass('performanceGlass', 'Khúc xạ kính lỏng', 'Sau khi đóng sử dụng nền nhẹ màu trắng sữa'),
-  blur('performanceBlur', 'Làm mờ nền', 'Làm mờ thời gian thực cho tấm nền kính và nền bìa'),
-  edgeBlur('performanceEdgeBlur', 'Làm mờ mép cuộn', 'Làm mờ chuyển sắc ở đầu trang, cuối trang và cạnh trình đọc'),
-  motion('performanceMotion', 'Hiệu ứng chuyển cảnh', 'Hiệu ứng chuyển trang, mở rộng menu và nội dung xuất hiện'),
+  glass(
+    'performanceGlass',
+    'Khúc xạ kính lỏng',
+    'Sau khi đóng sử dụng nền nhẹ màu trắng sữa',
+  ),
+  blur(
+    'performanceBlur',
+    'Làm mờ nền',
+    'Làm mờ thời gian thực cho tấm nền kính và nền bìa',
+  ),
+  edgeBlur(
+    'performanceEdgeBlur',
+    'Làm mờ mép cuộn',
+    'Làm mờ chuyển sắc ở đầu trang, cuối trang và cạnh trình đọc',
+  ),
+  motion(
+    'performanceMotion',
+    'Hiệu ứng chuyển cảnh',
+    'Hiệu ứng chuyển trang, mở rộng menu và nội dung xuất hiện',
+  ),
   animatedIcons(
     'performanceAnimatedIcons',
     'Biểu tượng động',
     'Động tác cục bộ khi biểu tượng xuất hiện, chạm và thay đổi trạng thái, có thể bật độc lập với hiệu ứng chuyển cảnh',
   ),
-  shelf3d('performanceShelf3d', 'Kệ sách 3D', 'Sau khi đóng chuyển thành vòng xoay bìa phẳng, giữ cài đặt duyệt kệ sách');
+  shelf3d(
+    'performanceShelf3d',
+    'Kệ sách 3D',
+    'Sau khi đóng chuyển thành vòng xoay bìa phẳng, giữ cài đặt duyệt kệ sách',
+  );
 
   const PerformanceEffect(this.preferenceKey, this.label, this.description);
   final String preferenceKey, label, description;

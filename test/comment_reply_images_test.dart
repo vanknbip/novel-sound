@@ -35,7 +35,11 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: DetailCommentTile(
-            comment: const BookComment(id: 'parent', text: '书评', replyCount: 1),
+            comment: const BookComment(
+              id: 'parent',
+              text: 'Bình luận sách',
+              replyCount: 1,
+            ),
             replyLoader: (_) async => CommentReplyPage(
               replies: [imageReply(text: '配图回复')!],
               totalCount: 1,

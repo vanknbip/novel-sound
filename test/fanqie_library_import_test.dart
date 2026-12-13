@@ -39,52 +39,49 @@ void main() {
     },
   );
 
-  test(
-    'shelf and history share one identity while tracking shelf membership separately',
-    () {
-      final parser = FanqieLibraryImport();
-      parser.addSource(
-        source('shelf_list', {
-          'book_shelf_info_all': [
-            {'book_id': '101', 'book_type': 0},
-            {'book_id': '102', 'book_type': 0},
-          ],
-        }),
-      );
-      parser.addSource(
-        source('history', {
-          'data_list': [
-            {'book_id_str': '101', 'book_type': 0, 'read_timestamp_ms': 100},
-            {
-              'book_id_str': '103',
-              'book_type': 0,
-              'book_name': 'History Only',
-              'read_timestamp_ms': 200,
-            },
-          ],
-        }),
-      );
-      parser.addSource(
-        source('book_detail', {
-          'book_id': '101',
-          'book_name': 'Novel',
-          'author': 'Author',
-          'thumb_url': 'https://example.com/cover.jpg',
-        }),
-      );
-      expect(parser.hasShelfSource, isTrue);
-      expect(parser.shelfSourceFailed, isFalse);
-      expect(parser.records.map((r) => r['id']), ['101', '102', '103']);
-      expect(parser.shelfIds, {'101', '102'});
-      expect(parser.shelfRecords.map((r) => r['id']), ['101', '102']);
-      final record = parser.records.firstWhere((r) => r['id'] == '101');
-      expect(record['title'], 'Novel');
-      expect(record['cover'], 'https://example.com/cover.jpg');
-      expect(record['time'], 100);
-      expect(record['fanqieImported'], true);
-      expect(record.containsKey('episode'), false);
-    },
-  );
+  test('shelf and history share one identity while tracking shelf membership separately', () {
+    final parser = FanqieLibraryImport();
+    parser.addSource(
+      source('shelf_list', {
+        'book_shelf_info_all': [
+          {'book_id': '101', 'book_type': 0},
+          {'book_id': '102', 'book_type': 0},
+        ],
+      }),
+    );
+    parser.addSource(
+      source('history', {
+        'data_list': [
+          {'book_id_str': '101', 'book_type': 0, 'read_timestamp_ms': 100},
+          {
+            'book_id_str': '103',
+            'book_type': 0,
+            'book_name': 'History Only',
+            'read_timestamp_ms': 200,
+          },
+        ],
+      }),
+    );
+    parser.addSource(
+      source('book_detail', {
+        'book_id': '101',
+        'book_name': 'Novel',
+        'author': 'Author',
+        'thumb_url': 'https://example.com/cover.jpg',
+      }),
+    );
+    expect(parser.hasShelfSource, isTrue);
+    expect(parser.shelfSourceFailed, isFalse);
+    expect(parser.records.map((r) => r['id']), ['101', '102', '103']);
+    expect(parser.shelfIds, {'101', '102'});
+    expect(parser.shelfRecords.map((r) => r['id']), ['101', '102']);
+    final record = parser.records.firstWhere((r) => r['id'] == '101');
+    expect(record['title'], 'Novel');
+    expect(record['cover'], 'https://example.com/cover.jpg');
+    expect(record['time'], 100);
+    expect(record['fanqieImported'], true);
+    expect(record.containsKey('episode'), false);
+  });
 
   test(
     'latest official chapter wins without interpreting paragraph sentinels',

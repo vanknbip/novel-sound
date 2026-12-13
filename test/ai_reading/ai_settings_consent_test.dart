@@ -65,26 +65,26 @@ void main() {
     await pumpPage(tester);
 
     // The optional feature copy stays short.
-    await scrollTo(tester, find.text('去屏蔽词'));
+    await scrollTo(tester, find.text('Đến từ bị chặn'));
     expect(find.text('根据上下文补全屏蔽词和谐音替换词'), findsOneWidget);
 
-    await scrollTo(tester, find.text('正文上传授权'));
+    await scrollTo(tester, find.text('Ủy quyền tải lên nội dung'));
 
     // Granted: exactly one row with only a withdraw action.
-    expect(find.text('正文上传授权'), findsOneWidget);
-    expect(find.text('撤销'), findsOneWidget);
+    expect(find.text('Ủy quyền tải lên nội dung'), findsOneWidget);
+    expect(find.text('Hoàn tác'), findsOneWidget);
     expect(find.text('云端正文传输'), findsNothing);
     expect(find.text('已同意'), findsNothing);
     expect(find.text('未同意'), findsNothing);
     expect(find.text('去同意'), findsNothing);
 
     // The backup row no longer claims a value.
-    expect(find.text('AI 数据备份'), findsOneWidget);
+    expect(find.text('Sao lưu dữ liệu AI'), findsOneWidget);
     expect(
       tester
           .widget<SettingsRow>(
             find.ancestor(
-              of: find.text('AI 数据备份'),
+              of: find.text('Sao lưu dữ liệu AI'),
               matching: find.byType(SettingsRow),
             ),
           )
@@ -99,7 +99,7 @@ void main() {
     // await the callback itself after confirming rather than guessing I/O time.
     final withdraw =
         tester
-                .widget<TextButton>(find.widgetWithText(TextButton, '撤销'))
+                .widget<TextButton>(find.widgetWithText(TextButton, 'Hoàn tác'))
                 .onPressed!
             as Future<void> Function();
     late Future<void> withdrawal;
@@ -107,13 +107,16 @@ void main() {
       withdrawal = withdraw();
     });
     await settle(tester);
-    expect(find.text('撤回云端正文传输同意？'), findsOneWidget);
-    await tester.tap(find.text('撤回同意'));
+    expect(
+      find.text('Thu hồi đồng ý truyền nội dung lên đám mây?'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Thu hồi đồng ý'));
     await tester.runAsync(() => withdrawal.timeout(const Duration(seconds: 5)));
     await settle(tester);
     expect(settings.device.cloudConsent, isFalse);
-    expect(find.text('正文上传授权'), findsNothing);
-    expect(find.text('撤销'), findsNothing);
+    expect(find.text('Ủy quyền tải lên nội dung'), findsNothing);
+    expect(find.text('Hoàn tác'), findsNothing);
     expect(find.text('去同意'), findsNothing);
 
     // Consent can only be granted again from the master switch dialog.
@@ -122,8 +125,8 @@ void main() {
     // The master switch lives in the summary card, which is first on the page.
     await tester.tap(find.byType(Switch).first);
     await settle(tester);
-    expect(find.text('把章节正文发给第三方？'), findsOneWidget);
-    await tester.tap(find.text('暂不开启'));
+    expect(find.text('Gửi nội dung chương cho bên thứ ba?'), findsOneWidget);
+    await tester.tap(find.text('Tạm thời chưa bật'));
     await settle(tester);
     expect(settings.device.cloudConsent, isFalse);
     expect(settings.global.enabled, isFalse);
@@ -133,9 +136,9 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await settle(tester);
     await tester.runAsync(() async {
-      await Hive.box<dynamic>(
-        AiSettingsStore.boxName,
-      ).close().timeout(const Duration(seconds: 5));
+      await Hive.box<dynamic>(AiSettingsStore.boxName)
+          .close()
+          .timeout(const Duration(seconds: 5));
       final reopened = await Hive.openBox<dynamic>(AiSettingsStore.boxName);
       expect((reopened.get('device') as Map)['cloudConsent'], isFalse);
     });

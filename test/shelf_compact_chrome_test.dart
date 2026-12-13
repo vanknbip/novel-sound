@@ -42,9 +42,9 @@ void main() {
                     dense: dense,
                     groupValue: 0,
                     children: const {
-                      0: Text('书架'),
-                      1: Text('浏览历史'),
-                      2: Text('收藏'),
+                      0: Text('Kệ sách'),
+                      1: Text('Lịch sử duyệt'),
+                      2: Text('Yêu thích'),
                     },
                     onValueChanged: (_) {},
                   ),

@@ -58,7 +58,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('适中'), findsWidgets);
+    expect(find.text('Vừa phải'), findsWidgets);
     expect(find.text('4行'), findsOneWidget);
     expect(find.text('100%'), findsWidgets);
 
@@ -88,7 +88,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('大'), findsOneWidget);
+    expect(find.text('Lớn'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('danmaku-settings-reset')));
     await tester.pump();
     expect(resets, 1);
@@ -97,7 +97,7 @@ void main() {
     // 复位后 alpha 回 255（100%）、速度回「适中」。
     expect(find.text('39%'), findsNothing);
     expect(find.text('100%'), findsWidgets);
-    expect(find.text('适中'), findsWidgets);
+    expect(find.text('Vừa phải'), findsWidgets);
   });
 
   testWidgets('the transparent background switch reports and persists', (
@@ -156,13 +156,13 @@ void main() {
       findsNothing,
     );
     // 换成和选集抽屉同款的标题行（居中标题 + 左侧 ✕）。
-    expect(find.text('弹幕设置'), findsOneWidget);
+    expect(find.text('Cài đặt bình luận chạy'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('player-side-panel-close')),
       findsOneWidget,
     );
     // 横屏的「显示区域」按屏高密度换算。
-    expect(find.text('1/4屏'), findsOneWidget);
+    expect(find.text('1/4 màn hình'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('danmaku-settings-transparent')),
       findsOneWidget,

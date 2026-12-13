@@ -45,10 +45,13 @@ void main() {
 
         expect(calls, ['latestFanqieCapture']);
         expect(find.byType(SettingsArchivePage), findsOneWidget);
-        expect(find.text('书架和进度，一起带回来'), findsOneWidget);
-        expect(find.text('选择导入来源'), findsOneWidget);
-        expect(find.text('从番茄账号读取'), findsOneWidget);
-        expect(find.text('从历史文件导入'), findsOneWidget);
+        expect(
+          find.text('Mang kệ sách và tiến độ trở lại cùng nhau'),
+          findsOneWidget,
+        );
+        expect(find.text('Chọn nguồn nhập'), findsOneWidget);
+        expect(find.text('Đọc từ tài khoản Fanqie'), findsOneWidget);
+        expect(find.text('Nhập từ tệp lịch sử'), findsOneWidget);
         expect(find.byType(SettingsSectionHeader), findsNothing);
         expect(tester.takeException(), isNull);
       } finally {
@@ -160,8 +163,8 @@ void main() {
         expect(find.byType(LinearProgressIndicator), findsNothing);
         expect(find.textContaining('Linux 仅支持导入已保存的番茄历史 JSON'), findsOneWidget);
         expect(find.byKey(const ValueKey('fanqie-collect')), findsNothing);
-        expect(find.byTooltip('登录管理'), findsNothing);
-        expect(find.text('最近一次采集'), findsNothing);
+        expect(find.byTooltip('Quản lý đăng nhập'), findsNothing);
+        expect(find.text('Lần thu thập gần nhất'), findsNothing);
         expect(find.textContaining('网页登录状态保存在本应用中'), findsNothing);
         expect(find.textContaining('Linux 仅支持历史 JSON 文件导入'), findsOneWidget);
 
@@ -169,12 +172,12 @@ void main() {
         // must both release busy state and leave a useful, credential-free message.
         await tester.tap(pick);
         await tester.pumpAndSettle();
-        expect(find.text('已取消选择'), findsOneWidget);
+        expect(find.text('Đã hủy lựa chọn'), findsOneWidget);
         response = Uint8List.fromList([123]);
         await tester.ensureVisible(pick);
         await tester.tap(pick);
         await tester.pumpAndSettle();
-        expect(find.text('文件不是有效的 UTF-8 JSON'), findsOneWidget);
+        expect(find.text('Tệp không phải JSON UTF-8 hợp lệ'), findsOneWidget);
         response = PlatformException(
           code: 'picker_failed',
           message: 'private-detail',
@@ -182,13 +185,21 @@ void main() {
         await tester.ensureVisible(pick);
         await tester.tap(pick);
         await tester.pumpAndSettle();
-        expect(find.text('文件操作未完成，请重试'), findsOneWidget);
+        expect(
+          find.text('Thao tác tệp chưa hoàn thành, vui lòng thử lại'),
+          findsOneWidget,
+        );
         expect(find.textContaining('private-detail'), findsNothing);
         response = MissingPluginException();
         await tester.ensureVisible(pick);
         await tester.tap(pick);
         await tester.pumpAndSettle();
-        expect(find.text('当前环境无法选择文件，请检查桌面文件选择器后重试'), findsOneWidget);
+        expect(
+          find.text(
+            'Môi trường hiện tại không thể chọn tệp, hãy kiểm tra bộ chọn tệp desktop rồi thử lại',
+          ),
+          findsOneWidget,
+        );
         expect(tester.widget<SettingsActionRow>(pick).enabled, isTrue);
         expect(find.textContaining('导入预览'), findsNothing);
 
@@ -205,9 +216,14 @@ void main() {
             same(state),
           );
           expect(tester.widget<SettingsActionRow>(pick).enabled, isTrue);
-          expect(find.text('当前环境无法选择文件，请检查桌面文件选择器后重试'), findsOneWidget);
+          expect(
+            find.text(
+              'Môi trường hiện tại không thể chọn tệp, hãy kiểm tra bộ chọn tệp desktop rồi thử lại',
+            ),
+            findsOneWidget,
+          );
           expect(find.byKey(const ValueKey('fanqie-collect')), findsNothing);
-          expect(find.byTooltip('登录管理'), findsNothing);
+          expect(find.byTooltip('Quản lý đăng nhập'), findsNothing);
         }
         expect(fileCalls, [
           'openBackup',
@@ -239,8 +255,16 @@ void main() {
             matching: find.byType(Scrollable),
           ),
         );
-        expect(find.text('仅支持已保存的番茄历史 JSON 文件'), findsOneWidget);
-        expect(find.text('网页登录、最近采集和旧版历史文件'), findsNothing);
+        expect(
+          find.text('Chỉ hỗ trợ tệp JSON lịch sử Fanqie đã lưu'),
+          findsOneWidget,
+        );
+        expect(
+          find.text(
+            'Đăng nhập web, dữ liệu thu thập gần đây và tệp lịch sử phiên bản cũ',
+          ),
+          findsNothing,
+        );
         expect(tester.takeException(), isNull);
       } finally {
         debugDefaultTargetPlatformOverride = null;

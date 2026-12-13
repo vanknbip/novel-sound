@@ -177,11 +177,15 @@ class ReadingStatsBackup {
 
   factory ReadingStatsBackup.fromJson(Object? raw) {
     if (raw is! Map) {
-      throw const FormatException('Định dạng sao lưu thống kê đọc không hợp lệ');
+      throw const FormatException(
+        'Định dạng sao lưu thống kê đọc không hợp lệ',
+      );
     }
     final rawDays = raw['days'];
     if (rawDays is! Map || rawDays.length > maxBooks) {
-      throw const FormatException('Bản ghi thống kê đọc không hợp lệ hoặc quá nhiều');
+      throw const FormatException(
+        'Bản ghi thống kê đọc không hợp lệ hoặc quá nhiều',
+      );
     }
     final parsedDays = <String, Map<String, double>>{};
     for (final entry in rawDays.entries) {
@@ -203,7 +207,9 @@ class ReadingStatsBackup {
             !seconds.isFinite ||
             seconds < 0 ||
             seconds > 86400 * 366) {
-          throw const FormatException('Giá trị thời gian thống kê đọc không hợp lệ');
+          throw const FormatException(
+            'Giá trị thời gian thống kê đọc không hợp lệ',
+          );
         }
         if (seconds > 0) perDay[dayKey] = _roundSeconds(seconds.toDouble());
       }
@@ -294,19 +300,25 @@ class TextReplacementsBackup {
 
   factory TextReplacementsBackup.fromJson(Object? raw) {
     if (raw is! Map) {
-      throw const FormatException('Định dạng sao lưu quy tắc thay thế không hợp lệ');
+      throw const FormatException(
+        'Định dạng sao lưu quy tắc thay thế không hợp lệ',
+      );
     }
     final enabled = raw['enabled'];
     final rawRules = raw['rules'];
     if (enabled is! bool || rawRules is! List || rawRules.length > maxRules) {
-      throw const FormatException('Danh sách quy tắc thay thế không hợp lệ hoặc số lượng vượt giới hạn');
+      throw const FormatException(
+        'Danh sách quy tắc thay thế không hợp lệ hoặc số lượng vượt giới hạn',
+      );
     }
     final rules = <TextReplacementRule>[];
     final ids = <String>{};
     for (final entry in rawRules) {
       final rule = TextReplacementRule.fromJson(entry);
       if (!ids.add(rule.id)) {
-        throw const FormatException('Trong bản sao lưu quy tắc thay thế có ID quy tắc trùng lặp');
+        throw const FormatException(
+          'Trong bản sao lưu quy tắc thay thế có ID quy tắc trùng lặp',
+        );
       }
       rules.add(rule);
     }
@@ -426,11 +438,15 @@ class ThemeBackup {
 
   factory ThemeBackup.fromJson(Object? raw) {
     if (raw is! Map) {
-      throw const FormatException('Định dạng sao lưu chủ đề giao diện không hợp lệ');
+      throw const FormatException(
+        'Định dạng sao lưu chủ đề giao diện không hợp lệ',
+      );
     }
     final mode = raw['themeMode'];
     if (mode != null && (mode is! String || !_validModes.contains(mode))) {
-      throw const FormatException('Trường chế độ chủ đề giao diện không hợp lệ');
+      throw const FormatException(
+        'Trường chế độ chủ đề giao diện không hợp lệ',
+      );
     }
     final eink = raw['einkMode'];
     if (eink != null && eink is! bool) {
@@ -442,23 +458,31 @@ class ThemeBackup {
     }
     final transition = raw['themeTransitionEnabled'];
     if (transition != null && transition is! bool) {
-      throw const FormatException('Trường hiệu ứng chuyển tiếp chủ đề giao diện không hợp lệ');
+      throw const FormatException(
+        'Trường hiệu ứng chuyển tiếp chủ đề giao diện không hợp lệ',
+      );
     }
     final style = raw['appThemeStyle'];
     if (style != null && (style is! String || !_validStyles.contains(style))) {
-      throw const FormatException('Trường phong cách chủ đề giao diện không hợp lệ');
+      throw const FormatException(
+        'Trường phong cách chủ đề giao diện không hợp lệ',
+      );
     }
     final selectedId = raw['selectedPackageId'];
     if (selectedId != null &&
         (selectedId is! String || selectedId.length > 80)) {
-      throw const FormatException('Định danh gói chủ đề giao diện đã chọn không hợp lệ');
+      throw const FormatException(
+        'Định danh gói chủ đề giao diện đã chọn không hợp lệ',
+      );
     }
     final packages = <Map<String, dynamic>>[];
     final ids = <String>{};
     final rawPackages = raw['packages'];
     if (rawPackages != null) {
       if (rawPackages is! List || rawPackages.length > maxPackages) {
-        throw const FormatException('Danh sách chủ đề tùy chỉnh không hợp lệ hoặc số lượng vượt giới hạn');
+        throw const FormatException(
+          'Danh sách chủ đề tùy chỉnh không hợp lệ hoặc số lượng vượt giới hạn',
+        );
       }
       for (final entry in rawPackages) {
         final pkg = validateAndSanitizePackageJson(entry);
@@ -635,7 +659,8 @@ class PortableSettingsBackup {
       if (value is bool || value is int) {
         clean[key] = value;
       } else if (value is double) {
-        if (!value.isFinite) throw FormatException('Giá trị trường cài đặt $key không hợp lệ');
+        if (!value.isFinite)
+          throw FormatException('Giá trị trường cài đặt $key không hợp lệ');
         clean[key] = value;
       } else if (value is String) {
         if (value.length > maxStringLength) {

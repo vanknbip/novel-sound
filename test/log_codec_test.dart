@@ -95,58 +95,52 @@ void main() {
     },
   );
 
-  test(
-    'export snapshots are immutable and combined export distinguishes missing core',
-    () {
-      final entries = [
-        LogEntry(
-          time: DateTime.utc(2026),
-          level: LogLevel.info,
-          tag: 'test',
-          message: 'kept',
-        ),
-      ];
-      final snapshot = LogExportSnapshot(
-        source: LogSource.app,
-        entries: entries,
+  test('export snapshots are immutable and combined export distinguishes missing core', () {
+    final entries = [
+      LogEntry(
         time: DateTime.utc(2026),
-      );
-      final combined = CombinedLogExportSnapshot(
-        appEntries: entries,
-        rustEntries: null,
-        time: DateTime.utc(2026),
-      );
-      entries.clear();
-      expect(snapshot.entries, hasLength(1));
-      expect(() => snapshot.entries.clear(), throwsUnsupportedError);
-      expect(snapshot.text(all: false), contains('范围：当前筛选结果'));
-      expect(combined.text, contains('===== 应用日志 ====='));
-      expect(combined.text, contains('kept'));
-      expect(combined.text, contains('核心日志：未获取（文件不存在或读取失败）'));
-      expect(combined.isEmpty, isFalse);
-      final emptyCore = CombinedLogExportSnapshot(
-        appEntries: const [],
-        rustEntries: const [],
-        time: DateTime.utc(2026),
-      );
-      expect(emptyCore.coreSummary, '0 条');
-      expect(emptyCore.isEmpty, isTrue);
-    },
-  );
+        level: LogLevel.info,
+        tag: 'test',
+        message: 'kept',
+      ),
+    ];
+    final snapshot = LogExportSnapshot(
+      source: LogSource.app,
+      entries: entries,
+      time: DateTime.utc(2026),
+    );
+    final combined = CombinedLogExportSnapshot(
+      appEntries: entries,
+      rustEntries: null,
+      time: DateTime.utc(2026),
+    );
+    entries.clear();
+    expect(snapshot.entries, hasLength(1));
+    expect(() => snapshot.entries.clear(), throwsUnsupportedError);
+    expect(snapshot.text(all: false), contains('范围：当前筛选结果'));
+    expect(combined.text, contains('===== 应用日志 ====='));
+    expect(combined.text, contains('kept'));
+    expect(combined.text, contains('核心日志：未获取（文件不存在或读取失败）'));
+    expect(combined.isEmpty, isFalse);
+    final emptyCore = CombinedLogExportSnapshot(
+      appEntries: const [],
+      rustEntries: const [],
+      time: DateTime.utc(2026),
+    );
+    expect(emptyCore.coreSummary, '0 条');
+    expect(emptyCore.isEmpty, isTrue);
+  });
 
-  test(
-    'Rust source uses the shared parser and treats read failures as unavailable',
-    () async {
-      addTearDown(() => RustLogSource.reader = null);
-      RustLogSource.reader = () async =>
-          '[W] 2026-01-01T00:00:00Z core: token=synthetic-value\n';
-      expect(
-        (await RustLogSource.readEntries())!.single.message,
-        'token=<redacted>',
-      );
-      RustLogSource.reader = () async =>
-          throw StateError('synthetic read failure');
-      expect(await RustLogSource.readEntries(), isNull);
-    },
-  );
+  test('Rust source uses the shared parser and treats read failures as unavailable', () async {
+    addTearDown(() => RustLogSource.reader = null);
+    RustLogSource.reader = () async =>
+        '[W] 2026-01-01T00:00:00Z core: token=synthetic-value\n';
+    expect(
+      (await RustLogSource.readEntries())!.single.message,
+      'token=<redacted>',
+    );
+    RustLogSource.reader = () async =>
+        throw StateError('synthetic read failure');
+    expect(await RustLogSource.readEntries(), isNull);
+  });
 }

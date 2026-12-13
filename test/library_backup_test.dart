@@ -160,7 +160,7 @@ void main() {
               '123',
               title: '书旗书',
               source: 'shuqi',
-              intro: '简介',
+              intro: 'Giới thiệu',
               categories: const ['玄幻', '热血'],
               creationStatus: 0,
               wordNumber: 123456,
@@ -217,7 +217,7 @@ void main() {
       expect(fanqie.item.title, '番茄书');
       expect(fanqie.addedAt.millisecondsSinceEpoch, 0);
       expect(shuqi.item.title, '书旗书');
-      expect(shuqi.item.intro, '简介');
+      expect(shuqi.item.intro, 'Giới thiệu');
       expect(shuqi.item.categories, ['玄幻', '热血']);
       expect(shuqi.item.creationStatus, 0);
       expect(shuqi.item.wordNumber, 123456);
@@ -257,17 +257,15 @@ void main() {
   test(
     'file validation rejects malformed final records before any writes',
     () async {
-      final json =
-          jsonDecode(
-                LibraryBackup.capture(
-                  shelf: [],
-                  history: [
-                    {'id': 'valid', 'kind': 'book'},
-                  ],
-                  watched: {},
-                ).encodeAsText(),
-              )
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        LibraryBackup.capture(
+          shelf: [],
+          history: [
+            {'id': 'valid', 'kind': 'book'},
+          ],
+          watched: {},
+        ).encodeAsText(),
+      ) as Map<String, dynamic>;
       json['shelf'] = [
         {'id': 'valid', 'kind': 'book', 'addedAt': -1},
       ];

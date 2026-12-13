@@ -2,6 +2,7 @@ import '../widgets/tablet_layout.dart';
 import '../services/desktop_platform.dart';
 import '../services/audio_floating_routes.dart';
 import '../widgets/desktop_chapter_sidebar.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -42,8 +43,9 @@ part 'comic/comic_reader_build.dart';
 part 'comic/comic_reader_session.dart';
 
 typedef ComicChapterLoader = Future<List<ComicImage>> Function(Chapter chapter);
-typedef ComicImageProviderFactory =
-    ImageProvider<Object> Function(ComicImage image);
+typedef ComicImageProviderFactory = ImageProvider<Object> Function(
+  ComicImage image,
+);
 typedef _ComicChapterSpan = ({int chapter, int start, int length});
 
 class ComicReaderPage extends StatefulWidget {

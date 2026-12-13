@@ -68,7 +68,9 @@ Future<String?> showSystemTtsVoiceSheet(
                         size: 18,
                       ),
                       title: const Text('引擎默认音色'),
-                      subtitle: const Text('Theo hệ thống hoặc giọng tiếng Trung mặc định đã chọn trong engine'),
+                      subtitle: const Text(
+                        'Theo hệ thống hoặc giọng tiếng Trung mặc định đã chọn trong engine',
+                      ),
                       selected: selectedVoice == null,
                       onTap: () => Navigator.pop(sheetContext, ''),
                     ),
@@ -97,7 +99,9 @@ Future<String?> showSystemTtsVoiceSheet(
                                   LucideIcons.settings_2,
                                   size: 15,
                                 ),
-                                label: const Text('Mở cài đặt giọng nói hệ thống'),
+                                label: const Text(
+                                  'Mở cài đặt giọng nói hệ thống',
+                                ),
                               ),
                             ],
                           ],
@@ -380,7 +384,9 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
                     leading: const Icon(LucideIcons.audio_lines, size: 20),
                     title: const Text('Giọng đọc thành tiếng'),
                     subtitle: Text(
-                      _loadingVoices ? 'Đang đọc giọng đọc của engine…' : _voiceLabel(tts.voice),
+                      _loadingVoices
+                          ? 'Đang đọc giọng đọc của engine…'
+                          : _voiceLabel(tts.voice),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

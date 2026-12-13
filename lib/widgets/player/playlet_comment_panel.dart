@@ -27,13 +27,12 @@ import 'playlet_discussion_tile.dart';
 import 'playlet_reply_panel.dart';
 
 /// 一次「加载一页」的请求：宿主注入，测试可替身。
-typedef PlayletCommentPageLoader =
-    Future<PlayletCommentPage> Function({
-      required int sort,
-      required int count,
-      required String cursor,
-      required String tag,
-    });
+typedef PlayletCommentPageLoader = Future<PlayletCommentPage> Function({
+  required int sort,
+  required int count,
+  required String cursor,
+  required String tag,
+});
 
 class PlayletCommentPanel extends StatefulWidget {
   const PlayletCommentPanel({
@@ -407,7 +406,10 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Tải bình luận thất bại', style: TextStyle(color: palette.muted)),
+            Text(
+              'Tải bình luận thất bại',
+              style: TextStyle(color: palette.muted),
+            ),
             const SizedBox(height: 8),
             OutlinedButton(
               key: const ValueKey('playlet-comment-retry'),

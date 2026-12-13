@@ -321,7 +321,9 @@ class _LogViewerPageState extends State<LogViewerPage>
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Xóa sạch chế độ xem hiện tại'),
-        content: const Text('Xóa sạch nhật ký ứng dụng hiện có thể xem, giữ lại các file nhật ký đã lưu. Sau khi khởi động lại, lịch sử có thể hiển thị lại.'),
+        content: const Text(
+          'Xóa sạch nhật ký ứng dụng hiện có thể xem, giữ lại các file nhật ký đã lưu. Sau khi khởi động lại, lịch sử có thể hiển thị lại.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -474,7 +476,9 @@ class _LogViewerPageState extends State<LogViewerPage>
           : _logs.source == LogSource.app
           ? 'Chưa có nhật ký'
           : 'Chưa có nhật ký lõi',
-      message: filtered ? 'Thử từ khóa khác hoặc điều chỉnh điều kiện lọc' : 'Sau khi chạy ứng dụng, nhật ký sẽ hiển thị tại đây',
+      message: filtered
+          ? 'Thử từ khóa khác hoặc điều chỉnh điều kiện lọc'
+          : 'Sau khi chạy ứng dụng, nhật ký sẽ hiển thị tại đây',
     );
   }
 }

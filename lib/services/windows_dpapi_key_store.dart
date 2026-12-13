@@ -242,47 +242,43 @@ final class _DataBlob extends Struct {
   external Pointer<Uint8> pbData;
 }
 
-typedef _ProtectNative =
-    Int32 Function(
-      Pointer<_DataBlob> input,
-      Pointer<Utf16> description,
-      Pointer<_DataBlob> entropy,
-      Pointer<Void> reserved,
-      Pointer<Void> prompt,
-      Uint32 flags,
-      Pointer<_DataBlob> output,
-    );
-typedef _ProtectDart =
-    int Function(
-      Pointer<_DataBlob> input,
-      Pointer<Utf16> description,
-      Pointer<_DataBlob> entropy,
-      Pointer<Void> reserved,
-      Pointer<Void> prompt,
-      int flags,
-      Pointer<_DataBlob> output,
-    );
+typedef _ProtectNative = Int32 Function(
+  Pointer<_DataBlob> input,
+  Pointer<Utf16> description,
+  Pointer<_DataBlob> entropy,
+  Pointer<Void> reserved,
+  Pointer<Void> prompt,
+  Uint32 flags,
+  Pointer<_DataBlob> output,
+);
+typedef _ProtectDart = int Function(
+  Pointer<_DataBlob> input,
+  Pointer<Utf16> description,
+  Pointer<_DataBlob> entropy,
+  Pointer<Void> reserved,
+  Pointer<Void> prompt,
+  int flags,
+  Pointer<_DataBlob> output,
+);
 
-typedef _UnprotectNative =
-    Int32 Function(
-      Pointer<_DataBlob> input,
-      Pointer<Pointer<Utf16>> description,
-      Pointer<_DataBlob> entropy,
-      Pointer<Void> reserved,
-      Pointer<Void> prompt,
-      Uint32 flags,
-      Pointer<_DataBlob> output,
-    );
-typedef _UnprotectDart =
-    int Function(
-      Pointer<_DataBlob> input,
-      Pointer<Pointer<Utf16>> description,
-      Pointer<_DataBlob> entropy,
-      Pointer<Void> reserved,
-      Pointer<Void> prompt,
-      int flags,
-      Pointer<_DataBlob> output,
-    );
+typedef _UnprotectNative = Int32 Function(
+  Pointer<_DataBlob> input,
+  Pointer<Pointer<Utf16>> description,
+  Pointer<_DataBlob> entropy,
+  Pointer<Void> reserved,
+  Pointer<Void> prompt,
+  Uint32 flags,
+  Pointer<_DataBlob> output,
+);
+typedef _UnprotectDart = int Function(
+  Pointer<_DataBlob> input,
+  Pointer<Pointer<Utf16>> description,
+  Pointer<_DataBlob> entropy,
+  Pointer<Void> reserved,
+  Pointer<Void> prompt,
+  int flags,
+  Pointer<_DataBlob> output,
+);
 
 typedef _LocalFreeNative = Pointer<Void> Function(Pointer<Void>);
 typedef _LocalFreeDart = Pointer<Void> Function(Pointer<Void>);

@@ -107,7 +107,9 @@ class BackupSnapshotStore {
   Future<Directory> _dir() async {
     final provider = supportDirectoryProvider;
     if (provider == null && Platform.environment['FLUTTER_TEST'] == 'true') {
-      throw StateError('Môi trường kiểm tra chưa được cấp thư mục ảnh chụp nhanh');
+      throw StateError(
+        'Môi trường kiểm tra chưa được cấp thư mục ảnh chụp nhanh',
+      );
     }
     final support = await (provider ?? getApplicationSupportDirectory)()
         .timeout(const Duration(seconds: 2));
@@ -178,7 +180,9 @@ class BackupSnapshotStore {
     final library = LibraryStore.instance;
     final shelfStore = ShelfStore.instance;
     if (!library.isInitialized || !shelfStore.isReady) {
-      throw StateError('Dữ liệu trên máy này chưa được khởi tạo, không thể tạo ảnh chụp nhanh');
+      throw StateError(
+        'Dữ liệu trên máy này chưa được khởi tạo, không thể tạo ảnh chụp nhanh',
+      );
     }
     final libSnap = await library.backupSnapshot();
     final readTimeDays = library.readTimeSnapshot();
@@ -299,7 +303,9 @@ class BackupSnapshotStore {
     final compressed = await file.readAsBytes();
     final digest = sha256.convert(compressed).toString();
     if (digest != meta.sha256Hex) {
-      throw const FormatException('Xác minh snapshot thất bại (SHA-256 không khớp), đã hủy khôi phục');
+      throw const FormatException(
+        'Xác minh snapshot thất bại (SHA-256 không khớp), đã hủy khôi phục',
+      );
     }
 
     final decoded = jsonDecode(utf8.decode(gzip.decode(compressed)));

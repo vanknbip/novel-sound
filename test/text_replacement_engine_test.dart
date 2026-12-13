@@ -14,31 +14,25 @@ Future<TextReplacementResult> convert(
   snapshot: snapshot(rules),
 );
 void main() {
-  test(
-    'cancelling before worker startup returns original without unhandled errors',
-    () async {
-      final cancellation = TextReplacementCancellation();
-      final pending = TextReplacementEngine().transform(
-        source: ChapterContent.fromPlainText('original'),
-        chapterTitle: '',
-        snapshot: snapshot([
-          const TextReplacementRule(
-            id: '1',
-            pattern: 'original',
-            replacement: 'changed',
-          ),
-        ]),
-        cancellation: cancellation,
-      );
-      cancellation.cancel();
-      final result = await pending;
-      expect(
-        (result.content.blocks.single as ChapterParagraph).text,
-        'original',
-      );
-      expect(result.error, isNull);
-    },
-  );
+  test('cancelling before worker startup returns original without unhandled errors', () async {
+    final cancellation = TextReplacementCancellation();
+    final pending = TextReplacementEngine().transform(
+      source: ChapterContent.fromPlainText('original'),
+      chapterTitle: '',
+      snapshot: snapshot([
+        const TextReplacementRule(
+          id: '1',
+          pattern: 'original',
+          replacement: 'changed',
+        ),
+      ]),
+      cancellation: cancellation,
+    );
+    cancellation.cancel();
+    final result = await pending;
+    expect((result.content.blocks.single as ChapterParagraph).text, 'original');
+    expect(result.error, isNull);
+  });
   test(
     'capture expansion is bounded before constructing the full result',
     () async {

@@ -52,22 +52,22 @@ void main() {
     expect(find.byType(FeatureEntry), findsNothing);
     expect(find.byType(SettingsGroupCard), findsNothing);
     expect(find.byKey(const ValueKey('settings-search')), findsOneWidget);
-    expect(find.text('应用设置'), findsOneWidget);
+    expect(find.text('Cài đặt ứng dụng'), findsOneWidget);
     final categoriesScrollable = find.descendant(
       of: find.byKey(const ValueKey('categories')),
       matching: find.byType(Scrollable),
     );
     for (final title in [
-      '外观设置',
-      '阅读设置',
-      '听书设置',
+      'Cài đặt giao diện',
+      'Cài đặt đọc',
+      'Cài đặt nghe sách',
       '短剧设置',
-      '功能设置',
-      '数据管理',
-      '同步设置',
-      '网络设置',
-      '核心库',
-      '关于',
+      'Cài đặt tính năng',
+      'Quản lý dữ liệu',
+      'Cài đặt đồng bộ',
+      'Cài đặt mạng',
+      'Thư viện lõi',
+      'Giới thiệu',
     ]) {
       await tester.scrollUntilVisible(
         find.byKey(ValueKey('settings-entry-$title')).hitTestable(),
@@ -86,18 +86,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SettingsScaffold), findsOneWidget);
     expect(find.byType(SettingsArchivePage), findsNothing);
-    expect(find.text('主题模式'), findsOneWidget);
-    expect(find.text('浅色'), findsOneWidget);
-    expect(find.text('主题切换动画'), findsOneWidget);
-    await tester.tap(find.text('主题切换动画'));
+    expect(find.text('Chế độ chủ đề giao diện'), findsOneWidget);
+    expect(find.text('Màu sáng'), findsOneWidget);
+    expect(find.text('Hiệu ứng chuyển chủ đề giao diện'), findsOneWidget);
+    await tester.tap(find.text('Hiệu ứng chuyển chủ đề giao diện'));
     await tester.pumpAndSettle();
     expect(themeTransitionEnabledNotifier.value, isFalse);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(themeTransitionEnabledKey), isFalse);
     einkModeNotifier.value = true;
     await tester.pumpAndSettle();
-    expect(find.text('墨水屏模式下自动禁用'), findsOneWidget);
-    await tester.tap(find.text('主题切换动画'));
+    expect(
+      find.text('Tự động tắt trong chế độ màn hình mực điện tử'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Hiệu ứng chuyển chủ đề giao diện'));
     await tester.pumpAndSettle();
     expect(themeTransitionEnabledNotifier.value, isFalse);
     expect(prefs.getBool(themeTransitionEnabledKey), isFalse);
@@ -106,15 +109,15 @@ void main() {
   testWidgets('设置首页可滚动到「关于」并打开关于页', (tester) async {
     await pumpSettings(tester);
     await tester.scrollUntilVisible(
-      find.text('关于').hitTestable(),
+      find.text('Giới thiệu').hitTestable(),
       120,
       scrollable: find.descendant(
         of: find.byKey(const ValueKey('categories')),
         matching: find.byType(Scrollable),
       ),
     );
-    expect(find.text('关于'), findsOneWidget);
-    await tester.tap(find.text('关于'));
+    expect(find.text('Giới thiệu'), findsOneWidget);
+    await tester.tap(find.text('Giới thiệu'));
     await tester.pumpAndSettle();
     expect(find.byType(AboutPage), findsOneWidget);
   });
@@ -137,14 +140,17 @@ void main() {
     final iconColor = tester.widget<Icon>(icon).color!;
     expect([iconColor.r, iconColor.g, iconColor.b], [0, 0, 0]);
     expect(iconColor.a, greaterThan(.8));
-    expect(tester.widget<Text>(find.text('外观设置')).style?.color, Colors.black);
+    expect(
+      tester.widget<Text>(find.text('Cài đặt giao diện')).style?.color,
+      Colors.black,
+    );
 
     await tester.tap(entry);
     await tester.pumpAndSettle();
 
-    expect(find.text('主题模式'), findsOneWidget);
+    expect(find.text('Chế độ chủ đề giao diện'), findsOneWidget);
     // 墨水屏优先级最高，主题模式的当前值显示「墨水屏」；尾部值渲染为纯黑。
-    final value = find.text('墨水屏');
+    final value = find.text('Màn hình mực điện tử');
     expect(value, findsOneWidget);
     final rendered = tester.widget<RichText>(
       find.descendant(of: value, matching: find.byType(RichText)).first,
@@ -166,20 +172,20 @@ void main() {
     );
     await tester.tap(data);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('清空历史'));
+    await tester.tap(find.text('Xóa sạch lịch sử'));
     await tester.pumpAndSettle();
 
     expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, '清空'), findsOneWidget);
-    expect(find.widgetWithText(TextButton, '清空'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Xóa sạch'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Xóa sạch'), findsNothing);
     final confirm = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, '清空'),
+      find.widgetWithText(FilledButton, 'Xóa sạch'),
     );
     expect(
       confirm.style?.foregroundColor?.resolve(<WidgetState>{}),
       ShelfTokens.deleteRed,
     );
-    await tester.tap(find.text('取消'));
+    await tester.tap(find.text('Hủy'));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
   });
@@ -194,25 +200,26 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(SettingsArchivePage), findsOneWidget);
-    expect(find.text('已停止'), findsOneWidget);
+    expect(find.text('Đã dừng'), findsOneWidget);
     final dotFinder = find.byKey(const ValueKey('api-status-dot'));
     final dot = tester.widget<Container>(dotFinder);
     // 页面在 WenkuScope 之上构建，颜色取自页面自身的 colorScheme。
-    final scheme = Theme.of(
-      tester.element(find.byType(ApiServicePage)),
-    ).colorScheme;
+    final scheme = Theme.of(tester.element(find.byType(ApiServicePage)))
+        .colorScheme;
     final dotColor = (dot.decoration! as BoxDecoration).color;
     expect(dotColor, scheme.onSurfaceVariant);
     expect(dotColor, isNot(Colors.green), reason: '停止状态不再使用 Material 绿');
     expect(dotColor, isNot(scheme.error), reason: '停止状态不再使用 error 红');
     expect(
       find.byWidgetPredicate(
-        (widget) => widget is AppGlassSwitch && widget.semanticLabel == '局域网共享',
+        (widget) =>
+            widget is AppGlassSwitch &&
+            widget.semanticLabel == 'Chia sẻ mạng cục bộ',
       ),
       findsOneWidget,
     );
     // 作为根页面时没有可返回的路由，不渲染返回键。
-    expect(find.byTooltip('返回'), findsNothing);
+    expect(find.byTooltip('Quay lại'), findsNothing);
   });
 
   testWidgets('设置主页被 push 时提供返回键', (tester) async {
@@ -236,9 +243,9 @@ void main() {
     );
     await tester.tap(find.text('打开设置'));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('返回'), findsOneWidget);
+    expect(find.byTooltip('Quay lại'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('返回'));
+    await tester.tap(find.byTooltip('Quay lại'));
     await tester.pumpAndSettle();
     expect(find.text('打开设置'), findsOneWidget);
     expect(find.byType(SettingsPage), findsNothing);
@@ -258,38 +265,44 @@ void main() {
       await tester.pumpAndSettle();
 
       // 右栏默认是外观分类；嵌套 Navigator 只有一条路由，所以没有返回键。
-      expect(find.text('主题模式'), findsOneWidget);
-      expect(find.byTooltip('返回'), findsNothing);
+      expect(find.text('Chế độ chủ đề giao diện'), findsOneWidget);
+      expect(find.byTooltip('Quay lại'), findsNothing);
 
       final categoriesScrollable = find.descendant(
         of: find.byKey(const ValueKey('categories')),
         matching: find.byType(Scrollable),
       );
       await tester.scrollUntilVisible(
-        find.widgetWithText(SettingsCategoryRow, '网络设置').hitTestable(),
+        find.widgetWithText(SettingsCategoryRow, 'Cài đặt mạng').hitTestable(),
         100,
         scrollable: categoriesScrollable,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(SettingsCategoryRow, '网络设置'));
+      await tester.tap(
+        find.widgetWithText(SettingsCategoryRow, 'Cài đặt mạng'),
+      );
       await tester.pumpAndSettle();
-      expect(find.text('接口服务'), findsOneWidget);
-      expect(find.byTooltip('返回'), findsNothing);
-      await tester.tap(find.text('接口服务'));
+      expect(find.text('Dịch vụ giao diện'), findsOneWidget);
+      expect(find.byTooltip('Quay lại'), findsNothing);
+      await tester.tap(find.text('Dịch vụ giao diện'));
       await tester.pumpAndSettle();
-      expect(find.text('本地接口'), findsOneWidget);
-      expect(find.byTooltip('返回'), findsOneWidget);
+      expect(find.text('API cục bộ'), findsOneWidget);
+      expect(find.byTooltip('Quay lại'), findsOneWidget);
 
       await tester.scrollUntilVisible(
-        find.widgetWithText(SettingsCategoryRow, '外观设置').hitTestable(),
+        find
+            .widgetWithText(SettingsCategoryRow, 'Cài đặt giao diện')
+            .hitTestable(),
         -150,
         scrollable: categoriesScrollable,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(SettingsCategoryRow, '外观设置'));
+      await tester.tap(
+        find.widgetWithText(SettingsCategoryRow, 'Cài đặt giao diện'),
+      );
       await tester.pumpAndSettle();
-      expect(find.text('主题模式'), findsOneWidget);
-      expect(find.byTooltip('返回'), findsNothing);
+      expect(find.text('Chế độ chủ đề giao diện'), findsOneWidget);
+      expect(find.byTooltip('Quay lại'), findsNothing);
       expect(tester.takeException(), isNull);
     } finally {
       debugDefaultTargetPlatformOverride = null;
@@ -305,13 +318,15 @@ void main() {
     );
     await tester.pumpAndSettle();
     final switchFinder = find.byWidgetPredicate(
-      (widget) => widget is AppGlassSwitch && widget.semanticLabel == '局域网共享',
+      (widget) =>
+          widget is AppGlassSwitch &&
+          widget.semanticLabel == 'Chia sẻ mạng cục bộ',
     );
     expect(tester.widget<AppGlassSwitch>(switchFinder).value, isFalse);
 
     await tester.tap(switchFinder);
     await tester.pumpAndSettle();
-    expect(find.text('开启局域网共享'), findsOneWidget);
+    expect(find.text('Bật chia sẻ mạng cục bộ'), findsOneWidget);
     expect(
       tester
           .widget<easy.LiquidGlassSwitch>(find.byType(easy.LiquidGlassSwitch))
@@ -319,7 +334,7 @@ void main() {
       isFalse,
     );
 
-    await tester.tap(find.text('取消'));
+    await tester.tap(find.text('Hủy'));
     await tester.pumpAndSettle();
     expect(tester.widget<AppGlassSwitch>(switchFinder).value, isFalse);
     expect(
@@ -346,10 +361,10 @@ void main() {
     expect(find.byKey(const ValueKey('backup-import')), findsOneWidget);
     expect(find.byKey(const ValueKey('backup-webdav')), findsOneWidget);
     expect(find.byType(FeatureEntry), findsOneWidget);
-    expect(find.text('导出备份'), findsOneWidget);
-    expect(find.text('从备份文件恢复'), findsOneWidget);
-    expect(find.text('WebDAV 同步'), findsOneWidget);
-    expect(find.text('书架随你走'), findsOneWidget);
+    expect(find.text('Xuất bản sao lưu'), findsOneWidget);
+    expect(find.text('Khôi phục từ tệp sao lưu'), findsOneWidget);
+    expect(find.text('Đồng bộ WebDAV'), findsOneWidget);
+    expect(find.text('Kệ sách đi cùng bạn'), findsOneWidget);
     expect(find.byType(SettingsSectionHeader), findsNothing);
     expect(find.byType(SettingsGroupCard), findsNothing);
     await tester.scrollUntilVisible(
@@ -358,6 +373,6 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.byKey(const ValueKey('backup-fanqie')), findsOneWidget);
-    expect(find.text('导入番茄书架'), findsOneWidget);
+    expect(find.text('Nhập kệ sách Fanqie'), findsOneWidget);
   });
 }

@@ -18,6 +18,7 @@
 //   `ReadingActivityRing`); the integration pass dropped the temporary
 //   `Misc` prefix and the `misc_reading_charts.dart` filename.
 import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'src/app_text.dart';
@@ -68,9 +69,8 @@ class ReadingRhythmChart extends StatelessWidget {
     );
     final maximum = _axisMaximum([...visibleMinutes, ...visibleAverages]);
     final scheme = Theme.of(context).colorScheme;
-    final labelStyle = ArchiveDesign.codeStyle(
-      context,
-    ).copyWith(fontSize: 10, letterSpacing: 0);
+    final labelStyle = ArchiveDesign.codeStyle(context)
+        .copyWith(fontSize: 10, letterSpacing: 0);
     final selectedValue = count == 0
         ? '尚未记录'
         : '${_dateLabel(dates[selected])}，${_durationLabel(minutes[selected])}';

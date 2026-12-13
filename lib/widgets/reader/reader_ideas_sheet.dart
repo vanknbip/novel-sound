@@ -294,7 +294,10 @@ class _ReaderIdeasSheetState extends State<ReaderIdeasSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Tải bình luận thất bại', style: TextStyle(color: _mutedColor, fontSize: 13)),
+            Text(
+              'Tải bình luận thất bại',
+              style: TextStyle(color: _mutedColor, fontSize: 13),
+            ),
             TextButton(
               onPressed: _load,
               child: Text('重试', style: TextStyle(color: _textColor)),
@@ -748,9 +751,8 @@ class _CommentRowState extends State<_CommentRow>
                         child: AuthorLikedBadge(
                           key: const ValueKey('reader_author_liked_badge'),
                           mutedColor: mutedColor,
-                          minHeight: MediaQuery.textScalerOf(
-                            context,
-                          ).scale(14 * 1.3),
+                          minHeight: MediaQuery.textScalerOf(context)
+                              .scale(14 * 1.3),
                         ),
                       ),
                   ],
@@ -905,7 +907,10 @@ class _CommentRowState extends State<_CommentRow>
                     TextButton(
                       key: ValueKey('reader_reply_more_${comment.id}'),
                       onPressed: _loading ? null : _loadReplies,
-                      child: Text(_loading ? 'Đang tải' : 'Tiếp tục mở rộng', style: metaStyle),
+                      child: Text(
+                        _loading ? 'Đang tải' : 'Tiếp tục mở rộng',
+                        style: metaStyle,
+                      ),
                     ),
                   if (loaded.hasMore && widget.pagedReplyLoader == null)
                     Text('Chỉ hiển thị một phần trả lời', style: metaStyle),
@@ -944,7 +949,10 @@ class _CommentRowState extends State<_CommentRow>
     await Clipboard.setData(ClipboardData(text: widget.comment.text));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Đã sao chép'), behavior: SnackBarBehavior.floating),
+      const SnackBar(
+        content: Text('Đã sao chép'),
+        behavior: SnackBarBehavior.floating,
+      ),
     );
   }
 }
@@ -1225,7 +1233,10 @@ class _EmptyIdeas extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          Text('Nơi này thiếu một bình luận có hồn', style: TextStyle(color: mutedColor, fontSize: 13.5)),
+          Text(
+            'Nơi này thiếu một bình luận có hồn',
+            style: TextStyle(color: mutedColor, fontSize: 13.5),
+          ),
           const SizedBox(height: 4),
           Text(
             'Gửi một bình luận, cùng thảo luận với mọi người',

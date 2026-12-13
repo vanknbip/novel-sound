@@ -126,7 +126,10 @@ class ThemePackage {
         ('Nền', entry.$2.background),
         ('Thẻ', entry.$2.card),
       ])
-        for (final text in [('正文', entry.$2.text), ('Văn bản phụ', entry.$2.muted)])
+        for (final text in [
+          ('正文', entry.$2.text),
+          ('Văn bản phụ', entry.$2.muted),
+        ])
           if (ThemeColors.contrast(surface.$2, text.$2) < 4.5)
             ThemeContrastIssue(
               brightness: entry.$1,

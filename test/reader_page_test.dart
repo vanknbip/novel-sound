@@ -52,7 +52,7 @@ void main() {
       );
       const package = ThemePackage(
         id: 'reader.test',
-        name: '雾蓝',
+        name: 'Xanh sương',
         baseStyle: AppThemeStyle.classic,
         light: colors,
         dark: colors,
@@ -102,7 +102,7 @@ void main() {
     );
     final package = ThemePackage(
       id: 'reader.image',
-      name: '背景图片',
+      name: 'Ảnh nền',
       baseStyle: AppThemeStyle.classic,
       light: colors,
       dark: colors,
@@ -346,7 +346,7 @@ void main() {
       expect(button.onTap, isNotNull);
       expect(button.loading, isFalse);
       expect(button.unavailable, isFalse);
-      expect(find.byTooltip('缓存'), findsNothing);
+      expect(find.byTooltip('Cache'), findsNothing);
       expect(find.byKey(const ValueKey('reader-action-listen')), findsNothing);
       expect(tester.takeException(), isNull);
     },
@@ -413,7 +413,7 @@ void main() {
     controller.jumpTo(300);
     await tester.pump();
     await _openMenu(tester);
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await tester.pump();
     final saved = Map<String, dynamic>.of(store.entry!);
     expect(saved['chapterId'], 'chapter-1');
@@ -448,7 +448,7 @@ void main() {
     );
     await pumpReaderAndSettle(tester);
     await _openMenu(tester);
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await tester.pump();
 
     final outgoingText = find.textContaining('第 1 段');
@@ -489,7 +489,7 @@ void main() {
       expect(find.text('重试'), findsNothing);
       if (operation == 'update progress') store.failHistoryWrite = true;
       await _openMenu(tester);
-      await tester.tap(find.byTooltip('下一章'));
+      await tester.tap(find.byTooltip('Chương tiếp theo'));
       await pumpReaderAndSettle(tester);
       expect(find.textContaining('这是 第二章 的正文。'), findsOneWidget);
       expect(find.text('重试'), findsNothing);
@@ -659,7 +659,7 @@ void main() {
       expect(find.textContaining('第一章的离线正文'), findsOneWidget);
       expect(requests, [_chapters.first.itemId]);
       await _openMenu(tester);
-      await tester.tap(find.text('目录'));
+      await tester.tap(find.text('Mục lục'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       for (final chapter in _chapters) {
@@ -757,7 +757,7 @@ void main() {
         expect(contentBoxes.last.right, lessThan(firstRender.size.width - 9));
         final glyph = TextPainter(
           text: const TextSpan(
-            text: '国',
+            text: 'Quốc',
             style: TextStyle(fontSize: ReaderPreferences.defaultFontSize),
           ),
           textDirection: TextDirection.ltr,
@@ -863,11 +863,11 @@ void main() {
     await pumpReaderWidget(tester, _readerApp(readerStore: store));
     await pumpReaderAndSettle(tester);
     await _openMenu(tester);
-    await tester.tap(find.text('目录'));
+    await tester.tap(find.text('Mục lục'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('目录'), findsOneWidget);
+    expect(find.text('Mục lục'), findsOneWidget);
     final directoryFinder = find.byType(ReaderDirectorySheet);
     final directory = tester.widget<ReaderDirectorySheet>(directoryFinder);
     expect(directory.preset, ReaderThemePreset.light);
@@ -880,7 +880,7 @@ void main() {
     expect(search, findsOneWidget);
     expect(
       find.descendant(
-        of: find.byTooltip('关闭搜索'),
+        of: find.byTooltip('Đóng tìm kiếm'),
         matching: find.byIcon(Icons.close),
       ),
       findsOneWidget,
@@ -921,12 +921,12 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byTooltip('关闭搜索'));
+    await tester.tap(find.byTooltip('Đóng tìm kiếm'));
     await tester.pumpAndSettle();
     expect(search, findsNothing);
-    await tester.tap(find.text('升序'));
+    await tester.tap(find.text('Thứ tự tăng dần'));
     await tester.pump();
-    expect(find.text('降序'), findsOneWidget);
+    expect(find.text('Giảm dần'), findsOneWidget);
     expect(
       tester.widget<ReaderDirectorySheet>(directoryFinder).reverseToc,
       isFalse,

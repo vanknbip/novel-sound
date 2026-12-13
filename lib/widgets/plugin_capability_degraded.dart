@@ -43,9 +43,8 @@ class PluginCapabilityDegradedView extends StatelessWidget {
             Expanded(
               child: Text(
                 'Nguồn truyện hiện tại «${plugin.name}» chưa khai báo tính năng «$capabilityLabel», đã hạ cấp rõ ràng.',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: cs.onSurfaceVariant),
               ),
             ),
           ],
@@ -76,9 +75,8 @@ class PluginCapabilityDegradedView extends StatelessWidget {
               Text(
                 'Nguồn truyện 「${plugin.name}」 (v${plugin.version}) chưa khai báo khả năng 「$capabilityLabel».\n'
                 'Khả năng đã khai báo: $declared',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: cs.onSurfaceVariant),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),

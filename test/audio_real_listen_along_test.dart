@@ -127,7 +127,7 @@ void main() {
     expect(decoration.color, theme.card);
     expect(decoration.borderRadius, BorderRadius.circular(10));
 
-    final title = tester.widget<Text>(find.text('边听边读'));
+    final title = tester.widget<Text>(find.text('Vừa nghe vừa đọc'));
     expect(title.style?.fontSize, 14);
     expect(title.style?.fontWeight, FontWeight.w600);
     expect(title.style?.color, theme.ink);
@@ -157,7 +157,7 @@ void main() {
             .onTap,
         isNull,
       );
-      expect(find.text('暂无原著章节映射'), findsOneWidget);
+      expect(find.text('Chưa có ánh xạ chương nguyên tác'), findsOneWidget);
     }
 
     await _mount(tester, _ListenAlongSession(timeTrack: AudioTimeTrack.empty));
@@ -235,7 +235,7 @@ void main() {
     expect(session.directoryRequests, [_novelBook]);
     final reader = tester.widget<ReaderPage>(find.byType(ReaderPage));
     expect(reader.bookId, _novelBook);
-    expect(reader.title, '原著小说');
+    expect(reader.title, 'Tiểu thuyết nguyên tác');
     expect(reader.chapters, hasLength(4));
     expect(reader.startIndex, 2);
     expect(reader.chapters[reader.startIndex].itemId, _nextNovelChapter);
@@ -395,13 +395,15 @@ class _ListenAlongSession {
         tones: AudioToneSet(
           genreType: 1,
           narratorTones: const [AudioTone(id: _audioBook, title: '主播：老恒')],
-          ttsTones: const [AudioTone(id: '96', title: '多角色对话升级版')],
+          ttsTones: const [
+            AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+          ],
           relatedNovel: withNovel
               ? const RelatedWork(
                   kind: 'book',
                   id: _novelBook,
-                  title: '原著小说',
-                  label: '原著小说',
+                  title: 'Tiểu thuyết nguyên tác',
+                  label: 'Tiểu thuyết nguyên tác',
                 )
               : null,
         ),

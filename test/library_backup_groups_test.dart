@@ -315,7 +315,7 @@ void main() {
           isA<StateError>().having(
             (error) => error.message,
             'message',
-            '本地分类尚未初始化',
+            'Thể loại cục bộ chưa được khởi tạo',
           ),
         ),
       );
@@ -360,17 +360,11 @@ Map<String, dynamic> _assignment(String group, {int at = 1}) => {
 };
 
 Uint8List _bytesWithGroups(Object? groups) {
-  final base =
-      jsonDecode(
-            utf8.decode(
-              LibraryBackup.capture(
-                shelf: [],
-                history: [],
-                watched: {},
-              ).encode(),
-            ),
-          )
-          as Map<String, dynamic>;
+  final base = jsonDecode(
+    utf8.decode(
+      LibraryBackup.capture(shelf: [], history: [], watched: {}).encode(),
+    ),
+  ) as Map<String, dynamic>;
   base['groups'] = groups;
   return Uint8List.fromList(utf8.encode(jsonEncode(base)));
 }

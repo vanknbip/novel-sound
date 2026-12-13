@@ -137,7 +137,7 @@ void main() {
   }) => SystemTtsPlayback(
     SystemTtsBook(
       bookId: 'local:book',
-      title: '本地书',
+      title: 'Sách cục bộ',
       chapters: [
         Chapter(itemId: 'c1', title: '第一章', volumeName: '正文'),
         Chapter(itemId: 'c2', title: '第二章', volumeName: '正文'),

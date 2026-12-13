@@ -56,7 +56,10 @@ class _SeriesDetailIntroSectionState extends State<SeriesDetailIntroSection> {
           if (widget.loading)
             const SeriesDetailSkeleton()
           else if (widget.failed)
-            SeriesRetryInline(message: 'Tải chi tiết thất bại', onRetry: widget.onRetry)
+            SeriesRetryInline(
+              message: 'Tải chi tiết thất bại',
+              onRetry: widget.onRetry,
+            )
           else ...[
             if (hasIntro) _intro(palette),
             if (hasCast) ...[const SizedBox(height: 10), _castRow(palette)],

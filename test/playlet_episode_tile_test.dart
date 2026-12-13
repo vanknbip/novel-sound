@@ -51,8 +51,8 @@ void main() {
   test('tile labels use the official trailer and highlight wording', () {
     expect(episodeTileLabel(index: 0), '1');
     expect(episodeTileLabel(index: 41), '42');
-    expect(episodeTileLabel(index: 0, trailer: true), '预告');
-    expect(episodeTileLabel(index: 5, highlight: true), '高光');
+    expect(episodeTileLabel(index: 0, trailer: true), 'Đoạn giới thiệu');
+    expect(episodeTileLabel(index: 5, highlight: true), 'Vùng sáng');
   });
 
   test('the new badge needs all four official conditions', () {
@@ -121,12 +121,17 @@ void main() {
   testWidgets('a disabled tile refuses to switch but says why', (tester) async {
     final selected = <int>[];
     final episodes = [
-      Chapter(itemId: 'v1', title: '第 1 集', volumeName: '剧集'),
-      Chapter(itemId: 'v2', title: '第 2 集', volumeName: '剧集', disabled: true),
+      Chapter(itemId: 'v1', title: '第 1 集', volumeName: 'Tập phim'),
+      Chapter(
+        itemId: 'v2',
+        title: '第 2 集',
+        volumeName: 'Tập phim',
+        disabled: true,
+      ),
       Chapter(
         itemId: 'v3',
         title: '第 3 集',
-        volumeName: '剧集',
+        volumeName: 'Tập phim',
         newlyUpdate: true,
       ),
     ];
@@ -159,7 +164,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
     expect(selected, isEmpty, reason: '不可播集不能切换');
-    expect(find.text('该选集暂时无法播放'), findsOneWidget);
+    expect(
+      find.text('Tập đã chọn này tạm thời không thể phát'),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('story-episode-2')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
@@ -170,17 +178,17 @@ void main() {
     tester,
   ) async {
     final episodes = [
-      Chapter(itemId: 'v1', title: '第 1 集', volumeName: '剧集'),
+      Chapter(itemId: 'v1', title: '第 1 集', volumeName: 'Tập phim'),
       Chapter(
         itemId: 'v2',
         title: '第 2 集',
-        volumeName: '剧集',
+        volumeName: 'Tập phim',
         newlyUpdate: true,
       ),
       Chapter(
         itemId: 'v3',
         title: '第 3 集',
-        volumeName: '剧集',
+        volumeName: 'Tập phim',
         newlyUpdate: true,
       ),
     ];

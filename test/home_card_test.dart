@@ -160,7 +160,7 @@ void main() {
         ),
       );
 
-      expect(find.text('暂无评分'), findsNothing);
+      expect(find.text('Chưa có điểm đánh giá'), findsNothing);
       expect(find.textContaining('分'), findsNothing);
     });
 
@@ -346,7 +346,7 @@ void main() {
             now: ReadingNow(
               item: book(title: '在读的书'),
               verb: '继续阅读',
-              detail: '上次阅读',
+              detail: 'Đã đọc lần trước',
               progress: 0,
             ),
             onOpen: () {},
@@ -393,14 +393,14 @@ void main() {
       final title = tester.widget<Text>(find.text('为你推荐'));
       expect(title.style!.fontSize, 19);
       expect(title.style!.fontWeight, FontWeight.w700);
-      expect(find.text('更多'), findsNothing);
+      expect(find.text('Thêm'), findsNothing);
     });
   });
 
   group('HomeRankCell rail', () {
     HomeCell cellWith(List<MediaItem> books) => HomeCell(
       showType: 511,
-      name: '排行榜',
+      name: 'Bảng xếp hạng',
       id: '',
       style: const {},
       items: const [],
@@ -429,7 +429,7 @@ void main() {
         ),
       );
 
-      expect(find.text('排行榜'), findsOneWidget);
+      expect(find.text('Bảng xếp hạng'), findsOneWidget);
       expect(find.byType(HomeRankShelf), findsOneWidget);
       // 书架下面的信息行和翻页器跟着当前那本走。
       expect(find.text('01 / 04'), findsOneWidget);

@@ -279,9 +279,11 @@ class _ReaderPlayerPillHostState extends State<ReaderPlayerPillHost> {
 
   void _togglePlayback() {
     if (!AudioPlaybackScope.togglePlayback(context, widget.bookId)) {
-      ScaffoldMessenger.maybeOf(
-        context,
-      )?.showSnackBar(const SnackBar(content: Text('Phát hiện tại chưa sẵn sàng, vui lòng thử lại sau')));
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        const SnackBar(
+          content: Text('Phát hiện tại chưa sẵn sàng, vui lòng thử lại sau'),
+        ),
+      );
     }
   }
 

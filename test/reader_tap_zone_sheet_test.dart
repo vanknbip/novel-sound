@@ -43,11 +43,11 @@ void main() {
   ) async {
     final pending = await openEditor(tester, defaultReaderTapZones);
     // Top-left cell shows 上一页; change it to 下一章.
-    await tester.tap(find.text('上一页').first);
+    await tester.tap(find.text('Trang trước').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('下一章'));
+    await tester.tap(find.text('Chương tiếp theo'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('完成'));
+    await tester.tap(find.text('Hoàn thành'));
     await tester.pumpAndSettle();
     final zones = await pending;
     expect(zones, isNotNull);
@@ -59,9 +59,9 @@ void main() {
     tester,
   ) async {
     final pending = await openEditor(tester, defaultReaderTapZones);
-    await tester.tap(find.text('单手模式'));
+    await tester.tap(find.text('Chế độ một tay'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('完成'));
+    await tester.tap(find.text('Hoàn thành'));
     await tester.pumpAndSettle();
     expect(await pending, oneHandReaderTapZones);
   });
@@ -69,16 +69,16 @@ void main() {
   testWidgets('fullscreen preset turns every cell but the center into next '
       'page', (tester) async {
     final pending = await openEditor(tester, defaultReaderTapZones);
-    await tester.tap(find.text('全屏翻页'));
+    await tester.tap(find.text('Lật trang toàn màn hình'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('完成'));
+    await tester.tap(find.text('Hoàn thành'));
     await tester.pumpAndSettle();
     expect(await pending, fullscreenReaderTapZones);
   });
 
   testWidgets('closing without 完成 discards the edits', (tester) async {
     final pending = await openEditor(tester, defaultReaderTapZones);
-    await tester.tap(find.text('单手模式'));
+    await tester.tap(find.text('Chế độ một tay'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('关闭'));
     await tester.pumpAndSettle();
@@ -93,7 +93,7 @@ void main() {
       ReaderTapZoneAction.nextPage,
     );
     final pending = await openEditor(tester, allNext);
-    await tester.tap(find.text('完成'));
+    await tester.tap(find.text('Hoàn thành'));
     await tester.pumpAndSettle();
     final zones = await pending;
     expect(zones, isNotNull);

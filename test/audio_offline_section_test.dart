@@ -138,8 +138,8 @@ void main() {
     await tester.pumpWidget(harness());
     await tester.pump();
 
-    expect(find.text('离线音频'), findsOneWidget);
-    expect(find.text('尚未下载音频'), findsOneWidget);
+    expect(find.text('Âm thanh offline'), findsOneWidget);
+    expect(find.text('Chưa tải âm thanh'), findsOneWidget);
     expect(find.text('下载剩余 2 章音频'), findsOneWidget);
     // 没有已下载内容时不提供删除。
     expect(find.byKey(const Key('audio_offline_remove')), findsNothing);
@@ -168,14 +168,14 @@ void main() {
 
     await tester.tap(find.byKey(const Key('audio_offline_remove')));
     await tester.pumpAndSettle();
-    expect(find.text('删除离线音频'), findsWidgets);
+    expect(find.text('Xóa âm thanh offline'), findsWidgets);
 
     await tester.tap(find.byKey(const Key('audio_offline_remove_confirm')));
     await tester.pump();
     await tester.pump();
 
     expect(store.removedBooks, ['book|toneA']);
-    expect(find.text('尚未下载音频'), findsOneWidget);
+    expect(find.text('Chưa tải âm thanh'), findsOneWidget);
   });
 
   testWidgets('the chapter cache sheet renders the audio section it is given', (

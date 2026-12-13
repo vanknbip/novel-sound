@@ -240,7 +240,9 @@ Future<int> transferDownload({
       source.qualityHeight < 0 ||
       source.keyHex.length > 128 ||
       DownloadRecord.fromMap(record.toMap()) == null) {
-    throw const DownloadTransferFailure.retryable('Nguồn tải xuống hoặc bản ghi không hợp lệ');
+    throw const DownloadTransferFailure.retryable(
+      'Nguồn tải xuống hoặc bản ghi không hợp lệ',
+    );
   }
   final oldLength = await files.length(files.part) ?? 0;
   run.check();
@@ -343,7 +345,9 @@ Future<int> transferDownload({
         throw DownloadTransferFailure.sourceHttp(response.statusCode);
       }
       if (encoding != null && encoding.toLowerCase() != 'identity') {
-        throw const DownloadTransferFailure.retryable('Mã hóa phản hồi tải xuống không hợp lệ');
+        throw const DownloadTransferFailure.retryable(
+          'Mã hóa phản hồi tải xuống không hợp lệ',
+        );
       }
       final total = validRange ? range.total : response.contentLength;
       if (total <= 0) {
@@ -357,7 +361,9 @@ Future<int> transferDownload({
         await run.sink!.flush();
         await run.closeIO();
         progress(0, null);
-        throw const DownloadTransferFailure.retryable('Máy chủ không cung cấp tổng độ dài tệp hợp lệ');
+        throw const DownloadTransferFailure.retryable(
+          'Máy chủ không cung cấp tổng độ dài tệp hợp lệ',
+        );
       }
       final allowance = validRange ? range.end - range.start + 1 : total;
       final identity = source.identity(
@@ -405,7 +411,9 @@ Future<int> transferDownload({
       await for (final chunk in response.timeout(readTimeout)) {
         run.check();
         if (chunk.length > allowance - responseReceived) {
-          throw const DownloadTransferFailure.retryable('Phản hồi tải xuống vượt độ dài đã khai báo');
+          throw const DownloadTransferFailure.retryable(
+            'Phản hồi tải xuống vượt độ dài đã khai báo',
+          );
         }
         responseReceived += chunk.length;
         sincePublish += chunk.length;
@@ -415,7 +423,9 @@ Future<int> transferDownload({
           final previous = await run.prefixReader!.read(compareCount);
           run.check();
           if (previous.length != compareCount) {
-            throw const DownloadTransferFailure.retryable('Phần tải dở đã thay đổi trong lúc kiểm tra');
+            throw const DownloadTransferFailure.retryable(
+              'Phần tải dở đã thay đổi trong lúc kiểm tra',
+            );
           }
           var equal = 0;
           while (equal < compareCount && previous[equal] == chunk[equal]) {
@@ -439,7 +449,9 @@ Future<int> transferDownload({
         }
         final append = chunk.length - appendFrom;
         if (append > total - received) {
-          throw const DownloadTransferFailure.retryable('Tệp tải xuống vượt tổng độ dài đã khai báo');
+          throw const DownloadTransferFailure.retryable(
+            'Tệp tải xuống vượt tổng độ dài đã khai báo',
+          );
         }
         if (append > 0) {
           await run.sink!.writeFrom(chunk, appendFrom);
@@ -453,14 +465,18 @@ Future<int> transferDownload({
       }
       run.check();
       if (responseReceived != allowance || !installed || received != total) {
-        throw const DownloadTransferFailure.retryable('Tải xuống chưa hoàn chỉnh');
+        throw const DownloadTransferFailure.retryable(
+          'Tải xuống chưa hoàn chỉnh',
+        );
       }
       await run.sink!.flush();
       run.check();
       await run.closeIO();
       run.check();
       if (await files.length(files.part) != total) {
-        throw const DownloadTransferFailure.retryable('Độ dài tệp tải xuống đã thay đổi');
+        throw const DownloadTransferFailure.retryable(
+          'Độ dài tệp tải xuống đã thay đổi',
+        );
       }
       run.check();
       progress(received, total);

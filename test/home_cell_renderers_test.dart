@@ -62,18 +62,18 @@ void main() {
     HomeCell? seen;
     HomeCellRenderers.register(511, (context, cell, {required onOpen}) {
       seen = cell;
-      return const Text('排行榜');
+      return const Text('Bảng xếp hạng');
     });
 
     final widget = HomeCellRenderers.build(
       ctx,
-      cellWith(511, name: '排行榜'),
+      cellWith(511, name: 'Bảng xếp hạng'),
       onOpen: (_) {},
     );
 
     expect(HomeCellRenderers.handles(511), isTrue);
     expect(HomeCellRenderers.count, 1);
-    expect(seen?.name, '排行榜');
+    expect(seen?.name, 'Bảng xếp hạng');
     expect(widget, isA<Text>());
     // 其他类型不受影响。
     expect(HomeCellRenderers.handles(384), isFalse);

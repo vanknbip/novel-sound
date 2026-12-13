@@ -15,7 +15,7 @@ Map<String, dynamic> _homepage() => {
           {
             'cell_id': 7098235271900037000,
             'cell_id_str': '7098235271900037133',
-            'cell_name': '排行榜',
+            'cell_name': 'Bảng xếp hạng',
             'rank_with_category_data': {
               'rank_algo_list': [
                 {'rank_name': '推荐榜', 'rank_algo': 101},
@@ -28,7 +28,7 @@ Map<String, dynamic> _homepage() => {
               'sub_info_list': [
                 {'info_id': 0, 'info_name': '全部', 'info_type': 1},
                 {'info_id': 37, 'info_name': '穿越', 'info_type': 1},
-                {'info_id': 19, 'info_name': '系统', 'info_type': 1},
+                {'info_id': 19, 'info_name': 'Hệ thống', 'info_type': 1},
               ],
             },
           },
@@ -89,7 +89,7 @@ void main() {
 
     test('reads the sub-categories', () {
       final catalog = RankCatalog.fromHomepagePayload(_homepage());
-      expect(catalog.categories.map((c) => c.name), ['全部', '穿越', '系统']);
+      expect(catalog.categories.map((c) => c.name), ['全部', '穿越', 'Hệ thống']);
       expect(catalog.categories.map((c) => c.id), [0, 37, 19]);
     });
 

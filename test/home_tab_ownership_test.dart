@@ -46,7 +46,7 @@ void main() {
                 // 里「听书」那一项也在（只是空的）。
                 return _page(
                   items: [_item('novel-page')],
-                  cells: [_cell(511, '排行榜'), _cell(384, '猜你喜欢')],
+                  cells: [_cell(511, 'Bảng xếp hạng'), _cell(384, '猜你喜欢')],
                   nextOffset: 12,
                   sessionId: 'session',
                   tabs: const [
@@ -97,7 +97,7 @@ void main() {
                   tabType == 5
                   ? _page(
                       items: [_item('novel-page')],
-                      cells: [_cell(511, '排行榜')],
+                      cells: [_cell(511, 'Bảng xếp hạng')],
                       nextOffset: 12,
                       sessionId: null,
                       tabs: const [HomeTabItem(type: 2, title: '推荐')],
@@ -240,7 +240,7 @@ void main() {
                 tabType == 5
                 ? _page(
                     items: [_item('novel-page')],
-                    cells: [_cell(511, '排行榜'), _cell(384, '猜你喜欢')],
+                    cells: [_cell(511, 'Bảng xếp hạng'), _cell(384, '猜你喜欢')],
                     nextOffset: 12,
                   )
                 : _page(items: [], cells: []),
@@ -287,7 +287,7 @@ void main() {
           // 用来证明拦截靠的是分桶身份，而不是卡片自称的种类）。
           searchLoader: (query, {int page = 1}) async => [
             SearchTab(
-              title: '综合',
+              title: 'Tổng hợp',
               items: [_item('novel-in-mixed-bucket', kind: 'audio')],
             ),
           ],
@@ -311,11 +311,13 @@ void main() {
       final provider = NotifierProvider<HomeNotifier, HomeState>(
         () => HomeNotifier(
           usesLocalTabs: true,
-          homepageLoader:
-              ({int tabType = 2, int offset = 0, String? sessionId}) async =>
-                  throw StateError('recommendations unavailable'),
+          homepageLoader: ({
+            int tabType = 2,
+            int offset = 0,
+            String? sessionId,
+          }) async => throw StateError('recommendations unavailable'),
           searchLoader: (query, {int page = 1}) async => [
-            SearchTab(title: '综合', items: [_item('novel-$page')]),
+            SearchTab(title: 'Tổng hợp', items: [_item('novel-$page')]),
           ],
         ),
       );
@@ -339,7 +341,7 @@ void main() {
             'tab_type': 2,
             'title': '推荐',
             'cell_data': [
-              {'show_type': 511, 'cell_name': '排行榜'},
+              {'show_type': 511, 'cell_name': 'Bảng xếp hạng'},
             ],
           },
           {'tab_type': 5, 'title': '听书'},

@@ -152,7 +152,7 @@ void main() {
       await tester.tap(find.byType(ReaderIllustration));
       await tester.pumpAndSettle();
       expect(find.byType(InteractiveViewer), findsOneWidget);
-      await tester.tap(find.byTooltip('关闭插图'));
+      await tester.tap(find.byTooltip('Đóng hình minh họa'));
       await tester.pumpAndSettle();
       expect(find.text('带图评论'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -165,7 +165,7 @@ void main() {
       expect(find.text('12条评论'), findsOneWidget);
       expect(find.text('共 15 条 · 2 段'), findsNothing);
       expect(find.text('全部'), findsNothing);
-      expect(find.text('最新'), findsNothing);
+      expect(find.text('Mới nhất'), findsNothing);
       expect(find.text('第 1 段 · 12'), findsNothing);
       expect(find.text('“对不起......”'), findsNothing);
       // 空态现在是一整块插画区（D8），文案随官方改成「这里缺个灵魂评论」。
@@ -262,11 +262,11 @@ void main() {
       expect(find.textContaining('同感', findRichText: true), findsOneWidget);
       expect(find.textContaining('我也这么想', findRichText: true), findsOneWidget);
       // 展开后：官方 b9i「收起」。
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(find.text('展开 2 条回复'), findsNothing);
 
       // 再点收起，回到可展开态且不重复请求。
-      await tester.tap(find.text('收起'));
+      await tester.tap(find.text('Thu gọn'));
       await tester.pumpAndSettle();
       expect(loads, 1);
       expect(find.text('展开 2 条回复'), findsOneWidget);
@@ -294,9 +294,9 @@ void main() {
           ],
         ),
       );
-      expect(find.text('作者'), findsOneWidget);
+      expect(find.text('Tác giả'), findsOneWidget);
       expect(
-        tester.getTopLeft(find.text('作者')).dy,
+        tester.getTopLeft(find.text('Tác giả')).dy,
         lessThan(tester.getTopLeft(find.text('作者留言')).dy),
       );
     });
@@ -317,7 +317,7 @@ void main() {
       final toggle = find.text('展开 2 条回复');
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      final retry = find.text('回复加载失败，点击重试');
+      final retry = find.text('Tải trả lời thất bại, chạm để thử lại');
       expect(retry, findsOneWidget);
       expect(toggle, findsOneWidget);
       await tester.tap(retry);
@@ -328,7 +328,7 @@ void main() {
         find.textContaining('重新加载的回复', findRichText: true),
         findsOneWidget,
       );
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
     });
 
     testWidgets('没有 replyLoader 时回复计数只读，不出现可点控件', (tester) async {
@@ -377,12 +377,12 @@ void main() {
 
       expect(find.text('没有回复的评论'), findsOneWidget);
       expect(find.text('展开 0 条回复'), findsNothing);
-      expect(find.text('回复'), findsNothing);
+      expect(find.text('Trả lời'), findsNothing);
       expect(
         find.byKey(const ValueKey('reader_reply_toggle_a1')),
         findsNothing,
       );
-      expect(find.text('暂无回复'), findsNothing);
+      expect(find.text('Chưa có phản hồi'), findsNothing);
       // 没有可点的 0 回复入口，自然也没有发出请求。
       expect(loads, 0);
       expect(tester.takeException(), isNull);
@@ -517,13 +517,13 @@ void main() {
         },
       );
       await tester.pumpAndSettle();
-      expect(find.text('评论加载失败'), findsOneWidget);
+      expect(find.text('Tải bình luận thất bại'), findsOneWidget);
       expect(find.text('12条评论'), findsOneWidget);
       await tester.tap(find.text('重试'));
       await tester.pumpAndSettle();
       expect(requested, [0, 0]);
       expect(find.text('重新加载的评论'), findsOneWidget);
-      expect(find.text('评论加载失败'), findsNothing);
+      expect(find.text('Tải bình luận thất bại'), findsNothing);
     });
 
     testWidgets('pages in more comments as the list reaches the bottom', (
@@ -637,7 +637,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(cursors, [null]);
       expect(find.text('补进来的第二条'), findsNothing);
-      await tester.tap(find.text('加载更多评论'));
+      await tester.tap(find.text('Tải thêm bình luận'));
       await tester.pumpAndSettle();
       expect(cursors, [null, '20']);
       expect(find.text('只有一条的第一页'), findsOneWidget);
@@ -803,8 +803,8 @@ void main() {
       await pumpReader(tester, ideasLoader: (_) async => ChapterIdeas.empty);
       await openControls(tester);
       // Bubbles replaced the menu row; the primary actions remain.
-      expect(find.text('段评'), findsNothing);
-      expect(find.text('目录'), findsOneWidget);
+      expect(find.text('Bình luận đoạn'), findsNothing);
+      expect(find.text('Mục lục'), findsOneWidget);
       // 缓存挪进了顶栏「更多阅读操作」菜单。
       await tester.tap(find.byKey(const ValueKey('reader-header-more')));
       await tester.pumpAndSettle();
@@ -817,10 +817,10 @@ void main() {
         ideasLoader: (_) async => throw StateError('offline'),
       );
       await openControls(tester);
-      expect(find.text('段评'), findsNothing);
+      expect(find.text('Bình luận đoạn'), findsNothing);
       expect(tester.takeException(), isNull);
       // The primary actions stay available.
-      expect(find.text('目录'), findsOneWidget);
+      expect(find.text('Mục lục'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('reader-header-more')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('reader-cache')), findsOneWidget);
@@ -837,7 +837,7 @@ void main() {
       );
       expect(calls, ['c1']);
       await openControls(tester);
-      await tester.tap(find.byTooltip('下一章'));
+      await tester.tap(find.byTooltip('Chương tiếp theo'));
       await pumpReaderAndSettle(tester);
       expect(calls, ['c1', 'c2']);
     });

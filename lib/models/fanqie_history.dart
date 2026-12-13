@@ -27,16 +27,21 @@ class FanqieHistoryPage {
 
   factory FanqieHistoryPage.parse(Map<String, dynamic> envelope) {
     if (envelope['code'] != 0 && envelope['code'] != '0') {
-      throw const FormatException('Fanqie không trả về kết quả thành công, vui lòng đăng nhập lại rồi thử lại');
+      throw const FormatException(
+        'Fanqie không trả về kết quả thành công, vui lòng đăng nhập lại rồi thử lại',
+      );
     }
     final data = envelope['data'];
     if (data is! Map ||
         data['data_list'] is! List ||
         data['has_more'] is! bool) {
-      throw const FormatException('Định dạng phản hồi lịch sử Fanqie không tương thích');
+      throw const FormatException(
+        'Định dạng phản hồi lịch sử Fanqie không tương thích',
+      );
     }
     final items = data['data_list'] as List;
-    if (items.length > 10000) throw const FormatException('Lịch sử vượt quá giới hạn');
+    if (items.length > 10000)
+      throw const FormatException('Lịch sử vượt quá giới hạn');
     final offset = _integer(data['next_offset']);
     if (offset == null || offset < 0) {
       throw const FormatException('Con trỏ phân trang lịch sử không hợp lệ');
@@ -156,11 +161,15 @@ class FanqieHistoryPreview {
       throw const FormatException('Tệp không phải JSON UTF-8 hợp lệ');
     }
     if (raw is! Map<String, dynamic>) {
-      throw const FormatException('Hãy chọn phản hồi JSON của API read_history chính thức');
+      throw const FormatException(
+        'Hãy chọn phản hồi JSON của API read_history chính thức',
+      );
     }
     final page = FanqieHistoryPage.parse(raw);
     if (page.hasMore) {
-      throw const FormatException('Phản hồi này còn trang tiếp theo, vui lòng lấy lịch sử đầy đủ trước để tránh tưởng rằng đã nhập tất cả');
+      throw const FormatException(
+        'Phản hồi này còn trang tiếp theo, vui lòng lấy lịch sử đầy đủ trước để tránh tưởng rằng đã nhập tất cả',
+      );
     }
     return FanqieHistoryPreview.fromRecords(
       page.records,

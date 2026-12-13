@@ -1,4 +1,5 @@
 import 'platform_channel.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
@@ -324,7 +325,8 @@ class ImportedBookStore {
       'pickBookFolder',
     );
     if (raw == null) return null;
-    final folderName = raw['folderName']?.toString().trim() ?? 'Thư mục đã chọn';
+    final folderName =
+        raw['folderName']?.toString().trim() ?? 'Thư mục đã chọn';
     final truncated = raw['truncated'] == true;
     final rawFiles = raw['files'];
     final files = <PickedBookDescriptor>[
@@ -637,9 +639,8 @@ class ImportedBookStore {
       final cover = parsed.cover;
       if (cover != null) {
         final name = 'cover.${cover.extension}';
-        await File(
-          '${staging.path}${Platform.pathSeparator}$name',
-        ).writeAsBytes(cover.bytes, flush: true);
+        await File('${staging.path}${Platform.pathSeparator}$name')
+            .writeAsBytes(cover.bytes, flush: true);
         coverFile = name;
       }
       String? sourceFile;
@@ -648,9 +649,8 @@ class ImportedBookStore {
         sourceFile = 'source.txt';
         final txtBytes = utf8.encode(parsed.normalizedTxtSource!);
         sourceSha256 = sha256.convert(txtBytes).toString();
-        await File(
-          '${staging.path}${Platform.pathSeparator}$sourceFile',
-        ).writeAsBytes(txtBytes, flush: true);
+        await File('${staging.path}${Platform.pathSeparator}$sourceFile')
+            .writeAsBytes(txtBytes, flush: true);
       } else if (parsed.format == 'epub') {
         sourceSha256 = sha256.convert(bytes).toString();
         final source = File(
@@ -690,13 +690,12 @@ class ImportedBookStore {
         chapters: chapters,
         chapterFiles: files,
       );
-      await File(
-        '${staging.path}${Platform.pathSeparator}book.json',
-      ).writeAsString(
-        jsonEncode(book._toManifest()),
-        encoding: utf8,
-        flush: true,
-      );
+      await File('${staging.path}${Platform.pathSeparator}book.json')
+          .writeAsString(
+            jsonEncode(book._toManifest()),
+            encoding: utf8,
+            flush: true,
+          );
       await staging.rename(target.path);
       // A re-import can reuse an id; never let that read a stale catalogue.
       _chapterManifests.remove(id);
@@ -713,7 +712,9 @@ class ImportedBookStore {
   Future<String> readTxtSource(String id) async {
     final record = await book(id);
     if (record == null || record.format != 'txt') {
-      throw const FormatException('Chỉ hỗ trợ chia lại mục lục cho sách TXT trên máy');
+      throw const FormatException(
+        'Chỉ hỗ trợ chia lại mục lục cho sách TXT trên máy',
+      );
     }
     final sourcePath = '${record.directory}${Platform.pathSeparator}source.txt';
     final sourceFile = File(sourcePath);
@@ -730,7 +731,8 @@ class ImportedBookStore {
       }
     }
     final reconstructed = parts.join('\n\n').trim();
-    if (reconstructed.isEmpty) throw const FormatException('Nội dung TXT cục bộ không khả dụng');
+    if (reconstructed.isEmpty)
+      throw const FormatException('Nội dung TXT cục bộ không khả dụng');
     return reconstructed;
   }
 
@@ -763,9 +765,8 @@ class ImportedBookStore {
       for (var i = 0; i < split.chapters.length; i++) {
         final ch = split.chapters[i];
         final name = 'chapter_${i.toString().padLeft(5, '0')}.txt';
-        await File(
-          '${staging.path}${Platform.pathSeparator}$name',
-        ).writeAsString(ch.text, encoding: utf8, flush: true);
+        await File('${staging.path}${Platform.pathSeparator}$name')
+            .writeAsString(ch.text, encoding: utf8, flush: true);
         files.add(name);
         chapters.add(
           Chapter(
@@ -776,9 +777,8 @@ class ImportedBookStore {
         );
       }
       final sourceBytes = utf8.encode(normalizedSource);
-      await File(
-        '${staging.path}${Platform.pathSeparator}source.txt',
-      ).writeAsBytes(sourceBytes, flush: true);
+      await File('${staging.path}${Platform.pathSeparator}source.txt')
+          .writeAsBytes(sourceBytes, flush: true);
       if (existing.coverFile != null) {
         final oldCover = File(
           '${bookDir.path}${Platform.pathSeparator}${existing.coverFile}',
@@ -808,13 +808,12 @@ class ImportedBookStore {
         chapters: chapters,
         chapterFiles: files,
       );
-      await File(
-        '${staging.path}${Platform.pathSeparator}book.json',
-      ).writeAsString(
-        jsonEncode(updated._toManifest()),
-        encoding: utf8,
-        flush: true,
-      );
+      await File('${staging.path}${Platform.pathSeparator}book.json')
+          .writeAsString(
+            jsonEncode(updated._toManifest()),
+            encoding: utf8,
+            flush: true,
+          );
       await bookDir.rename(backupDir.path);
       try {
         await staging.rename(bookDir.path);
@@ -907,7 +906,9 @@ class ImportedBookStore {
         uri.hasFragment ||
         !uri.path.startsWith('/') ||
         !isReaderEpubResourcePath(uri.path.substring(1))) {
-      throw const FormatException('Địa chỉ tài nguyên minh họa EPUB không hợp lệ');
+      throw const FormatException(
+        'Địa chỉ tài nguyên minh họa EPUB không hợp lệ',
+      );
     }
     // Do not use _root()/prepare here: a render fallback may only read files.
     final support = await _rootDirectoryProvider();
@@ -917,9 +918,8 @@ class ImportedBookStore {
       bookId,
     ].join(Platform.pathSeparator);
     final manifest = jsonDecode(
-      await File(
-        '$directory${Platform.pathSeparator}book.json',
-      ).readAsString(encoding: utf8),
+      await File('$directory${Platform.pathSeparator}book.json')
+          .readAsString(encoding: utf8),
     );
     if (manifest is! Map ||
         manifest['id'] != bookId ||
@@ -935,7 +935,9 @@ class ImportedBookStore {
       ].join(Platform.pathSeparator),
     );
     if (!await file.exists()) {
-      throw const FileSystemException('Tài nguyên ảnh minh họa EPUB cục bộ không tồn tại');
+      throw const FileSystemException(
+        'Tài nguyên ảnh minh họa EPUB cục bộ không tồn tại',
+      );
     }
     return file;
   }
@@ -1046,7 +1048,8 @@ class ImportedBookStore {
     final index = record.chapters.indexWhere(
       (chapter) => chapter.itemId == chapterId,
     );
-    if (index < 0) throw const FileSystemException('Không tìm thấy chương local');
+    if (index < 0)
+      throw const FileSystemException('Không tìm thấy chương local');
     final root = await _root();
     final file = File(
       [
@@ -1180,7 +1183,9 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
     if (!entry.isFile) continue;
     if (!isReaderEpubResourcePath(entry.name) ||
         resources.containsKey(entry.name)) {
-      throw const FormatException('Đường dẫn tài nguyên EPUB không hợp lệ hoặc bị trùng');
+      throw const FormatException(
+        'Đường dẫn tài nguyên EPUB không hợp lệ hoặc bị trùng',
+      );
     }
     if (entry.size > _maxBookFileBytes) {
       throw const FormatException('Một tài nguyên EPUB vượt quá 32MB');
@@ -1236,12 +1241,16 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
     if (!(item.mediaType.contains('xhtml') ||
         item.mediaType.contains('html') ||
         item.mediaType == 'image/svg+xml')) {
-      throw FormatException('Định dạng chương spine EPUB tạm thời chưa hỗ trợ: ${item.mediaType}');
+      throw FormatException(
+        'Định dạng chương spine EPUB tạm thời chưa hỗ trợ: ${item.mediaType}',
+      );
     }
     final path = _resolveArchiveHref(baseDirectory, item.href);
     final contentBytes = resources[path];
     if (path.isEmpty || contentBytes == null) {
-      throw const FormatException('Tệp chương spine EPUB không tồn tại hoặc đường dẫn không hợp lệ');
+      throw const FormatException(
+        'Tệp chương spine EPUB không tồn tại hoặc đường dẫn không hợp lệ',
+      );
     }
     final source = _decodeXmlBytes(contentBytes);
     final document = html_parser.parse(source, generateSpans: true);
@@ -1282,7 +1291,8 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
       ),
     );
   }
-  if (chapters.isEmpty) throw const FormatException('Trong EPUB không có chương đọc được');
+  if (chapters.isEmpty)
+    throw const FormatException('Trong EPUB không có chương đọc được');
   return ParsedImportedBook(
     title: title,
     author: author,
@@ -1571,7 +1581,8 @@ XmlElement? _firstElement(XmlDocument document, String localName) {
 }
 
 void _checkEpubZipLimits(Uint8List bytes) {
-  if (bytes.length < 22) throw const FormatException('Tệp EPUB không phải ZIP hợp lệ');
+  if (bytes.length < 22)
+    throw const FormatException('Tệp EPUB không phải ZIP hợp lệ');
   final view = ByteData.sublistView(bytes);
   final minOffset = max(0, bytes.length - 65557);
   var endOffset = -1;

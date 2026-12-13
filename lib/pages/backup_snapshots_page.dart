@@ -66,7 +66,9 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
       _error = false;
     });
     try {
-      final meta = await _store.capture(reason: 'Snapshot điểm khôi phục tạo thủ công');
+      final meta = await _store.capture(
+        reason: 'Snapshot điểm khôi phục tạo thủ công',
+      );
       if (!mounted) return;
       setState(() {
         _message = 'Đã tạo bản chụp cục bộ (${meta.summary})';
@@ -120,7 +122,8 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
       }
       if (!mounted) return;
       setState(() {
-        _message = 'Đã quay lại bản chụp lúc ${_formatTime(meta.createdAt)}, dữ liệu và cài đặt trên máy đã có hiệu lực.';
+        _message =
+            'Đã quay lại bản chụp lúc ${_formatTime(meta.createdAt)}, dữ liệu và cài đặt trên máy đã có hiệu lực.';
       });
     } catch (e) {
       if (!mounted) return;
@@ -176,7 +179,11 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
                       key: const Key('snapshot-create-now'),
                       onPressed: _busy ? null : _createManualSnapshot,
                       icon: const Icon(LucideIcons.camera, size: 17),
-                      label: Text(_busy ? 'Đang xử lý…' : 'Tạo ngay ảnh chụp nhanh điểm khôi phục'),
+                      label: Text(
+                        _busy
+                            ? 'Đang xử lý…'
+                            : 'Tạo ngay ảnh chụp nhanh điểm khôi phục',
+                      ),
                     ),
                     if (_message case final message?) ...[
                       const SizedBox(height: 14),
@@ -278,7 +285,9 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
                                           LucideIcons.rotate_ccw,
                                           size: 15,
                                         ),
-                                        label: const Text('Khôi phục ảnh chụp này'),
+                                        label: const Text(
+                                          'Khôi phục ảnh chụp này',
+                                        ),
                                       ),
                                     ],
                                   ),

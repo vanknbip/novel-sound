@@ -36,7 +36,9 @@ class _PlaybackHotkeySettingsPageState
       final result = await action();
       if (!result.ok && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(result.errorMessage ?? 'Đặt phím tắt thất bại')),
+          SnackBar(
+            content: Text(result.errorMessage ?? 'Đặt phím tắt thất bại'),
+          ),
         );
       }
     } finally {

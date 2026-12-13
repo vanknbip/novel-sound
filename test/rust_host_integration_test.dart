@@ -128,9 +128,8 @@ void main() {
     File('${root.path}/config/config.json').writeAsStringSync(
       '{"algorithm_type":"8404","port":0,"anti_crawler":{"enabled":false,"redirect_url":""}}',
     );
-    File(
-      '${root.path}/config/device_pool.json',
-    ).writeAsStringSync(pooledDevicesJson());
+    File('${root.path}/config/device_pool.json')
+        .writeAsStringSync(pooledDevicesJson());
     File('${root.path}/src/ok.txt').writeAsStringSync('0123456789');
     File('${root.path}/outside.txt').writeAsStringSync('OFFLINE_TEST_MARKER');
     mockRequests.clear();
@@ -179,71 +178,65 @@ void main() {
     return ApiClient(transport: transport);
   }
 
-  test(
-    'paragraph reply count and opaque cursor reach upstream through shipped core',
-    () async {
-      final api = await startApiClient();
-      mockPayload = jsonEncode({
-        'code': 0,
-        'data': {
-          'reply_list': [
-            {
-              'reply_id': 'r1',
-              'common': {
-                'content': {'text': 'first'},
-              },
+  test('paragraph reply count and opaque cursor reach upstream through shipped core', () async {
+    final api = await startApiClient();
+    mockPayload = jsonEncode({
+      'code': 0,
+      'data': {
+        'reply_list': [
+          {
+            'reply_id': 'r1',
+            'common': {
+              'content': {'text': 'first'},
             },
-          ],
-          'comment_list_info': {
-            'cursor': 'opaque+next/=',
-            'has_more': true,
-            'total': 2,
           },
+        ],
+        'comment_list_info': {
+          'cursor': 'opaque+next/=',
+          'has_more': true,
+          'total': 2,
         },
-      });
-      const comment = BookComment(id: '123');
-      final first = await api.paragraphCommentReplies(
-        '456',
-        '789',
-        comment,
-        count: 2,
-      );
-      expect(first.replies.single.id, 'r1');
-      expect(mockBodies.single['count'], 2);
-      expect(mockBodies.single, isNot(contains('cursor')));
-      expect(
-        (mockBodies.single['business_param'] as Map)['need_count'],
-        isTrue,
-      );
-      mockPayload = jsonEncode({
-        'code': 0,
-        'data': {
-          'reply_list': [
-            {
-              'reply_id': 'r2',
-              'common': {
-                'content': {'text': 'second'},
-              },
+      },
+    });
+    const comment = BookComment(id: '123');
+    final first = await api.paragraphCommentReplies(
+      '456',
+      '789',
+      comment,
+      count: 2,
+    );
+    expect(first.replies.single.id, 'r1');
+    expect(mockBodies.single['count'], 2);
+    expect(mockBodies.single, isNot(contains('cursor')));
+    expect((mockBodies.single['business_param'] as Map)['need_count'], isTrue);
+    mockPayload = jsonEncode({
+      'code': 0,
+      'data': {
+        'reply_list': [
+          {
+            'reply_id': 'r2',
+            'common': {
+              'content': {'text': 'second'},
             },
-          ],
-          'comment_list_info': {'cursor': 'done', 'has_more': false},
-        },
-      });
-      final next = await api.paragraphCommentReplies(
-        '456',
-        '789',
-        comment,
-        count: 2,
-        cursor: first.cursor,
-      );
-      expect(next.replies.single.id, 'r2');
-      expect(next.hasMore, isFalse);
-      expect(mockBodies, hasLength(2));
-      expect(mockBodies.last['cursor'], 'opaque+next/=');
-      expect(mockBodies.last['count'], 2);
-      expect((mockBodies.last['business_param'] as Map)['need_count'], isFalse);
-    },
-  );
+          },
+        ],
+        'comment_list_info': {'cursor': 'done', 'has_more': false},
+      },
+    });
+    final next = await api.paragraphCommentReplies(
+      '456',
+      '789',
+      comment,
+      count: 2,
+      cursor: first.cursor,
+    );
+    expect(next.replies.single.id, 'r2');
+    expect(next.hasMore, isFalse);
+    expect(mockBodies, hasLength(2));
+    expect(mockBodies.last['cursor'], 'opaque+next/=');
+    expect(mockBodies.last['count'], 2);
+    expect((mockBodies.last['business_param'] as Map)['need_count'], isFalse);
+  });
 
   test(
     'the real FFI path initializes, serves static files and reaches upstream',
@@ -459,53 +452,47 @@ void main() {
     },
   );
 
-  test(
-    'persisted proxy respects the host platform and restart restores default routing',
-    () async {
-      final proxy = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-      final proxied = <Uri>[];
-      proxy.listen((request) async {
-        proxied.add(request.uri);
-        request.response.headers.contentType = ContentType.json;
-        request.response.write('{"code":0,"data":{"search_tabs":[]}}');
-        await request.response.close();
-      });
-      final backend = BackendService(
-        assets: _HostAssets(pooledDevicesJson()),
-        supportDirectory: () async => root,
-        transport: RustBackendTransport(mockUpstreamOrigin: mockOrigin),
-        startupTimeout: const Duration(seconds: 10),
-      );
-      addTearDown(() async {
-        await backend.stop();
-        await proxy.close(force: true);
-      });
-      await NetworkProxyPreferences.instance.save(
-        NetworkProxyConfig(
-          enabled: true,
-          url: 'http://127.0.0.1:${proxy.port}',
-        ),
-      );
-      await backend.start();
-      final api = ApiClient(transport: backend.transport);
-      expect(await api.health(), isTrue);
-      await api.search('proxy');
-      if (Platform.isWindows || Platform.isLinux) {
-        expect(proxied, isNotEmpty);
-        expect(mockRequests, isEmpty);
-      } else {
-        expect(proxied, isEmpty);
-        expect(mockRequests, isNotEmpty);
-      }
-      final directCount = mockRequests.length;
-      final proxyCount = proxied.length;
-      await NetworkProxyPreferences.instance.save(const NetworkProxyConfig());
-      await backend.restartForConfiguration();
-      await api.search('direct');
-      expect(proxied.length, proxyCount);
-      expect(mockRequests.length, greaterThan(directCount));
-    },
-  );
+  test('persisted proxy respects the host platform and restart restores default routing', () async {
+    final proxy = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final proxied = <Uri>[];
+    proxy.listen((request) async {
+      proxied.add(request.uri);
+      request.response.headers.contentType = ContentType.json;
+      request.response.write('{"code":0,"data":{"search_tabs":[]}}');
+      await request.response.close();
+    });
+    final backend = BackendService(
+      assets: _HostAssets(pooledDevicesJson()),
+      supportDirectory: () async => root,
+      transport: RustBackendTransport(mockUpstreamOrigin: mockOrigin),
+      startupTimeout: const Duration(seconds: 10),
+    );
+    addTearDown(() async {
+      await backend.stop();
+      await proxy.close(force: true);
+    });
+    await NetworkProxyPreferences.instance.save(
+      NetworkProxyConfig(enabled: true, url: 'http://127.0.0.1:${proxy.port}'),
+    );
+    await backend.start();
+    final api = ApiClient(transport: backend.transport);
+    expect(await api.health(), isTrue);
+    await api.search('proxy');
+    if (Platform.isWindows || Platform.isLinux) {
+      expect(proxied, isNotEmpty);
+      expect(mockRequests, isEmpty);
+    } else {
+      expect(proxied, isEmpty);
+      expect(mockRequests, isNotEmpty);
+    }
+    final directCount = mockRequests.length;
+    final proxyCount = proxied.length;
+    await NetworkProxyPreferences.instance.save(const NetworkProxyConfig());
+    await backend.restartForConfiguration();
+    await api.search('direct');
+    expect(proxied.length, proxyCount);
+    expect(mockRequests.length, greaterThan(directCount));
+  });
 
   test(
     'BackendService and ApiClient work end to end over the real core',
@@ -570,8 +557,7 @@ class _HostAssets extends CachingAssetBundle {
   final String poolJson;
 
   Map<String, String> get _contents => <String, String>{
-    'assets/config/config.json':
-        '{"algorithm_type":"8404","port":0,"anti_crawler":{"enabled":false,"redirect_url":""}}',
+    'assets/config/config.json': '{"algorithm_type":"8404","port":0,"anti_crawler":{"enabled":false,"redirect_url":""}}',
     'assets/config/device_pool.example.json': poolJson,
     'assets/config/filter.json': '{"routes":{}}',
   };

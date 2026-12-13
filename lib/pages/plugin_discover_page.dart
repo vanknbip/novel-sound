@@ -13,7 +13,14 @@ class PluginDiscoverPage extends StatefulWidget {
 }
 
 class _PluginDiscoverPageState extends State<PluginDiscoverPage> {
-  static const _genres = ['全部', 'Đô thị', 'Nghịch tập', 'Cổ trang', 'Hồi hộp', 'Sủng ngọt'];
+  static const _genres = [
+    '全部',
+    'Đô thị',
+    'Nghịch tập',
+    'Cổ trang',
+    'Hồi hộp',
+    'Sủng ngọt',
+  ];
   String _selectedGenre = '全部';
   PluginDiscoverResult? _result;
   String? _error;

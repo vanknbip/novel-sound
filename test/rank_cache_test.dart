@@ -19,8 +19,8 @@ RankEntry _entry(String id, int position) => RankEntry(
   id: id,
   title: '书 $id',
   cover: '',
-  author: '作者',
-  category: '都市',
+  author: 'Tác giả',
+  category: 'Đô thị',
   creationStatus: 0,
 );
 
@@ -108,7 +108,7 @@ void main() {
     expect(restored.hasMore, isTrue);
     expect(restored.entries[1].id, 'b');
     expect(restored.entries[1].statusLabel, '完结');
-    expect(restored.entries[1].metaLabel, contains('作者'));
+    expect(restored.entries[1].metaLabel, contains('Tác giả'));
   });
 
   test(
@@ -246,14 +246,13 @@ void main() {
         home: RankPage(
           rankCache: cache,
           catalogLoader: () async => _catalog(),
-          pageLoader:
-              ({
-                required rankId,
-                required algo,
-                required categoryId,
-                required offset,
-                required startAt,
-              }) => refreshed.future,
+          pageLoader: ({
+            required rankId,
+            required algo,
+            required categoryId,
+            required offset,
+            required startAt,
+          }) => refreshed.future,
         ),
       ),
     );
@@ -288,14 +287,13 @@ void main() {
         home: RankPage(
           rankCache: cache,
           catalogLoader: () async => _catalog(),
-          pageLoader:
-              ({
-                required rankId,
-                required algo,
-                required categoryId,
-                required offset,
-                required startAt,
-              }) => throw StateError('offline'),
+          pageLoader: ({
+            required rankId,
+            required algo,
+            required categoryId,
+            required offset,
+            required startAt,
+          }) => throw StateError('offline'),
         ),
       ),
     );
@@ -320,14 +318,13 @@ void main() {
         home: RankPage(
           rankCache: cache,
           catalogLoader: () async => RankCatalog.empty,
-          pageLoader:
-              ({
-                required rankId,
-                required algo,
-                required categoryId,
-                required offset,
-                required startAt,
-              }) async => RankBoard(entries: [_entry('a', 1)], hasMore: false),
+          pageLoader: ({
+            required rankId,
+            required algo,
+            required categoryId,
+            required offset,
+            required startAt,
+          }) async => RankBoard(entries: [_entry('a', 1)], hasMore: false),
         ),
       ),
     );

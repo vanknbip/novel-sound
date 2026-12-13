@@ -178,7 +178,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('download-select-all')));
     await tester.pumpAndSettle();
     expect(find.text('下载 (3)'), findsOneWidget);
-    expect(find.text('取消全选'), findsOneWidget);
+    expect(find.text('Bỏ chọn tất cả'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('download-select-all')));
     await tester.pumpAndSettle();
     expect(find.text('下载 (0)'), findsOneWidget);
@@ -322,7 +322,7 @@ void main() {
     );
     await pumpSheet(tester, episodeCount: 3, engine: engine);
 
-    expect(find.text('画质'), findsOneWidget);
+    expect(find.text('Chất lượng hình ảnh'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('download-quality-720')));
     await tester.pumpAndSettle();
     expect(DramaCachePreferences.instance.downloadHeight.value, 720);
@@ -375,13 +375,16 @@ void main() {
     await pumpSheet(tester, episodeCount: 8, currentIndex: 1);
     final prefs = DramaCachePreferences.instance;
     expect(prefs.ahead.value, DramaCachePreferences.defaultAhead);
-    expect(find.text('边看边缓存'), findsOneWidget);
+    expect(find.text('Vừa xem vừa lưu cache'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('download-auto-cache-switch')));
     await tester.pumpAndSettle();
 
     expect(prefs.ahead.value, 0);
-    expect(find.text('已关闭，手动缓存不受影响'), findsOneWidget);
+    expect(
+      find.text('Đã tắt, lưu đệm thủ công không bị ảnh hưởng'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('画质/快捷/自动缓存选择器统一用 HomeChip', (tester) async {

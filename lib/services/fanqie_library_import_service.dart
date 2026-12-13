@@ -1,4 +1,5 @@
 import 'platform_channel.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -75,25 +76,32 @@ class FanqieLibraryImportService {
         if (bytes == null) throw const FormatException('原始分卷缺失，未导入');
         totalBytes += bytes.length;
         if (totalBytes > 128 * 1024 * 1024) {
-          throw const FormatException('Tổng các phần thu thập vượt 128 MB, chưa nhập');
+          throw const FormatException(
+            'Tổng các phần thu thập vượt 128 MB, chưa nhập',
+          );
         }
         final part = jsonDecode(utf8.decode(bytes));
         if (part is! Map ||
             part['format'] != 'fqapp.fanqie-library-part' ||
             part['version'] != 1 ||
             part['sources'] is! List) {
-          throw const FormatException('Định dạng phân quyển gốc không tương thích, chưa nhập');
+          throw const FormatException(
+            'Định dạng phân quyển gốc không tương thích, chưa nhập',
+          );
         }
         for (final source in part['sources'] as List) {
           if (source is! Map<String, dynamic>) {
-            throw const FormatException('Định dạng phản hồi gốc không tương thích, chưa nhập');
+            throw const FormatException(
+              'Định dạng phản hồi gốc không tương thích, chưa nhập',
+            );
           }
           parser.addSource(source);
         }
       }
     }
     final records = parser.records;
-    if (records.length > 10000) throw const FormatException('Truyện vượt quá 10000 cuốn, chưa nhập');
+    if (records.length > 10000)
+      throw const FormatException('Truyện vượt quá 10000 cuốn, chưa nhập');
     var matched = 0;
     var unresolved = 0;
     var done = 0;
@@ -112,12 +120,14 @@ class FanqieLibraryImportService {
           try {
             checkCancelled();
             final record = records[index];
-            progress('Đang phân tích truyện ${++done}/${records.length}, đã khớp $matched chương');
+            progress(
+              'Đang phân tích truyện ${++done}/${records.length}, đã khớp $matched chương',
+            );
             final chapterId = record['chapterId'];
             if (chapterId == null) continue;
-            final chapters = (await load(
-              record['id'] as String,
-            )).expand((volume) => volume).toList();
+            final chapters = (await load(record['id'] as String))
+                .expand((volume) => volume)
+                .toList();
             if (resolveFanqieChapter(record, chapters)) {
               matched++;
             } else {

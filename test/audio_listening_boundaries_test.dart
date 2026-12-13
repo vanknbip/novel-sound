@@ -66,8 +66,8 @@ void main() {
           player: player,
           surfaceSize: const Size(1280, 800),
         );
-        expect(find.text('章节目录'), findsOneWidget);
-        expect(find.text('同步字幕'), findsOneWidget);
+        expect(find.text('Mục lục chương'), findsOneWidget);
+        expect(find.text('Đồng bộ phụ đề'), findsOneWidget);
         expect(find.byType(TabBar), findsOneWidget);
         tester.binding.handleAppLifecycleStateChanged(
           AppLifecycleState.inactive,
@@ -121,7 +121,11 @@ void main() {
         // autoAdvance=true 时从末章起播：官方 `v7` 对末章给的是书末提示，
         // 其余情况才是「本章已播完」。
         expect(
-          find.text(autoAdvance ? '已播完最新章节，去听听其它内容吧' : '本章已播完'),
+          find.text(
+            autoAdvance
+                ? 'Đã phát xong chương mới nhất, đi nghe nội dung khác nhé'
+                : 'Chương này đã phát xong',
+          ),
           findsOneWidget,
         );
       },
@@ -170,7 +174,7 @@ void main() {
     await _flush(tester);
     expect(player.disposed, isFalse);
     expect(find.byKey(const Key('audio_advance_banner')), findsNothing);
-    expect(find.text('播放出错，请稍后重试'), findsNothing);
+    expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsNothing);
     expect(ListeningSession.instance.chapterId, '1');
     expect(ListeningSession.instance.playing, isFalse);
     expect(ListeningSession.instance.completed, isFalse);
@@ -190,11 +194,11 @@ void main() {
           const NativePlaybackException('Playback failed', errorCode: 2001),
         );
         await _flush(tester);
-        expect(find.text('播放出错，请稍后重试'), findsOneWidget);
+        expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsOneWidget);
         expect(find.byKey(const Key('audio_advance_banner')), findsNothing);
         await tester.pump(const Duration(seconds: 5));
         await _flush(tester);
-        expect(find.text('播放出错，请稍后重试'), findsOneWidget);
+        expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsOneWidget);
         expect(ListeningSession.instance.playing, isFalse);
         expect(player.disposed, isTrue);
         expect(requests, ['1']);
@@ -319,16 +323,16 @@ void main() {
     await _flush(tester);
     next.completeError(StateError('next chapter source unavailable'));
     await _flush(tester);
-    expect(find.text('播放出错，请稍后重试'), findsOneWidget);
+    expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsOneWidget);
     expect(player.disposed, isTrue);
     await tester.pump(const Duration(seconds: 5));
     await _flush(tester);
-    expect(find.text('播放出错，请稍后重试'), findsOneWidget);
+    expect(find.text('Phát bị lỗi, vui lòng thử lại sau'), findsOneWidget);
     expect(ListeningSession.instance.playing, isFalse);
     expect(requests, ['1', '2', '2']);
   });
 
-  for (final choice in ['听完本章', '15 分钟后']) {
+  for (final choice in ['Nghe hết chương này', '15 分钟后']) {
     testWidgets('$choice prevents automatic next at the sleep boundary', (
       tester,
     ) async {

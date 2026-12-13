@@ -10,17 +10,16 @@ import 'reader_settings_widgets.dart';
 
 enum ReaderTypographyCategory { all, font, paragraph, page }
 
-typedef ReaderTypographySliderBuilder =
-    Widget Function({
-      required String id,
-      required String label,
-      required double current,
-      required double min,
-      required double max,
-      required int divisions,
-      required String Function(double) format,
-      required ReaderPreferences Function(ReaderPreferences, double) apply,
-    });
+typedef ReaderTypographySliderBuilder = Widget Function({
+  required String id,
+  required String label,
+  required double current,
+  required double min,
+  required double max,
+  required int divisions,
+  required String Function(double) format,
+  required ReaderPreferences Function(ReaderPreferences, double) apply,
+});
 
 /// fqapp's typography limits and persistence with Wenku8 value controls.
 /// The host decorates individual controls, keeping their layout during preview.
@@ -142,7 +141,8 @@ class ReaderTypographySettings extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (_shows(ReaderTypographyCategory.font)) ...[
-          if (compact) const ReaderSettingsSectionHeader(title: 'Văn bản và tiêu đề'),
+          if (compact)
+            const ReaderSettingsSectionHeader(title: 'Văn bản và tiêu đề'),
           _slider(
             id: 'reader-font-size',
             label: 'Cỡ chữ',
@@ -662,7 +662,10 @@ class ReaderTypographySettings extends StatelessWidget {
               }),
             ),
           ),
-          child: const Text('Khôi phục bố cục mặc định', style: TextStyle(fontSize: 12)),
+          child: const Text(
+            'Khôi phục bố cục mặc định',
+            style: TextStyle(fontSize: 12),
+          ),
         ),
       ),
     );

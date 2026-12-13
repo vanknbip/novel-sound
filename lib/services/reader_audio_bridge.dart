@@ -1,16 +1,17 @@
 part of '../pages/audio_page.dart';
 
 /// 测试缝的函数形状：拦截后台起播。
-typedef BackgroundStartHandler =
-    Future<bool> Function(BuildContext context, AudioPage request);
+typedef BackgroundStartHandler = Future<bool> Function(
+  BuildContext context,
+  AudioPage request,
+);
 
 /// 测试缝的函数形状：拦截段落锚点跳转。
-typedef ParagraphJumpHandler =
-    bool Function(
-      String chapterId, {
-      required int? paraIndex,
-      required int ordinal,
-    });
+typedef ParagraphJumpHandler = bool Function(
+  String chapterId, {
+  required int? paraIndex,
+  required int ordinal,
+});
 
 /// 测试缝的函数形状：拦截句级/段首毫秒跳转。
 typedef ChapterJumpHandler = bool Function(String chapterId, Duration position);
@@ -483,7 +484,9 @@ abstract final class ReaderAudioBridge {
                                 final confirmed = await showDialog<bool>(
                                   context: sheetContext,
                                   builder: (dialogContext) => AlertDialog(
-                                    title: const Text('Chuyển sang người thật kể sách?'),
+                                    title: const Text(
+                                      'Chuyển sang người thật kể sách?',
+                                    ),
                                     content: const Text(
                                       'Sẽ tiếp nối theo mốc thời gian nội dung, nếu không định vị được sẽ bắt đầu từ lịch sử phiên bản đích hoặc đầu chương.'
                                       'Có thể bắt đầu lại từ trang này trong Thao tác đọc thêm → Cài đặt đọc → Nghe sách.',

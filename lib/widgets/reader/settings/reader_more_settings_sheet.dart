@@ -1,4 +1,5 @@
 import '../../../services/drama_feature_preferences.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
@@ -338,7 +339,10 @@ class _ReaderMoreSettingsSheetState
       // 高亮色板：第一枚「自动」跟随当前背景派生（背景同色系深一档），
       // 后面是可选的固定色。关掉高亮时不必展示。
       if (value.narrationHighlight) ...[
-        ReaderSettingsRow(label: 'Kiểu tô sáng', child: _highlightStylePicker()),
+        ReaderSettingsRow(
+          label: 'Kiểu tô sáng',
+          child: _highlightStylePicker(),
+        ),
         ReaderSettingsRow(label: 'Màu tô sáng', child: _highlightColorPicker()),
       ],
     ],

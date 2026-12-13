@@ -380,7 +380,7 @@ void main() {
 
     testWidgets('renders the heading, actors and roles', (tester) async {
       await pump(tester, SeriesDetail.fromPayload(_payload()).cast);
-      expect(find.text('演员表'), findsOneWidget);
+      expect(find.text('Danh sách diễn viên'), findsOneWidget);
       expect(find.text('2 位'), findsOneWidget);
       expect(find.text('张楸梓'), findsOneWidget);
       expect(find.text('饰 林汐'), findsOneWidget);
@@ -390,7 +390,7 @@ void main() {
 
     testWidgets('collapses to nothing without a cast', (tester) async {
       await pump(tester, const []);
-      expect(find.text('演员表'), findsNothing);
+      expect(find.text('Danh sách diễn viên'), findsNothing);
       expect(find.byKey(const Key('detail_cast_row')), findsNothing);
     });
 
@@ -430,7 +430,7 @@ void main() {
             readerStore: MemoryReaderStore(),
             detailLoader: (id, {String tab = '小说'}) async => const {},
             directoryLoader: (id, {String tab = '小说'}) async => [
-              [Chapter(itemId: 'e1', title: '第1集', volumeName: '剧集')],
+              [Chapter(itemId: 'e1', title: '第1集', volumeName: 'Tập phim')],
             ],
             seriesLoader: seriesLoader,
           ),
@@ -450,7 +450,7 @@ void main() {
         },
       );
       expect(requested, ['series-1']);
-      expect(find.text('演员表'), findsOneWidget);
+      expect(find.text('Danh sách diễn viên'), findsOneWidget);
       expect(find.text('张楸梓'), findsOneWidget);
     });
 
@@ -465,7 +465,7 @@ void main() {
         },
       );
       expect(requested, isEmpty);
-      expect(find.text('演员表'), findsNothing);
+      expect(find.text('Danh sách diễn viên'), findsNothing);
     });
 
     testWidgets('a failed cast load leaves the page usable', (tester) async {
@@ -474,7 +474,7 @@ void main() {
         kind: 'video',
         seriesLoader: (_) async => throw StateError('offline'),
       );
-      expect(find.text('演员表'), findsNothing);
+      expect(find.text('Danh sách diễn viên'), findsNothing);
       expect(tester.takeException(), isNull);
       // The page still renders its playable parts.
       expect(find.byKey(const Key('detail_read_button')), findsOneWidget);
@@ -486,7 +486,7 @@ void main() {
         kind: 'video',
         seriesLoader: (_) async => SeriesDetail.empty,
       );
-      expect(find.text('演员表'), findsNothing);
+      expect(find.text('Danh sách diễn viên'), findsNothing);
     });
   });
 }

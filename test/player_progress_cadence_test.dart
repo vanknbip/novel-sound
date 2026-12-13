@@ -55,7 +55,7 @@ void main() {
     await tester.pump();
     final baseline = store.writes.length;
 
-    await tester.tap(find.byTooltip('暂停'));
+    await tester.tap(find.byTooltip('Tạm dừng'));
     await tester.pump();
     expect(store.writes.length, baseline + 1, reason: '暂停必须立即保存，不能等下一个 5s 心跳');
     expect(store.writes.last['position'], 47);

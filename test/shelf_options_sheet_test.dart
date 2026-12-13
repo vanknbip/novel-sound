@@ -93,7 +93,7 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     expect(changes, isEmpty);
-    expect(find.text('请输入 1–100 本'), findsOneWidget);
+    expect(find.text('Hãy nhập 1–100 cuốn'), findsOneWidget);
     // The notice is a root-Overlay notice, not a page-level SnackBar.
     expect(find.byType(SnackBar), findsNothing);
     expect(tester.widget<CupertinoTextField>(input).controller!.text, '1');
@@ -246,9 +246,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('阅读状态'), findsOneWidget);
-    expect(find.text('书籍来源'), findsOneWidget);
-    expect(find.text('排列顺序'), findsOneWidget);
+    expect(find.text('Trạng thái đọc'), findsOneWidget);
+    expect(find.text('Nguồn sách'), findsOneWidget);
+    expect(find.text('Thứ tự sắp xếp'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('shelf-filter-sort-title')));
     expect(sorts.single, ShelfSort.title);
   });

@@ -300,11 +300,11 @@ void main() {
           );
           await pumpReaderAndSettle(tester);
           if (initial == 2) {
-            await tester.tap(find.text('收藏'));
+            await tester.tap(find.text('Yêu thích'));
             await pumpReaderAndSettle(tester);
           }
           final indicator = find.byKey(const Key('classic-tab-underline'));
-          final target = tester.getCenter(find.text('浏览历史')).dx;
+          final target = tester.getCenter(find.text('Lịch sử duyệt')).dx;
           final direction = initial == 0 ? 1 : -1;
           var previous = tester.getCenter(indicator).dx;
           if (swipe) {
@@ -317,7 +317,7 @@ void main() {
             previous = tester.getCenter(indicator).dx;
             await gesture.up();
           } else {
-            await tester.tap(find.text('浏览历史'));
+            await tester.tap(find.text('Lịch sử duyệt'));
           }
           await tester.pump();
           for (var frame = 0; frame < 45; frame++) {
@@ -361,7 +361,7 @@ void main() {
       final indicator = find.byKey(const Key('classic-tab-underline'));
       expect(
         tester.getCenter(indicator).dx,
-        closeTo(tester.getCenter(find.text('书架')).dx, 1.0),
+        closeTo(tester.getCenter(find.text('Kệ sách')).dx, 1.0),
       );
       await tester.binding.setSurfaceSize(null);
     });
@@ -374,8 +374,12 @@ void main() {
           _app(_style(), disableAnimations: false),
         );
         await pumpReaderAndSettle(tester);
-        const labels = ['书架', '浏览历史', '收藏'];
-        const notices = ['书架暂无书籍', '未找到相关内容', '暂无收藏内容'];
+        const labels = ['Kệ sách', 'Lịch sử duyệt', 'Yêu thích'];
+        const notices = [
+          'Kệ sách chưa có sách',
+          'Không tìm thấy nội dung liên quan',
+          'Chưa có nội dung yêu thích',
+        ];
         // 先记录目标页静止时的位置，确保分页落位后的布局一致。
         await tester.tap(find.text(labels[target]));
         await pumpReaderAndSettle(tester);
@@ -474,12 +478,12 @@ void main() {
             ),
           )
           .position;
-      await tester.tap(find.text('浏览历史'));
+      await tester.tap(find.text('Lịch sử duyệt'));
       await pumpReaderAndSettle(tester);
       expect(find.text('组外条目'), findsNothing);
       historyPosition().jumpTo(400);
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('书架'));
+      await tester.tap(find.text('Kệ sách'));
       await pumpReaderAndSettle(tester);
 
       for (final cancel in [true, false]) {
@@ -537,7 +541,7 @@ void main() {
       expect(underline, findsOneWidget);
 
       // The underline sits on the centre of the selected tab label.
-      final shelfLabel = tester.getRect(find.text('书架'));
+      final shelfLabel = tester.getRect(find.text('Kệ sách'));
       final bar = tester.getRect(underline);
       expect(
         bar.center.dx,
@@ -546,9 +550,9 @@ void main() {
       );
 
       // After switching, it follows the new label.
-      await tester.tap(find.text('浏览历史'));
+      await tester.tap(find.text('Lịch sử duyệt'));
       await pumpReaderAndSettle(tester);
-      final nextLabel = tester.getRect(find.text('浏览历史'));
+      final nextLabel = tester.getRect(find.text('Lịch sử duyệt'));
       final nextBar = tester.getRect(underline);
       expect(
         nextBar.center.dx,
@@ -575,9 +579,9 @@ void main() {
         final style = _style();
         await pumpReaderWidget(tester, _app(style));
         await pumpReaderAndSettle(tester);
-        expect(find.text('书架'), findsOneWidget);
-        expect(find.text('浏览历史'), findsOneWidget);
-        expect(find.text('收藏'), findsOneWidget);
+        expect(find.text('Kệ sách'), findsOneWidget);
+        expect(find.text('Lịch sử duyệt'), findsOneWidget);
+        expect(find.text('Yêu thích'), findsOneWidget);
         expect(find.byKey(const Key('library-search-button')), findsOneWidget);
         expect(find.byKey(const Key('library-more-button')), findsOneWidget);
         // The header row is end-aligned; both glyph centers must sit on the
@@ -595,7 +599,7 @@ void main() {
         final picker = find.byKey(const Key('shelf-layout-picker'));
         expect(picker, findsOneWidget);
         expect(
-          find.descendant(of: picker, matching: find.text('宫格')),
+          find.descendant(of: picker, matching: find.text('Lưới')),
           findsOneWidget,
         );
         await tester.tap(picker);
@@ -615,7 +619,7 @@ void main() {
         final underlineBox = tester.getRect(
           find.byKey(const Key('classic-tab-underline')),
         );
-        final shelfTab = tester.getRect(find.text('书架'));
+        final shelfTab = tester.getRect(find.text('Kệ sách'));
         expect(
           underlineBox.center.dx,
           moreOrLessEquals(shelfTab.center.dx, epsilon: 2),
@@ -660,15 +664,15 @@ void main() {
           ),
         );
         await pumpReaderAndSettle(tester);
-        await tester.tap(find.text('收藏'));
+        await tester.tap(find.text('Yêu thích'));
         await pumpReaderAndSettle(tester);
         await tester.tap(
           find.byKey(const Key('library-collection-filter-manju')),
         );
         await pumpReaderAndSettle(tester);
-        expect(find.text('暂无漫剧'), findsOneWidget);
-        expect(find.text('找漫剧'), findsOneWidget);
-        expect(find.text('找短剧'), findsNothing);
+        expect(find.text('Chưa có truyện tranh động'), findsOneWidget);
+        expect(find.text('Tìm truyện tranh động'), findsOneWidget);
+        expect(find.text('Tìm phim ngắn'), findsNothing);
         // The header (tabs + toolbar) already takes ~110dp, so the notice
         // block must not sink below the screen's visual center (450 at this
         // surface size).
@@ -702,7 +706,7 @@ void main() {
           ),
         );
         await pumpReaderAndSettle(tester);
-        await tester.tap(find.text('收藏'));
+        await tester.tap(find.text('Yêu thích'));
         await pumpReaderAndSettle(tester);
         Rect block() => tester.getRect(
           find
@@ -721,7 +725,7 @@ void main() {
           find.byKey(const Key('library-collection-filter-manju')),
         );
         await pumpReaderAndSettle(tester);
-        expect(find.text('暂无漫剧'), findsOneWidget);
+        expect(find.text('Chưa có truyện tranh động'), findsOneWidget);
         final filteredCenter = block().center.dy;
         expect((filteredCenter - plainCenter).abs(), lessThan(2));
         expect(tester.takeException(), isNull);
@@ -1021,7 +1025,7 @@ void main() {
       await tester.tap(chip);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
-      expect(find.text('书籍分类'), findsOneWidget);
+      expect(find.text('Thể loại sách'), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
@@ -1107,7 +1111,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 350));
       expect(find.byType(BookshelfGridCard), findsNothing);
       expect(find.text('「睡前」暂无书籍'), findsOneWidget);
-      expect(find.text('未找到相关内容'), findsNothing);
+      expect(find.text('Không tìm thấy nội dung liên quan'), findsNothing);
       expect(
         find.descendant(of: chip, matching: find.text('睡前')),
         findsOneWidget,
@@ -1144,8 +1148,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 350));
 
       expect(find.text('「睡前」暂无书籍'), findsOneWidget);
-      expect(find.text('书架暂无书籍'), findsNothing);
-      expect(find.text('未找到相关内容'), findsNothing);
+      expect(find.text('Kệ sách chưa có sách'), findsNothing);
+      expect(find.text('Không tìm thấy nội dung liên quan'), findsNothing);
       expect(tester.takeException(), isNull);
       await pumpReaderWidget(tester, const SizedBox.shrink());
     });
@@ -1167,9 +1171,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
 
-      expect(find.text('没有符合筛选的书籍'), findsOneWidget);
+      expect(find.text('Không có sách nào khớp bộ lọc'), findsOneWidget);
       expect(find.text('「想读」暂无书籍'), findsNothing);
-      expect(find.text('未找到相关内容'), findsNothing);
+      expect(find.text('Không tìm thấy nội dung liên quan'), findsNothing);
       expect(tester.takeException(), isNull);
       await pumpReaderWidget(tester, const SizedBox.shrink());
     });
@@ -1210,7 +1214,7 @@ void main() {
       final picker = find.byKey(const Key('shelf-layout-picker'));
       expect(picker, findsOneWidget);
       expect(
-        find.descendant(of: picker, matching: find.text('宫格')),
+        find.descendant(of: picker, matching: find.text('Lưới')),
         findsOneWidget,
       );
       await tester.tap(picker);
@@ -1249,7 +1253,7 @@ void main() {
       // 行内文字（含 TextButton 标签）必须被钳制在 1.3 倍内：3x 下
       // 标签固有高度 ≈60px 会溢出 40 定高向行外绘制（纯视觉、无异常），
       // 钳制后 ≈26px 定高仍成立。
-      final label = tester.element(find.text('清除筛选'));
+      final label = tester.element(find.text('Xóa bộ lọc'));
       expect(
         MediaQuery.textScalerOf(label).scale(14),
         lessThanOrEqualTo(14 * 1.3 + 0.01),

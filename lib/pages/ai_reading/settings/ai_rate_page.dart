@@ -211,11 +211,16 @@ class _RateEditorState extends State<_RateEditor> {
       return;
     }
     if (currency.length != 3) {
-      setState(() => _error = 'Loại tiền tệ vui lòng điền mã 3 ký tự, ví dụ CNY');
+      setState(
+        () => _error = 'Loại tiền tệ vui lòng điền mã 3 ký tự, ví dụ CNY',
+      );
       return;
     }
     if (input == null || output == null || cache == null || reasoning == null) {
-      setState(() => _error = 'Đơn giá phải là số không nhỏ hơn 0, có thể để trống nghĩa là 0');
+      setState(
+        () => _error =
+            'Đơn giá phải là số không nhỏ hơn 0, có thể để trống nghĩa là 0',
+      );
       return;
     }
     final now = DateTime.now();
@@ -260,7 +265,10 @@ class _RateEditorState extends State<_RateEditor> {
               initialValue: _providerId,
               decoration: const InputDecoration(labelText: 'Nhà cung cấp'),
               items: [
-                const DropdownMenuItem(value: null, child: Text('Tất cả nhà cung cấp')),
+                const DropdownMenuItem(
+                  value: null,
+                  child: Text('Tất cả nhà cung cấp'),
+                ),
                 for (final item in providers)
                   DropdownMenuItem(value: item.id, child: Text(item.label)),
               ],
@@ -274,7 +282,10 @@ class _RateEditorState extends State<_RateEditor> {
               initialValue: _modelId,
               decoration: const InputDecoration(labelText: 'Mô hình'),
               items: [
-                const DropdownMenuItem(value: null, child: Text('Tất cả mô hình')),
+                const DropdownMenuItem(
+                  value: null,
+                  child: Text('Tất cả mô hình'),
+                ),
                 for (final item in models)
                   DropdownMenuItem(value: item, child: Text(item)),
               ],
@@ -290,7 +301,10 @@ class _RateEditorState extends State<_RateEditor> {
             _rateField(_input, 'Giá đầu vào / triệu token'),
             _rateField(_output, 'Giá đầu ra / triệu token'),
             _rateField(_cache, 'Giá cache hit / triệu token'),
-            _rateField(_reasoning, 'Giá suy luận / triệu token (để trống theo giá đầu ra)'),
+            _rateField(
+              _reasoning,
+              'Giá suy luận / triệu token (để trống theo giá đầu ra)',
+            ),
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),

@@ -63,7 +63,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Go fullscreen: a known landscape video pins landscape.
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
     expect(orientations.last, isNotNull);
     expect(orientations.pinnedPortraitOnly, isFalse);
@@ -91,7 +91,7 @@ void main() {
 
       await tester.pumpWidget(_app(player));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('全屏'));
+      await tester.tap(find.byTooltip('Toàn màn hình'));
       await tester.pumpAndSettle();
       // 尺寸未知时不发方向请求：沿用当前方向，连播切集不会突然翻一下（#59）。
       expect(orientations.requests, isEmpty);
@@ -119,7 +119,7 @@ void main() {
 
     await tester.pumpWidget(_app(first));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
     expect(orientations.last, ['DeviceOrientation.portraitUp']);
 
@@ -140,7 +140,7 @@ void main() {
 
     await tester.pumpWidget(_app(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
     expect(orientations.last, ['DeviceOrientation.portraitUp']);
 
@@ -186,7 +186,7 @@ void main() {
 
     // 通用播放器竖屏全屏的出口是运输条自带的「退出全屏」：贴底胶囊只给
     // 短剧，否则同屏两个等价出口（详看 video_player_chrome 里的那条门）。
-    await tester.tap(find.byTooltip('退出全屏'));
+    await tester.tap(find.byTooltip('Thoát toàn màn hình'));
     await tester.pumpAndSettle();
 
     // 之后的全屏按片源算：竖版片源铺满竖屏。退出全屏必须把控件带回来，
@@ -226,7 +226,7 @@ void main() {
       find.byKey(const ValueKey('player-fullscreen-pill')),
       findsOneWidget,
     );
-    expect(find.byTooltip('返回'), findsOneWidget);
+    expect(find.byTooltip('Quay lại'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 4));
     await tester.pumpWidget(const SizedBox.shrink());
@@ -327,9 +327,9 @@ void main() {
 
     await tester.pumpWidget(_app(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('退出全屏'));
+    await tester.tap(find.byTooltip('Thoát toàn màn hình'));
     await tester.pumpAndSettle();
     // An empty list means "follow the device again".
     expect(orientations.last, isEmpty);
@@ -348,7 +348,7 @@ void main() {
 
     await tester.pumpWidget(_app(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
     expect(orientations.pinnedPortraitOnly, isFalse);
 
@@ -387,7 +387,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('landscape-lock')), findsNothing);
       expect(find.byKey(const ValueKey('player-catalog-bar')), findsNothing);
-      expect(find.text('退出全屏'), findsOneWidget);
+      expect(find.text('Thoát toàn màn hình'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await player.dispose();
@@ -404,7 +404,7 @@ void main() {
 
     await tester.pumpWidget(_app(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('全屏'));
+    await tester.tap(find.byTooltip('Toàn màn hình'));
     await tester.pumpAndSettle();
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();

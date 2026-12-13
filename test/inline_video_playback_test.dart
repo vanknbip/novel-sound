@@ -38,7 +38,7 @@ void main() {
     var first = true;
     final session = InlineVideoPlayback(
       directoryLoader: (id, tab) async => [
-        [Chapter(itemId: '$id-1', title: '第 1 集', volumeName: '剧集')],
+        [Chapter(itemId: '$id-1', title: '第 1 集', volumeName: 'Tập phim')],
       ],
       contentLoader: (itemId, tab) async => {
         'video_url': 'https://example.invalid/$itemId.mp4',
@@ -98,7 +98,7 @@ void main() {
     );
     final session = InlineVideoPlayback(
       directoryLoader: (id, tab) async => [
-        [Chapter(itemId: '$id-1', title: '第 1 集', volumeName: '剧集')],
+        [Chapter(itemId: '$id-1', title: '第 1 集', volumeName: 'Tập phim')],
       ],
       contentLoader: (itemId, tab) async => {
         'video_url': 'https://example.invalid/$itemId-${++sourceCalls}.mp4',
@@ -186,8 +186,8 @@ void main() {
     final session = InlineVideoPlayback(
       directoryLoader: (id, tab) async => [
         [
-          Chapter(itemId: '$id-1', title: '第 1 集', volumeName: '剧集'),
-          Chapter(itemId: '$id-2', title: '第 2 集', volumeName: '剧集'),
+          Chapter(itemId: '$id-1', title: '第 1 集', volumeName: 'Tập phim'),
+          Chapter(itemId: '$id-2', title: '第 2 集', volumeName: 'Tập phim'),
         ],
       ],
       contentLoader: (itemId, tab) async => payload(itemId),
@@ -237,7 +237,7 @@ void main() {
     final players = <ControlledNativePlayer>[];
     final session = InlineVideoPlayback(
       directoryLoader: (id, tab) async => [
-        [Chapter(itemId: '$id-1', title: '第 1 集', volumeName: '剧集')],
+        [Chapter(itemId: '$id-1', title: '第 1 集', volumeName: 'Tập phim')],
       ],
       contentLoader: (itemId, tab) async => {
         'video_url': 'https://example.invalid/$itemId-720.mp4',
@@ -282,9 +282,9 @@ void main() {
     final session = InlineVideoPlayback(
       directoryLoader: (id, tab) async => [
         [
-          Chapter(itemId: '$id-1', title: '第 1 集', volumeName: '剧集'),
-          Chapter(itemId: '$id-2', title: '第 2 集', volumeName: '剧集'),
-          Chapter(itemId: '$id-3', title: '第 3 集', volumeName: '剧集'),
+          Chapter(itemId: '$id-1', title: '第 1 集', volumeName: 'Tập phim'),
+          Chapter(itemId: '$id-2', title: '第 2 集', volumeName: 'Tập phim'),
+          Chapter(itemId: '$id-3', title: '第 3 集', volumeName: 'Tập phim'),
         ],
       ],
       contentLoader: (itemId, tab) async => {

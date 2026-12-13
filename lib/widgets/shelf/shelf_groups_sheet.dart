@@ -94,7 +94,9 @@ Future<String?> showShelfGroupsSheet(
     if (context.mounted) {
       showShelfFeedback(
         context,
-        error is FormatException ? error.message : 'Lưu thể loại thất bại, vui lòng thử lại',
+        error is FormatException
+            ? error.message
+            : 'Lưu thể loại thất bại, vui lòng thử lại',
       );
     }
     return null;
@@ -150,9 +152,13 @@ Future<String?> _chooseAuthor(
     builder: (sheet) => ListView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
       children: [
-        const ArchiveSection(title: 'Phân loại theo tác giả', code: 'LIBRARY / AUTHORS'),
+        const ArchiveSection(
+          title: 'Phân loại theo tác giả',
+          code: 'LIBRARY / AUTHORS',
+        ),
         const SizedBox(height: 16),
-        if (authors.isEmpty) const AppText('Thư viện hiện tại chưa có thông tin tác giả'),
+        if (authors.isEmpty)
+          const AppText('Thư viện hiện tại chưa có thông tin tác giả'),
         for (final author in authors)
           GlassTextButton(
             key: ValueKey('category-author-$author'),
@@ -187,7 +193,10 @@ class _CategoriesSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const ArchiveSection(title: 'Thể loại sách', code: 'LIBRARY / CATEGORIES'),
+        const ArchiveSection(
+          title: 'Thể loại sách',
+          code: 'LIBRARY / CATEGORIES',
+        ),
         const SizedBox(height: 8),
         for (final entry in {
           ShelfCategory.all: '全部书籍',
@@ -310,7 +319,10 @@ class _AssignSheet extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
     children: [
-      const ArchiveSection(title: 'Chuyển đến thể loại', code: 'LIBRARY / ORGANIZE'),
+      const ArchiveSection(
+        title: 'Chuyển đến thể loại',
+        code: 'LIBRARY / ORGANIZE',
+      ),
       const SizedBox(height: 16),
       for (final entry in {
         ShelfCategory.unfiled: '未分类',
@@ -341,7 +353,10 @@ class _ReadOnlyCategories extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const ArchiveSection(title: 'Thể loại sách', code: 'LIBRARY / CATEGORIES'),
+        const ArchiveSection(
+          title: 'Thể loại sách',
+          code: 'LIBRARY / CATEGORIES',
+        ),
         const SizedBox(height: 16),
         const AppText('Thể loại tạm thời không khả dụng, vui lòng thử lại sau'),
         const SizedBox(height: 12),

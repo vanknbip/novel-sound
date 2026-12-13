@@ -148,7 +148,7 @@ void main() {
     expect(calls, ['凡人']);
     expect(find.text('凡人修仙传'), findsOneWidget);
     // 书旗是分段的最后一段，番茄那 6 个分类仍在同一行。
-    for (final label in ['综合', '小说', '短剧', '漫剧', '漫画', '听书']) {
+    for (final label in ['Tổng hợp', '小说', '短剧', '漫剧', '漫画', '听书']) {
       expect(searchSegment(label), findsOneWidget);
     }
   });
@@ -175,8 +175,8 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
 
-    expect(find.text('没有找到相关故事'), findsOneWidget);
-    expect(find.text('搜索失败，请稍后重试'), findsNothing);
+    expect(find.text('Không tìm thấy câu chuyện liên quan'), findsOneWidget);
+    expect(find.text('Tìm kiếm thất bại, vui lòng thử lại sau'), findsNothing);
   });
 
   testWidgets('a restored rating filter does not hide shuqi results', (
@@ -224,6 +224,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('凡人修仙传'), findsOneWidget);
-    expect(find.text('已加载结果中暂无达到评分的作品'), findsNothing);
+    expect(
+      find.text(
+        'Trong kết quả đã tải tạm thời không có tác phẩm đạt điểm đánh giá',
+      ),
+      findsNothing,
+    );
   });
 }

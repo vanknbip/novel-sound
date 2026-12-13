@@ -26,12 +26,12 @@ void main() {
         ],
         'dim': [
           {'name': '全部', 'value': '0'},
-          {'name': '主题', 'value': '1048576'},
+          {'name': 'Chủ đề giao diện', 'value': '1048576'},
           {'name': '角色', 'value': '3145728'},
         ],
       },
       'down_category': [
-        {'name': '都市', 'dim': '1048576', 'id': '1', 'tag': 1},
+        {'name': 'Đô thị', 'dim': '1048576', 'id': '1', 'tag': 1},
         {'name': '玄幻', 'dim': '1048576', 'id': '2'},
         {'name': '女帝', 'dim': '3145728', 'id': '3'},
       ],
@@ -69,7 +69,7 @@ void main() {
     expect(find.byKey(const ValueKey('category_dim_1')), findsOneWidget);
     // 右侧分组堆叠：首组=全量瓦片，其余 dim 各一组，「都市」在
     // 热门标签组和主题组各出现一次。
-    expect(find.text('热门标签'), findsWidgets);
+    expect(find.text('Thẻ phổ biến'), findsWidgets);
     expect(find.byKey(const ValueKey('category_tile_1_都市')), findsNWidgets(2));
     expect(find.byKey(const ValueKey('category_tile_3_女帝')), findsNWidgets(2));
   });
@@ -174,7 +174,7 @@ void main() {
           ],
           'dim': [
             {'name': '全部', 'value': '0'},
-            {'name': '主题', 'value': '1048576'},
+            {'name': 'Chủ đề giao diện', 'value': '1048576'},
           ],
         },
         'down_category': [
@@ -311,7 +311,7 @@ void main() {
 
     // 失败后不能卡在 loading：旧实现里重试会被 `_loading` 直接吞掉。
     expect(find.byType(CircularProgressIndicator), findsNothing);
-    expect(find.text('加载失败，请稍后重试'), findsOneWidget);
+    expect(find.text('Tải thất bại, vui lòng thử lại sau'), findsOneWidget);
 
     await tester.tap(find.text('重试'));
     await tester.pump();
@@ -342,7 +342,7 @@ void main() {
 
     // 收起：显示 30 个，组头右端有展开键（无需滚动）。
     expect(find.byKey(const ValueKey('category_tile_30_标签30')), findsNothing);
-    expect(find.text('展开'), findsOneWidget);
+    expect(find.text('Mở rộng'), findsOneWidget);
     expect(find.text('标签29'), findsOneWidget);
 
     await tester.tap(
@@ -352,7 +352,7 @@ void main() {
 
     // 展开：全量 42 个 + 收起键。
     expect(find.text('标签41'), findsOneWidget);
-    expect(find.text('收起'), findsOneWidget);
+    expect(find.text('Thu gọn'), findsOneWidget);
   });
 
   testWidgets('热门标签(tag=1)的 chip 带火苗图标', (tester) async {
@@ -435,7 +435,7 @@ void main() {
     expect(plainBox.decoration, isNull);
     // 组头灰字也变黑。
     final header = tester
-        .widgetList<Text>(find.text('热门标签'))
+        .widgetList<Text>(find.text('Thẻ phổ biến'))
         .firstWhere((text) => text.style?.fontSize == 12);
     expect(header.style?.color, Colors.black);
     // chip 灰底变白底 + 黑描边。
@@ -478,7 +478,7 @@ void main() {
     // rule.tab 的 4 频道 + 官方尾部静态补的 短剧/漫画。
     expect(f.tabs.map((t) => t.name), ['男生', '女生', '出版', '短剧', '漫画']);
     expect(f.tabs.map((t) => t.value), ['1', '2', '4', '6', '5']);
-    expect(f.dims.map((d) => d.name), ['全部', '主题', '角色']);
+    expect(f.dims.map((d) => d.name), ['全部', 'Chủ đề giao diện', '角色']);
     expect(f.tiles, hasLength(3));
     expect(f.tiles.last.dim, '3145728');
   });

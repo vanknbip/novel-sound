@@ -697,7 +697,10 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             ),
             TextButton(
               onPressed: _openPanel,
-              child: const Text('Chọn tập', style: TextStyle(color: Colors.white)),
+              child: const Text(
+                'Chọn tập',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
           ],
           _transportButton(

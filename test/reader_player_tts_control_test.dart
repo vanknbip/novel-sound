@@ -96,7 +96,7 @@ void main() {
       }
       expect(calls.any((call) => call.method == 'stop'), isTrue);
       expect(ListeningSession.instance.playing, isFalse);
-      expect(find.text('继续播放'), findsOneWidget);
+      expect(find.text('Tiếp tục phát'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('reader-player-indicator')),
         findsOneWidget,
@@ -108,7 +108,7 @@ void main() {
       }
       expect(calls.any((call) => call.method == 'speak'), isTrue);
       expect(ListeningSession.instance.playing, isTrue);
-      expect(find.text('暂停播放'), findsOneWidget);
+      expect(find.text('Tạm dừng phát'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
       viewport.dispose();

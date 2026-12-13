@@ -91,7 +91,7 @@ void main() {
     expect(_chrome(tester).currentIndex, 2);
     expect(session.players, hasLength(3));
     expect(session.store.entry?['position'], 120);
-    expect(find.byTooltip('播放'), findsOneWidget);
+    expect(find.byTooltip('Phát'), findsOneWidget);
     await _unmount(tester);
   });
 
@@ -100,7 +100,7 @@ void main() {
     (tester) async {
       final session = _Session();
       await _mount(tester, session);
-      await tester.tap(find.byTooltip('更多'));
+      await tester.tap(find.byTooltip('Thêm'));
       await tester.pumpAndSettle();
       // 倍速入口全页只有一处：底栏显示当前档时点它直接开档位弹层，面板里就
       // 不再放倍速行；底栏没有当前档（catalog 形态）时反过来。
@@ -140,7 +140,7 @@ void main() {
     last.emitCompleted();
     await _flush(tester);
     last.calls.clear();
-    await tester.tap(find.byTooltip('播放'));
+    await tester.tap(find.byTooltip('Phát'));
     await _flush(tester);
     expect(last.calls, containsAllInOrder(['seek:0ms', 'play']));
     expect(last.position, Duration.zero);
@@ -163,7 +163,7 @@ void main() {
       last.seekGate = seek;
       last.calls.clear();
       try {
-        await tester.tap(find.byTooltip('播放'));
+        await tester.tap(find.byTooltip('Phát'));
         await tester.pump();
         expect(last.calls, contains('seek:0ms'));
         tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
@@ -194,11 +194,11 @@ VideoPlayerChrome _chrome(WidgetTester tester) =>
 /// 加载窗口里找不到按钮。
 Future<void> _tapNext(WidgetTester tester) async {
   for (var i = 0; i < 40; i++) {
-    if (find.byTooltip('下一集').evaluate().isNotEmpty) break;
+    if (find.byTooltip('Tập tiếp theo').evaluate().isNotEmpty) break;
     await tester.pump(const Duration(milliseconds: 50));
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
   }
-  await tester.tap(find.byTooltip('下一集'));
+  await tester.tap(find.byTooltip('Tập tiếp theo'));
   await _flush(tester);
 }
 

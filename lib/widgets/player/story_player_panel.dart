@@ -187,7 +187,8 @@ String seriesEpisodeLabel({
     if (minutes > 0) return 'Phim · Tổng $minutes phút';
   }
   if (status == SeriesStatus.updating) {
-    if (motionComic) return 'Đã xem đến tập ${currentIndex + 1}/cập nhật đến tập $count';
+    if (motionComic)
+      return 'Đã xem đến tập ${currentIndex + 1}/cập nhật đến tập $count';
     return 'Cập nhật đến tập $count';
   }
   if (count > 0) return 'Đã hoàn thành Tổng $count tập';

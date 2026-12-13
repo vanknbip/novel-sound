@@ -477,8 +477,8 @@ void main() {
       );
       expect(_firstVisibleParagraph(tester), anchor);
       await setReaderSliderValue(tester, 'reader-letter-spacing', 0.1);
-      await tester.ensureVisible(find.text('居中'));
-      await tester.tap(find.text('居中'));
+      await tester.ensureVisible(find.text('Căn giữa'));
+      await tester.tap(find.text('Căn giữa'));
       await pumpReaderAndSettle(tester);
       // 上下边距在「屏幕」分类里；默认 16。
       await backToReaderSettingsCategories(tester);
@@ -504,9 +504,9 @@ void main() {
       await pumpReaderWidget(tester, _app(_reader()));
       await pumpReaderAndSettle(tester);
       await _openMenu(tester);
-      await tester.tap(find.text('目录'));
+      await tester.tap(find.text('Mục lục'));
       await pumpReaderAndSettle(tester);
-      final directory = find.text('目录');
+      final directory = find.text('Mục lục');
       expect(
         Theme.of(tester.element(directory)).colorScheme.brightness,
         Brightness.dark,
@@ -532,8 +532,8 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('reader-settings')));
       await pumpReaderAndSettle(tester);
       await openReaderSettingsCategory(tester, 'listening');
-      await tester.ensureVisible(find.text('听书方式'));
-      await tester.tap(find.text('听书方式'));
+      await tester.ensureVisible(find.text('Cách nghe sách'));
+      await tester.tap(find.text('Cách nghe sách'));
       // The entry's busy indicator runs until the source sheet closes.
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -542,7 +542,7 @@ void main() {
         find.byType(ReaderSettingsSheetFrame),
       );
       expect(frame.preset, ReaderThemePreset.light);
-      expect(find.text('听书方式'), findsOneWidget);
+      expect(find.text('Cách nghe sách'), findsOneWidget);
       final sheet = find.byType(ReaderSettingsSheetFrame);
       for (final icon in [
         LucideIcons.headphones,
@@ -555,7 +555,7 @@ void main() {
         );
       }
       expect(
-        find.text('系统朗读'),
+        find.text('Đọc thành tiếng (hệ thống)'),
         supportsSystemTts ? findsOneWidget : findsNothing,
       );
 
@@ -582,11 +582,11 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('reader-font-picker')));
     await pumpReaderAndSettle(tester);
-    await tester.tap(find.text('导入字体'));
+    await tester.tap(find.text('Nhập phông chữ'));
     await pumpReaderAndSettle(tester);
-    expect(find.text('系统字体'), findsOneWidget);
+    expect(find.text('Phông chữ hệ thống'), findsOneWidget);
     expect(find.textContaining('无法载入字体'), findsNothing);
-    await tester.tap(find.byTooltip('关闭字体设置'));
+    await tester.tap(find.byTooltip('Đóng cài đặt phông chữ'));
     await pumpReaderAndSettle(tester);
     await closeReaderSettingsSheet(tester);
     expect((await ReaderPreferences.load()).fontPath, isEmpty);
@@ -614,8 +614,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('reader-settings')));
     await pumpReaderAndSettle(tester);
     await openReaderSettingsCategory(tester, 'listening');
-    expect(find.text('听书方式'), findsNothing);
-    expect(find.text('系统朗读'), findsNothing);
+    expect(find.text('Cách nghe sách'), findsNothing);
+    expect(find.text('Đọc thành tiếng (hệ thống)'), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   }, variant: TargetPlatformVariant({TargetPlatform.windows}));
@@ -700,9 +700,8 @@ Widget _app(Widget child, {double scale = 1}) => MaterialApp(
   builder: (context, child) => RepaintBoundary(
     key: const ValueKey('reader-preview-boundary'),
     child: MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(scale)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(scale)),
       child: child!,
     ),
   ),
@@ -804,9 +803,8 @@ Future<void> _captureFooter(
     final image = await boundary.toImage(pixelRatio: 2);
     try {
       final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-      await File(
-        '${directory.path}/$_footerCapture-$name.png',
-      ).writeAsBytes(bytes!.buffer.asUint8List());
+      await File('${directory.path}/$_footerCapture-$name.png')
+          .writeAsBytes(bytes!.buffer.asUint8List());
       await File('${directory.path}/$_footerCapture-$name.json').writeAsString(
         const JsonEncoder.withIndent('  ').convert({
           'viewport': {'width': viewport.width, 'height': viewport.height},

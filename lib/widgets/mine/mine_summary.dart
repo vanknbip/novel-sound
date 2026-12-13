@@ -62,7 +62,10 @@ class MineSummary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const ArchiveSection(title: 'Tổng quan đọc', code: 'READING / AT A GLANCE'),
+        const ArchiveSection(
+          title: 'Tổng quan đọc',
+          code: 'READING / AT A GLANCE',
+        ),
         const SizedBox(height: 20),
         _statisticsArrival(
           context,
@@ -71,7 +74,10 @@ class MineSummary extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppText('Tổng tích lũy trên máy này · Thời gian đọc', style: muted),
+              AppText(
+                'Tổng tích lũy trên máy này · Thời gian đọc',
+                style: muted,
+              ),
               const SizedBox(height: 10),
               FittedBox(
                 fit: BoxFit.scaleDown,

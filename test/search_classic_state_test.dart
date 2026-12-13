@@ -46,7 +46,7 @@ void main() {
               if (offset == 0) {
                 return Future.value([
                   SearchTab(
-                    title: '综合',
+                    title: 'Tổng hợp',
                     items: [for (var i = 0; i < 40; i++) _item(i)],
                     hasMore: true,
                     nextOffset: 40,
@@ -55,7 +55,7 @@ void main() {
               }
               return Future.value([
                 SearchTab(
-                  title: '综合',
+                  title: 'Tổng hợp',
                   items: [for (var i = 40; i < 80; i++) _item(i)],
                   hasMore: false,
                 ),
@@ -115,7 +115,7 @@ void main() {
                     calls++;
                     return Future.value([
                       SearchTab(
-                        title: '综合',
+                        title: 'Tổng hợp',
                         items: [for (var i = 0; i < 80; i++) _item(i)],
                         hasMore: false,
                       ),
@@ -182,7 +182,7 @@ void main() {
             searchLoader: (query, {required int tabType, required int offset}) {
               return Future.value([
                 SearchTab(
-                  title: '综合',
+                  title: 'Tổng hợp',
                   items: [for (var i = 0; i < 80; i++) _item(i)],
                   hasMore: false,
                 ),
@@ -238,7 +238,7 @@ void main() {
             searchLoader: (query, {required int tabType, required int offset}) {
               searches++;
               return Future.value([
-                SearchTab(title: '综合', items: [_item(1)], hasMore: false),
+                SearchTab(title: 'Tổng hợp', items: [_item(1)], hasMore: false),
               ]);
             },
             suggestLoader: (query) async {
@@ -296,7 +296,7 @@ void main() {
             initialQuery: '未聚焦',
             searchLoader: (query, {required int tabType, required int offset}) {
               return Future.value([
-                SearchTab(title: '综合', items: [_item(1)], hasMore: false),
+                SearchTab(title: 'Tổng hợp', items: [_item(1)], hasMore: false),
               ]);
             },
           ),
@@ -368,7 +368,11 @@ void main() {
       expect(calls, 1);
 
       pending.complete([
-        SearchTab(title: '综合', items: [_item(1), _item(2)], hasMore: false),
+        SearchTab(
+          title: 'Tổng hợp',
+          items: [_item(1), _item(2)],
+          hasMore: false,
+        ),
       ]);
       await tester.pumpAndSettle();
       expect(calls, 1);
@@ -395,7 +399,7 @@ void main() {
               if (offset > 0) return pending.future;
               return Future.value([
                 SearchTab(
-                  title: '综合',
+                  title: 'Tổng hợp',
                   items: [_item(0)],
                   hasMore: true,
                   nextOffset: 14,
@@ -417,7 +421,7 @@ void main() {
       expect(offsets, [0, 14]);
 
       pending.complete([
-        SearchTab(title: '综合', items: [_item(1)], hasMore: false),
+        SearchTab(title: 'Tổng hợp', items: [_item(1)], hasMore: false),
       ]);
       await tester.pumpAndSettle();
       expect(offsets, [0, 14]);
@@ -440,7 +444,7 @@ void main() {
             requests.add((query, tabType, offset));
             return Future.value([
               SearchTab(
-                title: tabType == 3 ? '书籍' : '综合',
+                title: tabType == 3 ? '书籍' : 'Tổng hợp',
                 items: tabType == 3
                     ? [
                         _item(1, title: '低分作品', score: 8.2),
@@ -458,7 +462,7 @@ void main() {
     await tester.tap(searchSegment('小说'));
     await tester.pumpAndSettle();
     expect(requests.last, ('组合状态', 3, 0));
-    await _selectClassicScore(tester, '9 分及以上');
+    await _selectClassicScore(tester, 'Từ 9 điểm trở lên');
     expect(find.text('低分作品'), findsNothing);
     expect(find.text('高分作品'), findsOneWidget);
     await tester.tap(find.byKey(const Key('search-layout-toggle')));
@@ -481,7 +485,7 @@ void main() {
     expect(find.text('高分作品'), findsOneWidget);
     expect(find.text('低分作品'), findsNothing);
     expect(find.byType(HomeMediaCard), findsWidgets, reason: '经典仍是网格视图');
-    expect(find.text('9 分及以上'), findsOneWidget);
+    expect(find.text('Từ 9 điểm trở lên'), findsOneWidget);
   });
 
   testWidgets('the shuqi source survives both style switches', (tester) async {
@@ -492,12 +496,12 @@ void main() {
       _host(
         store,
         SearchPage(
-          initialQuery: '来源',
+          initialQuery: 'Nguồn',
           searchLoader: (query, {required int tabType, required int offset}) {
             fanqie.add(query);
             return Future.value([
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: [_item(1, title: '番茄作品')],
                 hasMore: false,
               ),
@@ -513,22 +517,25 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('search-shuqi-source')));
     await tester.pumpAndSettle();
-    expect(shuqi, ['来源']);
+    expect(shuqi, ['Nguồn']);
     expect(find.text('书旗作品'), findsOneWidget);
-    expect(fanqie, ['来源']);
+    expect(fanqie, ['Nguồn']);
 
     await store.select(AppThemeStyle.archive);
     await tester.pumpAndSettle();
-    expect(shuqi, ['来源']);
-    expect(fanqie, ['来源']);
+    expect(shuqi, ['Nguồn']);
+    expect(fanqie, ['Nguồn']);
     expect(find.text('书旗作品'), findsOneWidget);
 
     await store.select(AppThemeStyle.classic);
     await tester.pumpAndSettle();
-    expect(shuqi, ['来源']);
-    expect(fanqie, ['来源']);
+    expect(shuqi, ['Nguồn']);
+    expect(fanqie, ['Nguồn']);
     expect(find.text('书旗作品'), findsOneWidget);
-    expect(find.text('书旗来源暂不提供评分'), findsOneWidget);
+    expect(
+      find.text('Nguồn Shuqi tạm không cung cấp điểm đánh giá'),
+      findsOneWidget,
+    );
   });
 }
 

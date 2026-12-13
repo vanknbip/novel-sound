@@ -86,7 +86,7 @@ void main() {
           title: '自动缓存测试',
           eps: [
             for (var number = 1; number <= 6; number++)
-              Chapter(itemId: '$number', title: '第 $number 集', volumeName: ''),
+              Chapter(itemId: '$number', title: 'Tập $number', volumeName: ''),
           ],
           startIndex: 0,
           shortSeries: true,

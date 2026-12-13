@@ -12,7 +12,7 @@ import 'package:fqapp/services/shelf_group_store.dart';
 import 'package:fqapp/widgets/shelf/shelf_groups_sheet.dart';
 import 'package:fqapp/widgets/wenku/wenku_theme.dart';
 
-MediaItem _item(String id, {String author = '作者'}) => MediaItem(
+MediaItem _item(String id, {String author = 'Tác giả'}) => MediaItem(
   id: id,
   title: '书$id',
   cover: '',
@@ -120,7 +120,7 @@ void main() {
     final result = ValueNotifier<String?>(null);
     await pumpHost(tester, result: result);
     await openSheet(tester);
-    expect(find.text('书籍分类'), findsOneWidget);
+    expect(find.text('Thể loại sách'), findsOneWidget);
 
     await tester.tap(find.text('新建分类'));
     await settleSheet(tester);
@@ -128,8 +128,8 @@ void main() {
     expect(field, findsOneWidget);
     await tester.enterText(field, '想读');
     expect(tester.widget<CupertinoTextField>(field).controller!.text, '想读');
-    await tester.ensureVisible(find.text('保存分类'));
-    await tester.tap(find.text('保存分类'));
+    await tester.ensureVisible(find.text('Lưu thể loại'));
+    await tester.tap(find.text('Lưu thể loại'));
     await settleSheet(tester);
 
     expect(result.value, isNotNull);
@@ -148,8 +148,8 @@ void main() {
     await tester.tap(find.byTooltip('重命名 想读'));
     await settleSheet(tester);
     await tester.enterText(find.byType(CupertinoTextField), '待读');
-    await tester.ensureVisible(find.text('保存分类'));
-    await tester.tap(find.text('保存分类'));
+    await tester.ensureVisible(find.text('Lưu thể loại'));
+    await tester.tap(find.text('Lưu thể loại'));
     await settleSheet(tester);
 
     expect(store.groups[id], '待读');
@@ -165,8 +165,8 @@ void main() {
 
     await tester.tap(find.byTooltip('删除分类 想读'));
     await settleSheet(tester);
-    expect(find.text('删除这个分类？'), findsOneWidget);
-    await tester.tap(find.text('删除分类'));
+    expect(find.text('Xóa thể loại này?'), findsOneWidget);
+    await tester.tap(find.text('Xóa thể loại'));
     await settleSheet(tester);
 
     expect(store.groups, isEmpty);
@@ -184,7 +184,7 @@ void main() {
       choose: true,
     );
     await openSheet(tester);
-    expect(find.text('移至分类'), findsOneWidget);
+    expect(find.text('Chuyển đến thể loại'), findsOneWidget);
 
     await tester.tap(find.text('想读'));
     await settleSheet(tester);
@@ -201,14 +201,14 @@ void main() {
     await tester.tap(find.text('新建分类'));
     await settleSheet(tester);
     await tester.enterText(find.byType(CupertinoTextField), '想读');
-    await tester.ensureVisible(find.text('保存分类'));
-    await tester.tap(find.text('保存分类'));
+    await tester.ensureVisible(find.text('Lưu thể loại'));
+    await tester.tap(find.text('Lưu thể loại'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('已有同名分类'), findsOneWidget);
+    expect(find.text('Đã có thể loại trùng tên'), findsOneWidget);
     expect(result.value, isNull);
-    expect(find.text('保存分类'), findsOneWidget);
+    expect(find.text('Lưu thể loại'), findsOneWidget);
     // The notice lives in the root Overlay, not a page-level SnackBar that the
     // pushed sheet would cover.
     expect(find.byType(SnackBar), findsNothing);
@@ -249,12 +249,17 @@ void main() {
     await tester.tap(find.text('新建分类'));
     await settleSheet(tester);
     await tester.enterText(find.byType(CupertinoTextField), '在读');
-    await tester.ensureVisible(find.text('保存分类'));
-    await tester.tap(find.text('保存分类'));
+    await tester.ensureVisible(find.text('Lưu thể loại'));
+    await tester.tap(find.text('Lưu thể loại'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('分类记录已满，请合并现有分类'), findsOneWidget);
+    expect(
+      find.text(
+        'Bản ghi thể loại đã đầy, vui lòng hợp nhất các thể loại hiện có',
+      ),
+      findsOneWidget,
+    );
     expect(result.value, isNull);
     await tester.pump(const Duration(seconds: 3));
   });
@@ -291,7 +296,7 @@ void main() {
     );
     await openSheet(tester);
 
-    await tester.tap(find.text('按作者分类'));
+    await tester.tap(find.text('Phân loại theo tác giả'));
     await settleSheet(tester);
     expect(find.text('张三'), findsOneWidget);
     expect(find.text('2 本'), findsOneWidget);
@@ -309,7 +314,10 @@ void main() {
     final result = ValueNotifier<String?>(null);
     await pumpHost(tester, result: result);
     await openSheet(tester);
-    expect(find.text('分类暂不可用，请稍后再试'), findsOneWidget);
+    expect(
+      find.text('Thể loại tạm thời không khả dụng, vui lòng thử lại sau'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('分组未就绪时分配面板直接返回 null，不会返回 _all', (tester) async {
@@ -320,7 +328,7 @@ void main() {
     final result = ValueNotifier<String?>('unchanged');
     await pumpHost(tester, result: result, choose: true);
     await openSheet(tester);
-    expect(find.text('移至分类'), findsNothing);
+    expect(find.text('Chuyển đến thể loại'), findsNothing);
     // `_all` is not a valid assignment target; the caller must keep its
     // current category instead.
     expect(result.value, isNull);

@@ -54,18 +54,18 @@ void main() {
         .widgetList<SettingsCategoryRow>(find.byType(SettingsCategoryRow))
         .toList();
     expect(rows.map((row) => row.category.title), [
-      '外观设置',
-      '阅读设置',
-      '听书设置',
+      'Cài đặt giao diện',
+      'Cài đặt đọc',
+      'Cài đặt nghe sách',
       '短剧设置',
-      '功能设置',
-      '数据管理',
-      '同步设置',
-      '网络设置',
-      '核心库',
-      '书源插件',
-      'Legado 书源',
-      '关于',
+      'Cài đặt tính năng',
+      'Quản lý dữ liệu',
+      'Cài đặt đồng bộ',
+      'Cài đặt mạng',
+      'Thư viện lõi',
+      'Plugin nguồn truyện',
+      'Nguồn truyện Legado',
+      'Giới thiệu',
     ]);
     expect(rows.every((row) => row.subtitle == row.category.subtitle), isTrue);
     IconData categoryIcon(String title) => tester
@@ -78,9 +78,9 @@ void main() {
               .first,
         )
         .icon!;
-    expect(categoryIcon('外观设置'), LucideIcons.palette);
-    expect(categoryIcon('阅读设置'), LucideIcons.book_open);
-    expect(categoryIcon('数据管理'), LucideIcons.folder);
+    expect(categoryIcon('Cài đặt giao diện'), LucideIcons.palette);
+    expect(categoryIcon('Cài đặt đọc'), LucideIcons.book_open);
+    expect(categoryIcon('Quản lý dữ liệu'), LucideIcons.folder);
     final material = tester.widget<Material>(
       find
           .descendant(
@@ -108,13 +108,16 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('settings-entry-外观设置')));
       await tester.pumpAndSettle();
       expect(find.byType(SettingsGroupCard), findsOneWidget);
-      final modeRow = find.widgetWithText(SettingsRow, '主题模式');
+      final modeRow = find.widgetWithText(
+        SettingsRow,
+        'Chế độ chủ đề giao diện',
+      );
       expect(modeRow, findsOneWidget);
       await tester.tap(modeRow);
       await tester.pumpAndSettle();
       expect(find.byType(SimpleDialog), findsOneWidget);
       expect(find.byType(GlassMenuItem), findsNothing);
-      await tester.tap(find.text('跟随系统').last);
+      await tester.tap(find.text('Theo hệ thống').last);
       await tester.pumpAndSettle();
       expect(themeModeNotifier.value, ThemeMode.system);
       expect(
@@ -125,7 +128,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('settings-entry-阅读设置')));
       await tester.pumpAndSettle();
-      final row = find.widgetWithText(SettingsRow, '书架点书直接进入阅读');
+      final row = find.widgetWithText(
+        SettingsRow,
+        'Chạm sách trên kệ để vào đọc trực tiếp',
+      );
       expect(row, findsOneWidget);
       expect(
         find.descendant(of: row, matching: find.byType(SettingsSwitch)),
@@ -136,7 +142,7 @@ void main() {
       await tester.tap(find.descendant(of: row, matching: find.byType(Switch)));
       await tester.pumpAndSettle();
       expect(BookOpenPreferences.instance.shelfDirectReader.value, !before);
-      expect(find.text('AI 阅读优化'), findsOneWidget);
+      expect(find.text('Tối ưu đọc AI'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -163,7 +169,7 @@ void main() {
       // 自定义 dock（不再用 M3 NavigationBar 的 64×32 icon pill）：四个入口
       // 齐全，选中高亮落在“书架”。
       expect(find.byType(NavigationBar), findsNothing);
-      for (final label in ['首页', '短剧', '书架', '我的']) {
+      for (final label in ['首页', '短剧', 'Kệ sách', 'Của tôi']) {
         expect(find.text(label), findsOneWidget);
       }
       final bar = tester.widget<SizedBox>(
@@ -192,9 +198,12 @@ void main() {
             .getRect(find.byKey(const ValueKey('classic-dock-selection')))
             .center
             .dx,
-        moreOrLessEquals(tester.getRect(find.text('书架')).center.dx, epsilon: 1),
+        moreOrLessEquals(
+          tester.getRect(find.text('Kệ sách')).center.dx,
+          epsilon: 1,
+        ),
       );
-      await tester.tap(find.text('我的'));
+      await tester.tap(find.text('Của tôi'));
       await tester.pumpAndSettle();
       expect(selected, 3);
       expect(tester.takeException(), isNull);
@@ -219,7 +228,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(SettingsCategoryRow, '外观设置'));
+      await tester.tap(
+        find.widgetWithText(SettingsCategoryRow, 'Cài đặt giao diện'),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('主题风格'));
       await tester.pumpAndSettle();
@@ -287,9 +298,9 @@ void main() {
         expect(find.byType(ClassicMineTopBooks), findsOneWidget);
         expect(find.byType(ClassicMineEntries), findsOneWidget);
         expect(find.byType(ClassicMinePrimaryTools), findsOneWidget);
-        expect(find.text('离线缓存'), findsOneWidget);
-        expect(find.text('备份与导入'), findsOneWidget);
-        expect(find.text('关于'), findsOneWidget);
+        expect(find.text('Cache offline'), findsOneWidget);
+        expect(find.text('Sao lưu và nhập'), findsOneWidget);
+        expect(find.text('Giới thiệu'), findsOneWidget);
         expect(
           tester
               .widget<ClassicMineTopBooks>(find.byType(ClassicMineTopBooks))
@@ -304,9 +315,9 @@ void main() {
           tester.getTopLeft(find.byType(ClassicMineEntries)).dy,
           greaterThan(tester.getTopLeft(find.byType(ClassicMineTopBooks)).dy),
         );
-        expect(find.text('今日阅读'), findsOneWidget);
-        expect(find.text('阅读热力图'), findsOneWidget);
-        expect(find.text('读得最多'), findsOneWidget);
+        expect(find.text('Đọc hôm nay'), findsOneWidget);
+        expect(find.text('Bản đồ nhiệt đọc'), findsOneWidget);
+        expect(find.text('Đọc nhiều nhất'), findsOneWidget);
         expect(find.text('原有阅读记录'), findsOneWidget);
         expect(
           tester
@@ -316,7 +327,7 @@ void main() {
         );
         expect(find.byKey(const ValueKey('mine-statistics')), findsNothing);
         expect(find.byKey(const ValueKey('mine-local-identity')), findsNothing);
-        expect(find.byTooltip('应用设置'), findsOneWidget);
+        expect(find.byTooltip('Cài đặt ứng dụng'), findsOneWidget);
         expect(
           find.byKey(const ValueKey('reading-heatmap-cell-111')),
           findsOneWidget,
@@ -328,7 +339,7 @@ void main() {
           tester
               .widget<Text>(find.byKey(const ValueKey('reading-heatmap-day')))
               .data,
-          endsWith('未阅读'),
+          endsWith('Chưa đọc'),
         );
         style.value = AppThemeStyle.archive;
         await tester.pumpAndSettle();
@@ -341,7 +352,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.state(find.byType(MinePage)), same(state));
         expect(find.text('原有阅读记录'), findsOneWidget);
-        await tester.tap(find.byTooltip('应用设置'));
+        await tester.tap(find.byTooltip('Cài đặt ứng dụng'));
         await tester.pumpAndSettle();
         expect(find.byType(SettingsPage), findsOneWidget);
         expect(find.byType(SettingsHomeList), findsOneWidget);

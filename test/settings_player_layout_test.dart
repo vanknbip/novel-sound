@@ -93,8 +93,8 @@ void main() {
       await tester.pumpAndSettle();
       await openCategory(tester, '短剧设置');
 
-      expect(find.text('开启应用时默认静音'), findsOneWidget);
-      expect(find.text('视频解码器'), findsOneWidget);
+      expect(find.text('Mặc định tắt tiếng khi mở ứng dụng'), findsOneWidget);
+      expect(find.text('Bộ giải mã video'), findsOneWidget);
       expect(find.text('离开应用时自动进入小窗'), findsNothing);
       expect(find.text('切后台悬浮窗播放'), findsNothing);
       expect(tester.takeException(), isNull);
@@ -107,12 +107,12 @@ void main() {
     await mountSettings(tester);
     expect(find.text('短剧设置'), findsOneWidget);
 
-    await openCategory(tester, '外观设置');
-    expect(find.text('播放页布局'), findsOneWidget);
+    await openCategory(tester, 'Cài đặt giao diện');
+    expect(find.text('Bố cục trang phát'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    await openCategory(tester, '功能设置');
-    final toggle = find.text('短剧功能');
+    await openCategory(tester, 'Cài đặt tính năng');
+    final toggle = find.text('Tính năng phim ngắn');
     await tester.tap(toggle);
     await tester.pumpAndSettle();
     expect(enabled.value, isFalse);
@@ -121,38 +121,38 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('短剧设置'), findsNothing);
-    await openCategory(tester, '外观设置');
-    expect(find.text('播放页布局'), findsNothing);
+    await openCategory(tester, 'Cài đặt giao diện');
+    expect(find.text('Bố cục trang phát'), findsNothing);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    await openCategory(tester, '数据管理');
-    expect(find.text('短剧离线缓存'), findsNothing);
-    expect(find.text('小说离线缓存'), findsOneWidget);
+    await openCategory(tester, 'Quản lý dữ liệu');
+    expect(find.text('Cache offline phim ngắn'), findsNothing);
+    expect(find.text('Bộ nhớ đệm offline truyện'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    await openCategory(tester, '功能设置');
+    await openCategory(tester, 'Cài đặt tính năng');
     await tester.tap(toggle);
     await tester.pumpAndSettle();
     expect(enabled.value, isTrue);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('短剧设置'), findsOneWidget);
-    await openCategory(tester, '外观设置');
-    expect(find.text('播放页布局'), findsOneWidget);
+    await openCategory(tester, 'Cài đặt giao diện');
+    expect(find.text('Bố cục trang phát'), findsOneWidget);
   });
 
   testWidgets('外观分类里的播放页布局三选一并落盘', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     try {
       await mountSettings(tester);
-      await openCategory(tester, '外观设置');
+      await openCategory(tester, 'Cài đặt giao diện');
 
-      expect(find.text('播放页布局'), findsOneWidget);
+      expect(find.text('Bố cục trang phát'), findsOneWidget);
       // 行尾先显示当前选择（默认沉浸式）。
-      expect(find.text('沉浸式'), findsOneWidget);
+      expect(find.text('Đắm chìm'), findsOneWidget);
 
-      await tester.tap(find.text('播放页布局'));
+      await tester.tap(find.text('Bố cục trang phát'));
       await tester.pumpAndSettle();
 
       // 上游 GlassSettingMenu 没有弹层标题，直接列出选项。
@@ -160,15 +160,15 @@ void main() {
         expect(menuOption(mode.label), findsOneWidget);
       }
 
-      await tester.tap(menuOption('始终分屏'));
+      await tester.tap(menuOption('Luôn chia màn hình'));
       await tester.pumpAndSettle();
 
       expect(PlayerLayoutPreferences.mode.value, PlayerLayoutMode.split);
       final sp = await SharedPreferences.getInstance();
       expect(sp.getString(PlayerLayoutPreferences.key), 'split');
       // 弹层关闭后行尾跟随新选择，旧的「沉浸式」不再出现。
-      expect(find.text('始终分屏'), findsOneWidget);
-      expect(find.text('沉浸式'), findsNothing);
+      expect(find.text('Luôn chia màn hình'), findsOneWidget);
+      expect(find.text('Đắm chìm'), findsNothing);
       expect(tester.takeException(), isNull);
     } finally {
       debugDefaultTargetPlatformOverride = null;
@@ -180,21 +180,24 @@ void main() {
     try {
       PlayerLayoutPreferences.mode.value = PlayerLayoutMode.auto;
       await mountSettings(tester);
-      await openCategory(tester, '外观设置');
+      await openCategory(tester, 'Cài đặt giao diện');
       // 行内保留短标签，弹层里仍是完整标签。
-      expect(find.text('自动分屏'), findsOneWidget);
+      expect(find.text('Tự động chia màn hình'), findsOneWidget);
 
-      await tester.tap(find.text('播放页布局'));
+      await tester.tap(find.text('Bố cục trang phát'));
       await tester.pumpAndSettle();
-      expect(menuOption('自动适配布局'), findsOneWidget);
-      expect(find.text('自动分屏'), findsOneWidget);
-      await tester.tap(menuOption('自动适配布局'));
+      expect(menuOption('Tự động thích ứng bố cục'), findsOneWidget);
+      expect(find.text('Tự động chia màn hình'), findsOneWidget);
+      await tester.tap(menuOption('Tự động thích ứng bố cục'));
       await tester.pumpAndSettle();
 
       // 早退分支：偏好不变，也没有失败提示。
       expect(PlayerLayoutPreferences.mode.value, PlayerLayoutMode.auto);
-      expect(find.text('自动分屏'), findsOneWidget);
-      expect(find.text('未能保存播放页布局，已恢复原设置'), findsNothing);
+      expect(find.text('Tự động chia màn hình'), findsOneWidget);
+      expect(
+        find.text('Không lưu được bố cục trang phát, đã khôi phục cài đặt gốc'),
+        findsNothing,
+      );
       // 真正的「不重复落盘」：SP 里仍是初始的「未写入」状态。
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString(PlayerLayoutPreferences.key), isNull);
@@ -236,25 +239,28 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(DesktopSettingsBody), findsNothing);
-        expect(find.text('外观设置'), findsOneWidget);
+        expect(find.text('Cài đặt giao diện'), findsOneWidget);
         expect(find.text('短剧设置'), findsNothing);
 
-        await openCategory(tester, '外观设置');
-        expect(find.text('主题模式'), findsOneWidget);
-        expect(find.text('播放页布局'), findsNothing);
+        await openCategory(tester, 'Cài đặt giao diện');
+        expect(find.text('Chế độ chủ đề giao diện'), findsOneWidget);
+        expect(find.text('Bố cục trang phát'), findsNothing);
         Navigator.of(tester.element(find.byType(SettingsCategoryPage))).pop();
         await tester.pumpAndSettle();
 
-        await openCategory(tester, '数据管理');
-        expect(find.text('短剧离线缓存'), findsOneWidget);
-        expect(find.text('管理已下载文件和下载任务'), findsOneWidget);
+        await openCategory(tester, 'Quản lý dữ liệu');
+        expect(find.text('Cache offline phim ngắn'), findsOneWidget);
+        expect(
+          find.text('Quản lý tệp đã tải xuống và tác vụ tải xuống'),
+          findsOneWidget,
+        );
         Navigator.of(tester.element(find.byType(SettingsCategoryPage))).pop();
         await tester.pumpAndSettle();
 
-        await openCategory(tester, '听书设置');
-        expect(find.text('听书变速引擎'), findsNothing);
-        expect(find.text('后台听书与保活'), findsOneWidget);
-        await tester.tap(find.text('后台听书与保活'));
+        await openCategory(tester, 'Cài đặt nghe sách');
+        expect(find.text('Công cụ đổi tốc độ nghe sách'), findsNothing);
+        expect(find.text('Nghe sách nền và giữ hoạt động'), findsOneWidget);
+        await tester.tap(find.text('Nghe sách nền và giữ hoạt động'));
         await tester.pumpAndSettle();
         expect(AudioPreferences.instance.backgroundPlayback.value, isFalse);
         final prefs = await SharedPreferences.getInstance();
@@ -265,7 +271,7 @@ void main() {
         expect(prefs.getString('player_video_decoder'), 'software');
         expect(prefs.getBool('drama_mute_when_cold_start'), isTrue);
 
-        await tester.tap(find.text('系统朗读'));
+        await tester.tap(find.text('Đọc thành tiếng (hệ thống)'));
         await tester.pumpAndSettle();
         expect(find.byType(SystemTtsSettingsPage), findsOneWidget);
         expect(engineQueries, 1);
@@ -281,8 +287,8 @@ void main() {
     try {
       await mountSettings(tester, window: const Size(1280, 800));
       // Windows 走桌面设置台，默认侧栏已选中外观。
-      expect(find.text('主题模式'), findsOneWidget);
-      expect(find.text('播放页布局'), findsNothing);
+      expect(find.text('Chế độ chủ đề giao diện'), findsOneWidget);
+      expect(find.text('Bố cục trang phát'), findsNothing);
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }

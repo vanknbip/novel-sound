@@ -85,9 +85,8 @@ void main() {
     expect(withProgress.detailLine, '第2章 · 共9章');
 
     expect(
-      ArchiveShelfEntry(
-        item: _item(author: '', creationStatus: 0),
-      ).subtitleLine,
+      ArchiveShelfEntry(item: _item(author: '', creationStatus: 0))
+          .subtitleLine,
       '已完结',
     );
   });
@@ -140,7 +139,7 @@ void main() {
         sourceLabel: '番茄',
         updated: true,
       ).coverBadges,
-      ['更新', '番茄'],
+      ['Cập nhật', '番茄'],
     );
     expect(
       ArchiveShelfEntry(
@@ -148,7 +147,7 @@ void main() {
         sourceLabel: '番茄',
         cached: true,
       ).coverBadges,
-      ['缓存', '番茄'],
+      ['Cache', '番茄'],
     );
     expect(
       ArchiveShelfEntry(
@@ -157,7 +156,7 @@ void main() {
         cached: true,
         sourceLabel: '番茄',
       ).coverBadges,
-      ['更新', '番茄'],
+      ['Cập nhật', '番茄'],
     );
   });
 
@@ -179,14 +178,14 @@ void main() {
   test('父类字段与未知类型不抛错', () {
     final unknown = ArchiveShelfEntry(item: _item(kind: 'unknown'));
     expect(unknown.subtitleLine, '作者甲');
-    expect(unknown.progressText, '尚未开始阅读');
+    expect(unknown.progressText, 'Chưa bắt đầu đọc');
   });
 
   test('progressText 覆盖未读/已读完/共 N 章', () {
-    expect(ArchiveShelfEntry(item: _item()).progressText, '尚未开始阅读');
+    expect(ArchiveShelfEntry(item: _item()).progressText, 'Chưa bắt đầu đọc');
     expect(
       ArchiveShelfEntry(item: _item(), read: true, finished: true).progressText,
-      '已读完',
+      'Đã đọc xong',
     );
     expect(
       ArchiveShelfEntry(
@@ -206,6 +205,6 @@ void main() {
     expect(archiveSourceLabel(_item(source: 'shuqi'), local: false), '书旗');
     expect(archiveSourceLabel(_item(kind: 'video'), local: false), '短剧');
     expect(archiveSourceLabel(_item(kind: 'manju'), local: false), '漫剧');
-    expect(archiveSourceLabel(_item(source: 'shuqi'), local: true), '本地');
+    expect(archiveSourceLabel(_item(source: 'shuqi'), local: true), 'Cục bộ');
   });
 }

@@ -69,9 +69,8 @@ void main() {
           'position': 3,
         },
       )..writeGate = gate;
-      final write = AudioHistory(
-        store,
-      ).save({'id': 'book', 'chapterId': 'second', 'position': 73.5});
+      final write = AudioHistory(store)
+          .save({'id': 'book', 'chapterId': 'second', 'position': 73.5});
       var loaded = false;
       final read = AudioHistory(store).load('book').then((saved) {
         loaded = true;
@@ -94,16 +93,14 @@ void main() {
     'statistics and storage failures do not discard subsequent progress',
     () async {
       final store = _AudioStatisticsStore()..failReadTime = true;
-      await AudioHistory(
-        store,
-      ).save({'id': 'book', 'position': 40}, listenedSeconds: 3);
+      await AudioHistory(store)
+          .save({'id': 'book', 'position': 40}, listenedSeconds: 3);
       expect(store.entry?['position'], 40);
       store.failReadTime = false;
       store.failNextWrite = true;
       await AudioHistory(store).save({'id': 'book', 'position': 41});
-      await AudioHistory(
-        store,
-      ).save({'id': 'book', 'position': 42}, listenedSeconds: 2);
+      await AudioHistory(store)
+          .save({'id': 'book', 'position': 42}, listenedSeconds: 2);
       expect(store.entry?['position'], 42);
       expect(store.seconds, 2);
       expect(store.statisticsId, 'audio:book');

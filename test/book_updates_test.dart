@@ -139,7 +139,7 @@ void main() {
           ),
         );
         await pumpReaderAndSettle(tester);
-        expect(find.textContaining('更新'), findsWidgets);
+        expect(find.textContaining('Cập nhật'), findsWidgets);
         expect(find.text('共2章·已读完'), findsNothing);
         await tester.runAsync(
           () => LibraryStore.instance.addHistory({
@@ -153,7 +153,7 @@ void main() {
           }),
         );
         await pumpReaderAndSettle(tester);
-        expect(find.textContaining('更新'), findsNothing);
+        expect(find.textContaining('Cập nhật'), findsNothing);
         await pumpReaderWidget(tester, const SizedBox.shrink());
       });
     }
@@ -178,12 +178,12 @@ void main() {
         ),
       );
       await pumpReaderAndSettle(tester);
-      expect(find.text('更新'), findsOneWidget);
+      expect(find.text('Cập nhật'), findsOneWidget);
       expect(find.text('共2章·已读完'), findsNothing);
 
       probe.complete((online: false, metered: false));
       await pumpReaderAndSettle(tester);
-      expect(find.text('更新'), findsOneWidget);
+      expect(find.text('Cập nhật'), findsOneWidget);
     });
 
     testWidgets('联网检测新增章节，不等待打开详情页，并在返回前台时重查', (tester) async {
@@ -204,13 +204,13 @@ void main() {
       );
       await pumpReaderAndSettle(tester);
       expect(find.text('共2章·已读完'), findsOneWidget);
-      expect(find.textContaining('更新'), findsNothing);
+      expect(find.textContaining('Cập nhật'), findsNothing);
       count = 3;
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       await tester.pump();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await pumpReaderAndSettle(tester);
-      expect(find.text('更新'), findsOneWidget);
+      expect(find.text('Cập nhật'), findsOneWidget);
       expect(find.text('共2章·已读完'), findsNothing);
     });
 
@@ -286,7 +286,7 @@ void main() {
         ),
       );
       await pumpReaderAndSettle(tester);
-      expect(find.text('更新'), findsOneWidget);
+      expect(find.text('Cập nhật'), findsOneWidget);
       await tester.tap(
         find.byKey(const ValueKey('shelf-book-book:updated-book')),
       );
@@ -326,7 +326,7 @@ void main() {
         ),
       );
       await pumpReaderAndSettle(tester);
-      expect(find.textContaining('更新'), findsNothing);
+      expect(find.textContaining('Cập nhật'), findsNothing);
       expect(find.text('共2章·已读完'), findsOneWidget);
     });
 
@@ -354,7 +354,7 @@ void main() {
         ),
       );
       await pumpReaderAndSettle(tester);
-      expect(find.textContaining('更新'), findsNothing);
+      expect(find.textContaining('Cập nhật'), findsNothing);
       expect(find.textContaining('共3章'), findsOneWidget);
     });
 
@@ -385,12 +385,12 @@ void main() {
         ),
       );
       await pumpReaderAndSettle(tester);
-      expect(find.text('更新'), findsOneWidget);
+      expect(find.text('Cập nhật'), findsOneWidget);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       await tester.pump();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await pumpReaderAndSettle(tester);
-      expect(find.text('更新'), findsOneWidget);
+      expect(find.text('Cập nhật'), findsOneWidget);
     });
 
     testWidgets('单本检测失败不妨碍其他书籍更新，也不丢失阅读进度', (tester) async {
@@ -423,7 +423,7 @@ void main() {
         ),
       );
       await pumpReaderAndSettle(tester);
-      expect(find.text('更新'), findsOneWidget);
+      expect(find.text('Cập nhật'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('shelf-book-book:failing')),
         findsOneWidget,

@@ -265,7 +265,10 @@ class RustBackendTransport implements BackendTransport {
           );
           Error.throwWithStackTrace(error, stack);
         }
-        AppLog.w('backend', 'Khởi tạo lõi được nhập thất bại, đang quay lại lõi tích hợp sẵn');
+        AppLog.w(
+          'backend',
+          'Khởi tạo lõi được nhập thất bại, đang quay lại lõi tích hợp sẵn',
+        );
         try {
           await coreLibrary.rollBackImportedCore();
           await runtimeInitializer();
@@ -564,7 +567,10 @@ class RustBackendTransport implements BackendTransport {
         : Future.any<void>([ready, request.whenCancelled]);
     await wait.timeout(
       waitBudget,
-      onTimeout: () => throw BackendRequestAborted('Khởi động dịch vụ cục bộ quá thời gian', timedOut: true),
+      onTimeout: () => throw BackendRequestAborted(
+        'Khởi động dịch vụ cục bộ quá thời gian',
+        timedOut: true,
+      ),
     );
     // 取消优先于启动失败：两个 future 同帧完成时，调用方要的是「被取消」。
     if (request != null && request.isCancelled) {
@@ -573,7 +579,10 @@ class RustBackendTransport implements BackendTransport {
     final failure = failureOf();
     if (failure != null) {
       // 核心没起来是终局失败：重试同一个请求只会把同一个失败再跑一遍。
-      throw BackendRequestAborted('Khởi động dịch vụ cục bộ thất bại: $failure', fatal: true);
+      throw BackendRequestAborted(
+        'Khởi động dịch vụ cục bộ thất bại: $failure',
+        fatal: true,
+      );
     }
     if (callerBudget == null) return null;
     final remaining = callerBudget - stopwatch.elapsed;
@@ -673,7 +682,10 @@ class RustBackendTransport implements BackendTransport {
         throw BackendRequestAborted('Yêu cầu đã hủy');
       }
       if (response.status == 504) {
-        throw BackendRequestAborted('Yêu cầu hết thời gian chờ', timedOut: true);
+        throw BackendRequestAborted(
+          'Yêu cầu hết thời gian chờ',
+          timedOut: true,
+        );
       }
       return BackendResponse(
         response.status,

@@ -47,17 +47,29 @@ class _ReaderClassicListeningControlsState
                 _button(
                   'toggle',
                   playback.playing ? LucideIcons.pause : LucideIcons.play,
-                  playback.playing ? 'Tạm dừng đọc thành tiếng' : 'Tiếp tục đọc thành tiếng',
+                  playback.playing
+                      ? 'Tạm dừng đọc thành tiếng'
+                      : 'Tiếp tục đọc thành tiếng',
                   playback.onToggle,
                 ),
-                _button('stop', LucideIcons.square, 'Dừng đọc thành tiếng', playback.onStop),
+                _button(
+                  'stop',
+                  LucideIcons.square,
+                  'Dừng đọc thành tiếng',
+                  playback.onStop,
+                ),
                 _button(
                   'next-sentence',
                   LucideIcons.skip_forward,
                   'Câu tiếp theo',
                   playback.onNextSentence,
                 ),
-                _button('more', LucideIcons.ellipsis, 'Tùy chọn đọc thành tiếng', playback.onMore),
+                _button(
+                  'more',
+                  LucideIcons.ellipsis,
+                  'Tùy chọn đọc thành tiếng',
+                  playback.onMore,
+                ),
               ],
             ),
             Row(

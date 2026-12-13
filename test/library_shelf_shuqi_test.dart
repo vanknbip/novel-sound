@@ -257,14 +257,14 @@ void main() {
     await pumpReaderWidget(tester, _app(cache: cache));
     await pumpReaderAndSettle(tester);
 
-    expect(find.text('更新'), findsOneWidget);
+    expect(find.text('Cập nhật'), findsOneWidget);
     final fanqie = tester.widget<ShelfNovelRow>(
       find.byKey(const ValueKey('shelf-book-book:123')),
     );
     final shuqi = tester.widget<ShelfNovelRow>(
       find.byKey(const ValueKey('shelf-book-shuqi/book:123')),
     );
-    expect(fanqie.badge, '更新');
+    expect(fanqie.badge, 'Cập nhật');
     expect(shuqi.badge, isNull);
   });
 

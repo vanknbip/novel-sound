@@ -59,7 +59,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byWidget(row.trailing!),
-        matching: find.text('档案主题'),
+        matching: find.text('Chủ đề giao diện hồ sơ'),
       ),
       findsOneWidget,
     );
@@ -68,7 +68,7 @@ void main() {
     );
     final package = ThemePackage(
       id: 'settings.custom',
-      name: '山间来信',
+      name: 'Thư từ miền núi',
       baseStyle: AppThemeStyle.archive,
       light: colors,
       dark: colors,
@@ -81,7 +81,7 @@ void main() {
       isTrue,
     );
     await tester.pumpAndSettle();
-    expect(find.text('山间来信'), findsOneWidget);
+    expect(find.text('Thư từ miền núi'), findsOneWidget);
     await tester.runAsync(() async {
       await AppThemeStyleStore.instance.select(AppThemeStyle.archive);
       await AppThemeStyleStore.instance.deletePackage(package.id);
@@ -100,7 +100,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byWidget(row.trailing!),
-        matching: find.text('经典主题'),
+        matching: find.text('Chủ đề giao diện cổ điển'),
       ),
       findsOneWidget,
     );
@@ -128,10 +128,13 @@ void main() {
       expect(rowFinder, findsOneWidget);
       expect(
         tester.widget<SettingsLinkRow>(rowFinder).subtitle,
-        '内置主题、自定义配色与主题库',
+        'Chủ đề giao diện tích hợp sẵn, phối màu tùy chỉnh và thư viện chủ đề giao diện',
       );
       expect(
-        find.descendant(of: rowFinder, matching: find.text('档案主题')),
+        find.descendant(
+          of: rowFinder,
+          matching: find.text('Chủ đề giao diện hồ sơ'),
+        ),
         findsOneWidget,
       );
     } finally {

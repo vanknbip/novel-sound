@@ -99,9 +99,8 @@ Widget _app(
   PlayerLayoutMode mode = PlayerLayoutMode.immersive,
 }) => MaterialApp(
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(padding: const EdgeInsets.only(top: 39, bottom: 16)),
+    data: MediaQuery.of(context)
+        .copyWith(padding: const EdgeInsets.only(top: 39, bottom: 16)),
     child: child!,
   ),
   home: VideoPlayerChrome(
@@ -125,7 +124,9 @@ Widget _app(
         ? const [PlayletComment(id: 'd1', text: '前方高能', offsetMs: 1200)]
         : const [],
     hotComments: layers
-        ? const [PlayletComment(id: 'h1', text: '热评', diggCount: 9)]
+        ? const [
+            PlayletComment(id: 'h1', text: 'Bình luận nổi bật', diggCount: 9),
+          ]
         : const [],
     onSelectEpisode: (index) async {},
     onError: (error) => throw error,

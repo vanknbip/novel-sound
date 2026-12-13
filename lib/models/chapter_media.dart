@@ -78,7 +78,9 @@ AudioSource parsePlayinfoSource(
         stream['success'] == false) {
       final message = stream['message'];
       throw FormatException(
-        message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm thời không khả dụng',
+        message is String && message.isNotEmpty
+            ? message
+            : 'Tài nguyên âm thanh tạm thời không khả dụng',
       );
     }
     final rawModel = stream['video_model'];
@@ -103,7 +105,9 @@ AudioSource parsePlayinfoSource(
     if (model['status'] != null && model['status'] != 10) {
       final message = model['message'];
       throw FormatException(
-        message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm thời không khả dụng',
+        message is String && message.isNotEmpty
+            ? message
+            : 'Tài nguyên âm thanh tạm thời không khả dụng',
       );
     }
     final selected = _playinfoStream(stream, model, baseUrl);
@@ -219,7 +223,9 @@ AudioSource _parseAudioPlayback(
       if (model['status'] != null && model['status'] != 10) {
         final message = model['message'];
         throw FormatException(
-          message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm thời không khả dụng',
+          message is String && message.isNotEmpty
+              ? message
+              : 'Tài nguyên âm thanh tạm thời không khả dụng',
         );
       }
       final streams = model['video_list'];
@@ -318,7 +324,9 @@ List<Map<dynamic, dynamic>> _checkedMediaObjects(Map<String, dynamic> payload) {
         current['success'] == false) {
       final message = current['message'] ?? current['error'];
       throw FormatException(
-        message is String && message.trim().isNotEmpty ? message : 'Yêu cầu phương tiện thất bại',
+        message is String && message.trim().isNotEmpty
+            ? message
+            : 'Yêu cầu phương tiện thất bại',
       );
     }
     objects.add(current);

@@ -169,9 +169,8 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
   Future<void> _loadHistory() async {
     Map<String, dynamic>? saved;
     try {
-      saved = await ReaderHistory(
-        _readerStore,
-      ).load(shuqiReaderId(widget.bookId));
+      saved = await ReaderHistory(_readerStore)
+          .load(shuqiReaderId(widget.bookId));
       if (saved?['kind'] != null && saved?['kind'] != 'book') saved = null;
       if (ReaderChapterOrder.instance.needsOrderForResume(saved)) {
         await ReaderChapterOrder.instance.load();

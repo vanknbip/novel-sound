@@ -271,7 +271,7 @@ void main() {
       expect(find.text('作家Lv.5'), findsOneWidget);
       expect(find.text('2.1万粉丝 · 5 部作品'), findsOneWidget);
       expect(find.byKey(const Key('author_description')), findsOneWidget);
-      expect(find.text('全部作品'), findsOneWidget);
+      expect(find.text('Tất cả tác phẩm'), findsOneWidget);
       expect(find.text('发现青梅真香且喜欢我，我重生了'), findsOneWidget);
     });
 
@@ -314,7 +314,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('无作品作者'), findsWidgets);
-      expect(find.text('暂无可展示的作品'), findsOneWidget);
+      expect(find.text('Chưa có tác phẩm để hiển thị'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
@@ -528,7 +528,7 @@ void main() {
       const BookComment(
         id: '7532767563971527448',
         text: '太好看了',
-        userName: '读者',
+        userName: 'Độc giả',
         replyCount: 5,
         diggCount: 3,
       ),
@@ -637,7 +637,7 @@ void main() {
       await tester.pumpAndSettle();
       // 上游声称还有回复却没给正文，这时显示「暂无回复」会让人以为这条书评没人回复；
       // 保留列表自带的计数，并按失败处理以便重试（#491）。
-      expect(find.text('暂无回复'), findsNothing);
+      expect(find.text('Chưa có phản hồi'), findsNothing);
       expect(
         find.byKey(const ValueKey('detail_reply_error_7532767563971527448')),
         findsOneWidget,

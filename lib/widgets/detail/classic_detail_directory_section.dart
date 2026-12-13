@@ -68,7 +68,9 @@ class ClassicDetailDirectorySection extends StatelessWidget {
   /// to open.
   Widget _action(HomePalette palette) {
     final enabled = preview.isNotEmpty;
-    final labelText = catalogueComplete ? 'Toàn bộ mục lục' : 'Xem chương hiện có';
+    final labelText = catalogueComplete
+        ? 'Toàn bộ mục lục'
+        : 'Xem chương hiện có';
     final semanticLabel = catalogueComplete ? 'Xem tất cả chương' : labelText;
     final color = enabled
         ? palette.muted

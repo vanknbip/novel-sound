@@ -66,7 +66,9 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              error is FormatException ? error.message : 'Lưu quy tắc mục lục thất bại, vui lòng thử lại',
+              error is FormatException
+                  ? error.message
+                  : 'Lưu quy tắc mục lục thất bại, vui lòng thử lại',
             ),
           ),
         );
@@ -162,7 +164,9 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              error is FormatException ? error.message : 'Nhập quy tắc mục lục thất bại',
+              error is FormatException
+                  ? error.message
+                  : 'Nhập quy tắc mục lục thất bại',
             ),
           ),
         );
@@ -204,9 +208,9 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
     if (choice == 'copy') {
       await Clipboard.setData(ClipboardData(text: json));
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Đã sao chép txtTocRule JSON')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Đã sao chép txtTocRule JSON')),
+        );
       }
       return;
     }
@@ -219,9 +223,9 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
           }) ??
           false;
       if (ok && mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Đã xuất txtTocRule.json')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Đã xuất txtTocRule.json')),
+        );
       }
     } catch (_) {}
   }
@@ -462,7 +466,9 @@ class _TxtTocRuleEditorDialogState extends State<_TxtTocRuleEditorDialog> {
     } catch (error) {
       if (mounted) {
         setState(
-          () => _error = error is FormatException ? error.message : 'Cú pháp regex không hợp lệ',
+          () => _error = error is FormatException
+              ? error.message
+              : 'Cú pháp regex không hợp lệ',
         );
       }
     } finally {
@@ -493,14 +499,17 @@ class _TxtTocRuleEditorDialogState extends State<_TxtTocRuleEditorDialog> {
               maxLines: 3,
               decoration: const InputDecoration(
                 labelText: 'Biểu thức chính quy tiêu đề chương',
-                helperText: r'Hỗ trợ (?i)/(?m)/(?s) và \h; khớp toàn bộ dòng tiêu đề',
+                helperText:
+                    r'Hỗ trợ (?i)/(?m)/(?s) và \h; khớp toàn bộ dòng tiêu đề',
               ),
             ),
             TextField(
               key: const ValueKey('txt-toc-editor-example'),
               controller: _example,
               enabled: !_checking,
-              decoration: const InputDecoration(labelText: 'Tiêu đề ví dụ (tùy chọn)'),
+              decoration: const InputDecoration(
+                labelText: 'Tiêu đề ví dụ (tùy chọn)',
+              ),
             ),
             if (_error != null) ...[
               const SizedBox(height: 8),

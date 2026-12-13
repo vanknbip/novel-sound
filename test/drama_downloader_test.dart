@@ -433,9 +433,8 @@ void main() {
     gate.complete();
     expect(downloader.value.where((task) => task.itemId == 'ep0'), isEmpty);
     expect(
-      File(
-        '${videoDir.path}${Platform.pathSeparator}ep0.mp4.part',
-      ).existsSync(),
+      File('${videoDir.path}${Platform.pathSeparator}ep0.mp4.part')
+          .existsSync(),
       isFalse,
     );
   });

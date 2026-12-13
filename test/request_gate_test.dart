@@ -113,7 +113,7 @@ void main() {
     );
     await Future<void>.delayed(Duration.zero);
     owner.cancel();
-    ownerCancelled.completeError(BackendRequestAborted('请求已取消'));
+    ownerCancelled.completeError(BackendRequestAborted('Yêu cầu đã hủy'));
     expect(await joined, 'own-result');
     expect(secondSend, isTrue);
     await expectLater(shared, throwsA(isA<BackendRequestAborted>()));

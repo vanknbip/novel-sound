@@ -58,9 +58,20 @@ class DanmakuSettings {
   /// `DanmakuLineSpace`：SINGLE(1)/QUARTER(2)/HALF(3)/THREE_QUARTER(4)
   /// 对应屏高占比；SINGLE 官方直接取 1 行。
   static const lineSpaceFactors = [1.0, 0.25, 0.5, 0.75];
-  static const speedLabels = ['Chậm', 'Chậm hơn', 'Vừa phải', 'Nhanh hơn', 'Nhanh'];
+  static const speedLabels = [
+    'Chậm',
+    'Chậm hơn',
+    'Vừa phải',
+    'Nhanh hơn',
+    'Nhanh',
+  ];
   static const sizeLabels = ['Nhỏ', 'Nhỏ hơn', 'Vừa phải', 'Lớn hơn', 'Lớn'];
-  static const lineSpaceLabels = ['Một dòng', '1/4 màn hình', '1/2 màn hình', '3/4 màn hình'];
+  static const lineSpaceLabels = [
+    'Một dòng',
+    '1/4 màn hình',
+    '1/2 màn hình',
+    '3/4 màn hình',
+  ];
 
   double get speed => speedMultipliers[speedTier.clamp(1, 5) - 1];
   double get fontSize => textSizes[sizeTier.clamp(1, 5) - 1];
@@ -257,7 +268,10 @@ class _PlayletDanmakuSettingsPanelState
                         alignment: Alignment.center,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         width: double.infinity,
-                        child: const Text('Khôi phục mặc định', style: _labelStyle),
+                        child: const Text(
+                          'Khôi phục mặc định',
+                          style: _labelStyle,
+                        ),
                       ),
                     ),
                   ),
@@ -295,7 +309,9 @@ class _PlayletDanmakuSettingsPanelState
       padding: const EdgeInsets.fromLTRB(16, 2, 10, 2),
       child: Row(
         children: [
-          const Expanded(child: Text('Nền bình luận chạy trong suốt', style: _labelStyle)),
+          const Expanded(
+            child: Text('Nền bình luận chạy trong suốt', style: _labelStyle),
+          ),
           Switch(
             key: const ValueKey('danmaku-settings-transparent'),
             value: _settings.transparentBackground,

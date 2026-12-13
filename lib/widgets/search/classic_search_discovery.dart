@@ -483,7 +483,8 @@ class ClassicSearchDiscoveryView extends StatelessWidget {
       );
     }
     if (history.isEmpty) return _message(context, 'Chưa có lịch sử tìm kiếm');
-    if (visible.isEmpty) return _message(context, 'Không có lịch sử tìm kiếm nào khớp');
+    if (visible.isEmpty)
+      return _message(context, 'Không có lịch sử tìm kiếm nào khớp');
     return Wrap(
       spacing: 8,
       runSpacing: 8,

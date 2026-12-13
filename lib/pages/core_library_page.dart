@@ -38,7 +38,9 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
         barrierDismissible: false,
         builder: (context) => AlertDialog(
           title: const Text('Thư viện lõi đã được xác minh'),
-          content: const Text('Hãy chọn thời điểm lõi nhập có hiệu lực. Lõi đang chạy sẽ không bị thay thế.'),
+          content: const Text(
+            'Hãy chọn thời điểm lõi nhập có hiệu lực. Lõi đang chạy sẽ không bị thay thế.',
+          ),
           actions: [
             TextButton(
               onPressed: () =>
@@ -60,12 +62,17 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
       }
       final restarted = await _manager.restartNow();
       if (!restarted && mounted) {
-        _showMessage('Nền tảng hiện tại không thể tự khởi động lại an toàn, lõi đã nhập sẽ có hiệu lực khi mở lần sau');
+        _showMessage(
+          'Nền tảng hiện tại không thể tự khởi động lại an toàn, lõi đã nhập sẽ có hiệu lực khi mở lần sau',
+        );
       }
     } on CoreLibraryImportException catch (error) {
       if (mounted) _showMessage(error.message);
     } catch (_) {
-      if (mounted) _showMessage('Nhập thư viện lõi thất bại, vui lòng chọn đúng tệp nền tảng');
+      if (mounted)
+        _showMessage(
+          'Nhập thư viện lõi thất bại, vui lòng chọn đúng tệp nền tảng',
+        );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -76,18 +83,21 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
     setState(() => _busy = true);
     try {
       await _manager.restoreBundledCore();
-      if (mounted) _showMessage('Đã khôi phục lõi tích hợp sẵn, có hiệu lực khi mở App lần sau');
+      if (mounted)
+        _showMessage(
+          'Đã khôi phục lõi tích hợp sẵn, có hiệu lực khi mở App lần sau',
+        );
     } catch (_) {
-      if (mounted) _showMessage('Khôi phục lõi tích hợp thất bại, vui lòng thử lại sau');
+      if (mounted)
+        _showMessage('Khôi phục lõi tích hợp thất bại, vui lòng thử lại sau');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -110,7 +120,9 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
                     subtitle: state.version == null
                         ? state.activeSourceLabel
                         : '${state.activeSourceLabel} · ${state.version}',
-                    trailing: state.pendingRestart ? const Text('Chờ khởi động lại') : null,
+                    trailing: state.pendingRestart
+                        ? const Text('Chờ khởi động lại')
+                        : null,
                   ),
                   if (state.pendingRestart)
                     SettingsRow(
@@ -124,7 +136,9 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
                     SettingsRow(
                       icon: CupertinoIcons.folder_badge_plus,
                       iconTile: true,
-                      title: _busy ? 'Đang kiểm tra…' : 'Thư viện lõi được nhập',
+                      title: _busy
+                          ? 'Đang kiểm tra…'
+                          : 'Thư viện lõi được nhập',
                       subtitle: 'Kiểm tra theo nền tảng, kiến trúc, giao diện và khả năng tải của máy này',
                       onTap: _busy ? null : _import,
                     ),

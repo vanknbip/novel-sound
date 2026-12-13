@@ -179,7 +179,10 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
         showAiTopToast(context, 'Đã dừng hiệu đính lần này');
         return;
       }
-      showAiTopToast(context, 'Hiệu đính thất bại: ${result.error ?? 'Lỗi không rõ'}');
+      showAiTopToast(
+        context,
+        'Hiệu đính thất bại: ${result.error ?? 'Lỗi không rõ'}',
+      );
       return;
     }
     final edits = result.formal?.edits.length ?? 0;
@@ -281,7 +284,9 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
                 ],
               ),
               Text(
-                _temporaryOriginal ? 'Hiển thị văn bản gốc, bản sửa AI đã tạm ẩn' : _statusText(),
+                _temporaryOriginal
+                    ? 'Hiển thị văn bản gốc, bản sửa AI đã tạm ẩn'
+                    : _statusText(),
                 style: TextStyle(color: preset.mutedTextColor, fontSize: 12.5),
               ),
               if (formal != null && formal.edits.isNotEmpty) ...[

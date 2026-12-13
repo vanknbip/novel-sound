@@ -189,7 +189,7 @@ void main() {
   ) async {
     final session = _AudioSession((_, _) async => SubtitleTrack.empty);
     await _mount(tester, session.app());
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
     final toggle = find.byKey(const ValueKey('audio-auto-next'));
     await tester.ensureVisible(toggle);
@@ -213,7 +213,7 @@ void main() {
         sourceLoader: (_, {toneId}) => source.future,
       );
       await _mount(tester, session.app(), settle: false);
-      await tester.tap(find.byTooltip('更多'));
+      await tester.tap(find.byTooltip('Thêm'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
       final toggle = find.byKey(const ValueKey('audio-auto-next'));
@@ -240,14 +240,14 @@ void main() {
   ) async {
     final session = _AudioSession((_, _) async => SubtitleTrack.empty);
     await _mount(tester, session.app());
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
     // 官方面板的「定时」快捷行取代了原来的「定时关闭」列表项。
     await tester.tap(find.byKey(const Key('audio_more_timer')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('15 分钟后'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
     // 官方 dod 口径：「剩余播放 MM:SS」。
     String remaining() =>
@@ -269,13 +269,13 @@ void main() {
       );
       unawaited(state.turnPage(1));
       await tester.pumpAndSettle();
-      expect(find.text('本章完').hitTestable(), findsOneWidget);
+      expect(find.text('Hết chương này').hitTestable(), findsOneWidget);
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('本章完').hitTestable(), findsOneWidget);
+      expect(find.text('Hết chương này').hitTestable(), findsOneWidget);
       unawaited(state.turnPage(1));
       await tester.pumpAndSettle();
-      expect(find.text('本章完').hitTestable(), findsOneWidget);
-      expect(find.text('已是最后一章'), findsNothing);
+      expect(find.text('Hết chương này').hitTestable(), findsOneWidget);
+      expect(find.text('Đã là chương cuối cùng'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('reader-chapter-comments')));
       await tester.pumpAndSettle();
       expect(comments, ['c1:10000']);
@@ -348,8 +348,9 @@ void main() {
         await tester.pumpAndSettle();
         await tester.pump(const Duration(seconds: 8));
         await tester.pumpAndSettle();
-        expect(find.text('已是最后一章'), findsNothing);
-        if (!scroll) expect(find.text('本章完').hitTestable(), findsOneWidget);
+        expect(find.text('Đã là chương cuối cùng'), findsNothing);
+        if (!scroll)
+          expect(find.text('Hết chương này').hitTestable(), findsOneWidget);
         // A stopped timer lets this one tap open the controls. A running timer
         // consumes it merely to stop automatic reading.
         await _tapReaderCenter(tester);
@@ -358,7 +359,7 @@ void main() {
         await openReaderSettingsCategory(tester, 'turn');
         expect(find.byKey(const ValueKey('reader-auto-turn')), findsOneWidget);
         // 行为区块里还有一行「自动翻页」秒数，所以这里允许出现多次。
-        expect(find.text('自动翻页'), findsWidgets);
+        expect(find.text('Tự động lật trang'), findsWidgets);
       },
     );
   }

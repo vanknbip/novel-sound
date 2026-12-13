@@ -67,7 +67,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('capsule-more-tts-settings')));
     await _flush(tester);
     expect(find.byType(SystemTtsSettingsPage), findsOneWidget);
-    expect(find.text('选择播放引擎'), findsNothing);
+    expect(find.text('Chọn engine phát'), findsNothing);
   });
 
   testWidgets('暂停后三点给选择播放引擎，不再是设置页', (tester) async {
@@ -79,7 +79,7 @@ void main() {
 
     await tester.tap(find.byKey(more));
     await _flush(tester);
-    expect(find.text('选择播放引擎'), findsOneWidget);
+    expect(find.text('Chọn engine phát'), findsOneWidget);
     expect(find.byType(SystemTtsSettingsPage), findsNothing);
   });
 
@@ -130,7 +130,7 @@ void main() {
 
     await tester.tap(find.byKey(more));
     await _flush(tester);
-    await tester.tap(find.text('系统朗读'));
+    await tester.tap(find.text('Đọc thành tiếng (hệ thống)'));
     await _flush(tester);
 
     expect(AudioPreferences.instance.listenEngine.value, ListenEngine.system);
@@ -170,7 +170,7 @@ void main() {
         player.calls.clear();
         await tester.tap(find.byKey(more));
         await _flush(tester);
-        expect(find.text('系统朗读'), findsNothing);
+        expect(find.text('Đọc thành tiếng (hệ thống)'), findsNothing);
         expect(
           find.byKey(const ValueKey('listen-engine-system')),
           findsNothing,
@@ -217,7 +217,7 @@ void main() {
 
     await tester.tap(find.byKey(more));
     await _flush(tester);
-    await tester.tap(find.text('系统朗读'));
+    await tester.tap(find.text('Đọc thành tiếng (hệ thống)'));
     await _flush(tester);
 
     expect(switches, 1);
@@ -234,7 +234,7 @@ void main() {
 
     await tester.tap(find.byKey(more));
     await _flush(tester);
-    await tester.tap(find.text('系统朗读'));
+    await tester.tap(find.text('Đọc thành tiếng (hệ thống)'));
     await _flush(tester);
 
     expect(AudioPreferences.instance.listenEngine.value, ListenEngine.system);

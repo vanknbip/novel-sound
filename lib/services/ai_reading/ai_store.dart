@@ -140,7 +140,8 @@ class AiStore {
   /// request cannot overwrite a newer refresh. Equal-generation writes from a
   /// different run are also rejected; the stored result wins.
   Future<bool> putFormal(AiFormalCacheEntry entry) async {
-    if (!_available) throw StateError(_status ?? 'Hộp dữ liệu AI không khả dụng');
+    if (!_available)
+      throw StateError(_status ?? 'Hộp dữ liệu AI không khả dụng');
     final key = formalKey(entry.bookId, entry.canonicalHash);
     final queueKey = 'formal:$key';
     final previous = _queues[queueKey] ?? Future<void>.value();
@@ -416,7 +417,8 @@ class AiStore {
     )
     mutate,
   }) async {
-    if (!_available) throw StateError(_status ?? 'Hộp dữ liệu AI không khả dụng');
+    if (!_available)
+      throw StateError(_status ?? 'Hộp dữ liệu AI không khả dụng');
     final key = jsonEncode([
       bookId,
       chapterId,

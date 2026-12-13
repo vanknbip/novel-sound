@@ -59,7 +59,7 @@ void main() {
       await tester.tap(find.byKey(const Key('detail_id_copy')));
       await tester.pump();
       expect(copied, '7675233261169167422');
-      expect(find.text('已复制 ID'), findsOneWidget);
+      expect(find.text('Đã sao chép ID'), findsOneWidget);
     });
   });
 
@@ -131,7 +131,7 @@ void main() {
             directoryLoader: (id, {String tab = '小说'}) async {
               requested.add(id);
               return [
-                [Chapter(itemId: 'e1', title: '第1集', volumeName: '剧集')],
+                [Chapter(itemId: 'e1', title: '第1集', volumeName: 'Tập phim')],
               ];
             },
           ),

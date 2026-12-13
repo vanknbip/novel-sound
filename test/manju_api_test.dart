@@ -85,7 +85,7 @@ void main() {
       ];
       final tabs = parseSearchTabs({
         'search_tabs': [
-          {'title': '综合', 'data': cells},
+          {'title': 'Tổng hợp', 'data': cells},
           {'title': '短剧', 'data': cells, 'has_more': true, 'next_offset': 17},
           {
             'title': '漫画',
@@ -101,7 +101,7 @@ void main() {
           },
         ],
       });
-      expect(tabs.map((tab) => tab.title), ['综合', '短剧', '漫剧', '漫画']);
+      expect(tabs.map((tab) => tab.title), ['Tổng hợp', '短剧', '漫剧', '漫画']);
       final manju = tabs.singleWhere((tab) => tab.title == '漫剧');
       expect(manju.items.map((item) => item.id), [_seriesId]);
       expect(manju.hasMore, isTrue);

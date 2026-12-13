@@ -1,4 +1,5 @@
 import 'platform_channel.dart';
+
 import 'dart:isolate';
 
 import 'package:flutter/services.dart';
@@ -156,7 +157,8 @@ class LibraryBackupService {
         // Report the omission in the export message.
         aiData = null;
         lastAiExportStatus = AiExportStatus.unavailable;
-        lastAiExportNote = 'Dữ liệu AI tạm thời không khả dụng, bản sao lưu lần này không bao gồm: $error';
+        lastAiExportNote =
+            'Dữ liệu AI tạm thời không khả dụng, bản sao lưu lần này không bao gồm: $error';
       }
     }
     // A broken or unopened group box must not block exporting shelf/history;
@@ -439,7 +441,9 @@ class LibraryBackupService {
     BackupSnapshotMeta? snapshot;
     if (captureSnapshot) {
       try {
-        snapshot = await _snapshotStore.capture(reason: 'Snapshot tự động trước khi khôi phục sao lưu local');
+        snapshot = await _snapshotStore.capture(
+          reason: 'Snapshot tự động trước khi khôi phục sao lưu local',
+        );
         lastAutoSnapshot = snapshot;
       } catch (_) {
         // Snapshot storage unavailability in constrained/headless environments

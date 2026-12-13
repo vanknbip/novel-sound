@@ -116,11 +116,14 @@ class UpstreamWebDavExchange {
         return plan.document;
       }
     }
-    throw const SyncFailure('Tệp WebDAV đồng thời bị sửa, vui lòng thử đồng bộ lại');
+    throw const SyncFailure(
+      'Tệp WebDAV đồng thời bị sửa, vui lòng thử đồng bộ lại',
+    );
   }
 
-  static Never _interrupted() =>
-      throw const SyncFailure('Tệp phía nguồn đã bị sửa giữa lúc đồng bộ lần trước, đã giữ tệp trên mây và tiến độ máy này, vui lòng kiểm tra bản sao lưu của thư mục đó.');
+  static Never _interrupted() => throw const SyncFailure(
+    'Tệp phía nguồn đã bị sửa giữa lúc đồng bộ lần trước, đã giữ tệp trên mây và tiến độ máy này, vui lòng kiểm tra bản sao lưu của thư mục đó.',
+  );
 
   static Future<SyncDocument> _mergeForPreview(
     _RemoteState state,
@@ -171,7 +174,9 @@ class UpstreamWebDavExchange {
   Future<_RemoteState> _read({required bool requireJournal}) async {
     final metadata = await journal.read();
     if (requireJournal && metadata.bytes == null) {
-      throw const SyncFailure('Nhật ký hợp nhất WebDAV trên mây đã biến mất, đã dừng tự động tạo lại');
+      throw const SyncFailure(
+        'Nhật ký hợp nhất WebDAV trên mây đã biến mất, đã dừng tự động tạo lại',
+      );
     }
     final file = await publicFile.read();
     return _decodeInBackground(file, metadata);
@@ -191,7 +196,9 @@ class UpstreamWebDavExchange {
       if (raw is! Map<String, dynamic> ||
           raw['format'] != 'fqapp.webdav-state' ||
           raw['version'] != 1) {
-        throw const FormatException('Định dạng nhật ký hợp nhất WebDAV không được hỗ trợ');
+        throw const FormatException(
+          'Định dạng nhật ký hợp nhất WebDAV không được hỗ trợ',
+        );
       }
       if (raw['committed'] case final Map<String, dynamic> saved) {
         committed = SyncDocument.fromJson(saved);
@@ -218,7 +225,9 @@ class UpstreamWebDavExchange {
     }
     final remote = state.publicDocument;
     if (remote == null && base != null) {
-      throw const SyncFailure('fqapp-sync.json trên mây đã biến mất, đã dừng tự động tạo lại');
+      throw const SyncFailure(
+        'fqapp-sync.json trên mây đã biến mất, đã dừng tự động tạo lại',
+      );
     }
     final upstream = base?.copy() ?? SyncDocument();
     if (remote != null) {
@@ -347,9 +356,9 @@ class UpstreamWebDavExchange {
                 record['source'] != ShelfIdentity.fanqie)
               record,
         ]..sort(
-          (a, b) => LibraryBackup.historyIdentity(
-            a,
-          ).compareTo(LibraryBackup.historyIdentity(b)),
+          (a, b) =>
+              LibraryBackup.historyIdentity(a)
+                  .compareTo(LibraryBackup.historyIdentity(b)),
         );
     final watchedIds = desired.watched.keys.toList()..sort();
     // Preserve local-book marks from previous public file alongside synced portable marks.
@@ -476,7 +485,9 @@ class _Proposal {
     );
     if (syncJson(SyncSnapshot.fromBackup(projection.backup).values) !=
         syncJson(SyncSnapshot.fromDocument(document).values)) {
-      throw const FormatException('Tệp chờ gửi WebDAV không khớp nhật ký hợp nhất');
+      throw const FormatException(
+        'Tệp chờ gửi WebDAV không khớp nhật ký hợp nhất',
+      );
     }
     return _Proposal(
       json['base'] as String?,

@@ -46,10 +46,19 @@ void main() {
 
   testWidgets('三种空态与筛选空态统一 34dp 图标、17sp 标题、12sp 说明', (tester) async {
     final cases = <(Widget, String)>[
-      (const ShelfEmptyState(), '书架暂无书籍'),
-      (const ShelfCollectionEmptyState(text: '暂无收藏内容'), '暂无收藏内容'),
-      (const ShelfEmptyHint(text: '未找到相关内容'), '未找到相关内容'),
-      (const ShelfFilteredEmptyState(text: '没有符合筛选的书籍'), '没有符合筛选的书籍'),
+      (const ShelfEmptyState(), 'Kệ sách chưa có sách'),
+      (
+        const ShelfCollectionEmptyState(text: 'Chưa có nội dung yêu thích'),
+        'Chưa có nội dung yêu thích',
+      ),
+      (
+        const ShelfEmptyHint(text: 'Không tìm thấy nội dung liên quan'),
+        'Không tìm thấy nội dung liên quan',
+      ),
+      (
+        const ShelfFilteredEmptyState(text: 'Không có sách nào khớp bộ lọc'),
+        'Không có sách nào khớp bộ lọc',
+      ),
     ];
     for (final (state, title) in cases) {
       await tester.pumpWidget(host(state));
@@ -69,12 +78,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('shelf-browse-button')), findsOneWidget);
     expect(find.byKey(const Key('shelf-cached-books-button')), findsOneWidget);
-    expect(find.text('查看已缓存'), findsOneWidget);
-    final message = tester.widget<Text>(find.text('去书城发现海量故事，随时随地畅读'));
+    expect(find.text('Xem đã cache'), findsOneWidget);
+    final message = tester.widget<Text>(
+      find.text(
+        'Đến nhà sách khám phá vô vàn câu chuyện, đọc thỏa thích mọi lúc mọi nơi',
+      ),
+    );
     expect(message.style?.fontSize, 12);
 
     await tester.pumpWidget(
-      host(ShelfFilteredEmptyState(text: '没有符合筛选的书籍', onClearFilters: () {})),
+      host(
+        ShelfFilteredEmptyState(
+          text: 'Không có sách nào khớp bộ lọc',
+          onClearFilters: () {},
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('shelf-clear-filters')), findsOneWidget);
@@ -116,7 +134,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(const MaterialApp(home: LibraryPage()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('收藏'));
+    await tester.tap(find.text('Yêu thích'));
     await tester.pumpAndSettle();
 
     final all = find.byKey(const Key('library-collection-filter-all'));

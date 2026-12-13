@@ -314,9 +314,11 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
         ? int.tryParse(hex, radix: 16)
         : null;
     if (selected == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Hãy nhập màu thập lục phân ARGB 8 ký tự')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Hãy nhập màu thập lục phân ARGB 8 ký tự'),
+        ),
+      );
       return;
     }
     _appearance(key, selected);
@@ -332,7 +334,10 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
     return ReaderPanelSections(
       children: [
         const ReaderSettingsSectionHeader(title: 'Màu sắc và giao diện'),
-        _flag('Tất cả preset đọc theo phối màu ứng dụng', 'readFloatingFollowAppGlobally.v1'),
+        _flag(
+          'Tất cả preset đọc theo phối màu ứng dụng',
+          'readFloatingFollowAppGlobally.v1',
+        ),
         _flag('Kính lỏng', 'readFloatingLiquidGlass.v1'),
         ReaderMenuChoice(
           title: 'Phong cách màu sắc',
@@ -411,7 +416,10 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
         ReaderMenuChoice(
           title: 'Hành vi thanh tiến độ',
           value: _settings.text('progressBarBehavior'),
-          options: const {'page': 'Số trang chương hiện tại', 'chapter': 'Toàn bộ chương của sách'},
+          options: const {
+            'page': 'Số trang chương hiện tại',
+            'chapter': 'Toàn bộ chương của sách',
+          },
           onChanged: (value) => _config('progressBarBehavior', value),
         ),
         for (var index = 0; index < order.length; index++)
@@ -443,7 +451,9 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
             ),
           ),
         const ReaderSettingsDivider(),
-        const ReaderSettingsSectionHeader(title: 'Thanh công cụ văn bản đã chọn'),
+        const ReaderSettingsSectionHeader(
+          title: 'Thanh công cụ văn bản đã chọn',
+        ),
         _flag('Hiển thị tên tính năng', 'textSelectionShowText'),
         _flag('Theo phối màu nổi', 'textSelectionFollowFloatingPalette'),
         _SelectionActionsEditor(settings: _settings, onChanged: _commit),

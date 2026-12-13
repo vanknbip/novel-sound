@@ -74,7 +74,8 @@ extension _ReaderPageVideo on _ReaderPageState {
         tab: '短剧',
         loader: () => parseDirectoryAsync(directory),
       );
-      if (episodes.isEmpty) throw const ApiException('Chưa có tập phim chuyển thể phát được');
+      if (episodes.isEmpty)
+        throw const ApiException('Chưa có tập phim chuyển thể phát được');
       Map<String, dynamic>? saved;
       try {
         saved = await PlayerHistory(_readerStore).load(seriesId);
@@ -153,7 +154,9 @@ extension _ReaderPageVideo on _ReaderPageState {
       );
     } catch (_) {
       if (mounted && !request.isCancelled) {
-        _showMessage('Phim chuyển thể tạm thời không mở được, vui lòng thử lại sau');
+        _showMessage(
+          'Phim chuyển thể tạm thời không mở được, vui lòng thử lại sau',
+        );
       }
     } finally {
       if (mounted && identical(_videoOpenRequest, request)) {

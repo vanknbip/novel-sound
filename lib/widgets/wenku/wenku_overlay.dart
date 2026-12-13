@@ -1279,9 +1279,8 @@ class _GlassSheetState extends State<_GlassSheet>
               width: 32,
               height: 3,
               decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: .18),
+                color: Theme.of(context).colorScheme.onSurface
+                    .withValues(alpha: .18),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),

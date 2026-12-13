@@ -281,9 +281,9 @@ void main() {
 
       // followCollection is forced true in memory and on disk.
       expect(store.state.shelfContent.followCollection, isTrue);
-      final content =
-          jsonDecode(prefs.getString(ShelfViewStore.shelfContentKey)!)
-              as Map<String, dynamic>;
+      final content = jsonDecode(
+        prefs.getString(ShelfViewStore.shelfContentKey)!,
+      ) as Map<String, dynamic>;
       expect(content['followCollection'], isTrue);
       expect(content['category'], ShelfCategory.unfiled);
       expect(content['readingFilter'], 'finished');

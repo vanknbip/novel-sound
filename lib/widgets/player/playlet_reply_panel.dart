@@ -8,13 +8,12 @@ import '../../services/api_client.dart';
 import '../home/home_design.dart';
 import 'playlet_discussion_tile.dart';
 
-typedef PlayletReplyPageLoader =
-    Future<CommentReplyPage> Function({
-      required String commentId,
-      required int count,
-      required String cursor,
-      String refReplyId,
-    });
+typedef PlayletReplyPageLoader = Future<CommentReplyPage> Function({
+  required String commentId,
+  required int count,
+  required String cursor,
+  String refReplyId,
+});
 
 /// 官方剧评详情中的回复列表。保持同一个面板高度，返回时保留剧评排序和滚动位置。
 class PlayletReplyPanel extends StatefulWidget {
@@ -257,7 +256,10 @@ class _PlayletReplyPanelState extends State<PlayletReplyPanel> {
               child: const Text('Tải thêm phản hồi'),
             )
           : _replies.isEmpty
-          ? Text('Chưa có phản hồi', style: TextStyle(color: HomePalette.of(context).muted))
+          ? Text(
+              'Chưa có phản hồi',
+              style: TextStyle(color: HomePalette.of(context).muted),
+            )
           : const SizedBox.shrink(),
     ),
   );

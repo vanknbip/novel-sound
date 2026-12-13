@@ -28,8 +28,7 @@ void main() {
     test(
       'Windows SDK semantics backport',
       () {},
-      skip:
-          'Run with --dart-define=FQAPP_FLUTTER_SEMANTICS_PATCH=true on the patched SDK.',
+      skip: 'Run with --dart-define=FQAPP_FLUTTER_SEMANTICS_PATCH=true on the patched SDK.',
     );
     return;
   }

@@ -14,7 +14,7 @@ void main() {
             text: '这段[笑]死我了',
             userName: '观众',
             userAvatar: '',
-            published: '刚刚',
+            published: 'Vừa xong',
             diggCount: 0,
           ),
         ),

@@ -174,7 +174,10 @@ void main() {
       expect(block.text, displayText);
       expect(landed.selection?.start, block.start + hit.localStart);
       expect(landed.selection?.end, block.start + hit.localEnd);
-      expect(find.text('正文已更新，请重新搜索'), findsNothing);
+      expect(
+        find.text('Nội dung đã cập nhật, vui lòng tìm kiếm lại'),
+        findsNothing,
+      );
       expect(
         ChapterContent.fromCacheText(cache.content[id]!['2']!).legacyText,
         sourceText,
@@ -312,8 +315,7 @@ void main() {
       expect(
         _callCounts(calls),
         {for (final c in _chapters) c.itemId: c.itemId == '0' ? 1 : 2},
-        reason:
-            'Sequential reads reuse the current chapter and reload evicted files',
+        reason: 'Sequential reads reuse the current chapter and reload evicted files',
       );
       expect(calls.length, firstCalls.length + 7);
       expect(cache.catalogs, isEmpty);

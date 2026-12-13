@@ -246,7 +246,8 @@ extension _AudioSourceSelection on _AudioPlaybackController {
 
   Future<void> _resolveInitialSource(AudioSourceChoice choice) async {
     final directory = await _selectionDirectory(choice.bookId);
-    if (_closed || directory.isEmpty) throw StateError('Danh mục âm thanh không khả dụng');
+    if (_closed || directory.isEmpty)
+      throw StateError('Danh mục âm thanh không khả dụng');
     final changed =
         choice.bookId != request.bookId ||
         choice.toneId != (request.initialToneId ?? '0');
@@ -468,7 +469,8 @@ extension _AudioSourceSelection on _AudioPlaybackController {
     if (request.directoryLoader case final loader?) {
       return loader(bookId).timeout(const Duration(seconds: 20));
     }
-    if (_offline) throw StateError('Mục lục của âm thanh đã chọn không khả dụng offline');
+    if (_offline)
+      throw StateError('Mục lục của âm thanh đã chọn không khả dụng offline');
     return _defaultDirectory(bookId).timeout(const Duration(seconds: 20));
   }
 
@@ -601,7 +603,8 @@ extension _AudioSourceSelection on _AudioPlaybackController {
     AudioSourceChoice choice, {
     bool remember = true,
   }) async {
-    if (_closed || _switchingVersion) throw StateError('Âm thanh đang chuyển đổi');
+    if (_closed || _switchingVersion)
+      throw StateError('Âm thanh đang chuyển đổi');
     if (choice.bookId == _bookId &&
         (choice.toneId == _toneId ||
             (choice.kind == AudioSourceKind.narrator && _hasFixedTone))) {
@@ -643,7 +646,10 @@ extension _AudioSourceSelection on _AudioPlaybackController {
         );
       final directory = await _selectionDirectory(choice.bookId);
       if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
-      if (directory.isEmpty) throw const FormatException('Phiên bản âm thanh đã chọn tạm thời không có mục lục');
+      if (directory.isEmpty)
+        throw const FormatException(
+          'Phiên bản âm thanh đã chọn tạm thời không có mục lục',
+        );
       final ordered = ReaderChapterOrder.instance.chapters(
         choice.bookId,
         directory,
@@ -663,7 +669,8 @@ extension _AudioSourceSelection on _AudioPlaybackController {
       _AudioPlaybackController._validateAudioSource(source, chapterId);
       final track = await _selectionTrack(choice, chapterId, source.toneId);
       if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
-      if (isIOSPlatform && !_appActive) throw StateError('Hãy quay lại foreground để chuyển âm thanh');
+      if (isIOSPlatform && !_appActive)
+        throw StateError('Hãy quay lại foreground để chuyển âm thanh');
       final player = transaction.player =
           request.playerFactory?.call() ?? NativePlayer(audioOnly: true);
       player.iosMediaOwner = _mediaOwner;

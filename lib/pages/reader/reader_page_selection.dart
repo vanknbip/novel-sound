@@ -503,7 +503,9 @@ extension _ReaderPageSelection on _ReaderPageState {
   ) async {
     final source = _selectionReplacementSource(selection, layout);
     if (source == null) {
-      _showMessage('Thay thế nhanh chỉ hỗ trợ văn bản gốc chưa sửa, trong một đoạn, không quá 2048 ký tự');
+      _showMessage(
+        'Thay thế nhanh chỉ hỗ trợ văn bản gốc chưa sửa, trong một đoạn, không quá 2048 ký tự',
+      );
       return;
     }
     await _replacementStore.load();
@@ -604,7 +606,8 @@ extension _ReaderPageSelection on _ReaderPageState {
                           if (dialogContext.mounted) {
                             Navigator.pop(dialogContext);
                           }
-                          if (mounted) _showMessage('Đã lưu và bật quy tắc thay thế');
+                          if (mounted)
+                            _showMessage('Đã lưu và bật quy tắc thay thế');
                         } catch (failure) {
                           if (dialogContext.mounted) {
                             setDialogState(() {
@@ -645,14 +648,18 @@ extension _ReaderPageSelection on _ReaderPageState {
     if (startLocation == null ||
         endLocation == null ||
         startLocation.paragraph != endLocation.paragraph) {
-      _showMessage('“Sót chưa sửa” chỉ có thể đánh dấu trong một đoạn duy nhất');
+      _showMessage(
+        '“Sót chưa sửa” chỉ có thể đánh dấu trong một đoạn duy nhất',
+      );
       return;
     }
     final start = startLocation.offset;
     final end = endLocation.offset;
     final paragraph = startLocation.paragraph;
     if (end <= start || end > snapshot.paragraphEnd(paragraph)) {
-      _showMessage('“Sót chưa sửa” chỉ có thể đánh dấu trong một đoạn duy nhất');
+      _showMessage(
+        '“Sót chưa sửa” chỉ có thể đánh dấu trong một đoạn duy nhất',
+      );
       return;
     }
     final created = await showAiMissedSheet(
@@ -724,7 +731,12 @@ extension _ReaderPageSelection on _ReaderPageState {
         }
       }
     } catch (_) {
-      if (mounted) _showMessage(add ? 'Lưu gạch chân thất bại, vui lòng thử lại' : 'Xóa gạch chân thất bại, vui lòng thử lại');
+      if (mounted)
+        _showMessage(
+          add
+              ? 'Lưu gạch chân thất bại, vui lòng thử lại'
+              : 'Xóa gạch chân thất bại, vui lòng thử lại',
+        );
       return;
     }
     // The await can span a chapter switch; appending a record that belongs to
@@ -789,7 +801,12 @@ extension _ReaderPageSelection on _ReaderPageState {
         );
       }
     } catch (_) {
-      if (mounted) _showMessage(add ? 'Lưu gạch chân thất bại, vui lòng thử lại' : 'Bỏ gạch chân thất bại, vui lòng thử lại');
+      if (mounted)
+        _showMessage(
+          add
+              ? 'Lưu gạch chân thất bại, vui lòng thử lại'
+              : 'Bỏ gạch chân thất bại, vui lòng thử lại',
+        );
       return;
     }
     // The await can span a chapter switch; the ids belong to the chapter the

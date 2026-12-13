@@ -449,7 +449,9 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
               sideBySide: !vertical,
             ),
       child: Semantics(
-        label: vertical ? 'Kéo lên xuống để chỉnh tỉ lệ chia màn hình, chạm để thu gọn' : 'Kéo trái/phải để chỉnh tỷ lệ chia màn hình, nhấn để thu gọn',
+        label: vertical
+            ? 'Kéo lên xuống để chỉnh tỉ lệ chia màn hình, chạm để thu gọn'
+            : 'Kéo trái/phải để chỉnh tỷ lệ chia màn hình, nhấn để thu gọn',
         child: MouseRegion(
           cursor: vertical
               ? SystemMouseCursors.resizeRow
@@ -483,7 +485,10 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
           children: [
             Icon(Icons.unfold_more_rounded, size: 15, color: Colors.white),
             SizedBox(width: 4),
-            Text('Chọn tập', style: TextStyle(fontSize: 11, color: Colors.white)),
+            Text(
+              'Chọn tập',
+              style: TextStyle(fontSize: 11, color: Colors.white),
+            ),
           ],
         ),
       ),
@@ -524,7 +529,9 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
                   const SizedBox(width: 8),
                   Text(
                     unavailable
-                        ? (brightness ? 'Độ sáng không khả dụng' : 'Âm lượng không khả dụng')
+                        ? (brightness
+                              ? 'Độ sáng không khả dụng'
+                              : 'Âm lượng không khả dụng')
                         : (brightness ? 'Độ sáng' : 'Âm lượng'),
                     key: ValueKey(
                       unavailable

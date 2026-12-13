@@ -445,9 +445,11 @@ void main() {
       final response = Completer<HomepagePage>();
       final provider = NotifierProvider<HomeNotifier, HomeState>(
         () => HomeNotifier(
-          homepageLoader:
-              ({int tabType = 2, int offset = 0, String? sessionId}) =>
-                  response.future,
+          homepageLoader: ({
+            int tabType = 2,
+            int offset = 0,
+            String? sessionId,
+          }) => response.future,
           searchLoader: (query, {int page = 1}) async => const [],
         ),
       );
@@ -464,9 +466,11 @@ void main() {
   test('search fallback does not relabel other kinds as novels', () async {
     final provider = NotifierProvider<HomeNotifier, HomeState>(
       () => HomeNotifier(
-        homepageLoader:
-            ({int tabType = 2, int offset = 0, String? sessionId}) async =>
-                throw StateError('recommendations unavailable'),
+        homepageLoader: ({
+          int tabType = 2,
+          int offset = 0,
+          String? sessionId,
+        }) async => throw StateError('recommendations unavailable'),
         searchLoader: (query, {int page = 1}) async => [
           SearchTab(title: '书籍', items: [_item('novel')]),
           SearchTab(
@@ -508,7 +512,7 @@ void main() {
         searchLoader: (query, {int page = 1}) async {
           searchCalls++;
           return [
-            SearchTab(title: '综合', items: [_item('search-$query')]),
+            SearchTab(title: 'Tổng hợp', items: [_item('search-$query')]),
           ];
         },
       ),
@@ -535,7 +539,7 @@ void main() {
       cells: const [
         HomeCell(
           showType: 511,
-          name: '排行榜',
+          name: 'Bảng xếp hạng',
           id: '',
           style: {},
           items: [],
@@ -576,7 +580,9 @@ void main() {
 
     // 首帧即区块版：网络还没回答，state.cells 就已经非空 —— home_page 的
     // 区块管线不再退回旧版聚光灯+平铺网格，冷启动不会先闪旧版首页。
-    expect(container.read(provider).cells.map((cell) => cell.name), ['排行榜']);
+    expect(container.read(provider).cells.map((cell) => cell.name), [
+      'Bảng xếp hạng',
+    ]);
     expect(container.read(provider).items.map((item) => item.id), ['cached-1']);
 
     releaseNetwork.complete();
@@ -622,7 +628,7 @@ void main() {
                   sessionId: null,
                 );
               }
-              throw StateError('翻页失败');
+              throw StateError('Lật trang thất bại');
             },
         searchLoader: (query, {int page = 1}) async => [],
       ),
@@ -987,14 +993,16 @@ void main() {
     final queries = <String>[];
     final provider = NotifierProvider<HomeNotifier, HomeState>(
       () => HomeNotifier(
-        homepageLoader:
-            ({int tabType = 2, int offset = 0, String? sessionId}) async =>
-                throw StateError('old backend'),
+        homepageLoader: ({
+          int tabType = 2,
+          int offset = 0,
+          String? sessionId,
+        }) async => throw StateError('old backend'),
         searchLoader: (query, {int page = 1}) async {
           queries.add('$query:$page');
           return [
             SearchTab(
-              title: '综合',
+              title: 'Tổng hợp',
               items: query == '小说' ? [_item('novel-$page')] : const [],
             ),
           ];
@@ -1231,7 +1239,7 @@ void main() {
       HomeTabItem(type: 5, title: '听书'),
       HomeTabItem(type: 8, title: '看剧'),
       HomeTabItem(type: 16, title: '视频'),
-      HomeTabItem(type: 103, title: '短篇'),
+      HomeTabItem(type: 103, title: 'Truyện ngắn'),
       HomeTabItem(type: 9, title: '漫画'),
       HomeTabItem(type: 31, title: '新书'),
       HomeTabItem(type: 15, title: '商城'),

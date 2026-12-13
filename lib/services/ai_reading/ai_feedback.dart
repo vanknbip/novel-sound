@@ -182,7 +182,9 @@ class AiFeedbackService extends ChangeNotifier {
     }
     final paragraph = snapshot.paragraphIndexAt(sourceStart);
     if (paragraph == null || sourceEnd > snapshot.paragraphEnd(paragraph)) {
-      throw const AiFeedbackConflict('Định vị lại chỉ có thể nằm trong một đoạn duy nhất');
+      throw const AiFeedbackConflict(
+        'Định vị lại chỉ có thể nằm trong một đoạn duy nhất',
+      );
     }
     final sourceText = snapshot.requestText.substring(sourceStart, sourceEnd);
     final now = DateTime.now();
@@ -247,7 +249,9 @@ class AiFeedbackService extends ChangeNotifier {
             p.intersects(protection.sourceStart, protection.sourceEnd),
       );
       if (overlap.isNotEmpty) {
-        throw const AiFeedbackConflict('Vị trí mới chồng lấn với bảo vệ hiện có, vui lòng xử lý xung đột trước');
+        throw const AiFeedbackConflict(
+          'Vị trí mới chồng lấn với bảo vệ hiện có, vui lòng xử lý xung đột trước',
+        );
       }
     }
 
@@ -342,7 +346,9 @@ class AiFeedbackService extends ChangeNotifier {
     bool supersedeOverlappingGood = false,
   }) async {
     if (kind == AiFeedbackKind.missedChange) {
-      throw const AiFeedbackConflict('“Sót chưa sửa” phải được tạo từ vùng chọn');
+      throw const AiFeedbackConflict(
+        '“Sót chưa sửa” phải được tạo từ vùng chọn',
+      );
     }
     final anchor = AiSourceAnchor(
       sourceStart: span.sourceStart,
@@ -481,7 +487,9 @@ class AiFeedbackService extends ChangeNotifier {
     }
     final paragraph = snapshot.paragraphIndexAt(sourceStart);
     if (paragraph == null || sourceEnd > snapshot.paragraphEnd(paragraph)) {
-      throw const AiFeedbackConflict('“Sót chưa sửa” chỉ có thể đánh dấu trong một đoạn duy nhất');
+      throw const AiFeedbackConflict(
+        '“Sót chưa sửa” chỉ có thể đánh dấu trong một đoạn duy nhất',
+      );
     }
     final sourceText = snapshot.requestText.substring(sourceStart, sourceEnd);
     final assertion = expectedText == null || expectedText.trim().isEmpty
@@ -568,7 +576,9 @@ class AiFeedbackService extends ChangeNotifier {
     );
     if (nextKind == AiFeedbackKind.good &&
         currentCase.originalObservation == null) {
-      throw const AiFeedbackConflict('Sửa tốt phải đến từ bản sửa AI đã được xác minh');
+      throw const AiFeedbackConflict(
+        'Sửa tốt phải đến từ bản sửa AI đã được xác minh',
+      );
     }
     final now = DateTime.now();
     final revision = currentCase.caseRevision + 1;
@@ -621,7 +631,9 @@ class AiFeedbackService extends ChangeNotifier {
             now: now,
           );
           if (protection == null) {
-            throw const AiFeedbackConflict('Phản hồi này không có điểm neo văn bản gốc khả dụng');
+            throw const AiFeedbackConflict(
+              'Phản hồi này không có điểm neo văn bản gốc khả dụng',
+            );
           }
           final overlap = protections.where(
             (p) =>
@@ -630,7 +642,9 @@ class AiFeedbackService extends ChangeNotifier {
                 p.intersects(protection.sourceStart, protection.sourceEnd),
           );
           if (overlap.isNotEmpty) {
-            throw const AiFeedbackConflict('Bảo vệ mới chồng lấn với bảo vệ đang hiệu lực khác');
+            throw const AiFeedbackConflict(
+              'Bảo vệ mới chồng lấn với bảo vệ đang hiệu lực khác',
+            );
           }
           protections.add(protection);
         }
@@ -703,7 +717,9 @@ class AiFeedbackService extends ChangeNotifier {
                   p.intersects(protection.sourceStart, protection.sourceEnd),
             );
             if (overlap.isNotEmpty) {
-              throw const AiFeedbackConflict('Bảo vệ khôi phục chồng lấn với bảo vệ đang hiệu lực khác');
+              throw const AiFeedbackConflict(
+                'Bảo vệ khôi phục chồng lấn với bảo vệ đang hiệu lực khác',
+              );
             }
             protections.add(protection);
           }
@@ -768,7 +784,9 @@ class AiFeedbackService extends ChangeNotifier {
               now: now,
             );
             if (protection == null) {
-              throw const AiFeedbackConflict('Không có điểm neo bảo vệ nào có thể khôi phục');
+              throw const AiFeedbackConflict(
+                'Không có điểm neo bảo vệ nào có thể khôi phục',
+              );
             }
             final overlap = protections.where(
               (p) =>
@@ -777,7 +795,9 @@ class AiFeedbackService extends ChangeNotifier {
                   p.intersects(protection.sourceStart, protection.sourceEnd),
             );
             if (overlap.isNotEmpty) {
-              throw const AiFeedbackConflict('Khoảng bảo vệ chồng lấn với các bảo vệ đang hiệu lực khác');
+              throw const AiFeedbackConflict(
+                'Khoảng bảo vệ chồng lấn với các bảo vệ đang hiệu lực khác',
+              );
             }
             protections.add(protection);
           }

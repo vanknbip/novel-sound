@@ -242,12 +242,12 @@ void main() {
       expect(finder, findsOneWidget);
     }
 
-    await waitFor(find.text('绑定'));
-    await tester.runAsync(() => tester.tap(find.text('绑定')));
+    await waitFor(find.text('Gắn kết'));
+    await tester.runAsync(() => tester.tap(find.text('Gắn kết')));
     await tester.pumpAndSettle();
     expect(find.textContaining('保留专有名词'), findsOneWidget);
-    await tester.runAsync(() => tester.tap(find.text('确认绑定')));
-    await waitFor(find.text('没有待处理记录'));
+    await tester.runAsync(() => tester.tap(find.text('Xác nhận liên kết')));
+    await waitFor(find.text('Không có bản ghi nào chờ xử lý'));
     expect(settings.resolvedPrompt(imported.id).text, '保留专有名词');
     expect(settings.bookOverrides('local_previous'), isEmpty);
     expect(tester.takeException(), isNull);
@@ -266,8 +266,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('按书导出 AI 资产'));
-    await tester.tap(find.text('按书导出 AI 资产'));
+    await tester.ensureVisible(find.text('Xuất tài nguyên AI theo sách'));
+    await tester.tap(find.text('Xuất tài nguyên AI theo sách'));
     await tester.pumpAndSettle();
     expect(find.text('未在书架中的书籍（local_deleted）'), findsOneWidget);
   });

@@ -99,7 +99,8 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
         _error = null;
       });
     } catch (_) {
-      if (mounted) setState(() => _error = 'Không thể đọc bản ghi âm thanh offline');
+      if (mounted)
+        setState(() => _error = 'Không thể đọc bản ghi âm thanh offline');
     }
   }
 
@@ -132,7 +133,8 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
         chapters: pending,
       );
     } on ArgumentError catch (error) {
-      if (mounted) setState(() => _error = 'Không thể tải xuống: ${error.message}');
+      if (mounted)
+        setState(() => _error = 'Không thể tải xuống: ${error.message}');
     } on Exception catch (error) {
       if (mounted) setState(() => _error = 'Không thể tải xuống: $error');
     } finally {
@@ -147,7 +149,9 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Xóa âm thanh offline'),
-        content: Text('Sẽ xóa $count chương âm thanh đã tải của giọng đọc hiện tại của cuốn này, bộ nhớ đệm nội dung chương không bị ảnh hưởng.'),
+        content: Text(
+          'Sẽ xóa $count chương âm thanh đã tải của giọng đọc hiện tại của cuốn này, bộ nhớ đệm nội dung chương không bị ảnh hưởng.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -235,7 +239,9 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
                     ? null
                     : () => unawaited(_startDownload()),
                 child: Text(
-                  pending.isEmpty ? '本音色已全部下载' : 'Tải xuống ${pending.length} chương âm thanh còn lại',
+                  pending.isEmpty
+                      ? '本音色已全部下载'
+                      : 'Tải xuống ${pending.length} chương âm thanh còn lại',
                 ),
               ),
               if (tasks.any(

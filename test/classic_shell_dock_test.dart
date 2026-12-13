@@ -191,7 +191,7 @@ void main() {
 
     final bgRect = selectionRect(tester);
     final iconRect = tester.getRect(find.byIcon(LucideIcons.library_big));
-    final labelRect = tester.getRect(find.text('书架'));
+    final labelRect = tester.getRect(find.text('Kệ sách'));
 
     // 图标与文字完整落在背景内。
     expect(bgRect.contains(iconRect.topLeft), isTrue);
@@ -301,10 +301,10 @@ void main() {
       initial: 0,
       onSelected: (i) => selected = i,
     );
-    await tester.tap(find.text('书架')); // -> 2，启动弹簧
+    await tester.tap(find.text('Kệ sách')); // -> 2，启动弹簧
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 60)); // 仍在途中
-    await tester.tap(find.text('我的')); // -> 3，弹簧活跃时再次 _settleTo
+    await tester.tap(find.text('Của tôi')); // -> 3，弹簧活跃时再次 _settleTo
     await tester.pump(); // 若重复 start 活跃 Ticker，此处抛异常
     await tester.pumpAndSettle();
     expect(selected, 3);
@@ -348,7 +348,7 @@ void main() {
 
     // 从“书架”（项 2）实际中心起拖，左移 60px（> 半程 45）。
     final gesture = await tester.startGesture(
-      tester.getCenter(find.text('书架')),
+      tester.getCenter(find.text('Kệ sách')),
     );
     await gesture.moveBy(const Offset(-60, 0));
     await tester.pump();
@@ -378,7 +378,7 @@ void main() {
 
     // 慢速小位移（< 半程 45、速度 < 600）：松手回弹，不切换。
     final gesture = await tester.startGesture(
-      tester.getCenter(find.text('书架')),
+      tester.getCenter(find.text('Kệ sách')),
     );
     await gesture.moveBy(const Offset(-15, 0));
     await tester.pump(const Duration(milliseconds: 50));
@@ -407,7 +407,7 @@ void main() {
       onSelected: (i) => selected = i,
     );
     final gesture = await tester.startGesture(
-      tester.getCenter(find.text('书架')),
+      tester.getCenter(find.text('Kệ sách')),
     );
     await gesture.moveBy(const Offset(-30, 0));
     await tester.pump();
@@ -449,7 +449,7 @@ void main() {
     // 从“书架”直接拖向“首页”（跨 2 项）：背景块 clamp 在内容区左端，
     // 松手按连续位置取整直接落到项 0，页面切换跳过中间项。
     final gesture = await tester.startGesture(
-      tester.getCenter(find.text('书架')),
+      tester.getCenter(find.text('Kệ sách')),
     );
     await gesture.moveBy(const Offset(-200, 0));
     await tester.pump();
@@ -490,7 +490,7 @@ void main() {
     // widget 测试的事件默认时间戳全为 0，VelocityTracker 拟合不出速度；
     // 显式传递增时间戳才能产生真实甩动速度。
     final gesture = await tester.startGesture(
-      tester.getCenter(find.text('书架')),
+      tester.getCenter(find.text('Kệ sách')),
     );
     await gesture.moveBy(
       const Offset(-20, 0),
@@ -583,7 +583,7 @@ void main() {
         onSelected: (index) => selected = index,
       );
 
-      const labels = ['首页', '短剧', '书架', '我的'];
+      const labels = ['首页', '短剧', 'Kệ sách', 'Của tôi'];
       for (final label in labels) {
         // widget 级：入口的 Semantics 必须显式持有 onTap。
         final semantics = tester.widget<Semantics>(
@@ -606,7 +606,7 @@ void main() {
       }
 
       // 模拟屏幕阅读器双击：执行语义 tap 动作应真的切换选中项。
-      final shelfNode = tester.getSemantics(find.bySemanticsLabel('书架'));
+      final shelfNode = tester.getSemantics(find.bySemanticsLabel('Kệ sách'));
       tester.binding.performSemanticsAction(
         SemanticsActionEvent(
           type: SemanticsAction.tap,

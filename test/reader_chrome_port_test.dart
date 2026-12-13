@@ -46,8 +46,17 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('reader-settings')), findsOneWidget);
-    expect(find.text('目录'), findsOneWidget);
-    for (final label in ['搜索', '自动', '替换', 'AI 校对', '目录', '朗读', '界面', '设置']) {
+    expect(find.text('Mục lục'), findsOneWidget);
+    for (final label in [
+      '搜索',
+      'Tự động',
+      'Thay thế',
+      'AI 校对',
+      'Mục lục',
+      'Đọc thành tiếng',
+      'Giao diện',
+      'Cài đặt',
+    ]) {
       expect(find.text(label), findsOneWidget);
     }
     expect(find.text('夜读'), findsNothing);
@@ -66,13 +75,13 @@ void main() {
     final sliderSemantics = tester.getSemantics(
       find.byKey(const ValueKey('reader-slider-semantics-本章进度')),
     );
-    expect(sliderSemantics.label, '本章进度');
+    expect(sliderSemantics.label, 'Tiến độ chương này');
     expect(sliderSemantics.value, endsWith('%'));
 
     final back = tester.widget<GlassIconButton>(
       find.byKey(const ValueKey('reader-back-entry')),
     );
-    expect(back.label, '返回书籍');
+    expect(back.label, 'Quay lại sách');
     expect(
       find.byKey(const ValueKey('reader-header-book-title')),
       findsOneWidget,

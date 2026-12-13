@@ -86,7 +86,7 @@ void main() {
       // Prefs reads failed, and prefs is not optional: the gate stops on the
       // failure page instead of continuing with defaults.
       expect(platform.reads, greaterThan(0));
-      expect(find.text('无法读取本地数据'), findsOneWidget);
+      expect(find.text('Không thể đọc dữ liệu cục bộ'), findsOneWidget);
       expect(find.text(StartupStage.sharedPreferences.hint), findsOneWidget);
       expect(
         AppLog.instance.entries.lastWhere((e) => e.tag == 'startup').message,
@@ -101,7 +101,7 @@ void main() {
 
       expect(platform.reads, greaterThan(1));
       expect(find.text('local data ready'), findsOneWidget);
-      expect(find.text('无法读取本地数据'), findsNothing);
+      expect(find.text('Không thể đọc dữ liệu cục bộ'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

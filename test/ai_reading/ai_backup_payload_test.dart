@@ -103,7 +103,7 @@ void main() {
       pending: const [],
       createdAt: now,
       globalPrompt: '全局提示词',
-      bookPrompts: const {'book_1': '本书提示词'},
+      bookPrompts: const {'book_1': 'Prompt của cuốn này'},
       rates: [
         AiRateProfile(
           id: 'rate_1',
@@ -131,7 +131,7 @@ void main() {
     expect(restored.feedback.single.conflicts.single.itemId, 'fb_1');
     expect(restored.trialResults.single.rawValidatedEdits, isNull);
     expect(restored.globalPrompt, '全局提示词');
-    expect(restored.bookPrompts['book_1'], '本书提示词');
+    expect(restored.bookPrompts['book_1'], 'Prompt của cuốn này');
     expect(restored.rates.single.modelId, 'deepseek-flash');
   });
   test('pending book prompts round-trip without a chapter aggregate', () {
@@ -139,7 +139,7 @@ void main() {
       id: 'local_old:behaviorPrompt',
       sourceBookId: 'local_old',
       sourceChapterId: '',
-      title: '本书提示词',
+      title: 'Prompt của cuốn này',
       canonicalHash: '',
       canonicalVersion: 1,
       behaviorPrompt: '只改错字',

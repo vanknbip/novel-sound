@@ -2,15 +2,18 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
+
 import 'sync_document.dart';
 import 'sync_folder_name.dart';
 import 'sync_transport.dart';
 import 'weiyun_hash.dart';
 import '../platform_channel.dart';
+
 import 'package:flutter/services.dart';
 
-typedef SaveSyncCredentials =
-    Future<void> Function(Map<String, String> updates);
+typedef SaveSyncCredentials = Future<void> Function(
+  Map<String, String> updates,
+);
 SyncTransport createCloudSyncTransport(
   Map<String, String> config,
   SaveSyncCredentials save,
@@ -25,7 +28,9 @@ SyncTransport createCloudSyncTransport(
     case 'mobile139':
       return AndroidCloudSyncTransport(config, save);
     default:
-      throw const SyncFailure('Đồng bộ liên tục của dịch vụ này chưa mở, vui lòng chọn WebDAV hoặc dịch vụ đã tích hợp trước');
+      throw const SyncFailure(
+        'Đồng bộ liên tục của dịch vụ này chưa mở, vui lòng chọn WebDAV hoặc dịch vụ đã tích hợp trước',
+      );
   }
 }
 
@@ -44,7 +49,9 @@ class AndroidCloudSyncTransport implements SyncTransport {
     Map<String, dynamic> values = const {},
   ]) async {
     if (!Platform.isAndroid) {
-      throw const SyncFailure('Đăng nhập và đồng bộ ổ đĩa đám mây này hiện được cung cấp trên Android');
+      throw const SyncFailure(
+        'Đăng nhập và đồng bộ ổ đĩa đám mây này hiện được cung cấp trên Android',
+      );
     }
     try {
       final result = await channel.invokeMethod<T>(method, {
@@ -59,7 +66,10 @@ class AndroidCloudSyncTransport implements SyncTransport {
       }
       return result;
     } on PlatformException catch (error) {
-      throw SyncFailure(error.message ?? 'Yêu cầu ổ đĩa mạng thất bại, vui lòng đăng nhập lại rồi thử lại');
+      throw SyncFailure(
+        error.message ??
+            'Yêu cầu ổ đĩa mạng thất bại, vui lòng đăng nhập lại rồi thử lại',
+      );
     }
   }
 
@@ -166,7 +176,10 @@ class CloudHttp {
       final buffer = BytesBuilder(copy: false);
       await for (final chunk in response.timeout(const Duration(seconds: 45))) {
         buffer.add(chunk);
-        if (buffer.length > syncMaxBytes) throw const SyncFailure('Phản hồi đĩa đám mây vượt giới hạn kích thước');
+        if (buffer.length > syncMaxBytes)
+          throw const SyncFailure(
+            'Phản hồi đĩa đám mây vượt giới hạn kích thước',
+          );
       }
       // Signed downloads also redirect when callers supplied a Referer or a
       // file cookie. Bound the chain, and strip credentials across origins.
@@ -174,7 +187,10 @@ class CloudHttp {
           method == 'GET') {
         final next = response.headers.value('location');
         if (next != null) {
-          if (redirects >= 5) throw const SyncFailure('Chuyển hướng tải xuống từ đĩa đám mây quá nhiều lần');
+          if (redirects >= 5)
+            throw const SyncFailure(
+              'Chuyển hướng tải xuống từ đĩa đám mây quá nhiều lần',
+            );
           final target = uri.resolve(next);
           final forwarded = target.origin == uri.origin
               ? headers
@@ -199,7 +215,9 @@ class CloudHttp {
     } on SyncFailure {
       rethrow;
     } catch (_) {
-      throw const SyncFailure('Kết nối đĩa đám mây thất bại, vui lòng kiểm tra mạng hoặc đăng nhập lại');
+      throw const SyncFailure(
+        'Kết nối đĩa đám mây thất bại, vui lòng kiểm tra mạng hoặc đăng nhập lại',
+      );
     }
   }
 
@@ -218,7 +236,9 @@ class CloudHttp {
           : Uint8List.fromList(utf8.encode(jsonEncode(body))),
     );
     if (r.status < 200 || r.status >= 300) {
-      throw SyncFailure('Yêu cầu giao diện đĩa đám mây thất bại (HTTP ${r.status}), có thể cần đăng nhập lại');
+      throw SyncFailure(
+        'Yêu cầu giao diện đĩa đám mây thất bại (HTTP ${r.status}), có thể cần đăng nhập lại',
+      );
     }
     try {
       return r.bytes.isEmpty
@@ -255,7 +275,9 @@ class WeiyunSyncTransport implements SyncTransport {
     ).firstMatch(text);
     final value = found?.group(1) ?? text.trim();
     if (!RegExp(r'^[A-Za-z0-9_.-]{16,2048}$').hasMatch(value)) {
-      throw const SyncFailure('Chưa nhận diện được API Key Weiyun, vui lòng dán API Key đầy đủ sao chép từ trang web chính thức của Weiyun');
+      throw const SyncFailure(
+        'Chưa nhận diện được API Key Weiyun, vui lòng dán API Key đầy đủ sao chép từ trang web chính thức của Weiyun',
+      );
     }
     return value;
   }
@@ -278,7 +300,9 @@ class WeiyunSyncTransport implements SyncTransport {
     if (result['error'] != null) throw const SyncFailure('微云授权或接口请求失败');
     final envelope = result['result'] as Map;
     if (envelope['isError'] == true) {
-      throw const SyncFailure('Weiyun từ chối yêu cầu, hãy kiểm tra thư mục ủy quyền và Token');
+      throw const SyncFailure(
+        'Weiyun từ chối yêu cầu, hãy kiểm tra thư mục ủy quyền và Token',
+      );
     }
     for (final item in envelope['content'] as List) {
       if (item['type'] != 'text') continue;
@@ -289,7 +313,9 @@ class WeiyunSyncTransport implements SyncTransport {
       final code = data['code'] == null ? 0 : int.tryParse('${data['code']}');
       if ((error != null && error != '' && error != false && error != 0) ||
           code != 0) {
-        throw SyncFailure('Thao tác $name trên Weiyun thất bại (mã dịch vụ ${code ?? 'Không rõ'}), hãy kiểm tra thư mục ủy quyền');
+        throw SyncFailure(
+          'Thao tác $name trên Weiyun thất bại (mã dịch vụ ${code ?? 'Không rõ'}), hãy kiểm tra thư mục ủy quyền',
+        );
       }
       return data;
     }
@@ -324,7 +350,9 @@ class WeiyunSyncTransport implements SyncTransport {
         return all;
       }
     }
-    throw const SyncFailure('Thư mục ủy quyền Weiyun có quá nhiều mục, hãy chọn thư mục chuyên dụng');
+    throw const SyncFailure(
+      'Thư mục ủy quyền Weiyun có quá nhiều mục, hãy chọn thư mục chuyên dụng',
+    );
   }
 
   @override
@@ -333,13 +361,17 @@ class WeiyunSyncTransport implements SyncTransport {
     if ((config['folderId'] ?? '').isNotEmpty) {
       directory = config['folderId']!;
       parent = config['folderParent'] ?? '';
-      if (parent.isEmpty) throw const SyncFailure('Hãy chọn thư mục đồng bộ Weiyun');
+      if (parent.isEmpty)
+        throw const SyncFailure('Hãy chọn thư mục đồng bộ Weiyun');
       return;
     }
     final roots = await entries(root: true);
     final name = _folder(config);
     final existing = roots.where((e) => e['dir_name'] == name).toList();
-    if (existing.length > 1) throw const SyncFailure('Weiyun có thư mục đồng bộ trùng tên, hãy đổi tên thư mục');
+    if (existing.length > 1)
+      throw const SyncFailure(
+        'Weiyun có thư mục đồng bộ trùng tên, hãy đổi tên thư mục',
+      );
     directory = existing.isEmpty
         ? (await call('create_dir', {
                 'pdir_key': parent,
@@ -362,7 +394,10 @@ class WeiyunSyncTransport implements SyncTransport {
         .where((e) => e['filename'] == name)
         .toList();
     if (matches.isEmpty) return null;
-    if (matches.length > 1) throw const SyncFailure('Weiyun tạo snapshot trùng tên, tạm dừng đồng bộ để tránh ghi đè');
+    if (matches.length > 1)
+      throw const SyncFailure(
+        'Weiyun tạo snapshot trùng tên, tạm dừng đồng bộ để tránh ghi đè',
+      );
     final r = await call('download', {
       'items': [
         {
@@ -387,7 +422,8 @@ class WeiyunSyncTransport implements SyncTransport {
     final prior = (await entries())
         .where((entry) => entry['filename'] == name)
         .toList();
-    if (prior.length > 1) throw const SyncFailure('Weiyun có snapshot trùng tên, đã dừng thay thế');
+    if (prior.length > 1)
+      throw const SyncFailure('Weiyun có snapshot trùng tên, đã dừng thay thế');
     if (prior.isNotEmpty) {
       // The MCP upload tool has no overwrite option. SyncExchange targets only
       // the inactive a/b snapshot, leaving the committed counterpart intact.
@@ -411,7 +447,10 @@ class WeiyunSyncTransport implements SyncTransport {
           await Future<void>.delayed(const Duration(milliseconds: 500));
         }
       }
-      if (!removed) throw const SyncFailure('Phân vùng cũ của Weiyun chưa cập nhật, vui lòng thử lại sau');
+      if (!removed)
+        throw const SyncFailure(
+          'Phân vùng cũ của Weiyun chưa cập nhật, vui lòng thử lại sau',
+        );
     }
     final hashes = weiyunUploadHashes(bytes);
     final pre = {
@@ -428,11 +467,13 @@ class WeiyunSyncTransport implements SyncTransport {
           .cast<Map>()
           .where((c) => (c['len'] as num) > 0)
           .toList();
-      if (writable.isEmpty) throw const SyncFailure('Weiyun không trả về kênh tải lên');
+      if (writable.isEmpty)
+        throw const SyncFailure('Weiyun không trả về kênh tải lên');
       final channel = writable.first;
       final offset = channel['offset'] as int;
       final end = min(bytes.length, offset + (channel['len'] as int));
-      if (offset < 0 || end <= offset) throw const SyncFailure('Phạm vi tải lên Weiyun không hợp lệ');
+      if (offset < 0 || end <= offset)
+        throw const SyncFailure('Phạm vi tải lên Weiyun không hợp lệ');
       final sent = await call('upload', {
         'filename': name,
         'file_size': bytes.length,
@@ -497,7 +538,9 @@ class AliSyncTransport implements SyncTransport {
       marker = r['next_marker'] as String? ?? '';
       if (marker.isEmpty) return entries;
     }
-    throw const SyncFailure('Thư mục Aliyun có quá nhiều mục, vui lòng chọn thư mục đồng bộ chuyên dụng');
+    throw const SyncFailure(
+      'Thư mục Aliyun có quá nhiều mục, vui lòng chọn thư mục đồng bộ chuyên dụng',
+    );
   }
 
   Future<void> authenticate() async {
@@ -516,7 +559,10 @@ class AliSyncTransport implements SyncTransport {
         'https://auth.alipan.com/v2/account/token',
         body: {'refresh_token': refresh, 'grant_type': 'refresh_token'},
       );
-      if (r['access_token'] is! String) throw const SyncFailure('Đăng nhập Aliyun đã hết hạn, vui lòng đăng nhập lại');
+      if (r['access_token'] is! String)
+        throw const SyncFailure(
+          'Đăng nhập Aliyun đã hết hạn, vui lòng đăng nhập lại',
+        );
       access = r['access_token'] as String;
       await save({'password': jsonEncode(r)});
     }
@@ -532,10 +578,11 @@ class AliSyncTransport implements SyncTransport {
       return;
     }
     final name = _folder(config);
-    final folders = (await entries(
-      'root',
-    )).where((e) => e['name'] == name).toList();
-    if (folders.length > 1) throw const SyncFailure('Aliyun có thư mục đồng bộ trùng tên');
+    final folders = (await entries('root'))
+        .where((e) => e['name'] == name)
+        .toList();
+    if (folders.length > 1)
+      throw const SyncFailure('Aliyun có thư mục đồng bộ trùng tên');
     if (folders.isNotEmpty && folders.single['type'] != 'folder') {
       throw const SyncFailure('Mục cùng tên không phải thư mục');
     }
@@ -552,19 +599,23 @@ class AliSyncTransport implements SyncTransport {
   }
 
   @override
-  Future<List<String>> list() async => (await entries(directory))
-      .map((e) => e['name'])
-      .whereType<String>()
-      .where(syncSlotPattern.hasMatch)
-      .toList();
+  Future<List<String>> list() async =>
+      (await entries(directory))
+          .map((e) => e['name'])
+          .whereType<String>()
+          .where(syncSlotPattern.hasMatch)
+          .toList();
   @override
   Future<Uint8List?> read(String name) async {
     checkSlotName(name);
-    final files = (await entries(
-      directory,
-    )).where((e) => e['name'] == name).toList();
+    final files = (await entries(directory))
+        .where((e) => e['name'] == name)
+        .toList();
     if (files.isEmpty) return null;
-    if (files.length > 1) throw const SyncFailure('Aliyun tạo bản chụp trùng tên, đã tạm dừng đồng bộ');
+    if (files.length > 1)
+      throw const SyncFailure(
+        'Aliyun tạo bản chụp trùng tên, đã tạm dừng đồng bộ',
+      );
     final url =
         (await post('/v2/file/get_download_url', {
               'drive_id': drive,
@@ -584,9 +635,9 @@ class AliSyncTransport implements SyncTransport {
         r.bytes.take(4096).toList(),
         allowMalformed: true,
       );
-      final code = RegExp(
-        r'<Code>([A-Za-z][A-Za-z0-9_.-]{0,63})</Code>',
-      ).firstMatch(diagnostic)?.group(1);
+      final code = RegExp(r'<Code>([A-Za-z][A-Za-z0-9_.-]{0,63})</Code>')
+          .firstMatch(diagnostic)
+          ?.group(1);
       throw SyncFailure(
         '阿里快照下载失败（HTTP ${r.status}${code == null ? '' : '，$code'}）',
       );
@@ -599,10 +650,13 @@ class AliSyncTransport implements SyncTransport {
     checkSlotName(name);
     // Overwrite only the inactive fixed slot. Never implement repeated sync by
     // trashing and recreating files: that would grow the user's recycle bin.
-    final prior = (await entries(
-      directory,
-    )).where((e) => e['name'] == name).toList();
-    if (prior.length > 1) throw const SyncFailure('Aliyun có bản chụp trùng tên, đã tạm dừng đồng bộ');
+    final prior = (await entries(directory))
+        .where((e) => e['name'] == name)
+        .toList();
+    if (prior.length > 1)
+      throw const SyncFailure(
+        'Aliyun có bản chụp trùng tên, đã tạm dừng đồng bộ',
+      );
     final created = await post('/adrive/v2/file/createWithFolders', {
       'drive_id': drive,
       'parent_file_id': directory,

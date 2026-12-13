@@ -136,9 +136,8 @@ extension _ReaderToc on _ReaderPageState {
       chapterId: chapter.itemId,
     );
     if (text == null) return null;
-    final content = ChapterContent.fromCacheText(
-      text,
-    ).withoutLeadingTitle(chapter.title);
+    final content = ChapterContent.fromCacheText(text)
+        .withoutLeadingTitle(chapter.title);
     if (content.isEmpty) return null;
     final count = content.blocks
         .where(
@@ -259,8 +258,10 @@ extension _ReaderToc on _ReaderPageState {
       );
       if (mounted) {
         final extra = <String>[
-          if (res.migratedBookmarks > 0) 'Chuyển ${res.migratedBookmarks} dấu trang',
-          if (res.migratedUnderlines > 0) 'Chuyển ${res.migratedUnderlines} chỗ gạch chân',
+          if (res.migratedBookmarks > 0)
+            'Chuyển ${res.migratedBookmarks} dấu trang',
+          if (res.migratedUnderlines > 0)
+            'Chuyển ${res.migratedUnderlines} chỗ gạch chân',
         ];
         _showMessage(
           'Cắt lại hoàn tất: tổng ${res.book.chapters.length} chương'
@@ -360,7 +361,9 @@ extension _ReaderToc on _ReaderPageState {
                       )
                       .trim() !=
                   mark.text.trim()) {
-            _showMessage('Đoạn nguyên văn đã thay đổi, không thể định vị dòng gạch chân này');
+            _showMessage(
+              'Đoạn nguyên văn đã thay đổi, không thể định vị dòng gạch chân này',
+            );
             return;
           }
           await _landAtOffset(target.start, end: target.end);
@@ -371,7 +374,9 @@ extension _ReaderToc on _ReaderPageState {
           if (layout == null) return;
           if (layout.sourceTextInRange(mark.start, mark.end).trim() !=
               mark.text.trim()) {
-            _showMessage('Nguyên văn đã thay đổi, không thể định vị dòng gạch chân này');
+            _showMessage(
+              'Nguyên văn đã thay đổi, không thể định vị dòng gạch chân này',
+            );
             return;
           }
           await _landAtOffset(

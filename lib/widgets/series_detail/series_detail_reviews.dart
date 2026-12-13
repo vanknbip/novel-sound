@@ -64,7 +64,10 @@ class SeriesDetailReviews extends StatelessWidget {
   Widget _body(BuildContext context, HomePalette palette) {
     if (loading) return const SeriesDetailSkeleton();
     if (failed) {
-      return SeriesRetryInline(message: 'Tải đánh giá phim thất bại', onRetry: onRetry);
+      return SeriesRetryInline(
+        message: 'Tải đánh giá phim thất bại',
+        onRetry: onRetry,
+      );
     }
     if (comments.isEmpty) {
       return Padding(

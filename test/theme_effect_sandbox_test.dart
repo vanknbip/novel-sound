@@ -19,7 +19,7 @@ void main() {
         );
         expect(result.allowed, isFalse);
         expect(result.requiresImportWarning, isTrue);
-        expect(result.rejectionReason, contains('网络'));
+        expect(result.rejectionReason, contains('Mạng'));
       }
     });
 
@@ -31,7 +31,7 @@ void main() {
         ),
       );
       expect(ioResult.allowed, isFalse);
-      expect(ioResult.rejectionReason, contains('文件'));
+      expect(ioResult.rejectionReason, contains('Tệp'));
 
       final channelResult = ThemeEffectSandboxValidator.validate(
         const ThemeEffectDescriptor(
@@ -55,8 +55,7 @@ void main() {
     test('allows clean declarative/shader effect and flags import warning', () {
       const clean = ThemeEffectDescriptor(
         kind: 'shader',
-        source:
-            'uniform float uTime; uniform vec2 uSize; vec4 main(vec2 p){ return vec4(p/uSize, 0.5, 1.0); }',
+        source: 'uniform float uTime; uniform vec2 uSize; vec4 main(vec2 p){ return vec4(p/uSize, 0.5, 1.0); }',
       );
       final result = ThemeEffectSandboxValidator.validate(clean);
       expect(result.allowed, isTrue);

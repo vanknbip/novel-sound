@@ -34,7 +34,7 @@ void main() {
             ),
           ),
         );
-        await tester.tap(find.text('最新'));
+        await tester.tap(find.text('Mới nhất'));
         await tester.pump();
         expect(sorts, [UgcSort.smartHot, UgcSort.timeDesc]);
         latest.complete(
@@ -55,7 +55,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('新排序结果'), findsOneWidget);
         expect(find.text('过期结果'), findsNothing);
-        expect(find.text('评论加载失败'), findsNothing);
+        expect(find.text('Tải bình luận thất bại'), findsNothing);
       },
     );
   }

@@ -59,9 +59,9 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('短剧'), findsNothing);
-        await tester.tap(find.text('书架'));
+        await tester.tap(find.text('Kệ sách'));
         expect(selected, 2);
-        await tester.tap(find.text('我的'));
+        await tester.tap(find.text('Của tôi'));
         expect(selected, 3);
       },
     );
@@ -152,7 +152,10 @@ void main() {
 
     // Navigation stays interactive during the transition.
     await tester.tap(
-      find.descendant(of: find.byType(GlassDock), matching: find.text('书架')),
+      find.descendant(
+        of: find.byType(GlassDock),
+        matching: find.text('Kệ sách'),
+      ),
     );
     await tester.pumpAndSettle();
     expect(selected, 2);

@@ -149,7 +149,7 @@ void main() {
     expect(find.byType(ShellDock), findsNothing);
     final rail = find.byType(TabletNavigation);
     expect(rail, findsOneWidget);
-    await tester.tap(find.descendant(of: rail, matching: find.text('书架')));
+    await tester.tap(find.descendant(of: rail, matching: find.text('Kệ sách')));
     await pumpReaderAndSettle(tester);
     expect(rootTab(tester), 2);
     expect(tester.takeException(), isNull);
@@ -205,12 +205,12 @@ void main() {
     Finder dockLabel(String label) =>
         find.descendant(of: find.byType(ShellDock), matching: find.text(label));
 
-    await tester.tap(dockLabel('书架'));
+    await tester.tap(dockLabel('Kệ sách'));
     await pumpReaderAndSettle(tester);
     expect(find.byType(LibraryPage), findsOneWidget);
     final libraryState = tester.state(find.byType(LibraryPage));
 
-    await tester.tap(dockLabel('我的'));
+    await tester.tap(dockLabel('Của tôi'));
     await pumpReaderAndSettle(tester);
     expect(find.byType(MinePage), findsOneWidget);
     final mineState = tester.state(find.byType(MinePage));
@@ -395,7 +395,7 @@ void main() {
       // Open the theme page from its appearance category in the nested stack.
       final appearanceRow = find.descendant(
         of: find.byType(DesktopSettingsBody),
-        matching: find.widgetWithText(SettingsCategoryRow, '外观设置'),
+        matching: find.widgetWithText(SettingsCategoryRow, 'Cài đặt giao diện'),
       );
       expect(appearanceRow, findsOneWidget);
       await tester.tap(appearanceRow);

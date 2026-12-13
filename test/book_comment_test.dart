@@ -132,7 +132,7 @@ void main() {
         text: 'x',
         createdAt: now.subtract(ago),
       ).relativeTime(now: now);
-      expect(at(const Duration(seconds: 10)), '刚刚');
+      expect(at(const Duration(seconds: 10)), 'Vừa xong');
       expect(at(const Duration(minutes: 5)), '5分钟前');
       expect(at(const Duration(hours: 3)), '3小时前');
       expect(at(const Duration(days: 1)), '1天前');
@@ -159,16 +159,15 @@ void main() {
     expect(page.comments, hasLength(1));
     expect(page.comments.single.text, '有效');
     expect(
-      BookCommentPage.fromPayload(
-        payload(overrides: {'comment': null}),
-      ).comments,
+      BookCommentPage.fromPayload(payload(overrides: {'comment': null}))
+          .comments,
       isEmpty,
     );
   });
 
   test('labels an empty page without a count', () {
     const page = BookCommentPage();
-    expect(page.headerLabel, '书评');
+    expect(page.headerLabel, 'Bình luận sách');
     expect(page.scoreLabel, '');
     expect(page.isEmpty, isTrue);
   });
@@ -274,9 +273,8 @@ void main() {
         },
       ]) {
         expect(
-          parseParagraphComments(
-            paragraphPayload(text: ' ', images: images),
-          ).isEmpty,
+          parseParagraphComments(paragraphPayload(text: ' ', images: images))
+              .isEmpty,
           isTrue,
         );
       }
@@ -355,7 +353,7 @@ void main() {
     });
   });
 
-  group('作者赞过', () {
+  group('Tác giả đã thích', () {
     test('书评读扁平字段 has_author_digg', () {
       final page = BookCommentPage.fromPayload({
         'data': {

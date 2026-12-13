@@ -173,7 +173,12 @@ void main() {
     expect(video.width, closeTo(stage.height * 9 / 16, 1));
 
     // 竖屏提示指「下方」，并说明分隔条可拖动。
-    expect(find.text('下方左右滑切换简介 / 评论 · 拖分隔条调比例'), findsOneWidget);
+    expect(
+      find.text(
+        'Vuốt trái phải ở phía dưới để chuyển Giới thiệu / Bình luận · Kéo thanh phân cách để chỉnh tỉ lệ',
+      ),
+      findsOneWidget,
+    );
     await revealControls(tester);
     expect(find.byKey(const ValueKey('compact-seek')), findsOneWidget);
     expect(find.byKey(const ValueKey('compact-time')), findsOneWidget);
@@ -294,7 +299,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('compact-fullscreen')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('player-split-stage')), findsNothing);
-    expect(find.text('选集'), findsOneWidget);
+    expect(find.text('Chọn tập'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('landscape-episodes')));
     // 200ms 滑入；抽屉里有循环 Lottie，固定时长 pump（勿 settle）。先起一帧
@@ -333,7 +338,12 @@ void main() {
     expect(panel.width, closeTo(900 - 558 - 18, .5));
     expect(panel.height, 420);
     // 横屏分屏的下半区在右侧，提示不能再说「下方」。
-    expect(find.text('右侧栏左右滑切换简介 / 评论 · 点分隔条收起'), findsOneWidget);
+    expect(
+      find.text(
+        'Vuốt trái/phải thanh bên phải để chuyển Giới thiệu / Bình luận · Chạm thanh phân cách để thu gọn',
+      ),
+      findsOneWidget,
+    );
     await drainTimers(tester);
   });
 
@@ -461,7 +471,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const ValueKey('player-gesture-label')))
           .data,
-      '亮度',
+      'Độ sáng',
     );
     expect(
       tester
@@ -488,7 +498,7 @@ void main() {
       tester
           .widget<Text>(find.byKey(const ValueKey('player-gesture-label')))
           .data,
-      '音量',
+      'Âm lượng',
     );
     await gesture.up();
     await tester.pump();
@@ -644,7 +654,9 @@ void main() {
   ) async {
     await mount(
       tester,
-      danmaku: const [PlayletComment(id: 'd1', text: '弹幕', offsetMs: 0)],
+      danmaku: const [
+        PlayletComment(id: 'd1', text: 'Bình luận chạy', offsetMs: 0),
+      ],
     );
     expect(find.byKey(const ValueKey('player-danmaku-layer')), findsOneWidget);
     // 视频盒是宽扁的 4:3 裁切，但设备竖屏：不能用盒子的宽高比判横屏，

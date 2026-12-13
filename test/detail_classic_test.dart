@@ -102,7 +102,7 @@ void main() {
       );
 
       // 简介 uses the old 15sp text header, not the archive code block.
-      expect(find.text('简介'), findsOneWidget);
+      expect(find.text('Giới thiệu'), findsOneWidget);
       expect(find.text('01 / SYNOPSIS'), findsNothing);
       expect(find.text('02 / CONTENTS'), findsNothing);
 
@@ -112,7 +112,7 @@ void main() {
         find.byType(DetailChapterRow),
       );
       expect(rows.length, 3);
-      expect(find.text('读到这里'), findsOneWidget);
+      expect(find.text('Đọc đến đây'), findsOneWidget);
       expect(find.byKey(const Key('detail_progress_line')), findsOneWidget);
       expect(find.byKey(const Key('detail_progress_bar')), findsOneWidget);
       expect(find.byKey(const Key('detail_progress_count')), findsOneWidget);
@@ -161,7 +161,7 @@ void main() {
       expect(openAll, findsOneWidget);
       // 章节数搬到了标题下方自己的元信息行,「全部目录」是独立控件。
       expect(find.text('连载中 共30章'), findsOneWidget);
-      expect(find.text('全部目录'), findsOneWidget);
+      expect(find.text('Toàn bộ mục lục'), findsOneWidget);
       expect(tester.getSize(openAll).height, greaterThanOrEqualTo(48));
       await tester.tap(openAll);
       await tester.pumpAndSettle();
@@ -245,7 +245,7 @@ void main() {
       expect(find.text('很好看的一本书'), findsOneWidget);
       await tester.tap(find.byKey(const Key('detail_reviews_more')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('全部书评'), findsOneWidget);
+      expect(find.textContaining('Tất cả đánh giá sách'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
@@ -257,7 +257,7 @@ void main() {
 
       final pill = find.byKey(const Key('detail_shelf_button'));
       expect(pill, findsOneWidget);
-      expect(find.text('＋ 书架'), findsOneWidget);
+      expect(find.text('＋ Kệ sách'), findsOneWidget);
       // Tap the real hit target, then let the Hive write (real file I/O) land.
       await tester.runAsync(() async {
         await tester.tap(pill);
@@ -266,7 +266,7 @@ void main() {
       await tester.pump();
       expect(ShelfStore.instance.containsItem(_book), isTrue);
       await tester.pumpAndSettle();
-      expect(find.text('✓ 已在书架'), findsOneWidget);
+      expect(find.text('✓ Đã có trong kệ sách'), findsOneWidget);
 
       // Tapping again removes it.
       await tester.runAsync(() async {
@@ -282,7 +282,7 @@ void main() {
       addTearDown(store.dispose);
 
       expect(find.byKey(const Key('detail_inline_error')), findsOneWidget);
-      expect(find.text('加载失败，请稍后重试'), findsOneWidget);
+      expect(find.text('Tải thất bại, vui lòng thử lại sau'), findsOneWidget);
       // The read bar stays mounted but disabled instead of jumping away.
       final bar = tester.widget<ClassicDetailReadBar>(
         find.byType(ClassicDetailReadBar),
@@ -342,8 +342,8 @@ void main() {
           find.byKey(const Key('detail_preview_chapters')),
           findsOneWidget,
         );
-        expect(find.text('全部目录'), findsOneWidget);
-        expect(find.text('查看现有章节'), findsNothing);
+        expect(find.text('Toàn bộ mục lục'), findsOneWidget);
+        expect(find.text('Xem chương hiện có'), findsNothing);
         if (media.kind == 'video') {
           await tester.pumpWidget(const SizedBox.shrink());
           final partialStore = await _pumpClassic(
@@ -353,11 +353,17 @@ void main() {
             catalogueComplete: false,
           );
           addTearDown(partialStore.dispose);
-          expect(find.text('完整目录暂不可用'), findsOneWidget);
-          expect(find.text('查看现有章节'), findsOneWidget);
-          expect(find.text('全部目录'), findsNothing);
+          expect(
+            find.text('Mục lục đầy đủ tạm thời không khả dụng'),
+            findsOneWidget,
+          );
+          expect(find.text('Xem chương hiện có'), findsOneWidget);
+          expect(find.text('Toàn bộ mục lục'), findsNothing);
           final action = find.byKey(const Key('detail_directory_button'));
-          expect(tester.widget<HomePressable>(action).semanticLabel, '查看现有章节');
+          expect(
+            tester.widget<HomePressable>(action).semanticLabel,
+            'Xem chương hiện có',
+          );
           await tester.ensureVisible(action);
           await tester.tap(action);
           await tester.pumpAndSettle();
@@ -365,7 +371,10 @@ void main() {
             find.byKey(const Key('detail_directory_search')),
             findsOneWidget,
           );
-          expect(find.text('完整目录暂不可用'), findsWidgets);
+          expect(
+            find.text('Mục lục đầy đủ tạm thời không khả dụng'),
+            findsWidgets,
+          );
         }
       });
     }
@@ -442,7 +451,7 @@ void main() {
 
       await tester.tap(entry);
       await tester.pumpAndSettle();
-      expect(find.textContaining('全部书评'), findsOneWidget);
+      expect(find.textContaining('Tất cả đánh giá sách'), findsOneWidget);
       expect(find.text('很好看的一本书'), findsWidgets);
       await tester.pumpWidget(const SizedBox.shrink());
     });
@@ -525,10 +534,10 @@ void main() {
       }
 
       await openSheet();
-      expect(find.text('正序'), findsOneWidget);
+      expect(find.text('Thứ tự tăng dần'), findsOneWidget);
       await tester.tap(find.byKey(const Key('detail_directory_sort')));
       await tester.pumpAndSettle();
-      expect(find.text('倒序'), findsOneWidget);
+      expect(find.text('Thứ tự ngược'), findsOneWidget);
       expect(
         find
             .byKey(const ValueKey('detail_directory_chapter_chapter-20'))
@@ -540,8 +549,8 @@ void main() {
 
       // The sheet's order is per visit: reopening starts from 正序 again.
       await openSheet();
-      expect(find.text('正序'), findsOneWidget);
-      expect(find.text('倒序'), findsNothing);
+      expect(find.text('Thứ tự tăng dần'), findsOneWidget);
+      expect(find.text('Thứ tự ngược'), findsNothing);
       expect(
         find
             .byKey(const ValueKey('detail_directory_chapter_chapter-1'))
@@ -562,7 +571,7 @@ void main() {
       );
       addTearDown(store.dispose);
 
-      final titleX = tester.getTopLeft(find.text('书评')).dx;
+      final titleX = tester.getTopLeft(find.text('Bình luận sách')).dx;
       final bodyX = tester
           .getTopLeft(find.byKey(const Key('detail_description_text')))
           .dx;
@@ -602,7 +611,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final titleX = tester.getTopLeft(find.text('书评')).dx;
+      final titleX = tester.getTopLeft(find.text('Bình luận sách')).dx;
       final rowX = tester
           .getTopLeft(find.byKey(const ValueKey('detail_review_c1')))
           .dx;
@@ -644,7 +653,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        tester.getTopLeft(find.text('书评')).dx,
+        tester.getTopLeft(find.text('Bình luận sách')).dx,
         closeTo(
           tester.getTopLeft(find.byKey(const ValueKey('detail_review_c1'))).dx,
           0.5,

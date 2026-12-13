@@ -24,19 +24,22 @@ void main() {
   test('4003 uses startup defaults and playback-specific copy', () {
     const issue = PlaybackIssue.decoding;
 
-    expect(issue.titleFor(errorCode: 4003), '视频解析失败');
-    expect(issue.messageFor(errorCode: 4003), '视频格式可能不受支持，可以重试或切换其他剧集。');
+    expect(issue.titleFor(errorCode: 4003), 'Phân tích video thất bại');
+    expect(
+      issue.messageFor(errorCode: 4003),
+      'Định dạng video có thể không được hỗ trợ, bạn có thể thử lại hoặc chuyển sang tập khác.',
+    );
     expect(issue.titleFor(errorCode: 4003, duringPlayback: true), '播放中断（解码异常）');
     expect(
       issue.messageFor(errorCode: 4003, duringPlayback: true),
-      '播放过程中解码器发生异常，请重试或切换其他剧集。',
+      'Trong lúc phát bộ giải mã xảy ra bất thường, hãy thử lại hoặc chuyển sang tập khác.',
     );
   });
 
   test('malformed content is distinct from unsupported formats', () {
     const issue = PlaybackIssue.decoding;
 
-    expect(issue.titleFor(errorCode: 2003), '视频内容异常');
+    expect(issue.titleFor(errorCode: 2003), 'Nội dung video bất thường');
     expect(issue.messageFor(errorCode: 3001), isNot(contains('不支持')));
     expect(issue.messageFor(errorCode: 3002), isNot(contains('不支持')));
     expect(issue.messageFor(errorCode: 3003), contains('容器'));

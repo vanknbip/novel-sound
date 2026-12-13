@@ -15,9 +15,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: SearchPage(
-          searchLoader:
-              (query, {required int tabType, required int offset}) async =>
-                  const <SearchTab>[],
+          searchLoader: (
+            query, {
+            required int tabType,
+            required int offset,
+          }) async => const <SearchTab>[],
           historyStore: _MemoryHistory(),
           suggestLoader: (_) async => const [SearchSuggestion(text: '修仙精品小说')],
           hotSearchLoader: () async => HotSearch.empty,
@@ -31,7 +33,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('search_suggestions')), findsOneWidget);
 
-    await tester.tap(find.byTooltip('清空'));
+    await tester.tap(find.byTooltip('Xóa sạch'));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('search_suggestions')), findsNothing);
@@ -52,7 +54,7 @@ void main() {
           searchLoader:
               (query, {required int tabType, required int offset}) async => [
                 SearchTab(
-                  title: '综合',
+                  title: 'Tổng hợp',
                   items: [_item('old', '旧结果')],
                   hasMore: false,
                 ),

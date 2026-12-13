@@ -48,7 +48,9 @@ class NetworkProxyPreferences {
     if (raw == null) return const NetworkProxyConfig();
     final json = jsonDecode(raw);
     if (json is! Map || json['enabled'] is! bool || json['url'] is! String) {
-      throw const FormatException('Cấu hình proxy mạng lõi bị hỏng, vui lòng lưu lại');
+      throw const FormatException(
+        'Cấu hình proxy mạng lõi bị hỏng, vui lòng lưu lại',
+      );
     }
     final config = NetworkProxyConfig(
       enabled: json['enabled'] as bool,

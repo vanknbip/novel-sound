@@ -86,7 +86,9 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
       if (!mounted) return;
       setState(() {
         _loadingSource = false;
-        _error = error is FormatException ? error.message : 'Không thể đọc văn bản gốc TXT cục bộ';
+        _error = error is FormatException
+            ? error.message
+            : 'Không thể đọc văn bản gốc TXT cục bộ';
       });
     }
   }
@@ -119,7 +121,9 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
       setState(() {
         _preview = null;
         _previewing = false;
-        _error = error is FormatException ? error.message : 'Xem trước thất bại: $error';
+        _error = error is FormatException
+            ? error.message
+            : 'Xem trước thất bại: $error';
       });
     }
   }

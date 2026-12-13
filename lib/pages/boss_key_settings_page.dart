@@ -39,9 +39,8 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
       final result = await BossKeyService.instance.setEnabled(enabled);
       if (!mounted) return;
       if (!result.ok && result.errorMessage != null) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(result.errorMessage!)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(result.errorMessage!)));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -57,9 +56,11 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
       builder: (_) => DesktopHotkeyRecorderDialog(initialShortcut: current),
     );
     if (!mounted || updated == null) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Phím sếp đã cập nhật thành ${updated.formatLabel()}')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Phím sếp đã cập nhật thành ${updated.formatLabel()}'),
+      ),
+    );
   }
 
   Future<void> _resetDefault() async {
@@ -75,7 +76,8 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
           content: Text(
             result.ok
                 ? '已恢复默认快捷键 ${BossKeyShortcut.defaultShortcut.formatLabel()}'
-                : (result.errorMessage ?? 'Khôi phục phím tắt mặc định thất bại'),
+                : (result.errorMessage ??
+                      'Khôi phục phím tắt mặc định thất bại'),
           ),
         ),
       );
@@ -124,12 +126,19 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
               icon: CupertinoIcons.playpause,
               label: 'Khi ẩn',
               value: prefs.pauseWhenHidden.value,
-              options: const {true: 'Tạm dừng phát', false: 'Tiếp tục phát trong nền'},
+              options: const {
+                true: 'Tạm dừng phát',
+                false: 'Tiếp tục phát trong nền',
+              },
               reduceMotion: MediaQuery.disableAnimationsOf(context),
               onChanged: (pause) async {
                 if (!await prefs.setPauseWhenHidden(pause) && context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Lưu hành vi phát khi ẩn thất bại, vui lòng thử lại')),
+                    const SnackBar(
+                      content: Text(
+                        'Lưu hành vi phát khi ẩn thất bại, vui lòng thử lại',
+                      ),
+                    ),
                   );
                 }
               },
@@ -254,7 +263,8 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
       iconColor = palette.accentText;
     } else {
       headline = 'Hướng dẫn sử dụng';
-      body = 'Sau khi bật, bất cứ lúc nào nhấn $shortcutLabel là có thể ẩn cửa sổ và lối vào thanh tác vụ; theo cài đặt 「Khi ẩn」 tạm dừng hoặc tiếp tục phát, nhấn lại một lần khôi phục cửa sổ.';
+      body =
+          'Sau khi bật, bất cứ lúc nào nhấn $shortcutLabel là có thể ẩn cửa sổ và lối vào thanh tác vụ; theo cài đặt 「Khi ẩn」 tạm dừng hoặc tiếp tục phát, nhấn lại một lần khôi phục cửa sổ.';
       icon = LucideIcons.info;
       iconColor = palette.muted;
     }

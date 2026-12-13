@@ -531,51 +531,48 @@ void main() {
     }
   });
 
-  test(
-    'novel time is isolated while its first full history save still needs retry',
-    () async {
-      await store.init();
-      // A failed startup preservation leaves the original record and counters
-      // present, but no allocation yet. Reading time can arrive before the
-      // next complete novel history snapshot is saved successfully.
-      await Hive.box('history').put('shared', {
-        'id': 'shared',
-        'kind': 'audio',
-        'chapterId': 'audio-chapter',
-        'position': 45.0,
-      });
-      await Hive.box('read_time').put('shared', {'2026-9-8': 60.0});
-      final today = DateTime(2026, 9, 8);
-      await store
-          .accumulateReadTime('shared', 'book', 10, at: today)
-          .timeout(const Duration(seconds: 3));
-      expect((await store.historyEntry('shared'))?['kind'], 'audio');
-      expect((await store.historyEntry('shared'))?['position'], 45.0);
-      expect(store.readTimeSnapshot(), {
-        'shared': {'2026-9-8': 10.0},
-        'audio:shared': {'2026-9-8': 60.0},
-      });
-      await store.init();
-      expect(store.readTimeSnapshot(), {
-        'shared': {'2026-9-8': 10.0},
-        'audio:shared': {'2026-9-8': 60.0},
-      });
-      await store.addHistory({
-        'id': 'shared',
-        'kind': 'book',
-        'chapterId': 'book-chapter',
-        'position': 300.0,
-      });
-      await store.accumulateReadTime('shared', 'book', 20, at: today);
-      await store.init();
-      expect((await store.historyEntry('shared'))?['kind'], 'book');
-      expect((await store.historyEntry('audio:shared'))?['position'], 45.0);
-      expect(store.readTimeSnapshot(), {
-        'shared': {'2026-9-8': 30.0},
-        'audio:shared': {'2026-9-8': 60.0},
-      });
-    },
-  );
+  test('novel time is isolated while its first full history save still needs retry', () async {
+    await store.init();
+    // A failed startup preservation leaves the original record and counters
+    // present, but no allocation yet. Reading time can arrive before the
+    // next complete novel history snapshot is saved successfully.
+    await Hive.box('history').put('shared', {
+      'id': 'shared',
+      'kind': 'audio',
+      'chapterId': 'audio-chapter',
+      'position': 45.0,
+    });
+    await Hive.box('read_time').put('shared', {'2026-9-8': 60.0});
+    final today = DateTime(2026, 9, 8);
+    await store
+        .accumulateReadTime('shared', 'book', 10, at: today)
+        .timeout(const Duration(seconds: 3));
+    expect((await store.historyEntry('shared'))?['kind'], 'audio');
+    expect((await store.historyEntry('shared'))?['position'], 45.0);
+    expect(store.readTimeSnapshot(), {
+      'shared': {'2026-9-8': 10.0},
+      'audio:shared': {'2026-9-8': 60.0},
+    });
+    await store.init();
+    expect(store.readTimeSnapshot(), {
+      'shared': {'2026-9-8': 10.0},
+      'audio:shared': {'2026-9-8': 60.0},
+    });
+    await store.addHistory({
+      'id': 'shared',
+      'kind': 'book',
+      'chapterId': 'book-chapter',
+      'position': 300.0,
+    });
+    await store.accumulateReadTime('shared', 'book', 20, at: today);
+    await store.init();
+    expect((await store.historyEntry('shared'))?['kind'], 'book');
+    expect((await store.historyEntry('audio:shared'))?['position'], 45.0);
+    expect(store.readTimeSnapshot(), {
+      'shared': {'2026-9-8': 30.0},
+      'audio:shared': {'2026-9-8': 60.0},
+    });
+  });
 
   test(
     'existing legacy allocation includes dates backfilled by SP retry',
@@ -619,9 +616,8 @@ void main() {
     'SP retry keeps old and new seconds recorded on the same date',
     () async {
       await store.init();
-      await Hive.box(
-        'history',
-      ).put('shared', {'kind': 'audio', 'position': 45});
+      await Hive.box('history')
+          .put('shared', {'kind': 'audio', 'position': 45});
       await Hive.box('read_time').put('shared', {'2026-9-8': 60.0});
       final day = DateTime(2026, 9, 7);
       await store.accumulateReadTime('shared', 'book', 20, at: day);

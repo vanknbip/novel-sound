@@ -140,9 +140,8 @@ class SeriesDetail {
     if (video == null) return empty;
 
     return SeriesDetail(
-      seriesId: _string(
-        video['series_id_str'],
-      ).ifEmpty(_string(video['series_id'])),
+      seriesId: _string(video['series_id_str'])
+          .ifEmpty(_string(video['series_id'])),
       title: _string(video['series_title']),
       intro: _string(video['series_intro']),
       cover: _string(video['series_cover']),

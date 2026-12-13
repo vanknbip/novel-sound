@@ -321,7 +321,8 @@ class _AiTrialPageState extends State<AiTrialPage> {
                         options: [
                           (
                             key: '__current__',
-                            label: 'Đang có hiệu lực (v${currentPrompt.promptId})',
+                            label:
+                                'Đang có hiệu lực (v${currentPrompt.promptId})',
                             selected: _selectedCandidateId == null,
                           ),
                           for (final candidate in _candidates)

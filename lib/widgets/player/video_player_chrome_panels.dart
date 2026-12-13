@@ -28,7 +28,10 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
       ]);
     } catch (_) {
       if (mounted && generation == _rateGeneration) {
-        PlayerToast.show(context, 'Tốc độ đã có hiệu lực nhưng không thể lưu cài đặt');
+        PlayerToast.show(
+          context,
+          'Tốc độ đã có hiệu lực nhưng không thể lưu cài đặt',
+        );
       }
     }
   }

@@ -108,7 +108,10 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
     if (_busy || _generating) return;
     final controller = AiReadingController.instance;
     if (!controller.settings.device.cloudConsent) {
-      aiShowSnack(context, 'Hãy đồng ý truyền nội dung lên đám mây trong cài đặt chung trước');
+      aiShowSnack(
+        context,
+        'Hãy đồng ý truyền nội dung lên đám mây trong cài đặt chung trước',
+      );
       return;
     }
     final effective = controller.settings.resolve(widget.bookId);
@@ -136,7 +139,10 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
         feedback: cases,
       );
       if (!mounted) return;
-      aiShowSnack(context, 'Ứng viên đã tạo, vui lòng kiểm tra diff trước khi chấp nhận');
+      aiShowSnack(
+        context,
+        'Ứng viên đã tạo, vui lòng kiểm tra diff trước khi chấp nhận',
+      );
       await _load();
     } catch (error) {
       if (mounted) aiShowSnack(context, 'Tạo ứng viên thất bại: $error');
@@ -212,7 +218,10 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
     try {
       await AiPromptService.instance.adopt(candidate);
       if (!mounted) return;
-      aiShowSnack(context, 'Đã chấp nhận, các lần hiệu đính sau sẽ dùng prompt của cuốn này');
+      aiShowSnack(
+        context,
+        'Đã chấp nhận, các lần hiệu đính sau sẽ dùng prompt của cuốn này',
+      );
       await _load();
     } catch (error) {
       if (!mounted) return;
@@ -340,7 +349,9 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
             side: BorderSide(color: palette.line),
             minimumSize: const Size.fromHeight(46),
           ),
-          child: Text(_busy ? 'Đang xử lý' : 'Tạo bản nháp bằng prompt hiện tại'),
+          child: Text(
+            _busy ? 'Đang xử lý' : 'Tạo bản nháp bằng prompt hiện tại',
+          ),
         ),
       ],
     );

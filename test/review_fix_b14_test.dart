@@ -44,8 +44,8 @@ void main() {
     });
     await tester.pumpWidget(_chrome(player));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('快进10秒'));
-    await tester.tap(find.byTooltip('快进10秒'));
+    await tester.tap(find.byTooltip('Tua nhanh 10 giây'));
+    await tester.tap(find.byTooltip('Tua nhanh 10 giây'));
     await tester.pump();
     expect(player.calls.where((call) => call.startsWith('seek:')).toList(), [
       'seek:10000ms',
@@ -69,13 +69,13 @@ void main() {
                 kind: 'book',
                 id: 'b',
                 title: '原著长篇小说标题',
-                label: '原著小说',
+                label: 'Tiểu thuyết nguyên tác',
               ),
               RelatedWork(
                 kind: 'video',
                 id: 'v',
                 title: '改编短剧标题',
-                label: '改编短剧',
+                label: 'Phim ngắn chuyển thể',
               ),
             ],
             onTap: (_) {},
@@ -140,7 +140,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('智能朗读'), findsOneWidget);
-    expect(find.text('边听边读'), findsOneWidget);
+    expect(find.text('Vừa nghe vừa đọc'), findsOneWidget);
     await tester.tap(find.byKey(const Key('audio-voice')));
     await tester.tap(find.byKey(const Key('audio_read_along')));
     expect(shownVoices, 1);
@@ -179,7 +179,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('audio_tone_multi_plain')), findsNothing);
-    expect(find.text('多角色'), findsOneWidget);
+    expect(find.text('Đa nhân vật'), findsOneWidget);
   });
 
   testWidgets('opening the panel centers the current episode in its page', (

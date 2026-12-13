@@ -2,11 +2,26 @@ import 'dart:async';
 
 enum StartupStage {
   hive('Hive', 'Không thể mở thư mục dữ liệu cục bộ, vui lòng thử lại sau.'),
-  history('Lịch sử', 'Không thể đọc lịch sử, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.'),
-  readingStatistics('Thống kê đọc', 'Không thể đọc thống kê đọc, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.'),
-  watchedEpisodes('Bản ghi tập đã xem', 'Không thể đọc bản ghi tập đã xem, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.'),
-  shelf('Kệ sách', 'Không thể đọc kệ sách, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.'),
-  sharedPreferences('SharedPreferences', 'Không thể đọc cài đặt ứng dụng, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.');
+  history(
+    'Lịch sử',
+    'Không thể đọc lịch sử, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.',
+  ),
+  readingStatistics(
+    'Thống kê đọc',
+    'Không thể đọc thống kê đọc, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.',
+  ),
+  watchedEpisodes(
+    'Bản ghi tập đã xem',
+    'Không thể đọc bản ghi tập đã xem, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.',
+  ),
+  shelf(
+    'Kệ sách',
+    'Không thể đọc kệ sách, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.',
+  ),
+  sharedPreferences(
+    'SharedPreferences',
+    'Không thể đọc cài đặt ứng dụng, vui lòng thử lại; nếu vẫn thất bại, vui lòng cung cấp nhật ký ứng dụng.',
+  );
 
   const StartupStage(this.label, this.hint);
 

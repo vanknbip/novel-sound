@@ -23,7 +23,7 @@ void main() {
             online: const [
               VoiceOption(
                 id: 't1',
-                title: '多角色对话升级版',
+                title: 'Bản nâng cấp đối thoại đa nhân vật',
                 description: '自然流畅',
                 badge: '上新',
                 isMultiTone: true,
@@ -41,11 +41,11 @@ void main() {
   testWidgets('groups voices into the official sections', (tester) async {
     await pump(tester, selectedId: 't1', onSelect: (_) {});
 
-    expect(find.text('声音设置'), findsOneWidget);
+    expect(find.text('Cài đặt âm thanh'), findsOneWidget);
     expect(find.text('真人讲书'), findsOneWidget);
     expect(find.text('智能朗读'), findsOneWidget);
     expect(find.text('主播：老恒'), findsOneWidget);
-    expect(find.text('多角色对话升级版'), findsOneWidget);
+    expect(find.text('Bản nâng cấp đối thoại đa nhân vật'), findsOneWidget);
     expect(find.text('成熟大叔音'), findsOneWidget);
     expect(find.text('上新'), findsOneWidget);
   });
@@ -193,7 +193,7 @@ void main() {
     );
     final decoration = container.decoration! as BoxDecoration;
     expect(decoration.color, Colors.white);
-    final title = tester.widget<Text>(find.text('声音设置'));
+    final title = tester.widget<Text>(find.text('Cài đặt âm thanh'));
     expect(title.style?.color, Colors.black);
   });
 }

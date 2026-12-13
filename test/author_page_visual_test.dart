@@ -107,14 +107,14 @@ void main() {
   testWidgets('头栏是「作者作品」，作者名只在头部出现一次', (tester) async {
     await pump(tester);
 
-    expect(find.text('作者作品'), findsOneWidget);
+    expect(find.text('Tác phẩm của tác giả'), findsOneWidget);
     expect(find.text(_author.name), findsOneWidget);
   });
 
   testWidgets('返回键走共享的 GlassIconButton', (tester) async {
     await pump(tester);
 
-    expect(find.byTooltip('返回'), findsOneWidget);
+    expect(find.byTooltip('Quay lại'), findsOneWidget);
     expect(find.byType(HomeBackButton), findsNothing);
   });
 

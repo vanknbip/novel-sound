@@ -23,8 +23,9 @@ abstract interface class SyncSetupSession {
   void close();
 }
 
-typedef SyncSetupFactory =
-    Future<SyncSetupSession> Function(Map<String, String>);
+typedef SyncSetupFactory = Future<SyncSetupSession> Function(
+  Map<String, String>,
+);
 
 Future<SyncSetupSession> openSyncSetup(Map<String, String> values) async {
   final session = _SetupSession(Map.of(values));
@@ -145,7 +146,9 @@ class _SetupSession implements SyncSetupSession {
         ),
       );
       if (response.status != 207) {
-        throw SyncFailure('Đọc mục lục thất bại (HTTP ${response.status}), vui lòng kiểm tra thông tin đăng nhập');
+        throw SyncFailure(
+          'Đọc mục lục thất bại (HTTP ${response.status}), vui lòng kiểm tra thông tin đăng nhập',
+        );
       }
       final xml = XmlDocument.parse(utf8.decode(response.bytes));
       final byId = <String, SyncFolder>{};
@@ -241,12 +244,13 @@ class _SetupSession implements SyncSetupSession {
       if (dav != null) {
         final response = await dav!.request('MKCOL', Uri.parse(id));
         if (response.status != 201) {
-          throw SyncFailure('Tạo thư mục mới thất bại (HTTP ${response.status})');
+          throw SyncFailure(
+            'Tạo thư mục mới thất bại (HTTP ${response.status})',
+          );
         }
       } else {
-        await const AppMethodChannel(
-          'fqapp/sync_storage',
-        ).invokeMethod<void>('createFolder', {...config, 'endpoint': id});
+        await const AppMethodChannel('fqapp/sync_storage')
+            .invokeMethod<void>('createFolder', {...config, 'endpoint': id});
       }
     } else if (weiyun != null) {
       id =

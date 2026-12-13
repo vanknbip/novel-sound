@@ -34,21 +34,20 @@ void main() {
       ],
     );
     await _mount(tester, session);
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('audio-auto-next')));
     await tester.tap(find.byKey(const ValueKey('audio-auto-next')));
     await tester.pumpAndSettle();
-    Navigator.of(
-      tester.element(find.byKey(const ValueKey('audio-auto-next'))),
-    ).pop();
+    Navigator.of(tester.element(find.byKey(const ValueKey('audio-auto-next'))))
+        .pop();
     await tester.pumpAndSettle();
     await _flush(tester);
     session.players.single.emitCompleted();
     await _flush(tester);
     expect(session.players, hasLength(1));
     expect(session.players.single.isPlaying, isFalse);
-    expect(find.text('本章已播完'), findsOneWidget);
+    expect(find.text('Chương này đã phát xong'), findsOneWidget);
 
     await tester.ensureVisible(find.byKey(const ValueKey('audio-voice')));
     await tester.tap(find.byKey(const ValueKey('audio-voice')));
@@ -61,11 +60,11 @@ void main() {
     final replacement = session.players.last;
     expect(replacement.position, const Duration(minutes: 2));
     expect(replacement.isPlaying, isFalse);
-    expect(find.text('本章已播完'), findsOneWidget);
+    expect(find.text('Chương này đã phát xong'), findsOneWidget);
     expect(session.store.entry?['completed'], isTrue);
 
-    await tester.ensureVisible(find.byTooltip('播放'));
-    await tester.tap(find.byTooltip('播放'));
+    await tester.ensureVisible(find.byTooltip('Phát'));
+    await tester.tap(find.byTooltip('Phát'));
     await _flush(tester);
     expect(replacement.position, Duration.zero);
     expect(replacement.isPlaying, isTrue);

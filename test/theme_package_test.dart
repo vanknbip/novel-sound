@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
@@ -33,7 +34,7 @@ void main() {
 
   ThemePackage sample() => const ThemePackage(
     id: 'custom.test',
-    name: '松间',
+    name: 'Giữa thông',
     baseStyle: AppThemeStyle.archive,
     light: ThemeColors(
       accent: Color(0xff356952),
@@ -254,9 +255,8 @@ void main() {
       'picker, export and import bundle images through shared channels',
       () async {
         final original = imageBytes();
-        final source = await File(
-          '${support.path}/original.png',
-        ).writeAsBytes(original);
+        final source = await File('${support.path}/original.png')
+            .writeAsBytes(original);
         Uint8List? exported;
         String? filename;
         final calls = <String>[];
@@ -391,9 +391,8 @@ void main() {
     test(
       'import ignores local paths and retains unknown JSON without opening it',
       () async {
-        final source = await File(
-          '${support.path}/not-an-image.txt',
-        ).writeAsString('untouched');
+        final source = await File('${support.path}/not-an-image.txt')
+            .writeAsString('untouched');
         final imported = await files.decodePackage(
           document(
             sample().copyWith(
@@ -531,9 +530,8 @@ void main() {
         final second = (await files.pickBackground(
           const ThemeBackgroundSpec(),
         ))!;
-        final external = await File(
-          '${support.path}/unrelated.png',
-        ).writeAsBytes(imageBytes());
+        final external = await File('${support.path}/unrelated.png')
+            .writeAsBytes(imageBytes());
         final retained = sample().copyWith(
           extensions: {
             'presentation': {'nightBackground': first.toJson()},
@@ -573,7 +571,7 @@ void main() {
 
     expect(await store.savePackage(package), isTrue);
     expect(await store.selectPackage(package.id), isTrue);
-    expect(store.selectedPackage?.name, '松间');
+    expect(store.selectedPackage?.name, 'Giữa thông');
     expect(store.value, AppThemeStyle.archive);
 
     final restored = AppThemeStyleStore();
@@ -777,7 +775,7 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('theme-name')), '低对比度');
     await tester.tap(find.byKey(const ValueKey('theme-save')));
     await tester.pumpAndSettle();
-    expect(find.text('文字对比度偏低'), findsOneWidget);
+    expect(find.text('Độ tương phản chữ hơi thấp'), findsOneWidget);
     expect(store.themes, isEmpty);
     await tester.tap(find.byKey(const ValueKey('theme-contrast-continue')));
     await tester.pumpAndSettle();
@@ -822,9 +820,9 @@ void main() {
       240,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.ensureVisible(find.text('渐变'));
+    await tester.ensureVisible(find.text('Dải chuyển màu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('渐变'));
+    await tester.tap(find.text('Dải chuyển màu'));
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
@@ -840,7 +838,7 @@ void main() {
       240,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('实心'));
+    await tester.tap(find.text('Đặc'));
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
@@ -850,7 +848,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('theme-interface-font')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('等宽字体').last);
+    await tester.tap(find.text('Phông chữ đơn cách').last);
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
@@ -858,19 +856,19 @@ void main() {
       240,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('方形'));
+    await tester.tap(find.text('Hình vuông'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('封面标题渐变遮罩'),
+      find.text('Lớp phủ chuyển màu tiêu đề bìa'),
       240,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('封面标题渐变遮罩'));
+    await tester.tap(find.text('Lớp phủ chuyển màu tiêu đề bìa'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const ValueKey('theme-save')));
     await tester.pumpAndSettle();
-    if (find.text('文字对比度偏低').evaluate().isNotEmpty) {
+    if (find.text('Độ tương phản chữ hơi thấp').evaluate().isNotEmpty) {
       await tester.tap(find.byKey(const ValueKey('theme-contrast-continue')));
       await tester.pumpAndSettle();
     }
@@ -1016,7 +1014,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('theme-save')));
       await tester.pumpAndSettle();
-      expect(find.text('文字对比度偏低'), findsOneWidget);
+      expect(find.text('Độ tương phản chữ hơi thấp'), findsOneWidget);
       expect(find.textContaining('白天 · 背景与正文'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('theme-contrast-jump-0')));
       await tester.pumpAndSettle();

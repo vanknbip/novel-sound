@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/backup_extras.dart';
 import '../models/text_replacement_rule.dart';
 import 'text_replacement_engine.dart';
@@ -37,7 +38,9 @@ class TextReplacementStore extends ChangeNotifier {
           (raw['schemaVersion'] != 1 && raw['schemaVersion'] != 2) ||
           raw['enabled'] is! bool ||
           raw['rules'] is! List) {
-        throw const FormatException('Định dạng lưu trữ quy tắc thay thế không hợp lệ');
+        throw const FormatException(
+          'Định dạng lưu trữ quy tắc thay thế không hợp lệ',
+        );
       }
       final rules = <TextReplacementRule>[];
       final ids = <String>{};
@@ -150,7 +153,9 @@ class TextReplacementStore extends ChangeNotifier {
       }
     }
     if (valid.isEmpty) {
-      throw const FormatException('Không có quy tắc thay thế hợp lệ nào để nhập (cú pháp biểu thức chính quy không tương thích hoặc quy tắc không hợp lệ)');
+      throw const FormatException(
+        'Không có quy tắc thay thế hợp lệ nào để nhập (cú pháp biểu thức chính quy không tương thích hoặc quy tắc không hợp lệ)',
+      );
     }
     final merged = replaceExisting
         ? <TextReplacementRule>[]

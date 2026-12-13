@@ -28,7 +28,7 @@ void main() {
       raw[16] = Chapter(
         itemId: raw[16].itemId,
         title: '${raw[16].title} 开工',
-        volumeName: '剧集',
+        volumeName: 'Tập phim',
         version: 'v1',
         trailer: true,
         highlight: true,
@@ -54,7 +54,7 @@ void main() {
       }
       final changed = episodes[16];
       expect(changed.title, '第17集 开工');
-      expect(changed.volumeName, '剧集');
+      expect(changed.volumeName, 'Tập phim');
       expect(changed.version, 'v1');
       expect(
         changed.trailer &&
@@ -148,7 +148,9 @@ void main() {
           expect(
             find.descendant(
               of: find.byType(SnackBar),
-              matching: find.text('当前平台暂不支持视频播放'),
+              matching: find.text(
+                'Nền tảng hiện tại tạm thời không hỗ trợ phát video',
+              ),
             ),
             findsOneWidget,
           );
@@ -212,7 +214,7 @@ void main() {
     );
     expect(status.data, '已完结 共12集');
     // 选集区块标题存在（无 tab，但区块在）。
-    expect(find.text('选集'), findsWidgets);
+    expect(find.text('Chọn tập'), findsWidgets);
   });
 
   testWidgets('选集格子状态与点击：当前集强调色描边、已看灰字、点击回传下标', (tester) async {
@@ -284,7 +286,7 @@ void main() {
       detail: seriesDetailFixture(),
       episodes: [for (var i = 0; i < 12; i++) chapterAt(i)],
     );
-    expect(find.text('立即播放'), findsOneWidget);
+    expect(find.text('Phát ngay'), findsOneWidget);
   });
 
   testWidgets('头部收藏钮写入本机书架并可取消', (tester) async {
@@ -297,7 +299,7 @@ void main() {
       find.byKey(const ValueKey('series-detail-fav-button')),
       findsOneWidget,
     );
-    expect(find.text('收藏'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
     // 收藏走账号，本地占位：轻点出 SnackBar 提示（同 light more panel 先例）。
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const ValueKey('series-detail-fav-button')));
@@ -306,7 +308,10 @@ void main() {
     });
     await tester.pump();
     final snackBar = tester.widget<SnackBar>(find.byType(SnackBar));
-    expect((snackBar.content as Text).data, '已收藏到本机书架');
+    expect(
+      (snackBar.content as Text).data,
+      'Đã yêu thích vào kệ sách trên máy',
+    );
     expect(ShelfStore.instance.contains('video', 'series-1'), isTrue);
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const ValueKey('series-detail-fav-button')));
@@ -354,7 +359,7 @@ void main() {
     );
     expect(collapsed.data, longIntro);
     expect(collapsed.maxLines, 3);
-    expect(find.text('展开'), findsNothing);
+    expect(find.text('Mở rộng'), findsNothing);
     // 点正文展开，再点收回。
     await tester.tap(find.byKey(const ValueKey('series-detail-intro')));
     await tester.pumpAndSettle();
@@ -362,7 +367,7 @@ void main() {
       find.byKey(const ValueKey('series-detail-intro')),
     );
     expect(expanded.maxLines, isNull);
-    expect(find.text('收起'), findsNothing);
+    expect(find.text('Thu gọn'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('series-detail-intro')));
     await tester.pumpAndSettle();
     expect(
@@ -396,7 +401,7 @@ void main() {
     expect(find.text('这剧可以看'), findsOneWidget);
     expect(find.text('武将技不太对劲'), findsOneWidget);
     expect(find.text('观众甲'), findsOneWidget);
-    expect(find.text('期待你的第一条剧评'), findsNothing);
+    expect(find.text('Mong chờ bình luận phim đầu tiên của bạn'), findsNothing);
   });
 
   testWidgets('超过 50 集出现分段条，切段显示对应区间', (tester) async {
@@ -474,7 +479,7 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text('加载中…'), findsOneWidget);
+    expect(find.text('Đang tải…'), findsOneWidget);
     final episodes = [for (var i = 0; i < 120; i++) chapterAt(i)];
     directory.complete([episodes]);
     await tester.pumpAndSettle();
@@ -570,9 +575,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     // 重试只在选集区出现一次；播放钮保持不可播文案。
-    expect(find.text('重试加载'), findsOneWidget);
+    expect(find.text('Thử tải lại'), findsOneWidget);
     expect(find.byKey(const ValueKey('series-episodes-retry')), findsOneWidget);
-    expect(find.text('暂不可播放'), findsOneWidget);
+    expect(find.text('Tạm thời không phát được'), findsOneWidget);
     await scrollToWidget(
       tester,
       find.byKey(const ValueKey('series-episodes-retry')),
@@ -580,8 +585,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('series-episodes-retry')));
     await tester.pumpAndSettle();
     expect(calls, 2);
-    expect(find.text('重试加载'), findsNothing);
-    expect(find.text('立即播放'), findsOneWidget);
+    expect(find.text('Thử tải lại'), findsNothing);
+    expect(find.text('Phát ngay'), findsOneWidget);
   });
 
   testWidgets('详情与剧评分别重试，不重复加载成功的目录', (tester) async {
@@ -612,18 +617,18 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('详情加载失败'), findsOneWidget);
-    await scrollToWidget(tester, find.text('详情加载失败'));
+    expect(find.text('Tải chi tiết thất bại'), findsOneWidget);
+    await scrollToWidget(tester, find.text('Tải chi tiết thất bại'));
     await tester.tap(find.text('重试').first);
     await tester.pumpAndSettle();
     expect(detailCalls, 2);
-    expect(find.text('详情加载失败'), findsNothing);
-    await scrollToWidget(tester, find.text('剧评加载失败'));
+    expect(find.text('Tải chi tiết thất bại'), findsNothing);
+    await scrollToWidget(tester, find.text('Tải đánh giá phim thất bại'));
     await tester.tap(find.text('重试'));
     await tester.pumpAndSettle();
     expect(commentCalls, 2);
     expect(directoryCalls, 1);
-    expect(find.text('剧评加载失败'), findsNothing);
+    expect(find.text('Tải đánh giá phim thất bại'), findsNothing);
   });
 
   testWidgets('已有详情不重复请求，晚到响应不更新已销毁页面', (tester) async {
@@ -688,7 +693,7 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
-    await scrollToWidget(tester, find.text('立即阅读'));
+    await scrollToWidget(tester, find.text('Đọc ngay'));
     expect(tester.takeException(), isNull);
   });
   testWidgets('长剧当前分段自动露出，横向定位不挪动详情锚点', (tester) async {
@@ -728,9 +733,8 @@ void main() {
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(padding: const EdgeInsets.only(top: 32)),
+            data: MediaQuery.of(context)
+                .copyWith(padding: const EdgeInsets.only(top: 32)),
             child: child!,
           ),
           home: SeriesDetailPage(

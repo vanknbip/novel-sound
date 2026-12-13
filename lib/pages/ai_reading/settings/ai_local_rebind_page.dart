@@ -231,7 +231,10 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     final snapshot = _snapshot;
     if (bookId == null || chapter == null || snapshot == null) return;
     if (!_matches(binding)) {
-      aiShowSnack(context, 'Hash nội dung chương hiện tại không khớp, không thể liên kết');
+      aiShowSnack(
+        context,
+        'Hash nội dung chương hiện tại không khớp, không thể liên kết',
+      );
       return;
     }
     final existing = await AiStore.instance.aggregate(
@@ -242,7 +245,10 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     );
     if (existing != null) {
       if (!mounted) return;
-      aiShowSnack(context, 'Chương này đã có phản hồi, vui lòng xử lý trước trong quản lý phản hồi');
+      aiShowSnack(
+        context,
+        'Chương này đã có phản hồi, vui lòng xử lý trước trong quản lý phản hồi',
+      );
       return;
     }
     if (!mounted) return;
@@ -329,7 +335,8 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
       title: 'Xóa tất cả bản ghi chờ xử lý?',
-      message: 'Tổng cộng ${_bindings.length} mục, sau khi xóa không thể khôi phục.',
+      message:
+          'Tổng cộng ${_bindings.length} mục, sau khi xóa không thể khôi phục.',
       confirmLabel: 'Xóa tất cả',
       destructive: true,
     );
@@ -478,7 +485,10 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Không khớp', style: TextStyle(fontSize: 12.5, color: palette.muted)),
+          Text(
+            'Không khớp',
+            style: TextStyle(fontSize: 12.5, color: palette.muted),
+          ),
           delete,
         ],
       );
@@ -486,7 +496,10 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        TextButton(onPressed: () => _bind(binding), child: const Text('Gắn kết')),
+        TextButton(
+          onPressed: () => _bind(binding),
+          child: const Text('Gắn kết'),
+        ),
         delete,
       ],
     );

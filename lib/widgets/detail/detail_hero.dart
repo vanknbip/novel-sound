@@ -1,5 +1,6 @@
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '../../models/book_detail.dart';
 import '../../models/media_item.dart';
 import '../copyable_text.dart';

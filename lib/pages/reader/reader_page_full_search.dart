@@ -14,7 +14,9 @@ extension _ReaderPageFullSearch on _ReaderPageState {
       await _replacementStore.load();
     } catch (_) {
       if (mounted && generation == _readerNavigationGeneration) {
-        _showMessage('Cài đặt thay thế tạm thời không đọc được, vui lòng thử lại');
+        _showMessage(
+          'Cài đặt thay thế tạm thời không đọc được, vui lòng thử lại',
+        );
       }
       return;
     }

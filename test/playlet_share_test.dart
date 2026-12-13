@@ -41,11 +41,11 @@ void main() {
 
     test('the title uses the official fallback wording', () {
       expect(shareTitle('我的短剧'), '跟我一起免费看《我的短剧》');
-      expect(shareTitle(''), '跟我一起免费看');
+      expect(shareTitle(''), 'Cùng tôi xem miễn phí');
     });
 
     test('the clipboard payload is title concatenated with the link', () {
-      expect(shareClipboardPayload('标题', 'https://x'), '标题https://x');
+      expect(shareClipboardPayload('Tiêu đề', 'https://x'), '标题https://x');
     });
 
     test('copy prefers the short url', () async {
@@ -62,7 +62,7 @@ void main() {
             .setMockMethodCallHandler(SystemChannels.platform, null),
       );
       final outcome = await PlayletShare.copyLink(
-        title: '标题',
+        title: 'Tiêu đề',
         info: const PlayletShareInfo(
           shareUrl: 'https://long',
           shortUrl: 'https://short',
@@ -90,7 +90,7 @@ void main() {
               .setMockMethodCallHandler(SystemChannels.platform, null),
         );
         final outcome = await PlayletShare.copyLink(
-          title: '标题',
+          title: 'Tiêu đề',
           info: const PlayletShareInfo(shareUrl: 'https://long'),
           resolveShortUrl: (target) async => throw Exception('短链失败'),
         );
@@ -101,7 +101,7 @@ void main() {
 
     test('copy without any url reports unavailable', () async {
       final outcome = await PlayletShare.copyLink(
-        title: '标题',
+        title: 'Tiêu đề',
         info: const PlayletShareInfo(),
       );
       expect(outcome, ShareCopyOutcome.unavailable);
@@ -112,7 +112,7 @@ void main() {
     test('没有注入桥时报告不可用（不假装已分享）', () async {
       SharePlusLite.handler = null;
       final outcome = await PlayletShare.systemShare(
-        title: '标题',
+        title: 'Tiêu đề',
         info: const PlayletShareInfo(shareUrl: 'https://a.example/x'),
         seriesName: '剧名',
       );
@@ -122,7 +122,7 @@ void main() {
     test('桥回 false 时报告不可用', () async {
       SharePlusLite.handler = ({required title, required text}) async => false;
       final outcome = await PlayletShare.systemShare(
-        title: '标题',
+        title: 'Tiêu đề',
         info: const PlayletShareInfo(shareUrl: 'https://a.example/x'),
         seriesName: '剧名',
       );
@@ -132,7 +132,7 @@ void main() {
     test('桥回 true 时才报告已调起', () async {
       SharePlusLite.handler = ({required title, required text}) async => true;
       final outcome = await PlayletShare.systemShare(
-        title: '标题',
+        title: 'Tiêu đề',
         info: const PlayletShareInfo(shareUrl: 'https://a.example/x'),
         seriesName: '剧名',
       );
@@ -143,7 +143,7 @@ void main() {
       SharePlusLite.handler = ({required title, required text}) async =>
           throw Exception('没有可分享的应用');
       final outcome = await PlayletShare.systemShare(
-        title: '标题',
+        title: 'Tiêu đề',
         info: const PlayletShareInfo(shareUrl: 'https://a.example/x'),
         seriesName: '剧名',
       );
@@ -157,7 +157,7 @@ void main() {
         return true;
       };
       await PlayletShare.systemShare(
-        title: '标题',
+        title: 'Tiêu đề',
         info: const PlayletShareInfo(
           text: '正文',
           shareUrl: 'https://a.example/x',
@@ -166,12 +166,12 @@ void main() {
       );
       expect(seen, '正文');
       await PlayletShare.systemShare(
-        title: '标题',
+        title: 'Tiêu đề',
         info: const PlayletShareInfo(shareUrl: 'https://a.example/x'),
         seriesName: '剧名',
       );
       expect(seen, contains('https://a.example/x'));
-      expect(seen, contains('跟我一起免费看'));
+      expect(seen, contains('Cùng tôi xem miễn phí'));
     });
   });
 }

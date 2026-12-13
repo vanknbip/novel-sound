@@ -5,6 +5,7 @@ import 'package:fqapp/widgets/video_player_chrome.dart';
 import 'package:fqapp/models/playlet_comment.dart';
 
 import 'support/fakes.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 /// 播放页热评行的接入用例：仅在有热评、竖屏、未清屏/锁定时出现，
@@ -59,12 +60,12 @@ void main() {
   ) async {
     await tester.pumpWidget(app(shortSeries: true));
     await tester.pumpAndSettle();
-    expect(find.text('热评'), findsNothing);
+    expect(find.text('Bình luận nổi bật'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
 
     await tester.pumpWidget(app(shortSeries: false, hot: [comment('c1')]));
     await tester.pumpAndSettle();
-    expect(find.text('热评'), findsNothing, reason: '通用播放器没有热评位');
+    expect(find.text('Bình luận nổi bật'), findsNothing, reason: '通用播放器没有热评位');
     await tester.pumpWidget(const SizedBox.shrink());
   });
 

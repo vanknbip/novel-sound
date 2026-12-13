@@ -256,12 +256,12 @@ void main() {
     cover: '',
     toneId: toneId,
     chapters: [
-      Chapter(itemId: 'ch1', title: '一', volumeName: ''),
-      Chapter(itemId: 'ch2', title: '二', volumeName: ''),
+      Chapter(itemId: 'ch1', title: 'Một', volumeName: ''),
+      Chapter(itemId: 'ch2', title: 'Hai', volumeName: ''),
     ],
   );
 
-  Chapter chapterOne() => Chapter(itemId: 'ch1', title: '一', volumeName: '');
+  Chapter chapterOne() => Chapter(itemId: 'ch1', title: 'Một', volumeName: '');
 
   Future<void> settle(AudioDownloader engine) async {
     // 引擎在后台跑；等所有任务离开等待/下载态。失败会自动重试（最多三次，
@@ -394,9 +394,8 @@ void main() {
   test('a server that ignores Range restarts from zero', () async {
     cdn.ignoreRange = true;
     final engine = downloader();
-    File(
-      '${temp.path}${Platform.pathSeparator}ch1__toneA.m4a.part',
-    ).writeAsBytesSync(content.sublist(0, 1024));
+    File('${temp.path}${Platform.pathSeparator}ch1__toneA.m4a.part')
+        .writeAsBytesSync(content.sublist(0, 1024));
 
     await engine.enqueue(book: book(), chapters: [chapterOne()]);
     await settle(engine);
@@ -494,7 +493,7 @@ void main() {
 
     final task = engine.value.single;
     expect(task.status, AudioDownloadStatus.failed);
-    expect(task.error, '下载超时');
+    expect(task.error, 'Tải xuống quá thời gian');
     expect(cdn.requestCount, 3, reason: '超时按可重试的网络故障处理');
   });
 

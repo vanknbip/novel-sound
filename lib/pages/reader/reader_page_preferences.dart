@@ -308,7 +308,9 @@ extension _ReaderPagePreferences on _ReaderPageState {
     } on ReaderFontLimitException {
       if (!mounted || generation != _fontGeneration) return;
       _setState(() => _fontFamily = null);
-      _showMessage('Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng rồi có thể tiếp tục đổi phông chữ');
+      _showMessage(
+        'Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng rồi có thể tiếp tục đổi phông chữ',
+      );
     } catch (_) {
       if (!mounted || generation != _fontGeneration) return;
       _setState(() {
@@ -326,7 +328,10 @@ extension _ReaderPagePreferences on _ReaderPageState {
     try {
       await ReaderFonts.load(font.path);
     } on ReaderFontLimitException {
-      if (mounted) _showMessage('Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng rồi có thể tiếp tục đổi phông chữ');
+      if (mounted)
+        _showMessage(
+          'Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng rồi có thể tiếp tục đổi phông chữ',
+        );
       return null;
     }
     return font;
@@ -459,7 +464,9 @@ extension _ReaderPagePreferences on _ReaderPageState {
       _device.setBrightness(followSystem: followSystem, brightness: value).then(
         (applied) {
           if (!applied && mounted && generation == _brightnessGeneration) {
-            _showMessage('Tạm thời không thể điều chỉnh độ sáng, vui lòng vào lại giao diện đọc');
+            _showMessage(
+              'Tạm thời không thể điều chỉnh độ sáng, vui lòng vào lại giao diện đọc',
+            );
           }
         },
       ),
@@ -727,12 +734,16 @@ extension _ReaderPagePreferences on _ReaderPageState {
   void _toggleNightTheme() {
     // 全局墨水屏覆盖显示，点夜间不会有任何可见变化，先提示而非静默无响应。
     if (einkModeNotifier.value) {
-      _showMessage('Màn hình mực toàn cục đã bật, hãy đổi sang chủ đề giao diện khác trong Cài đặt → Giao diện trước');
+      _showMessage(
+        'Màn hình mực toàn cục đã bật, hãy đổi sang chủ đề giao diện khác trong Cài đặt → Giao diện trước',
+      );
       return;
     }
     // OLED 同理：阅读背景被全局纯黑接管，点夜间看不出变化。
     if (oledActive()) {
-      _showMessage('Chế độ đen tuyền OLED toàn cục đã bật, hãy tắt nó trong Cài đặt → Giao diện trước rồi mới đổi nền');
+      _showMessage(
+        'Chế độ đen tuyền OLED toàn cục đã bật, hãy tắt nó trong Cài đặt → Giao diện trước rồi mới đổi nền',
+      );
       return;
     }
     final nextPreset = _preferences.themePreset == ReaderThemePreset.dark

@@ -106,7 +106,9 @@ class PlatformImageGallerySink implements ImageGallerySink {
         cancelled: error.code == 'cancelled',
       );
     } on MissingPluginException {
-      throw const ImageSaveException('Nền tảng hiện tại tạm thời không hỗ trợ lưu hình ảnh');
+      throw const ImageSaveException(
+        'Nền tảng hiện tại tạm thời không hỗ trợ lưu hình ảnh',
+      );
     }
     final path = result?['path'];
     if (path is! String || path.isEmpty) {
@@ -409,22 +411,35 @@ class CommentImageSaver {
     try {
       bytes = await _fetchRawBytes(uri, url);
     } on TimeoutException {
-      throw const ImageSaveException('Tải ảnh quá thời gian, vui lòng thử lại sau');
+      throw const ImageSaveException(
+        'Tải ảnh quá thời gian, vui lòng thử lại sau',
+      );
     } on Object catch (error, stack) {
-      AppLog.w('comment-image-save', 'Lấy byte ảnh bình luận thất bại', error: error, stack: stack);
-      throw const ImageSaveException('Tải ảnh gốc thất bại, vui lòng kiểm tra mạng rồi thử lại');
+      AppLog.w(
+        'comment-image-save',
+        'Lấy byte ảnh bình luận thất bại',
+        error: error,
+        stack: stack,
+      );
+      throw const ImageSaveException(
+        'Tải ảnh gốc thất bại, vui lòng kiểm tra mạng rồi thử lại',
+      );
     }
 
     if (bytes.isEmpty) {
       throw const ImageSaveException('Nội dung ảnh trống, không thể lưu');
     }
     if (bytes.length > maxImageBytes) {
-      throw const ImageSaveException('Dung lượng ảnh quá lớn, tạm thời không hỗ trợ lưu');
+      throw const ImageSaveException(
+        'Dung lượng ảnh quá lớn, tạm thời không hỗ trợ lưu',
+      );
     }
 
     final format = detectImageFormat(bytes, urlHint: url);
     if (format == null) {
-      throw const ImageSaveException('Không thể nhận diện định dạng ảnh, lưu thất bại');
+      throw const ImageSaveException(
+        'Không thể nhận diện định dạng ảnh, lưu thất bại',
+      );
     }
 
     final fileName = buildCommentImageFileName(
@@ -439,13 +454,17 @@ class CommentImageSaver {
   static String feedbackMessage(SavedImageResult result) {
     if (isAndroidPlatform) {
       if (result.isPublic) {
-        return result.format.animated ? 'Đã lưu ảnh động vào album hệ thống' : 'Đã lưu vào album hệ thống';
+        return result.format.animated
+            ? 'Đã lưu ảnh động vào album hệ thống'
+            : 'Đã lưu vào album hệ thống';
       }
       return 'Đã lưu vào thư mục ứng dụng: ${result.path}';
     }
     if (isIOSPlatform) {
       return 'Đã mở bảng lưu hệ thống';
     }
-    return result.isPublic ? '已保存到 ${result.path}' : 'Đã lưu vào thư mục ứng dụng: ${result.path}';
+    return result.isPublic
+        ? '已保存到 ${result.path}'
+        : 'Đã lưu vào thư mục ứng dụng: ${result.path}';
   }
 }

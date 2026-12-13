@@ -260,7 +260,9 @@ extension _ReaderPageAutoRead on _ReaderPageState {
       } catch (_) {
         if (mounted && revision == _autoReadRevision) {
           _stopAutoTurn();
-          _showMessage('Chương tiếp theo tạm thời không đọc được, đọc tự động đã dừng');
+          _showMessage(
+            'Chương tiếp theo tạm thời không đọc được, đọc tự động đã dừng',
+          );
         }
       } finally {
         if (revision == _autoReadRevision) _autoReadNextRequest = null;
@@ -296,7 +298,9 @@ extension _ReaderPageAutoRead on _ReaderPageState {
         if (_joined) {
           if (_joinedKey.currentState?.nextChapterLoadFailed == true) {
             _stopAutoTurn();
-            _showMessage('Chương tiếp theo tạm thời không đọc được, đọc tự động đã dừng');
+            _showMessage(
+              'Chương tiếp theo tạm thời không đọc được, đọc tự động đã dừng',
+            );
             return false;
           }
           return true;

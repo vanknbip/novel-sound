@@ -129,7 +129,9 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
             )
             .then((applied) {
               if (!applied && mounted && !isLinuxDesktop) {
-                _showMessage('Tạm thời không thể điều chỉnh độ sáng, vui lòng vào lại trang này');
+                _showMessage(
+                  'Tạm thời không thể điều chỉnh độ sáng, vui lòng vào lại trang này',
+                );
               }
             }),
       );
@@ -195,10 +197,14 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
         if (!mounted || generation != _fontGeneration) return;
         setState(() => _fontFamily = family);
       } on ReaderFontLimitException {
-        _showMessage('Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng rồi có thể tiếp tục đổi phông chữ');
+        _showMessage(
+          'Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng rồi có thể tiếp tục đổi phông chữ',
+        );
         return;
       } catch (_) {
-        _showMessage('Không thể đọc phông chữ, vui lòng chọn tệp TTF, OTF hoặc TTC hợp lệ');
+        _showMessage(
+          'Không thể đọc phông chữ, vui lòng chọn tệp TTF, OTF hoặc TTC hợp lệ',
+        );
         return;
       }
     } else {
@@ -336,11 +342,17 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
           padding: featurePadding(context),
           children: [
             _card([
-              _heading('Giao diện đọc', 'Màu giấy, lật trang và phông chữ', icon: LucideIcons.book_open),
+              _heading(
+                'Giao diện đọc',
+                'Màu giấy, lật trang và phông chữ',
+                icon: LucideIcons.book_open,
+              ),
               _themeChoices(),
               _readingPreview(),
               if (_backgroundLocked)
-                const ReaderSettingsSectionHeader(title: 'Chế độ hiển thị toàn cục đã tiếp quản màu giấy đọc'),
+                const ReaderSettingsSectionHeader(
+                  title: 'Chế độ hiển thị toàn cục đã tiếp quản màu giấy đọc',
+                ),
               if (_value.customBackgroundColor != null)
                 _navRow(
                   label: 'Khôi phục màu giấy preset',
@@ -497,7 +509,11 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
             ]),
             const SizedBox(height: 14),
             _card([
-              _heading('Hiển thị trên máy này', 'Chỉ lưu trên thiết bị này', icon: LucideIcons.smartphone),
+              _heading(
+                'Hiển thị trên máy này',
+                'Chỉ lưu trên thiết bị này',
+                icon: LucideIcons.smartphone,
+              ),
               ValueListenableBuilder<ReaderDeviceStatus?>(
                 valueListenable: _brightnessListenable,
                 builder: (context, status, _) => Column(
@@ -575,9 +591,8 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
               _sliderRow(
                 label: 'Cỡ chữ',
                 // 官方滑条走档位表下标（每格一档），存盘仍是字号本身。
-                value: ReaderPreferences.fontSizeIndex(
-                  _value.fontSize,
-                ).toDouble(),
+                value: ReaderPreferences.fontSizeIndex(_value.fontSize)
+                    .toDouble(),
                 min: 0,
                 max: (ReaderPreferences.fontSizes.length - 1).toDouble(),
                 divisions: ReaderPreferences.fontSizes.length - 1,
@@ -1085,7 +1100,10 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
           label: label,
           child: const Align(
             alignment: Alignment.centerRight,
-            child: Text('Nền tảng hiện tại không khả dụng', style: TextStyle(fontSize: 12)),
+            child: Text(
+              'Nền tảng hiện tại không khả dụng',
+              style: TextStyle(fontSize: 12),
+            ),
           ),
         )
       : ReaderSettingsSwitchRow(

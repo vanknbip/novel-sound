@@ -6,8 +6,16 @@ const double _classicTouchTarget = 48;
 enum _ClassicMenuAction {
   importBook('Nhập sách', LucideIcons.plus),
   cachedBooks('Cache offline', LucideIcons.download),
-  switchGrid('Chuyển thành lưới', LucideIcons.layout_grid, BookshelfLayout.grid),
-  switchDouble('Chuyển thành hai cột', LucideIcons.columns_2, BookshelfLayout.doubleColumn),
+  switchGrid(
+    'Chuyển thành lưới',
+    LucideIcons.layout_grid,
+    BookshelfLayout.grid,
+  ),
+  switchDouble(
+    'Chuyển thành hai cột',
+    LucideIcons.columns_2,
+    BookshelfLayout.doubleColumn,
+  ),
   switchList('Chuyển thành danh sách', LucideIcons.list, BookshelfLayout.list),
   filter('Sắp xếp và lọc', Icons.filter_list),
   categories('Thể loại và nhóm', LucideIcons.folder),
@@ -134,9 +142,8 @@ class _ClassicLayoutSegments extends StatelessWidget {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: layout == current
-                            ? HomePalette.accentOf(
-                                context,
-                              ).withValues(alpha: .15)
+                            ? HomePalette.accentOf(context)
+                                  .withValues(alpha: .15)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(9),
                       ),

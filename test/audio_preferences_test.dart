@@ -150,34 +150,31 @@ void main() {
     ]);
   });
 
-  test(
-    'work source survives reload through novel and recording aliases',
-    () async {
-      final preferences = AudioSourcePreferences();
-      await preferences.remember(
-        const AudioSourceChoice(
-          workId: '7180279419959774247',
-          kind: AudioSourceKind.narrator,
-          bookId: '7239243941252598845',
-          toneId: '0',
-          title: '录音',
-        ),
-        aliases: ['another-recording'],
-      );
-      // A fresh store reads the persisted choice; no playback/history is needed.
-      final reopened = AudioSourcePreferences();
-      for (final id in [
-        '7180279419959774247',
-        '7239243941252598845',
-        'another-recording',
-      ]) {
-        final choice = await reopened.load(id);
-        expect(choice?.bookId, '7239243941252598845');
-        expect(choice?.kind, AudioSourceKind.narrator);
-        expect(choice?.toneId, '0');
-      }
-    },
-  );
+  test('work source survives reload through novel and recording aliases', () async {
+    final preferences = AudioSourcePreferences();
+    await preferences.remember(
+      const AudioSourceChoice(
+        workId: '7180279419959774247',
+        kind: AudioSourceKind.narrator,
+        bookId: '7239243941252598845',
+        toneId: '0',
+        title: '录音',
+      ),
+      aliases: ['another-recording'],
+    );
+    // A fresh store reads the persisted choice; no playback/history is needed.
+    final reopened = AudioSourcePreferences();
+    for (final id in [
+      '7180279419959774247',
+      '7239243941252598845',
+      'another-recording',
+    ]) {
+      final choice = await reopened.load(id);
+      expect(choice?.bookId, '7239243941252598845');
+      expect(choice?.kind, AudioSourceKind.narrator);
+      expect(choice?.toneId, '0');
+    }
+  });
 
   test(
     'concurrent choices retain independent works and forget only one work',

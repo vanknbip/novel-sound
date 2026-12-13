@@ -176,19 +176,16 @@ void main() {
     );
   }
 
-  test(
-    'plaintext-only users do not access secure storage or create encrypted boxes',
-    () async {
-      storage.error = StateError('must never be read');
-      final plain = await Hive.openBox<dynamic>('history');
-      await plain.put('existing', 'keep');
-      await plain.close();
-      await LegacyEncryptedHiveMigration.run(keys: provider);
-      expect(storage.reads, 0);
-      expect((await Hive.openBox<dynamic>('history')).get('existing'), 'keep');
-      expect(await Hive.boxExists('history_enc'), isFalse);
-    },
-  );
+  test('plaintext-only users do not access secure storage or create encrypted boxes', () async {
+    storage.error = StateError('must never be read');
+    final plain = await Hive.openBox<dynamic>('history');
+    await plain.put('existing', 'keep');
+    await plain.close();
+    await LegacyEncryptedHiveMigration.run(keys: provider);
+    expect(storage.reads, 0);
+    expect((await Hive.openBox<dynamic>('history')).get('existing'), 'keep');
+    expect(await Hive.boxExists('history_enc'), isFalse);
+  });
 
   test(
     'late value decode failure preserves ciphertext and allows plaintext use',
@@ -217,9 +214,8 @@ void main() {
     'compaction-only box migrates; lock-only and quarantine files stay intact',
     () async {
       await encrypted('history', {'entry': 'compacted'});
-      await File(
-        '${directory.path}/history_enc.hive',
-      ).rename('${directory.path}/history_enc.hivec');
+      await File('${directory.path}/history_enc.hive')
+          .rename('${directory.path}/history_enc.hivec');
       final lock = File('${directory.path}/orphan_enc.lock')
         ..writeAsStringSync('keep');
       final quarantine = Directory('${directory.path}/quarantine')

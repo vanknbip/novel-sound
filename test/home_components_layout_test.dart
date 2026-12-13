@@ -24,7 +24,7 @@ void main() {
           child: HomeStateView(
             key: const Key('state-scrollable'),
             icon: LucideIcons.cloud_off,
-            title: '加载失败',
+            title: 'Tải thất bại',
             message: '上游返回了一段很长的说明文字，窄屏大字号下也要能滚动到重试按钮',
             actionLabel: '重试',
             onAction: () {},
@@ -65,7 +65,7 @@ void main() {
               ),
               HomeChip(
                 key: const Key('wrap-chip-b'),
-                label: '调试',
+                label: 'Gỡ lỗi',
                 selected: false,
                 onTap: () {},
               ),

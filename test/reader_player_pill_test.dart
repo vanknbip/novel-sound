@@ -28,13 +28,13 @@ void main() {
 
   testWidgets('says 继续播放 with a play icon while paused', (tester) async {
     await mountPill(tester, playing: false);
-    expect(find.text('继续播放'), findsOneWidget);
+    expect(find.text('Tiếp tục phát'), findsOneWidget);
     expect(tester.widget<Icon>(find.byType(Icon)).icon, Icons.play_arrow);
   });
 
   testWidgets('says 暂停播放 with a pause icon while playing', (tester) async {
     await mountPill(tester, playing: true);
-    expect(find.text('暂停播放'), findsOneWidget);
+    expect(find.text('Tạm dừng phát'), findsOneWidget);
     expect(tester.widget<Icon>(find.byType(Icon)).icon, Icons.pause);
   });
 
@@ -66,8 +66,8 @@ void main() {
         ),
       ),
     );
-    expect(find.text('暂停播放'), findsOneWidget);
-    expect(find.text('继续播放'), findsNothing);
+    expect(find.text('Tạm dừng phát'), findsOneWidget);
+    expect(find.text('Tiếp tục phát'), findsNothing);
     final size = tester.getSize(
       find.byKey(const ValueKey('reader_player_pill')),
     );
@@ -156,7 +156,7 @@ void main() {
           tester.widget<ReaderPlayerPill>(find.byType(ReaderPlayerPill)).weak,
           isTrue,
         );
-        expect(find.text('暂停播放'), findsOneWidget);
+        expect(find.text('Tạm dừng phát'), findsOneWidget);
         expect(tester.getRect(find.byKey(const ValueKey('content'))), content);
         expect(
           tester
@@ -173,7 +173,7 @@ void main() {
         publish(bookId: 'mine', playing: false);
         await mountOverlay(tester, bookId: 'mine', highlightOnScreen: true);
         // 官方：「暂停状态下，不展示弱化效果」。
-        expect(find.text('继续播放'), findsOneWidget);
+        expect(find.text('Tiếp tục phát'), findsOneWidget);
       },
     );
 
@@ -183,7 +183,7 @@ void main() {
       publish(bookId: 'mine', playing: false);
       await mountOverlay(tester, bookId: 'mine', highlightOnScreen: true);
       expect(find.byKey(const ValueKey('reader_player_pill')), findsOneWidget);
-      expect(find.text('继续播放'), findsOneWidget);
+      expect(find.text('Tiếp tục phát'), findsOneWidget);
     });
 
     testWidgets('pause restores the capsule and resume starts a fresh delay', (
@@ -200,7 +200,7 @@ void main() {
         find.byKey(const ValueKey('reader-player-indicator')),
         findsOneWidget,
       );
-      expect(find.text('继续播放'), findsOneWidget);
+      expect(find.text('Tiếp tục phát'), findsOneWidget);
       publish(bookId: 'mine', playing: true);
       await tester.pump();
       await tester.pump();
@@ -326,7 +326,10 @@ void main() {
         await mountOverlay(tester, bookId: 'mine', highlightOnScreen: true);
         await tester.tap(find.byKey(const ValueKey('reader_player_pill')));
         await tester.pump();
-        expect(find.text('当前播放尚未就绪，请稍后重试'), findsOneWidget);
+        expect(
+          find.text('Phát hiện tại chưa sẵn sàng, vui lòng thử lại sau'),
+          findsOneWidget,
+        );
       },
     );
   });
@@ -352,7 +355,7 @@ void main() {
         );
         // 加了实底后弱态也用实色字：半透明深字在深底上读不出来。
         expect(
-          tester.widget<Text>(find.text('暂停播放')).style!.color,
+          tester.widget<Text>(find.text('Tạm dừng phát')).style!.color,
           preset.playerText,
         );
         expect(
@@ -393,10 +396,14 @@ void main() {
             ),
           ),
         );
-        expect(find.bySemanticsLabel('暂停播放'), findsOneWidget);
+        expect(find.bySemanticsLabel('Tạm dừng phát'), findsOneWidget);
         expect(
-          tester.getSemantics(find.bySemanticsLabel('暂停播放')),
-          matchesSemantics(label: '暂停播放', isButton: true, hasTapAction: true),
+          tester.getSemantics(find.bySemanticsLabel('Tạm dừng phát')),
+          matchesSemantics(
+            label: 'Tạm dừng phát',
+            isButton: true,
+            hasTapAction: true,
+          ),
         );
         await tester.tap(find.byKey(const ValueKey('reader_player_pill')));
         expect(taps, 1);

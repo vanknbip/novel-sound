@@ -315,9 +315,10 @@ mixin _LibraryClassicViews on _LibraryClassicChrome {
           isWindowsDesktop || TabletLayout.activeOf(context)
               ? MediaQuery.paddingOf(context).bottom + 24
               : ShelfTokens.contentBottomInset +
-                    (Theme.of(
-                          context,
-                        ).extension<ThemePresentation>()?.dock.bottomInset ??
+                    (Theme.of(context)
+                            .extension<ThemePresentation>()
+                            ?.dock
+                            .bottomInset ??
                         0),
         ),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -415,9 +416,10 @@ mixin _LibraryClassicViews on _LibraryClassicChrome {
         bottom: isWindowsDesktop || TabletLayout.activeOf(context)
             ? MediaQuery.paddingOf(context).bottom + 24
             : ShelfTokens.contentBottomInset +
-                  (Theme.of(
-                        context,
-                      ).extension<ThemePresentation>()?.dock.bottomInset ??
+                  (Theme.of(context)
+                          .extension<ThemePresentation>()
+                          ?.dock
+                          .bottomInset ??
                       0),
       ),
       itemCount: entries.length,

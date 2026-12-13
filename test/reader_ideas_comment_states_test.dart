@@ -84,7 +84,7 @@ void main() {
                   'permission_executed_by': 1,
                   'common': {
                     'content': {'text': '正文'},
-                    'date_suffix_text': '刚刚',
+                    'date_suffix_text': 'Vừa xong',
                     'comment_expand_status': 1,
                   },
                   'stat': {'digg_count': 3},
@@ -95,7 +95,7 @@ void main() {
         });
 
         final comment = page.comments.single;
-        expect(comment.dateSuffixText, '刚刚');
+        expect(comment.dateSuffixText, 'Vừa xong');
         expect(comment.collapsedByServer, isTrue);
         expect(comment.hiddenByPermission, isTrue);
       },
@@ -158,7 +158,7 @@ void main() {
         comments: [BookComment(id: 'c1', text: '很长的评论。' * 40)],
       );
 
-      expect(find.text('展开'), findsOneWidget);
+      expect(find.text('Mở rộng'), findsOneWidget);
       final collapsed = tester.widget<Text>(
         find.descendant(
           of: find.byKey(const Key('reader-ideas-body-c1')),
@@ -167,9 +167,9 @@ void main() {
       );
       expect(collapsed.maxLines, 6);
 
-      await tester.tap(find.text('展开'));
+      await tester.tap(find.text('Mở rộng'));
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       final expanded = tester.widget<Text>(
         find.descendant(
           of: find.byKey(const Key('reader-ideas-body-c1')),
@@ -185,8 +185,8 @@ void main() {
         comments: [BookComment(id: 'c1', text: '短评')],
       );
 
-      expect(find.text('展开'), findsNothing);
-      expect(find.text('收起'), findsNothing);
+      expect(find.text('Mở rộng'), findsNothing);
+      expect(find.text('Thu gọn'), findsNothing);
     });
 
     testWidgets('折叠评论须手动展开才显示正文及配图，回复单独展开', (tester) async {
@@ -212,8 +212,8 @@ void main() {
         },
       );
 
-      expect(find.text('已为你折叠该评论'), findsOneWidget);
-      expect(find.text('展开'), findsOneWidget);
+      expect(find.text('Đã thu gọn bình luận này cho bạn'), findsOneWidget);
+      expect(find.text('Mở rộng'), findsOneWidget);
       expect(find.text('折叠短评'), findsNothing);
       expect(find.byType(CommentImages), findsNothing);
       expect(find.text('展开 1 条回复'), findsNothing);
@@ -222,7 +222,7 @@ void main() {
       final toggle = find.byKey(const ValueKey('reader_ideas_expand_c1'));
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(find.text('已为你折叠该评论'), findsNothing);
+      expect(find.text('Đã thu gọn bình luận này cho bạn'), findsNothing);
       expect(find.text('折叠短评'), findsOneWidget);
       expect(find.byType(CommentImages), findsOneWidget);
       expect(find.text('展开 1 条回复'), findsOneWidget);
@@ -259,7 +259,10 @@ void main() {
         ],
       );
 
-      expect(find.text('已为你隐藏不可见评论'), findsOneWidget);
+      expect(
+        find.text('Đã ẩn bình luận không thể xem cho bạn'),
+        findsOneWidget,
+      );
       expect(find.text('不该展示的正文'), findsNothing);
     });
   });
@@ -304,13 +307,13 @@ void main() {
           BookComment(
             id: 'c1',
             text: '评论',
-            dateSuffixText: '刚刚',
+            dateSuffixText: 'Vừa xong',
             createdAt: DateTime(2020),
           ),
         ],
       );
 
-      expect(find.text('刚刚'), findsOneWidget);
+      expect(find.text('Vừa xong'), findsOneWidget);
     });
   });
 
@@ -338,7 +341,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('reader_ideas_more_c1')));
       await tester.pumpAndSettle();
-      expect(find.text('复制'), findsOneWidget);
+      expect(find.text('Sao chép'), findsOneWidget);
       expect(find.text('举报'), findsNothing);
       expect(find.text('屏蔽'), findsNothing);
       expect(find.text('不喜欢'), findsNothing);

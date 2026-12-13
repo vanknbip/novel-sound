@@ -1376,7 +1376,9 @@ class AudioVoiceRow extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    voiceLabel.isEmpty ? 'Chưa có giọng đọc để chọn' : voiceLabel,
+                    voiceLabel.isEmpty
+                        ? 'Chưa có giọng đọc để chọn'
+                        : voiceLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -1429,7 +1431,9 @@ class _AudioIntroCardState extends State<AudioIntroCard> {
   Widget build(BuildContext context) {
     final theme = AudioPageThemeScope.of(context);
     final related = widget.related;
-    final summary = widget.summary.isEmpty ? 'Chưa có giới thiệu' : widget.summary;
+    final summary = widget.summary.isEmpty
+        ? 'Chưa có giới thiệu'
+        : widget.summary;
     return ColoredBox(
       color: theme.card,
       child: SingleChildScrollView(

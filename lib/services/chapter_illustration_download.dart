@@ -55,13 +55,17 @@ Future<Uint8List> downloadChapterIllustration(
     }
     if (response.statusCode != 200 || (response.contentLength ?? 0) > limit) {
       await response.stream.listen((_) {}).cancel();
-      throw const FormatException('Tải minh họa thất bại hoặc vượt giới hạn kích thước');
+      throw const FormatException(
+        'Tải minh họa thất bại hoặc vượt giới hạn kích thước',
+      );
     }
     final data = BytesBuilder(copy: false);
     final chunks = response.stream.timeout(
       chunkTimeout,
       onTimeout: (sink) {
-        sink.addError(TimeoutException('Truyền minh họa hết thời gian chờ', chunkTimeout));
+        sink.addError(
+          TimeoutException('Truyền minh họa hết thời gian chờ', chunkTimeout),
+        );
         sink.close();
         if (!abort.isCompleted) abort.complete();
       },

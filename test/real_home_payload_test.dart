@@ -46,7 +46,7 @@ void main() {
     final cells = parseHomeCells(bookstore!);
     expect(cells.length, 2);
     expect(cells[0].showType, 511); // RankCellV3 排行榜
-    expect(cells[0].name, '排行榜');
+    expect(cells[0].name, 'Bảng xếp hạng');
     expect(cells[0].flatten().length, 16);
     expect(cells[1].showType, 384); // MultiTabMixedUnlimitedV2 猜你喜欢
     expect(cells[1].name, '猜你喜欢');

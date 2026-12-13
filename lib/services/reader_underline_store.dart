@@ -370,7 +370,9 @@ class ReaderUnderlineStore {
           if (!box.containsKey(mark.key)) mark.key: mark.toMap(),
       };
       if (missing.isNotEmpty && box.length + missing.length > maxEntries) {
-        throw StateError('Sau khi khôi phục sẽ vượt giới hạn $maxEntries gạch chân');
+        throw StateError(
+          'Sau khi khôi phục sẽ vượt giới hạn $maxEntries gạch chân',
+        );
       }
       if (!dryRun && missing.isNotEmpty) {
         await box.putAll(missing);

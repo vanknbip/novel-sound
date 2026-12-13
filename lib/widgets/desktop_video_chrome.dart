@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import '../pages/plugin_source_pages.dart';
 import '../pages/search_page.dart';
 import '../services/plugin_manager.dart';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
@@ -580,7 +581,9 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                     ),
                     onPressed: () => c.onSelectEpisode(index),
                     child: Text(
-                      c.episodes[index].hasKnownIndex ? '${index + 1}' : 'Hiện tại',
+                      c.episodes[index].hasKnownIndex
+                          ? '${index + 1}'
+                          : 'Hiện tại',
                     ),
                   ),
                 ),
@@ -870,7 +873,9 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                     ),
                     IconButton(
                       key: const ValueKey('desktop-player-clear-screen'),
-                      tooltip: _clearScreen ? 'Thoát xóa màn hình (C / Esc)' : 'Xem ẩn giao diện (C)',
+                      tooltip: _clearScreen
+                          ? 'Thoát xóa màn hình (C / Esc)'
+                          : 'Xem ẩn giao diện (C)',
                       visualDensity: VisualDensity.compact,
                       constraints: const BoxConstraints.tightFor(
                         width: 34,
@@ -1167,7 +1172,9 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                             valueListenable: DesktopPlatform.alwaysOnTop,
                             builder: (context, pinned, _) => _MiniIconButton(
                               key: const ValueKey('desktop-player-mini-pin'),
-                              tooltip: pinned ? 'Bỏ ghim' : 'Ghim cửa sổ lên trên',
+                              tooltip: pinned
+                                  ? 'Bỏ ghim'
+                                  : 'Ghim cửa sổ lên trên',
                               icon: pinned
                                   ? LucideIcons.pin
                                   : LucideIcons.pin_off,
@@ -1649,9 +1656,8 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                                   ? ButtonStyle(
                                                       backgroundColor:
                                                           WidgetStatePropertyAll(
-                                                            Theme.of(
-                                                              context,
-                                                            ).highlightColor,
+                                                            Theme.of(context)
+                                                                .highlightColor,
                                                           ),
                                                     )
                                                   : null,

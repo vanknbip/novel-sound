@@ -148,29 +148,26 @@ void main() {
     });
   }
 
-  test(
-    'SSE error event redacts before truncation without changing metadata',
-    () async {
-      final prefix = 'x' * 292;
-      final client = clientFor(
-        MockClient(
-          (_) async => http.Response(
-            'event: error\ndata: ${_errorBody('$prefix$_marker; retry later')}\n\n',
-            200,
-            headers: {'content-type': 'text/event-stream'},
-          ),
+  test('SSE error event redacts before truncation without changing metadata', () async {
+    final prefix = 'x' * 292;
+    final client = clientFor(
+      MockClient(
+        (_) async => http.Response(
+          'event: error\ndata: ${_errorBody('$prefix$_marker; retry later')}\n\n',
+          200,
+          headers: {'content-type': 'text/event-stream'},
         ),
-      );
-      final error = await _failure(_complete(client, stream: true));
-      expect(error.message, '$prefix[REDACTED]; retry later'.substring(0, 300));
-      expect(error.message, isNot(contains(_marker.substring(0, 8))));
-      expect(error.code, 'API_ERROR');
-      expect(error.statusCode, isNull);
-      expect(error.retryAfter, isNull);
-      expect(error.retryable, isFalse);
-      expect(error.usage, isNull);
-    },
-  );
+      ),
+    );
+    final error = await _failure(_complete(client, stream: true));
+    expect(error.message, '$prefix[REDACTED]; retry later'.substring(0, 300));
+    expect(error.message, isNot(contains(_marker.substring(0, 8))));
+    expect(error.code, 'API_ERROR');
+    expect(error.statusCode, isNull);
+    expect(error.retryAfter, isNull);
+    expect(error.retryable, isFalse);
+    expect(error.usage, isNull);
+  });
 
   for (final stream in [false, true]) {
     for (final clientException in [false, true]) {

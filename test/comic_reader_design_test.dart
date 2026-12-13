@@ -106,18 +106,18 @@ void main() {
     );
 
     final watch = Stopwatch()..start();
-    while (find.text('重试图片').evaluate().isEmpty &&
+    while (find.text('Thử hình ảnh lại').evaluate().isEmpty &&
         watch.elapsed < const Duration(seconds: 5)) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 10)),
       );
       await tester.pump();
     }
-    expect(find.text('重试图片'), findsOneWidget);
+    expect(find.text('Thử hình ảnh lại'), findsOneWidget);
     // _resolve() and Image share the same Size.infinite configuration key.
     expect(loads, 1);
 
-    await tester.runAsync(() => tester.tap(find.text('重试图片')));
+    await tester.runAsync(() => tester.tap(find.text('Thử hình ảnh lại')));
     watch.reset();
     while (!tester
             .widgetList<RawImage>(find.byType(RawImage))
@@ -129,7 +129,7 @@ void main() {
       await tester.pump();
     }
     expect(loads, 2);
-    expect(find.text('重试图片'), findsNothing);
+    expect(find.text('Thử hình ảnh lại'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -219,7 +219,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('目录'));
+    await tester.tap(find.byTooltip('Mục lục'));
     await tester.pumpAndSettle();
 
     expect(find.byType(HomeSheetFrame), findsOneWidget);
@@ -244,7 +244,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
-    await tester.tap(find.byTooltip('目录'));
+    await tester.tap(find.byTooltip('Mục lục'));
     await tester.pumpAndSettle();
 
     final current = tester.widget<Container>(

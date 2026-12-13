@@ -16,7 +16,7 @@ import 'package:fqapp/widgets/player/story_player_panel.dart';
 void main() {
   List<Chapter> episodes() => [
     for (var i = 0; i < 6; i++)
-      Chapter(itemId: 'v$i', title: '第 ${i + 1} 集', volumeName: '剧集'),
+      Chapter(itemId: 'v$i', title: '第 ${i + 1} 集', volumeName: 'Tập phim'),
   ];
 
   Future<void> pump(

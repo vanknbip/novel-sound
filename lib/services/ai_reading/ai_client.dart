@@ -78,7 +78,10 @@ class AiChatCompletionsClient {
   static void validateBaseUrl(String baseUrl, {bool allowLocalhost = false}) {
     final uri = Uri.tryParse(baseUrl.trim());
     if (uri == null || !uri.hasScheme || uri.host.isEmpty) {
-      throw const AiNetworkException('INVALID_BASE_URL', 'Base URL không hợp lệ');
+      throw const AiNetworkException(
+        'INVALID_BASE_URL',
+        'Base URL không hợp lệ',
+      );
     }
     if (uri.scheme == 'https') return;
     final local =
@@ -279,11 +282,17 @@ class AiChatCompletionsClient {
     }
     final map = _map(raw);
     if (map == null) {
-      throw const AiNetworkException('API_ERROR', 'Cấu trúc phản hồi của nhà cung cấp không hợp lệ');
+      throw const AiNetworkException(
+        'API_ERROR',
+        'Cấu trúc phản hồi của nhà cung cấp không hợp lệ',
+      );
     }
     final choices = map['choices'];
     if (choices is! List || choices.isEmpty) {
-      throw const AiNetworkException('RESPONSE_EMPTY', 'Nhà cung cấp không trả về choices');
+      throw const AiNetworkException(
+        'RESPONSE_EMPTY',
+        'Nhà cung cấp không trả về choices',
+      );
     }
     final first = _map(choices.first);
     final message = _map(first?['message']);
@@ -292,7 +301,10 @@ class AiChatCompletionsClient {
         : null;
     final refusal = message?['refusal'];
     if (refusal is String && refusal.trim().isNotEmpty) {
-      throw AiNetworkException('REFUSAL', redact('Mô hình đã từ chối yêu cầu lần này: $refusal'));
+      throw AiNetworkException(
+        'REFUSAL',
+        redact('Mô hình đã từ chối yêu cầu lần này: $refusal'),
+      );
     }
     final content = message?['content'];
     final usage = _usage(map['usage']);
@@ -682,7 +694,9 @@ class AiChatCompletionsClient {
             : safeMessage;
       }
     } catch (_) {}
-    return text.trim().isEmpty ? '服务商请求失败' : 'Yêu cầu nhà cung cấp thất bại (${text.length} byte)';
+    return text.trim().isEmpty
+        ? '服务商请求失败'
+        : 'Yêu cầu nhà cung cấp thất bại (${text.length} byte)';
   }
 
   static String _statusCode(int status) => switch (status) {

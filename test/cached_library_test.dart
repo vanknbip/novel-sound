@@ -81,7 +81,7 @@ void main() {
         toneId: tone,
         chapters: [
           Chapter(itemId: 'not-cached', title: '', volumeName: ''),
-          Chapter(itemId: 'a', title: '音频', volumeName: ''),
+          Chapter(itemId: 'a', title: 'Âm thanh', volumeName: ''),
         ],
       ),
     );
@@ -90,7 +90,7 @@ void main() {
         bookId: 'same',
         itemId: 'a',
         toneId: tone,
-        title: '音频',
+        title: 'Âm thanh',
         index: 1,
         keyHex: '',
         bytes: 32,
@@ -118,26 +118,23 @@ void main() {
     );
   }
 
-  test(
-    'merges existing stores, keeps colliding media IDs and audio tones distinct',
-    () async {
-      await novel();
-      await video('d');
-      await video('m', kind: 'manju');
-      await sound('one');
-      await sound('two');
-      final snapshot = await library.load();
-      expect(
-        snapshot.entries.map((e) => e.item.kind),
-        unorderedEquals(['book', 'manju', 'video', 'audio', 'audio']),
-      );
-      expect(snapshot.entries.map((e) => e.key).toSet(), hasLength(5));
-      expect(snapshot.bytes, 6 + 16 + 16 + 32 + 32);
-      expect(snapshot.entries.every((e) => e.cachedIds.length == 1), isTrue);
-      expect(snapshot.entries.last.firstCachedIndex, 1);
-      expect(snapshot.entries.first.chapters.single.itemId, 'n');
-    },
-  );
+  test('merges existing stores, keeps colliding media IDs and audio tones distinct', () async {
+    await novel();
+    await video('d');
+    await video('m', kind: 'manju');
+    await sound('one');
+    await sound('two');
+    final snapshot = await library.load();
+    expect(
+      snapshot.entries.map((e) => e.item.kind),
+      unorderedEquals(['book', 'manju', 'video', 'audio', 'audio']),
+    );
+    expect(snapshot.entries.map((e) => e.key).toSet(), hasLength(5));
+    expect(snapshot.bytes, 6 + 16 + 16 + 32 + 32);
+    expect(snapshot.entries.every((e) => e.cachedIds.length == 1), isTrue);
+    expect(snapshot.entries.last.firstCachedIndex, 1);
+    expect(snapshot.entries.first.chapters.single.itemId, 'n');
+  });
 
   test(
     'filters missing and truncated files and cleans their original records',
@@ -168,48 +165,40 @@ void main() {
     },
   );
 
-  test(
-    'lazy reconciliation reads persisted bodies and repairs a same-count wrong index',
-    () async {
-      await novel();
-      final catalog = Hive.box<dynamic>('chapter_cache_catalog_v1');
-      final raw = Map<String, dynamic>.from(catalog.get('book:same'));
-      raw['cachedChapterIds'] = ['wrong'];
-      raw['cachedByteCount'] = 1000;
-      await catalog.put('book:same', raw);
-      await Hive.close();
-      final snapshot = await library.load();
-      expect(snapshot.entries.single.cachedIds, {'n'});
-      expect(snapshot.bytes, 6);
-      expect(Hive.isBoxOpen('chapter_cache_v1'), isFalse);
-    },
-  );
+  test('lazy reconciliation reads persisted bodies and repairs a same-count wrong index', () async {
+    await novel();
+    final catalog = Hive.box<dynamic>('chapter_cache_catalog_v1');
+    final raw = Map<String, dynamic>.from(catalog.get('book:same'));
+    raw['cachedChapterIds'] = ['wrong'];
+    raw['cachedByteCount'] = 1000;
+    await catalog.put('book:same', raw);
+    await Hive.close();
+    final snapshot = await library.load();
+    expect(snapshot.entries.single.cachedIds, {'n'});
+    expect(snapshot.bytes, 6);
+    expect(Hive.isBoxOpen('chapter_cache_v1'), isFalse);
+  });
 
-  test(
-    'deletion updates item counts and byte totals without removing another tone',
-    () async {
-      await novel();
-      final media = await video('d');
-      final one = await sound('one');
-      final two = await sound('two');
-      var snapshot = await library.load();
-      await library.remove(
-        snapshot.entries.firstWhere((e) => e.toneId == 'one'),
-      );
-      snapshot = await library.load();
-      expect(snapshot.entries, hasLength(3));
-      expect(snapshot.bytes, 6 + 16 + 32);
-      expect(await one.exists(), isFalse);
-      expect(await two.exists(), isTrue);
-      for (final entry in snapshot.entries) {
-        await library.remove(entry);
-      }
-      snapshot = await library.load();
-      expect(snapshot.entries, isEmpty);
-      expect(snapshot.bytes, 0);
-      expect(await media.exists(), isFalse);
-    },
-  );
+  test('deletion updates item counts and byte totals without removing another tone', () async {
+    await novel();
+    final media = await video('d');
+    final one = await sound('one');
+    final two = await sound('two');
+    var snapshot = await library.load();
+    await library.remove(snapshot.entries.firstWhere((e) => e.toneId == 'one'));
+    snapshot = await library.load();
+    expect(snapshot.entries, hasLength(3));
+    expect(snapshot.bytes, 6 + 16 + 32);
+    expect(await one.exists(), isFalse);
+    expect(await two.exists(), isTrue);
+    for (final entry in snapshot.entries) {
+      await library.remove(entry);
+    }
+    snapshot = await library.load();
+    expect(snapshot.entries, isEmpty);
+    expect(snapshot.bytes, 0);
+    expect(await media.exists(), isFalse);
+  });
 
   test(
     'legacy type uses existing metadata and never silently claims a known type',

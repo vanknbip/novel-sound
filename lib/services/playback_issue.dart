@@ -9,11 +9,26 @@ import 'native_player.dart';
 /// User-facing explanations only. Raw exceptions can contain signed video URLs
 /// or backend response bodies and must never become the on-screen message.
 enum PlaybackIssue {
-  network('Kết nối mạng bất thường', 'Hãy kiểm tra Wi-Fi hoặc mạng di động, khi kết nối bình thường hãy thử lại.'),
-  timeout('Hết thời gian tải', 'Mạng hoặc video phản hồi chậm, vui lòng thử lại sau.'),
-  unavailable('Video tạm thời không thể phát', 'Địa chỉ phát có thể đã hết hiệu lực, có thể thử lại để lấy địa chỉ mới, hoặc chuyển sang tập khác.'),
-  service('Dịch vụ phát tạm thời không khả dụng', 'Vui lòng thử lại sau, hoặc xem tập khác trước.'),
-  decoding('Phân tích video thất bại', 'Định dạng video có thể không được hỗ trợ, bạn có thể thử lại hoặc chuyển sang tập khác.'),
+  network(
+    'Kết nối mạng bất thường',
+    'Hãy kiểm tra Wi-Fi hoặc mạng di động, khi kết nối bình thường hãy thử lại.',
+  ),
+  timeout(
+    'Hết thời gian tải',
+    'Mạng hoặc video phản hồi chậm, vui lòng thử lại sau.',
+  ),
+  unavailable(
+    'Video tạm thời không thể phát',
+    'Địa chỉ phát có thể đã hết hiệu lực, có thể thử lại để lấy địa chỉ mới, hoặc chuyển sang tập khác.',
+  ),
+  service(
+    'Dịch vụ phát tạm thời không khả dụng',
+    'Vui lòng thử lại sau, hoặc xem tập khác trước.',
+  ),
+  decoding(
+    'Phân tích video thất bại',
+    'Định dạng video có thể không được hỗ trợ, bạn có thể thử lại hoặc chuyển sang tập khác.',
+  ),
   unsupportedCodec(
     'Tập này tạm thời không hỗ trợ phát',
     'Tập này chỉ cung cấp codec video mà ứng dụng hiện tại không giải mã được (bytevc2), thử lại cũng không phát được, hãy xem tập khác trước.',
@@ -32,7 +47,8 @@ enum PlaybackIssue {
   /// playback-time decoding failure from a format that failed preparation.
   String titleFor({int? errorCode, bool duringPlayback = false}) {
     if (this != decoding) return title;
-    if (errorCode == 4003 && duringPlayback) return '播放中断（解码异常）';
+    if (errorCode == 4003 && duringPlayback)
+      return 'Phát bị gián đoạn (lỗi giải mã)';
     return switch (errorCode) {
       2003 => 'Nội dung video bất thường',
       3001 => 'Tệp video bị hỏng',
@@ -71,7 +87,7 @@ enum PlaybackIssue {
   /// 预编译核心编码门的拒绝文案：上游这一集只给了 bytevc2，
   /// 没有可解码的版本。它和普通 500 同状态码，只能按文案区分；
   /// `test/rust_host_integration_test.dart` 钉住了两侧一致。
-  static const unsupportedCodecError = 'Video này tạm thời không hỗ trợ phát';
+  static const unsupportedCodecError = '该视频暂不支持播放';
 
   /// 结论是确定的：换地址、换档位重试都拿不到能解码的流。
   bool get retryable => this != unsupportedCodec;

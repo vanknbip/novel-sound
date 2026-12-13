@@ -100,10 +100,10 @@ void main() {
           expect(body.bottom, dock.top);
           expect(find.text('短剧'), showDrama ? findsOneWidget : findsNothing);
           expect(
-            tester.widget<Text>(find.text('书架')).style?.fontWeight,
+            tester.widget<Text>(find.text('Kệ sách')).style?.fontWeight,
             FontWeight.w700,
           );
-          final labels = ['首页', if (showDrama) '短剧', '书架', '我的'];
+          final labels = ['首页', if (showDrama) '短剧', 'Kệ sách', 'Của tôi'];
           for (final label in labels) {
             await tester.tap(find.text(label));
             await tester.pumpAndSettle();
@@ -182,7 +182,7 @@ void main() {
         final plate = find.byKey(const ValueKey('theme-package-dock'));
         bounds.add(tester.getRect(plate));
         alpha.add(tester.widget<Material>(plate).color!.a);
-        for (final label in ['首页', '短剧', '书架', '我的']) {
+        for (final label in ['首页', '短剧', 'Kệ sách', 'Của tôi']) {
           final text = find.text(label);
           final richText = tester.widget<RichText>(
             find.descendant(of: text, matching: find.byType(RichText)),
@@ -295,58 +295,52 @@ void main() {
     },
   );
 
-  test(
-    'presentation editing preserves nested future keys and clears a background path',
-    () {
-      final original = <String, dynamic>{
-        'futureNamespace': {'enabled': true},
-        'presentation': {
-          'futureLayout': {'spacing': 12},
-          'dayBackground': {
-            'path': '/old/background.png',
-            'blur': 9,
-            'futureTint': {'strength': .3},
-          },
-          'nightBackground': {'path': '/kept/night.png'},
-          'dock': {
-            'position': 'left',
-            'futureBorder': {'width': 2},
-          },
-          'typography': {
-            'futureFontOptions': ['a', 'b'],
-          },
+  test('presentation editing preserves nested future keys and clears a background path', () {
+    final original = <String, dynamic>{
+      'futureNamespace': {'enabled': true},
+      'presentation': {
+        'futureLayout': {'spacing': 12},
+        'dayBackground': {
+          'path': '/old/background.png',
+          'blur': 9,
+          'futureTint': {'strength': .3},
         },
-      };
-      final edited = ThemePresentation.fromJson(original)
-          .copyWith(
-            dayBackground: const ThemeBackgroundSpec(blur: 2, dim: .25),
-            dock: const ThemeDockSpec(bottomInset: 12),
-          )
-          .mergeExtensions(original);
-      final presentation = edited['presentation'] as Map;
-      final background = presentation['dayBackground'] as Map;
-      expect(background.containsKey('path'), isTrue);
-      expect(background['path'], isNull);
-      expect(background['blur'], 2);
-      expect(background['futureTint'], {'strength': .3});
-      expect(
-        (presentation['nightBackground'] as Map)['path'],
-        '/kept/night.png',
-      );
-      expect((presentation['dock'] as Map)['futureBorder'], {'width': 2});
-      expect((presentation['dock'] as Map)['bottomInset'], 12);
-      expect((presentation['typography'] as Map)['futureFontOptions'], [
-        'a',
-        'b',
-      ]);
-      expect(presentation['futureLayout'], {'spacing': 12});
-      expect(edited['futureNamespace'], {'enabled': true});
-      expect(
-        ((original['presentation'] as Map)['dayBackground'] as Map)['path'],
-        '/old/background.png',
-      );
-    },
-  );
+        'nightBackground': {'path': '/kept/night.png'},
+        'dock': {
+          'position': 'left',
+          'futureBorder': {'width': 2},
+        },
+        'typography': {
+          'futureFontOptions': ['a', 'b'],
+        },
+      },
+    };
+    final edited = ThemePresentation.fromJson(original)
+        .copyWith(
+          dayBackground: const ThemeBackgroundSpec(blur: 2, dim: .25),
+          dock: const ThemeDockSpec(bottomInset: 12),
+        )
+        .mergeExtensions(original);
+    final presentation = edited['presentation'] as Map;
+    final background = presentation['dayBackground'] as Map;
+    expect(background.containsKey('path'), isTrue);
+    expect(background['path'], isNull);
+    expect(background['blur'], 2);
+    expect(background['futureTint'], {'strength': .3});
+    expect((presentation['nightBackground'] as Map)['path'], '/kept/night.png');
+    expect((presentation['dock'] as Map)['futureBorder'], {'width': 2});
+    expect((presentation['dock'] as Map)['bottomInset'], 12);
+    expect((presentation['typography'] as Map)['futureFontOptions'], [
+      'a',
+      'b',
+    ]);
+    expect(presentation['futureLayout'], {'spacing': 12});
+    expect(edited['futureNamespace'], {'enabled': true});
+    expect(
+      ((original['presentation'] as Map)['dayBackground'] as Map)['path'],
+      '/old/background.png',
+    );
+  });
 
   test('reader paper colours survive app style changes', () {
     for (final preset in ReaderThemePreset.values) {
@@ -523,7 +517,10 @@ void main() {
             child: Scaffold(
               body: Column(
                 children: [
-                  ArchiveMasthead(title: '设置', code: '04 / SYSTEM PROFILE'),
+                  ArchiveMasthead(
+                    title: 'Cài đặt',
+                    code: '04 / SYSTEM PROFILE',
+                  ),
                   ContentPanel(child: _RetainedCounter()),
                 ],
               ),

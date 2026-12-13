@@ -164,7 +164,7 @@ void main() {
 SeriesDetail _detail() => SeriesDetail(
   seriesId: 'series-1',
   title: '抽象三国第一季',
-  intro: '简介',
+  intro: 'Giới thiệu',
   cover: '',
   episodeCount: 2,
   episodeLabel: '全2集',

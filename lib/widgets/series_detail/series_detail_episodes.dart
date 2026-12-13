@@ -97,7 +97,10 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SeriesSectionHeader(title: 'Chọn tập', action: _headerAction(palette)),
+          SeriesSectionHeader(
+            title: 'Chọn tập',
+            action: _headerAction(palette),
+          ),
           widget.episodes.isEmpty
               ? _emptyBody(palette)
               : _catalogBody(palette, range, rangeCount),

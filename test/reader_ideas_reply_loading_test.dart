@@ -134,14 +134,14 @@ void main() {
       await tester.tap(find.text('展开 3 条回复'));
       await tester.pumpAndSettle();
       expect(cursors, [null]);
-      expect(find.text('继续展开'), findsOneWidget);
-      await tester.tap(find.text('继续展开'));
+      expect(find.text('Tiếp tục mở rộng'), findsOneWidget);
+      await tester.tap(find.text('Tiếp tục mở rộng'));
       await tester.pumpAndSettle();
       expect(
         find.textContaining('batch one', findRichText: true),
         findsOneWidget,
       );
-      await tester.tap(find.text('回复加载失败，点击重试'));
+      await tester.tap(find.text('Tải trả lời thất bại, chạm để thử lại'));
       await tester.pumpAndSettle();
       expect(cursors, [null, 'opaque', 'opaque']);
       expect(
@@ -152,8 +152,8 @@ void main() {
         find.textContaining('batch three', findRichText: true),
         findsOneWidget,
       );
-      expect(find.text('继续展开'), findsNothing);
-      await tester.tap(find.text('收起'));
+      expect(find.text('Tiếp tục mở rộng'), findsNothing);
+      await tester.tap(find.text('Thu gọn'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('展开 3 条回复'));
       await tester.pumpAndSettle();
@@ -185,13 +185,13 @@ void main() {
     expect(loads, 1);
     expect(find.textContaining('第一条回复', findRichText: true), findsOneWidget);
     expect(find.textContaining('第三条回复', findRichText: true), findsOneWidget);
-    expect(find.text('收起'), findsOneWidget);
+    expect(find.text('Thu gọn'), findsOneWidget);
     expect(
       AppLog.instance.entries.map((entry) => entry.message),
       contains(contains('event=result comment=a1 mode=manual mounted=true')),
     );
 
-    await tester.tap(find.text('收起'));
+    await tester.tap(find.text('Thu gọn'));
     await tester.pumpAndSettle();
     expect(loads, 1);
     expect(find.byKey(const ValueKey('reader_reply_list_a1')), findsNothing);
@@ -261,10 +261,10 @@ void main() {
         find.textContaining('回复对象未知：cached first', findRichText: true),
         findsOneWidget,
       );
-      await tester.tap(find.text('继续展开'));
+      await tester.tap(find.text('Tiếp tục mở rộng'));
       await tester.pumpAndSettle();
       expect(cursors, [null, 'A']);
-      expect(find.text('回复加载失败，点击重试'), findsNothing);
+      expect(find.text('Tải trả lời thất bại, chạm để thử lại'), findsNothing);
       final list = find.byKey(const Key('reader-ideas-comments'));
       await tester.drag(list, const Offset(0, -3500));
       await tester.pumpAndSettle();
@@ -274,14 +274,14 @@ void main() {
         find.textContaining('cached first', findRichText: true),
         findsOneWidget,
       );
-      await tester.tap(find.text('继续展开'));
+      await tester.tap(find.text('Tiếp tục mở rộng'));
       await tester.pumpAndSettle();
       expect(cursors, [null, 'A', 'B']);
       expect(
         find.textContaining('after empty page', findRichText: true),
         findsOneWidget,
       );
-      expect(find.text('继续展开'), findsNothing);
+      expect(find.text('Tiếp tục mở rộng'), findsNothing);
       expect(
         find.textContaining('回复 @后加载的读者：cached first', findRichText: true),
         findsOneWidget,
@@ -308,13 +308,13 @@ void main() {
     await tester.tap(find.text('展开 1 条回复'));
     await tester.pumpAndSettle();
     expect(loads, 1);
-    expect(find.text('回复加载失败，点击重试'), findsOneWidget);
+    expect(find.text('Tải trả lời thất bại, chạm để thử lại'), findsOneWidget);
     expect(
       AppLog.instance.entries.map((entry) => entry.message),
       contains(contains('event=error comment=a1 mode=manual')),
     );
 
-    await tester.tap(find.text('回复加载失败，点击重试'));
+    await tester.tap(find.text('Tải trả lời thất bại, chạm để thử lại'));
     await tester.pumpAndSettle();
     expect(loads, 2);
     expect(find.textContaining('重试后返回的回复', findRichText: true), findsOneWidget);
@@ -336,7 +336,7 @@ void main() {
     );
 
     expect(find.text('展开 0 条回复'), findsNothing);
-    expect(find.text('回复'), findsNothing);
+    expect(find.text('Trả lời'), findsNothing);
     expect(find.byKey(const ValueKey('reader_reply_toggle_a1')), findsNothing);
     expect(loads, 0);
   });

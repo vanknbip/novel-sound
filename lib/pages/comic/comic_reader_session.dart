@@ -116,7 +116,8 @@ extension _ComicReaderSession on _ComicReaderPageState {
           widget.chapterLoader?.call(chapter) ??
           api.comicImages(chapter.itemId, bookId: widget.bookId),
     );
-    if (images.isEmpty) throw const ApiException('Chương này hiện không có ảnh để đọc');
+    if (images.isEmpty)
+      throw const ApiException('Chương này hiện không có ảnh để đọc');
     return images;
   }
 

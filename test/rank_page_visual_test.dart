@@ -160,20 +160,22 @@ void main() {
   testWidgets('空榜显示空态而不是错误态', (tester) async {
     await pump(
       tester,
-      pageLoader:
-          ({
-            required rankId,
-            required algo,
-            required categoryId,
-            required offset,
-            required startAt,
-          }) async => RankBoard.empty,
+      pageLoader: ({
+        required rankId,
+        required algo,
+        required categoryId,
+        required offset,
+        required startAt,
+      }) async => RankBoard.empty,
     );
 
     expect(find.byKey(const Key('rank_empty')), findsOneWidget);
     expect(find.byType(HomeStateView), findsOneWidget);
-    expect(find.text('该榜单暂无内容'), findsOneWidget);
-    expect(find.text('刷新'), findsOneWidget);
+    expect(
+      find.text('Bảng xếp hạng này tạm thời không có nội dung'),
+      findsOneWidget,
+    );
+    expect(find.text('Làm mới'), findsOneWidget);
     // 空不是错：不出现重试错误态。
     expect(find.byKey(const Key('rank_retry')), findsNothing);
     expect(find.text('重试'), findsNothing);
@@ -227,22 +229,21 @@ void main() {
 
   testWidgets('已到底的榜单用共享流尾的 done 文案', (tester) async {
     await pump(tester);
-    expect(find.text('已经到底了'), findsOneWidget);
+    expect(find.text('Đã đến cuối rồi'), findsOneWidget);
   });
 
   testWidgets('还有下一页时不预先显示流尾', (tester) async {
     await pump(
       tester,
-      pageLoader:
-          ({
-            required rankId,
-            required algo,
-            required categoryId,
-            required offset,
-            required startAt,
-          }) async => _board(hasMore: true),
+      pageLoader: ({
+        required rankId,
+        required algo,
+        required categoryId,
+        required offset,
+        required startAt,
+      }) async => _board(hasMore: true),
     );
-    expect(find.text('已经到底了'), findsNothing);
-    expect(find.text('加载中...'), findsNothing);
+    expect(find.text('Đã đến cuối rồi'), findsNothing);
+    expect(find.text('Đang tải...'), findsNothing);
   });
 }

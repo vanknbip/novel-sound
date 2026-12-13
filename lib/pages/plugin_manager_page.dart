@@ -51,9 +51,9 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
       });
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Khôi phục plugin mặc định thất bại: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Khôi phục plugin mặc định thất bại: $e')),
+      );
     }
   }
 
@@ -80,10 +80,16 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
         existing != null && existing.publisher != inspection.publisher;
 
     final dialogTitle = isDowngrade
-        ? (inspection.isOfficial ? 'Ghi đè hạ cấp plugin nguồn truyện chính thức' : 'Cảnh báo ghi đè hạ cấp plugin bên thứ ba')
+        ? (inspection.isOfficial
+              ? 'Ghi đè hạ cấp plugin nguồn truyện chính thức'
+              : 'Cảnh báo ghi đè hạ cấp plugin bên thứ ba')
         : isUpgrade
-        ? (inspection.isOfficial ? 'Ghi đè nâng cấp plugin nguồn truyện chính thức' : 'Cảnh báo ghi đè nâng cấp plugin bên thứ ba')
-        : (inspection.isOfficial ? 'Cài đặt plugin nguồn truyện chính thức' : 'Cảnh báo cài đặt plugin nguồn truyện bên thứ ba');
+        ? (inspection.isOfficial
+              ? 'Ghi đè nâng cấp plugin nguồn truyện chính thức'
+              : 'Cảnh báo ghi đè nâng cấp plugin bên thứ ba')
+        : (inspection.isOfficial
+              ? 'Cài đặt plugin nguồn truyện chính thức'
+              : 'Cảnh báo cài đặt plugin nguồn truyện bên thứ ba');
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -187,7 +193,11 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
-              isDowngrade ? 'Xác nhận ghi đè hạ cấp' : (isUpgrade ? 'Xác nhận ghi đè nâng cấp' : 'Đã biết rủi ro, xác nhận cài đặt'),
+              isDowngrade
+                  ? 'Xác nhận ghi đè hạ cấp'
+                  : (isUpgrade
+                        ? 'Xác nhận ghi đè nâng cấp'
+                        : 'Đã biết rủi ro, xác nhận cài đặt'),
             ),
           ),
         ],
@@ -207,9 +217,8 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Cài đặt thất bại: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Cài đặt thất bại: $e')));
     }
   }
 
@@ -222,7 +231,9 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
         content: SizedBox(
           width: double.maxFinite,
           child: logs.isEmpty
-              ? const Text('Chưa có nhật ký (sau khi gọi plugin một lần sẽ ghi lại)')
+              ? const Text(
+                  'Chưa có nhật ký (sau khi gọi plugin một lần sẽ ghi lại)',
+                )
               : SingleChildScrollView(
                   child: Text(
                     logs.join('\n'),
@@ -254,7 +265,11 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(ok ? 'Tự kiểm tra bộ nhớ cách ly và phiên: Đạt' : 'Tự kiểm tra bộ nhớ cách ly bất thường'),
+        title: Text(
+          ok
+              ? 'Tự kiểm tra bộ nhớ cách ly và phiên: Đạt'
+              : 'Tự kiểm tra bộ nhớ cách ly bất thường',
+        ),
         content: SingleChildScrollView(
           child: Text(
             ok
@@ -326,7 +341,9 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                           FilledButton.tonalIcon(
                             onPressed: _restoreDefaultPlugins,
                             icon: const Icon(Icons.restore),
-                            label: const Text('Khôi phục plugin chính thức mặc định'),
+                            label: const Text(
+                              'Khôi phục plugin chính thức mặc định',
+                            ),
                           ),
                         ],
                       ),
@@ -351,9 +368,9 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                   Expanded(
                                     child: Text(
                                       '${item.name}  v${item.version}',
-                                      style: Theme.of(
-                                        ctx,
-                                      ).textTheme.titleMedium,
+                                      style: Theme.of(ctx)
+                                          .textTheme
+                                          .titleMedium,
                                     ),
                                   ),
                                   if (corrupted) ...[
@@ -431,7 +448,9 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                         Icons.build_outlined,
                                         size: 16,
                                       ),
-                                      label: const Text('Sửa chữa và khôi phục'),
+                                      label: const Text(
+                                        'Sửa chữa và khôi phục',
+                                      ),
                                     ),
                                   if (!corrupted &&
                                       item.enabled &&
@@ -503,15 +522,21 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                       ),
                                       PopupMenuItem(
                                         value: 'isolation_check',
-                                        child: Text('Gỡ lỗi: tự kiểm tra cách ly lưu trữ và phiên'),
+                                        child: Text(
+                                          'Gỡ lỗi: tự kiểm tra cách ly lưu trữ và phiên',
+                                        ),
                                       ),
                                       PopupMenuItem(
                                         value: 'clear_private',
-                                        child: Text('Xóa dữ liệu riêng tư và phiên'),
+                                        child: Text(
+                                          'Xóa dữ liệu riêng tư và phiên',
+                                        ),
                                       ),
                                       PopupMenuItem(
                                         value: 'sandbox_check',
-                                        child: Text('Gỡ lỗi: chạy tự kiểm tra chặn sandbox'),
+                                        child: Text(
+                                          'Gỡ lỗi: chạy tự kiểm tra chặn sandbox',
+                                        ),
                                       ),
                                       PopupMenuItem(
                                         value: 'uninstall',

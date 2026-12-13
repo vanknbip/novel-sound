@@ -186,7 +186,10 @@ class _WindowsHongguoPlayerDrawerState
     padding: const EdgeInsets.all(14),
     children: [
       if (c.episodes.isEmpty)
-        const Padding(padding: EdgeInsets.all(20), child: Text('Chưa có tập phim')),
+        const Padding(
+          padding: EdgeInsets.all(20),
+          child: Text('Chưa có tập phim'),
+        ),
       Wrap(
         spacing: 6,
         runSpacing: 6,
@@ -244,7 +247,9 @@ class _WindowsHongguoPlayerDrawerState
                   onPressed: c.episodes[i].disabled
                       ? null
                       : () => c.onSelectEpisode(i),
-                  child: Text(c.episodes[i].hasKnownIndex ? '${i + 1}' : 'Hiện tại'),
+                  child: Text(
+                    c.episodes[i].hasKnownIndex ? '${i + 1}' : 'Hiện tại',
+                  ),
                 ),
             ],
           );
@@ -278,7 +283,10 @@ class _WindowsHongguoPlayerDrawerState
       if (c.danmaku.isEmpty)
         const Padding(
           padding: EdgeInsets.symmetric(vertical: 24),
-          child: Text('Chưa có bình luận chạy đã tải', style: TextStyle(color: Colors.white54)),
+          child: Text(
+            'Chưa có bình luận chạy đã tải',
+            style: TextStyle(color: Colors.white54),
+          ),
         ),
       for (final entry in c.danmaku)
         ListTile(

@@ -34,11 +34,11 @@ void main() {
 
       expect(find.text('折叠预览正文'), findsNothing);
       expect(find.byType(CommentImages), findsNothing);
-      await tester.tap(find.text('展开折叠评论'));
+      await tester.tap(find.text('Mở rộng bình luận đã thu gọn'));
       await tester.pumpAndSettle();
       expect(find.text('折叠预览正文'), findsOneWidget);
       expect(find.byType(CommentImages), findsOneWidget);
-      await tester.tap(find.text('收起评论'));
+      await tester.tap(find.text('Thu gọn bình luận'));
       await tester.pumpAndSettle();
       expect(find.text('折叠预览正文'), findsNothing);
       expect(find.byType(CommentImages), findsNothing);
@@ -246,8 +246,8 @@ void main() {
     await tester.tap(find.text('打开空书评'));
     await tester.pumpAndSettle();
 
-    expect(find.text('全部书评'), findsOneWidget);
-    expect(find.text('暂无书评'), findsOneWidget);
+    expect(find.text('Tất cả đánh giá sách'), findsOneWidget);
+    expect(find.text('Chưa có bình luận sách'), findsOneWidget);
     // 空态改用共享紧凑态，不再自己拼图标 + 文案。
     expect(find.byType(HomeStateView), findsOneWidget);
   });
@@ -290,7 +290,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(HomeStateView), findsOneWidget);
-    expect(find.text('加载书评失败，点击重试'), findsOneWidget);
+    expect(
+      find.text('Tải đánh giá sách thất bại, nhấn để thử lại'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('重试'));
     await tester.pumpAndSettle();
     expect(find.text('恢复后的书评'), findsOneWidget);
@@ -328,14 +331,14 @@ void main() {
     await tester.tap(find.text('打开分页书评'));
     await tester.pumpAndSettle();
     expect(find.text('加载更多'), findsOneWidget);
-    expect(find.text('已经到底了'), findsNothing);
+    expect(find.text('Đã đến cuối rồi'), findsNothing);
 
     await tester.tap(find.text('加载更多'));
     await tester.pumpAndSettle();
 
     expect(find.text('第二条书评'), findsOneWidget);
     expect(find.byType(HomeStreamFooter), findsOneWidget);
-    expect(find.text('已经到底了'), findsOneWidget);
+    expect(find.text('Đã đến cuối rồi'), findsOneWidget);
   });
 
   testWidgets('书评预览与详情行在 authorLiked 为 true 时展示作者赞过胶囊', (tester) async {
@@ -393,6 +396,6 @@ void main() {
       find.byKey(const ValueKey('detail_author_liked_badge_plain_review')),
       findsNothing,
     );
-    expect(find.text('作者赞过'), findsNWidgets(2));
+    expect(find.text('Tác giả đã thích'), findsNWidgets(2));
   });
 }

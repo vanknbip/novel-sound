@@ -128,7 +128,9 @@ class ReaderTextureGallery extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  isEinkSlot ? 'Màn hình mực điện tử cố định trắng tinh, không dùng họa tiết' : (selected?.label ?? 'Màu trơn không họa tiết'),
+                  isEinkSlot
+                      ? 'Màn hình mực điện tử cố định trắng tinh, không dùng họa tiết'
+                      : (selected?.label ?? 'Màu trơn không họa tiết'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12, color: palette.mutedTextColor),

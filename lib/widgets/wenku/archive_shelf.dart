@@ -499,9 +499,9 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                                         style: TextStyle(
                                           fontSize: 12,
                                           height: 1.4,
-                                          color: Theme.of(
-                                            context,
-                                          ).colorScheme.onSurfaceVariant,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurfaceVariant,
                                         ),
                                       ),
                                     ],
@@ -834,9 +834,9 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                   radius: 0,
                   padding: const EdgeInsets.fromLTRB(10, 9, 10, 8),
                   backgroundColor: dark
-                      ? Theme.of(
-                              context,
-                            ).extension<WenkuTonalColors>()?.glassSurface ??
+                      ? Theme.of(context)
+                                .extension<WenkuTonalColors>()
+                                ?.glassSurface ??
                             ArchiveDesign.darkSurface
                       : Theme.of(context).extension<WenkuTonalColors>()?.milk ??
                             ArchiveDesign.milk,
@@ -1154,9 +1154,9 @@ class _FlatArchiveCarouselState extends State<_FlatArchiveCarousel> {
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
                                           fontSize: 12,
-                                          color: Theme.of(
-                                            context,
-                                          ).colorScheme.onSurfaceVariant,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurfaceVariant,
                                         ),
                                       ),
                                     ],
@@ -2085,7 +2085,9 @@ class ArchiveBoxDepthRender extends RenderBox
     config.label = _label;
     config.textDirection = _direction;
     config.onTap = _onTap;
-    config.hint = debugSelected ? 'Hồ sơ ở giữa, chạm để mở sách' : 'Chạm để cuộn đến giữa';
+    config.hint = debugSelected
+        ? 'Hồ sơ ở giữa, chạm để mở sách'
+        : 'Chạm để cuộn đến giữa';
   }
 
   @override

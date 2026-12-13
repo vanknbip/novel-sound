@@ -115,7 +115,12 @@ class SecureKeyProvider {
       // degrade. The generated-but-unpersisted key is deliberately NOT
       // returned: persisting it is what makes it usable next launch.
       _failedAt[name] = DateTime.now();
-      AppLog.w('keys', 'Đọc hoặc lưu khóa mã hóa thất bại ($name)', error: error, stack: stack);
+      AppLog.w(
+        'keys',
+        'Đọc hoặc lưu khóa mã hóa thất bại ($name)',
+        error: error,
+        stack: stack,
+      );
       return null;
     }
   }

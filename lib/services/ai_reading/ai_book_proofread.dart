@@ -185,7 +185,9 @@ class AiBookProofread extends ChangeNotifier {
           ? -1
           : chapters.indexWhere((chapter) => chapter.itemId == startChapterId);
       if (startChapterId != null && identityIndex < 0) {
-        throw StateError('Chương bắt đầu không còn trong mục lục, hãy chọn lại');
+        throw StateError(
+          'Chương bắt đầu không còn trong mục lục, hãy chọn lại',
+        );
       }
       final first = identityIndex >= 0
           ? identityIndex
@@ -354,7 +356,9 @@ class AiBookProofread extends ChangeNotifier {
           chapterId: chapter.itemId,
           title: chapter.title,
           outcome: AiProofreadOutcome.failed,
-          message: codes.isEmpty ? 'Hiệu đính không đạt' : 'Hiệu đính không đạt: $codes',
+          message: codes.isEmpty
+              ? 'Hiệu đính không đạt'
+              : 'Hiệu đính không đạt: $codes',
         );
       }
       return AiProofreadEntry(

@@ -12,24 +12,28 @@ import '../services/home_feed_cache.dart';
 import '../services/home_page_affinity.dart';
 import '../services/user_facing_error.dart';
 
-typedef HomepageLoader =
-    Future<HomepagePage> Function({int tabType, int offset, String? sessionId});
+typedef HomepageLoader = Future<HomepagePage> Function({
+  int tabType,
+  int offset,
+  String? sessionId,
+});
 
 /// 生产加载器（[ApiClient.homepagePage]）的形状。
 ///
 /// 顶栏选中下标是这一页自己的状态，测试里的 loader 只关心 `tabType`，
 /// 所以注入点保持 [HomepageLoader] 的宽签名，真正要下发的下标在
 /// [_loadInitial] / [_loadNext] 里按形状喂给生产加载器。
-typedef HomepageLoaderWithIndex =
-    Future<HomepagePage> Function({
-      int tabType,
-      int offset,
-      String? sessionId,
-      int? tabIndex,
-      int? lastTabIndex,
-    });
-typedef SearchTabsLoader =
-    Future<List<SearchTab>> Function(String query, {int page});
+typedef HomepageLoaderWithIndex = Future<HomepagePage> Function({
+  int tabType,
+  int offset,
+  String? sessionId,
+  int? tabIndex,
+  int? lastTabIndex,
+});
+typedef SearchTabsLoader = Future<List<SearchTab>> Function(
+  String query, {
+  int page,
+});
 typedef CategorySearchLoader = Future<List<SearchTab>> Function({int offset});
 
 enum HomeLoadStage { initial, append }
@@ -932,7 +936,9 @@ class HomeNotifier extends Notifier<HomeState> {
           if (!_answersTab(page, tabType, kind)) {
             // 上游回答的是别的分类：这份 cells/items 不是这一页的内容。宁可退回
             // 搜索，也不要画别人的榜和书（再经 `_forceKind` 重标成本分类）。
-            loaderFailure = StateError('Phản hồi không thuộc tab_type=$tabType');
+            loaderFailure = StateError(
+              'Phản hồi không thuộc tab_type=$tabType',
+            );
             break;
           }
 
@@ -1098,7 +1104,11 @@ class HomeNotifier extends Notifier<HomeState> {
           manju.error ??
           manga.error ??
           audio.error ??
-          StateError(initial ? 'Tải trang chủ thất bại' : 'Phân trang trang chủ thất bại');
+          StateError(
+            initial
+                ? 'Tải trang chủ thất bại'
+                : 'Phân trang trang chủ thất bại',
+          );
     }
 
     final manjuGroup = manju.value;

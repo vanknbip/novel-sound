@@ -791,13 +791,15 @@ class _HomePageState extends ConsumerState<HomePage> {
         child: classic
             ? ClassicHomeFeedEmpty(
                 title: 'Chưa có nội dung',
-                message: 'Đổi thể loại, hoặc làm mới để khám phá câu chuyện mới',
+                message:
+                    'Đổi thể loại, hoặc làm mới để khám phá câu chuyện mới',
                 actionLabel: 'Làm mới đề xuất',
                 onRefresh: _refresh,
               )
             : HomeFeedEmpty(
                 title: 'Chưa có nội dung',
-                message: 'Đổi thể loại, hoặc làm mới để khám phá câu chuyện mới',
+                message:
+                    'Đổi thể loại, hoặc làm mới để khám phá câu chuyện mới',
                 actionLabel: 'Làm mới đề xuất',
                 onRefresh: _refresh,
               ),
@@ -984,9 +986,8 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   /// 分区编号：排行榜占了 01，网格就是 02；没有排行榜时网格自己从 01 起。
   String _gridCode(HomeState state) {
-    final hasRank = _cellsOfCurrentTab(
-      state,
-    ).any((cell) => cell.showType == kHomeCellRank);
+    final hasRank = _cellsOfCurrentTab(state)
+        .any((cell) => cell.showType == kHomeCellRank);
     return hasRank ? '02 / FOR YOU' : '01 / FOR YOU';
   }
 
@@ -1078,7 +1079,9 @@ class _HomePageState extends ConsumerState<HomePage> {
         context,
         MaterialPageRoute<void>(
           builder: (_) => Scaffold(
-            appBar: AppBar(title: Text('${activeLegado.bookSourceName} · Thể loại')),
+            appBar: AppBar(
+              title: Text('${activeLegado.bookSourceName} · Thể loại'),
+            ),
             body: LegadoSourceHomeBody(source: activeLegado),
           ),
         ),
@@ -1135,7 +1138,9 @@ class _HomePageState extends ConsumerState<HomePage> {
         context,
         MaterialPageRoute<void>(
           builder: (_) => Scaffold(
-            appBar: AppBar(title: Text('${activeLegado.bookSourceName} · Bảng xếp hạng')),
+            appBar: AppBar(
+              title: Text('${activeLegado.bookSourceName} · Bảng xếp hạng'),
+            ),
             body: LegadoSourceHomeBody(source: activeLegado),
           ),
         ),

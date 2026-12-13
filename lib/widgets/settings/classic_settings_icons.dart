@@ -40,7 +40,8 @@ IconData classicSettingsIcon(String title, IconData fallback) =>
       'Cache offline phim ngắn' => LucideIcons.clapperboard,
       'Chạm sách trên kệ để vào đọc trực tiếp' => LucideIcons.book_open,
       'Trình đọc truyện' => LucideIcons.book_open_check,
-      'Chạm vào sách ở trang chủ và tìm kiếm để vào đọc ngay' => LucideIcons.search,
+      'Chạm vào sách ở trang chủ và tìm kiếm để vào đọc ngay' =>
+        LucideIcons.search,
       'Nghe sách nền và giữ hoạt động' => LucideIcons.headphones,
       'Công cụ đổi tốc độ nghe sách' => LucideIcons.gauge,
       'Mặc định tắt tiếng khi mở ứng dụng' => LucideIcons.volume_x,

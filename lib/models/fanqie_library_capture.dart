@@ -19,19 +19,23 @@ class FanqieLibraryCapture {
 
   Uint8List encode() {
     final bytes = Uint8List.fromList(utf8.encode(jsonEncode(document)));
-    if (bytes.length > maxBytes) throw const FormatException('Tệp thu thập vượt 16 MB');
+    if (bytes.length > maxBytes)
+      throw const FormatException('Tệp thu thập vượt 16 MB');
     return bytes;
   }
 
   factory FanqieLibraryCapture.decode(Uint8List bytes) {
-    if (bytes.length > maxBytes) throw const FormatException('Tệp thu thập vượt 16 MB');
+    if (bytes.length > maxBytes)
+      throw const FormatException('Tệp thu thập vượt 16 MB');
     final raw = jsonDecode(utf8.decode(bytes));
     if (raw is! Map<String, dynamic> ||
         raw['format'] != 'fqapp.fanqie-library-capture' ||
         !const [1, 2].contains(raw['version']) ||
         raw['sources'] is! List ||
         (raw['sources'] as List).any((s) => s is! Map<String, dynamic>)) {
-      throw const FormatException('Không phải tệp thu thập kệ sách Fanqie được hỗ trợ');
+      throw const FormatException(
+        'Không phải tệp thu thập kệ sách Fanqie được hỗ trợ',
+      );
     }
     return FanqieLibraryCapture(raw);
   }

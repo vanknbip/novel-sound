@@ -88,8 +88,10 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
   String get _status {
     final state = _search.state;
     if (_composing) return 'Tìm kiếm sau khi nhập xong';
-    if (_query.text.trim().isEmpty) return 'Tìm kiếm toàn bộ nội dung sách, nhấn kết quả để nhảy tới văn bản gốc';
-    if (_query.text.trim().length > 120) return 'Văn bản tìm kiếm hãy giữ trong 120 ký tự';
+    if (_query.text.trim().isEmpty)
+      return 'Tìm kiếm toàn bộ nội dung sách, nhấn kết quả để nhảy tới văn bản gốc';
+    if (_query.text.trim().length > 120)
+      return 'Văn bản tìm kiếm hãy giữ trong 120 ký tự';
     if (state.query.isEmpty) return 'Chuẩn bị tìm kiếm…';
     final scope = 'Đã tìm kiếm ${state.scanned}/${state.total} chương';
     final matches = '${state.matchCount} chỗ khớp';
@@ -342,11 +344,15 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
 
   String get _emptyMessage {
     final state = _search.state;
-    if (_query.text.trim().isEmpty) return 'Nhập từ khóa, tìm trong toàn bộ sách';
+    if (_query.text.trim().isEmpty)
+      return 'Nhập từ khóa, tìm trong toàn bộ sách';
     if (_query.text.trim().length > 120 || _composing) return '';
-    if (state.running || state.query.isEmpty) return 'Đang tìm kiếm từng chương, có thể dừng bất cứ lúc nào';
-    if (state.cancelled) return 'Tìm kiếm đã dừng, tìm lại có thể tiếp tục tìm toàn sách';
-    if (state.failedChapters.isNotEmpty) return 'Không tìm thấy nội dung khớp trong các chương đã tìm kiếm\nMột số chương không tải được, vui lòng tìm kiếm lại';
+    if (state.running || state.query.isEmpty)
+      return 'Đang tìm kiếm từng chương, có thể dừng bất cứ lúc nào';
+    if (state.cancelled)
+      return 'Tìm kiếm đã dừng, tìm lại có thể tiếp tục tìm toàn sách';
+    if (state.failedChapters.isNotEmpty)
+      return 'Không tìm thấy nội dung khớp trong các chương đã tìm kiếm\nMột số chương không tải được, vui lòng tìm kiếm lại';
     return 'Không tìm thấy nội dung liên quan, đổi từ khóa thử xem';
   }
 

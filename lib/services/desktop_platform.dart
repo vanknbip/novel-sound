@@ -116,7 +116,11 @@ class DesktopSystemSession extends ChangeNotifier {
         suspended = value;
       case 'service':
         serviceAvailable = value;
-        if (!value) AppLog.w('session', 'logind không khả dụng, không đảm bảo thông báo khi khóa màn hình/tạm ngưng');
+        if (!value)
+          AppLog.w(
+            'session',
+            'logind không khả dụng, không đảm bảo thông báo khi khóa màn hình/tạm ngưng',
+          );
       default:
         return;
     }
@@ -184,7 +188,12 @@ class DesktopPlatform with WindowListener {
       // call stalls. Keep that optional setup off the first-frame path.
       unawaited(
         _initializeWindow().catchError((Object error, StackTrace stack) {
-          AppLog.w('startup', 'Thiết lập cửa sổ macOS thất bại', error: error, stack: stack);
+          AppLog.w(
+            'startup',
+            'Thiết lập cửa sổ macOS thất bại',
+            error: error,
+            stack: stack,
+          );
         }),
       );
       return;
@@ -924,7 +933,10 @@ class DesktopPlatform with WindowListener {
           return null;
         }
         if (host == null) {
-          throw PlatformException(code: 'player_closed', message: 'Trình phát đã đóng');
+          throw PlatformException(
+            code: 'player_closed',
+            message: 'Trình phát đã đóng',
+          );
         }
         if (method == 'getPlaybackSettings') {
           return {
@@ -1005,7 +1017,10 @@ class DesktopPlatform with WindowListener {
         if (method == 'login') {
           final context = navigatorKey.currentContext;
           if (context == null) {
-            throw PlatformException(code: 'not_ready', message: 'Cửa sổ chưa sẵn sàng');
+            throw PlatformException(
+              code: 'not_ready',
+              message: 'Cửa sổ chưa sẵn sàng',
+            );
           }
           return DesktopLogin.open(context);
         }
@@ -1136,7 +1151,8 @@ class DesktopPlatform with WindowListener {
         if (result == 0) {
           throw PlatformException(
             code: 'tts_failed',
-            message: 'Giọng Windows không khả dụng, vui lòng cài giọng tiếng Trung',
+            message:
+                'Giọng Windows không khả dụng, vui lòng cài giọng tiếng Trung',
           );
         }
         return null;
@@ -1218,12 +1234,14 @@ class DesktopPlatform with WindowListener {
         );
         if (file == null) return null;
         if (await file.length() > 32 * 1024 * 1024) {
-          throw PlatformException(code: 'file_size', message: 'Phông chữ không được vượt quá 32 MB');
+          throw PlatformException(
+            code: 'file_size',
+            message: 'Phông chữ không được vượt quá 32 MB',
+          );
         }
         final root = await getApplicationSupportDirectory();
-        final fonts = await Directory(
-          '${root.path}/fonts',
-        ).create(recursive: true);
+        final fonts = await Directory('${root.path}/fonts')
+            .create(recursive: true);
         final target = File(
           '${fonts.path}/${DateTime.now().microsecondsSinceEpoch}-${_safeName(file.name)}',
         );
@@ -1399,7 +1417,11 @@ class DesktopPlatform with WindowListener {
         fd = open(nativePath, flags, 0);
       }
       if (fd < 0) {
-        throw FileSystemException('Không thể mở tệp lưu', path, OSError('', errno().value));
+        throw FileSystemException(
+          'Không thể mở tệp lưu',
+          path,
+          OSError('', errno().value),
+        );
       }
     } finally {
       malloc.free(nativePath);
@@ -1409,18 +1431,26 @@ class DesktopPlatform with WindowListener {
       final file = File('/proc/self/fd/$fd');
       final before = await file.stat();
       if (before.type != FileSystemEntityType.file) {
-        throw FileSystemException('Chỉ có thể lưu thành tệp thông thường', path);
+        throw FileSystemException(
+          'Chỉ có thể lưu thành tệp thông thường',
+          path,
+        );
       }
       if (existing) {
         final context = navigatorKey.currentContext;
         if (context == null || !context.mounted) {
-          throw PlatformException(code: 'not_ready', message: 'Cửa sổ chưa sẵn sàng');
+          throw PlatformException(
+            code: 'not_ready',
+            message: 'Cửa sổ chưa sẵn sàng',
+          );
         }
         final confirmed = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
             title: const Text('Ghi đè tệp hiện có?'),
-            content: Text('Tệp đã tồn tại, ghi đè rồi không thể hoàn tác:\n$path'),
+            content: Text(
+              'Tệp đã tồn tại, ghi đè rồi không thể hoàn tác:\n$path',
+            ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
@@ -1452,7 +1482,10 @@ class DesktopPlatform with WindowListener {
       await file.writeAsBytes(bytes, flush: true);
       if (await Link(file.path).target() !=
           await File(path).resolveSymbolicLinks()) {
-        throw PlatformException(code: 'file_changed', message: 'Tệp đích đã bị thay thế trong khi lưu');
+        throw PlatformException(
+          code: 'file_changed',
+          message: 'Tệp đích đã bị thay thế trong khi lưu',
+        );
       }
       return true;
     } finally {
@@ -1490,12 +1523,18 @@ class DesktopPlatform with WindowListener {
             ? requestedLimit.clamp(1, 128 * 1024 * 1024)
             : 128 * 1024 * 1024;
         if (await selected.length() > limit) {
-          throw PlatformException(code: 'file_size', message: 'Tệp sao lưu quá lớn');
+          throw PlatformException(
+            code: 'file_size',
+            message: 'Tệp sao lưu quá lớn',
+          );
         }
         final bytes = BytesBuilder(copy: false);
         await for (final chunk in selected.openRead()) {
           if (bytes.length + chunk.length > limit) {
-            throw PlatformException(code: 'file_size', message: 'Tệp sao lưu quá lớn');
+            throw PlatformException(
+              code: 'file_size',
+              message: 'Tệp sao lưu quá lớn',
+            );
           }
           bytes.add(chunk);
         }
@@ -1519,14 +1558,16 @@ class DesktopPlatform with WindowListener {
         ).join();
         final name =
             'part-${DateTime.now().microsecondsSinceEpoch}-$suffix.json';
-        await File(
-          '${root.path}/$name',
-        ).writeAsBytes(args['bytes'] as Uint8List, flush: true);
+        await File('${root.path}/$name')
+            .writeAsBytes(args['bytes'] as Uint8List, flush: true);
         return name;
       case 'readFanqieCapturePart':
         final name = args['name'] as String;
         if (!_validPart(name)) {
-          throw PlatformException(code: 'invalid_part', message: 'Tên quyển không hợp lệ');
+          throw PlatformException(
+            code: 'invalid_part',
+            message: 'Tên quyển không hợp lệ',
+          );
         }
         final root = await _captureDirectory();
         final file = File('${root.path}/$name');
@@ -1600,7 +1641,9 @@ class DesktopPlatform with WindowListener {
   }
 
   Future<Map<String, dynamic>?> pickBookFolder() async {
-    final dirPath = await getDirectoryPath(confirmButtonText: 'Chọn thư mục sách');
+    final dirPath = await getDirectoryPath(
+      confirmButtonText: 'Chọn thư mục sách',
+    );
     if (dirPath == null || dirPath.isEmpty) return null;
     final root = Directory(dirPath);
     if (!await root.exists()) return null;
@@ -1668,7 +1711,10 @@ class DesktopPlatform with WindowListener {
   Future<Map<String, dynamic>> readPickedBook(String token) async {
     final entry = _pickedBooks[token];
     if (entry == null) {
-      throw PlatformException(code: 'INVALID_TOKEN', message: 'Quyền truy cập tệp đã hết hạn, vui lòng chọn lại');
+      throw PlatformException(
+        code: 'INVALID_TOKEN',
+        message: 'Quyền truy cập tệp đã hết hạn, vui lòng chọn lại',
+      );
     }
     if (entry.xfile != null) {
       return _readPickedXFile(entry.xfile!);
@@ -1676,7 +1722,10 @@ class DesktopPlatform with WindowListener {
     final file = entry.file!;
     final length = await file.length();
     if (length > 32 * 1024 * 1024) {
-      throw PlatformException(code: 'file_size', message: 'Sách không được vượt quá 32 MB');
+      throw PlatformException(
+        code: 'file_size',
+        message: 'Sách không được vượt quá 32 MB',
+      );
     }
     final bytes = await file.readAsBytes();
     final isTxt = entry.name.toLowerCase().endsWith('.txt');
@@ -1693,7 +1742,10 @@ class DesktopPlatform with WindowListener {
 
   Future<Map<String, dynamic>> _readPickedXFile(XFile file) async {
     if (await file.length() > 32 * 1024 * 1024) {
-      throw PlatformException(code: 'file_size', message: 'Sách không được vượt quá 32 MB');
+      throw PlatformException(
+        code: 'file_size',
+        message: 'Sách không được vượt quá 32 MB',
+      );
     }
     final bytes = await file.readAsBytes();
     final isTxt = file.name.toLowerCase().endsWith('.txt');
@@ -1793,22 +1845,20 @@ String _decodeGb18030Windows(Uint8List bytes) {
 
 typedef _IconvOpenNative = Pointer<Void> Function(Pointer<Utf8>, Pointer<Utf8>);
 typedef _IconvOpenDart = Pointer<Void> Function(Pointer<Utf8>, Pointer<Utf8>);
-typedef _IconvNative =
-    IntPtr Function(
-      Pointer<Void>,
-      Pointer<Pointer<Uint8>>,
-      Pointer<IntPtr>,
-      Pointer<Pointer<Uint8>>,
-      Pointer<IntPtr>,
-    );
-typedef _IconvDart =
-    int Function(
-      Pointer<Void>,
-      Pointer<Pointer<Uint8>>,
-      Pointer<IntPtr>,
-      Pointer<Pointer<Uint8>>,
-      Pointer<IntPtr>,
-    );
+typedef _IconvNative = IntPtr Function(
+  Pointer<Void>,
+  Pointer<Pointer<Uint8>>,
+  Pointer<IntPtr>,
+  Pointer<Pointer<Uint8>>,
+  Pointer<IntPtr>,
+);
+typedef _IconvDart = int Function(
+  Pointer<Void>,
+  Pointer<Pointer<Uint8>>,
+  Pointer<IntPtr>,
+  Pointer<Pointer<Uint8>>,
+  Pointer<IntPtr>,
+);
 typedef _IconvCloseNative = Int32 Function(Pointer<Void>);
 typedef _IconvCloseDart = int Function(Pointer<Void>);
 typedef _ErrnoNative = Pointer<Int32> Function();
@@ -1966,7 +2016,10 @@ class _DesktopPlayer {
       player.stream.error.listen((message) {
         // 界面只给通用提示；原始错误（解码器、HTTP 状态、解密）留在日志里排查。
         AppLog.w('desktop-player', 'id=$id mpv error: $message');
-        event('error', {'message': 'Phát phương tiện thất bại, vui lòng thử lại hoặc chuyển độ nét'});
+        event('error', {
+          'message':
+              'Phát phương tiện thất bại, vui lòng thử lại hoặc chuyển độ nét',
+        });
       }),
       // 默认只有 error 级会到这里；诊断构建放宽到 info，能看到开流、
       // 选轨、编码格式、硬解是否生效等起播过程。
@@ -2021,7 +2074,8 @@ class _DesktopPlayer {
       emit({'playerId': id, 'type': 'created', 'value': id});
       _size();
     } catch (error) {
-      if (!ready.isCompleted) ready.completeError(StateError('Không thể mở phương tiện'));
+      if (!ready.isCompleted)
+        ready.completeError(StateError('Không thể mở phương tiện'));
       final value = desktopOpenFailure(id, error);
       if (!disposed) {
         emit({'playerId': id, 'type': 'error', 'value': value});

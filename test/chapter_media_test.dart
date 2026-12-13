@@ -420,7 +420,7 @@ void main() {
           isA<FormatException>().having(
             (error) => error.message,
             'message',
-            '未获取到漫画图片',
+            'Chưa lấy được ảnh truyện tranh',
           ),
         ),
       );

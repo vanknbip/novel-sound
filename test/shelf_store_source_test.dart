@@ -58,16 +58,16 @@ void main() {
         _item(
           '123',
           source: 'shuqi',
-          intro: '简介',
-          categories: const ['玄幻', '都市'],
+          intro: 'Giới thiệu',
+          categories: const ['玄幻', 'Đô thị'],
           creationStatus: 0,
           wordNumber: 123456,
         ),
       );
       final record = shelf.records().single;
       expect(record.item.source, 'shuqi');
-      expect(record.item.intro, '简介');
-      expect(record.item.categories, ['玄幻', '都市']);
+      expect(record.item.intro, 'Giới thiệu');
+      expect(record.item.categories, ['玄幻', 'Đô thị']);
       expect(record.item.creationStatus, 0);
       expect(record.item.wordNumber, 123456);
     });
@@ -191,7 +191,7 @@ MediaItem _item(
   id: id,
   title: title,
   cover: '',
-  author: '作者',
+  author: 'Tác giả',
   badge: '',
   ep: '',
   kind: kind,

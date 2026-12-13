@@ -242,11 +242,11 @@ void main() {
       expect(_pager(tester).pageIndex, _pager(tester).layout.pages.length - 1);
       final loaded = requests;
       await _swipe(tester, 1);
-      expect(find.text('本章完'), findsNothing);
+      expect(find.text('Hết chương này'), findsNothing);
       expect(store.entry?['chapterId'], 'chapter-2');
       expect(_pager(tester).pageIndex, 0);
       await _swipe(tester, -1);
-      expect(find.text('本章完'), findsNothing);
+      expect(find.text('Hết chương này'), findsNothing);
       expect(store.entry?['chapterId'], 'chapter-1');
       expect(_pager(tester).pageIndex, _pager(tester).layout.pages.length - 1);
       expect(
@@ -283,7 +283,7 @@ void main() {
           _pager(tester).layout.pages.length - 1,
         );
         await _tapSide(tester, 1);
-        expect(find.text('本章完'), findsNothing);
+        expect(find.text('Hết chương này'), findsNothing);
         expect(store.entry?['chapterId'], 'chapter-2');
         expect(_pager(tester).pageIndex, 0);
         var status = tester.widget<ReaderStatusBar>(
@@ -669,11 +669,11 @@ void main() {
       await pumpReaderWidget(tester, _app(store: store));
       await pumpReaderAndSettle(tester);
       await _tapSide(tester, -1);
-      expect(find.text('已是第一页'), findsOneWidget);
+      expect(find.text('Đã là trang đầu tiên'), findsOneWidget);
       expect(_pager(tester).pageIndex, 0);
       await tester.tapAt(tester.getRect(_surface).center);
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('目录'));
+      await tester.tap(find.text('Mục lục'));
       await pumpReaderAndSettle(tester);
       await tester.tap(
         find.byKey(const ValueKey('reader-directory-chapter-chapter-3')),
@@ -683,8 +683,8 @@ void main() {
       expect(_pager(tester).pageIndex, 0);
       expect(_pager(tester).layout.pages.length, 1);
       await _swipe(tester, 1);
-      expect(find.text('本章完').hitTestable(), findsOneWidget);
-      expect(find.text('已是最后一章'), findsNothing);
+      expect(find.text('Hết chương này').hitTestable(), findsOneWidget);
+      expect(find.text('Đã là chương cuối cùng'), findsNothing);
       expect(store.entry?['chapterId'], 'chapter-3');
       expect(_pager(tester).pageIndex, 0);
       expect(tester.takeException(), isNull);
@@ -706,7 +706,7 @@ void main() {
         await _tapSide(tester, 1);
         expect(_pager(tester).pageIndex, 1);
         await _openAppearance(tester);
-        expect(find.text('翻页'), findsOneWidget);
+        expect(find.text('Lật trang'), findsOneWidget);
         await closeReaderSettingsSheet(tester);
         await pumpReaderAndSettle(tester);
         expect(tester.takeException(), isNull);
@@ -731,7 +731,7 @@ void main() {
       expect(_pager(tester).pageIndex, 1);
       await _capture(tester, 'paged-second');
       await _openAppearance(tester);
-      expect(find.text('翻页'), findsOneWidget);
+      expect(find.text('Lật trang'), findsOneWidget);
       await _capture(tester, 'mode-choice');
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -776,9 +776,8 @@ Widget _app({
   builder: (context, child) => RepaintBoundary(
     key: const ValueKey('pagination-preview'),
     child: MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(scale)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(scale)),
       child: child!,
     ),
   ),

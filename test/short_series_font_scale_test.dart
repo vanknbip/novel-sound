@@ -10,11 +10,11 @@ void main() {
 
   test('三档系数与文案对齐官方 eh3/c 与 jk3/a', () {
     expect(ShortSeriesFontScale.factors, [1.0, 1.15, 1.3]);
-    expect(ShortSeriesFontScale.labels, ['标准', '大号', '超大号']);
+    expect(ShortSeriesFontScale.labels, ['Tiêu chuẩn', 'Cỡ lớn', 'Cực lớn']);
     // 默认档：官方 current_selected_index 缺省 0。
     expect(ShortSeriesFontScale.instance, 0);
     expect(ShortSeriesFontScale.scale, 1.0);
-    expect(ShortSeriesFontScale.label, '标准');
+    expect(ShortSeriesFontScale.label, 'Tiêu chuẩn');
   });
 
   test('save 同步生效并写入官方 SP 键', () async {
@@ -22,7 +22,7 @@ void main() {
     await ShortSeriesFontScale.save(2);
     expect(ShortSeriesFontScale.instance, 2);
     expect(ShortSeriesFontScale.scale, 1.3);
-    expect(ShortSeriesFontScale.label, '超大号');
+    expect(ShortSeriesFontScale.label, 'Cực lớn');
     final prefs = await SharedPreferences.getInstance();
     expect(
       prefs.getInt('short_series_font_scale_manager/current_selected_index'),

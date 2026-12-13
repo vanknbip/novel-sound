@@ -343,7 +343,10 @@ class _AudioRealExpandTag extends StatelessWidget {
         painter: _CornerBracketPainter(color: theme.ink.withValues(alpha: 0.7)),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-          child: Text('Mở rộng', style: TextStyle(color: theme.ink, fontSize: 12)),
+          child: Text(
+            'Mở rộng',
+            style: TextStyle(color: theme.ink, fontSize: 12),
+          ),
         ),
       ),
     );

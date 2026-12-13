@@ -92,7 +92,7 @@ void main() {
       expect(find.byType(HomeMediaCard), findsNWidgets(2));
       expect(find.byType(StoryCover), findsNWidgets(2));
       expect(find.text('完整元数据作品'), findsOneWidget);
-      expect(find.text('未命名作品'), findsOneWidget);
+      expect(find.text('Tác phẩm chưa đặt tên'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -111,9 +111,9 @@ void main() {
                 title: '榜首作品',
                 author: '大神',
                 score: '9800万热度',
-                category: '都市',
+                category: 'Đô thị',
                 intro: '简介内容',
-                tags: ['都市', '逆袭'],
+                tags: ['Đô thị', 'Nghịch tập'],
               ),
               PluginRankItem(
                 rank: 2,
@@ -130,7 +130,7 @@ void main() {
       expect(find.byType(StoryCover), findsNWidgets(2));
       expect(find.text('榜首作品'), findsOneWidget);
       expect(find.textContaining('9800万热度'), findsOneWidget);
-      expect(find.text('逆袭'), findsOneWidget);
+      expect(find.text('Nghịch tập'), findsOneWidget);
       expect(find.text('极简第三方榜单项'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

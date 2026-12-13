@@ -153,7 +153,8 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
   Future<void> _collect() => _run(() async {
     setState(() {
       _libraryPreview = null;
-      _captureProgress = 'Đang chờ bạn hoàn tất đăng nhập trên trang chính thức';
+      _captureProgress =
+          'Đang chờ bạn hoàn tất đăng nhập trên trang chính thức';
     });
     final request = BackendRequest();
     _request = request;
@@ -176,7 +177,8 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
       });
     }
     if (capture == null || capture.sources.isEmpty) {
-      if (mounted) setState(() => _message = 'Thu thập đã hủy, chưa lưu tệp mới');
+      if (mounted)
+        setState(() => _message = 'Thu thập đã hủy, chưa lưu tệp mới');
       return;
     }
     // Keep the in-memory result available for export even if private storage
@@ -185,11 +187,17 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
       final saved = await _collector.save(capture);
       if (mounted) {
         setState(
-          () => _message = saved ? 'Dữ liệu kệ sách đã lưu, phân tích xong có thể xem trước và nhập' : 'Lưu trên máy này chưa hoàn tất, dữ liệu hiện tại vẫn có thể xuất',
+          () => _message = saved
+              ? 'Dữ liệu kệ sách đã lưu, phân tích xong có thể xem trước và nhập'
+              : 'Lưu trên máy này chưa hoàn tất, dữ liệu hiện tại vẫn có thể xuất',
         );
       }
     } on PlatformException {
-      if (mounted) setState(() => _message = 'Lưu trên máy này thất bại, dữ liệu hiện tại vẫn có thể xuất');
+      if (mounted)
+        setState(
+          () => _message =
+              'Lưu trên máy này thất bại, dữ liệu hiện tại vẫn có thể xuất',
+        );
     }
   });
 
@@ -233,7 +241,9 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
     final saved = await _collector.save(capture);
     if (mounted) {
       setState(
-        () => _message = saved ? 'Kết quả lấy bổ sung đã lưu, có thể xuất gói phân quyển đầy đủ; không sửa đổi kệ sách trên máy này' : 'Lưu chưa hoàn tất, vui lòng xuất kết quả hiện tại trước',
+        () => _message = saved
+            ? 'Kết quả lấy bổ sung đã lưu, có thể xuất gói phân quyển đầy đủ; không sửa đổi kệ sách trên máy này'
+            : 'Lưu chưa hoàn tất, vui lòng xuất kết quả hiện tại trước',
       );
     }
   });
@@ -305,7 +315,10 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
 
   Future<void> _logout() => _run(() async {
     await _service.clearSession();
-    if (mounted) setState(() => _message = 'Đã thoát đăng nhập web Fanqie trong ứng dụng này, dữ liệu đã thu thập vẫn được giữ lại');
+    if (mounted)
+      setState(
+        () => _message = 'Đã thoát đăng nhập web Fanqie trong ứng dụng này, dữ liệu đã thu thập vẫn được giữ lại',
+      );
   });
 
   @override
@@ -474,7 +487,10 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                     style: muted.copyWith(fontSize: 13),
                   ),
                   const SizedBox(height: 8),
-                  Text('Tác phẩm chưa lấy được chương bắt đầu từ đầu; tác phẩm đã định vị tiếp tục đọc từ đầu chương tương ứng.', style: subtle),
+                  Text(
+                    'Tác phẩm chưa lấy được chương bắt đầu từ đầu; tác phẩm đã định vị tiếp tục đọc từ đầu chương tương ứng.',
+                    style: subtle,
+                  ),
                   if (!classic) const SizedBox(height: 16),
                 ],
               ),
@@ -592,7 +608,10 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                 ),
               ),
               if (_request != null)
-                TextButton(onPressed: _cancelRead, child: const Text('Hủy đọc')),
+                TextButton(
+                  onPressed: _cancelRead,
+                  child: const Text('Hủy đọc'),
+                ),
             ] else
               DataTransferAction(
                 label: parsed == null
@@ -679,7 +698,9 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                       final saved = await _collector.export(capture);
                       if (mounted) {
                         setState(
-                          () => _message = saved ? 'Tệp dữ liệu gốc đã được xuất' : '已取消导出',
+                          () => _message = saved
+                              ? 'Tệp dữ liệu gốc đã được xuất'
+                              : '已取消导出',
                         );
                       }
                     }),
@@ -712,7 +733,8 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
     final chapter =
         record['ep'] as String? ??
         (record['chapterId'] == null ? '未取得阅读章节' : '打开时重新匹配章节');
-    final subtitle = '${inShelf ? 'Kệ sách + lịch sử · ' : 'Chỉ lịch sử · '}$chapter';
+    final subtitle =
+        '${inShelf ? 'Kệ sách + lịch sử · ' : 'Chỉ lịch sử · '}$chapter';
     if (classic) {
       return ListTile(
         key: ValueKey('fanqie-record-${_recordKey(record)}'),

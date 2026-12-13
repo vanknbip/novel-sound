@@ -213,7 +213,7 @@ void main() {
       await pumpReaderAndSettle(tester);
       expect(_visibleRibbons(tester), isEmpty);
 
-      await _pull(tester, '添加');
+      await _pull(tester, 'Thêm');
       expect(find.text('已添加书签'), findsOneWidget);
       expect(_visibleRibbons(tester), hasLength(1));
       final added = (await bookmarks.loadBook(_bookId)).singleWhere(
@@ -236,7 +236,7 @@ void main() {
         0,
       );
 
-      await _pull(tester, '删除');
+      await _pull(tester, 'Xóa');
       expect(find.text('删除书签成功'), findsOneWidget);
       expect(find.text('已添加书签'), findsNothing);
       expect(_visibleRibbons(tester), isEmpty);
@@ -247,7 +247,7 @@ void main() {
       expect(bookmarks.removedKeys, unorderedEquals([added.key, extra.key]));
 
       // A fresh gesture must show addition again after the store notification.
-      await _pull(tester, '添加');
+      await _pull(tester, 'Thêm');
       expect(find.text('已添加书签'), findsOneWidget);
       expect(_visibleRibbons(tester), hasLength(1));
       await tester.drag(find.byType(PageView), const Offset(-310, 0));
@@ -292,7 +292,7 @@ void main() {
       await pumpReaderAndSettle(tester);
       final gate = Completer<void>();
       bookmarks.removeGate = gate.future;
-      await _pull(tester, '删除');
+      await _pull(tester, 'Xóa');
       expect(bookmarks.removedKeys, [first.key]);
       await tester.drag(find.byType(PageView), const Offset(-310, 0));
       await pumpReaderAndSettle(tester);
@@ -313,40 +313,44 @@ void main() {
     },
   );
 
-  for (final operation in ['添加', '删除']) {
+  for (final operation in ['Thêm', 'Xóa']) {
     testWidgets(
       'failed pull $operation keeps stored state and never reports success',
       (tester) async {
         final mark = _mark(0);
-        if (operation == '删除') await bookmarks.add(mark);
+        if (operation == 'Xóa') await bookmarks.add(mark);
         await _mount(tester, style, bookmarks, mode: 'paged');
-        bookmarks.failAdd = operation == '添加';
-        bookmarks.failRemove = operation == '删除';
+        bookmarks.failAdd = operation == 'Thêm';
+        bookmarks.failRemove = operation == 'Xóa';
         await _pull(tester, operation);
         expect(
-          find.text(operation == '添加' ? '书签保存失败，请重试' : '书签删除失败，请重试'),
+          find.text(
+            operation == 'Thêm'
+                ? 'Lưu dấu trang thất bại, vui lòng thử lại'
+                : 'Xóa dấu trang thất bại, vui lòng thử lại',
+          ),
           findsOneWidget,
         );
         expect(find.text('已添加书签'), findsNothing);
         expect(find.text('删除书签成功'), findsNothing);
         expect(
           _visibleRibbons(tester),
-          operation == '添加' ? isEmpty : hasLength(1),
+          operation == 'Thêm' ? isEmpty : hasLength(1),
         );
         expect(
           (await bookmarks.loadBook(_bookId)).map((mark) => mark.key),
-          operation == '添加' ? isEmpty : orderedEquals([mark.key]),
+          operation == 'Thêm' ? isEmpty : orderedEquals([mark.key]),
         );
         bookmarks.failAdd = false;
         bookmarks.failRemove = false;
         await _pull(tester, operation);
         expect(
-          find.text(operation == '添加' ? '已添加书签' : '删除书签成功'),
+          find.text(operation == 'Thêm' ? '已添加书签' : '删除书签成功'),
           findsOneWidget,
         );
         expect(
           _visibleRibbons(tester),
-          operation == '添加' ? hasLength(1) : isEmpty,
+          operation == 'Thêm' ? hasLength(1) : isEmpty,
         );
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());

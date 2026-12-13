@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +11,7 @@ import 'package:fqapp/models/series_detail.dart';
 import 'package:fqapp/pages/series_detail_page.dart';
 import 'package:fqapp/widgets/series_detail/series_detail_reviews.dart';
 import 'package:fqapp/widgets/player/story_player_panel.dart' show SeriesStatus;
+
 import 'support/fakes.dart';
 
 void main() {
@@ -70,7 +72,7 @@ void main() {
       expect(find.byKey(const Key('windows-detail-poster')), findsOneWidget);
       expect(find.text('8.7万热度'), findsOneWidget);
       expect(find.text('张三'), findsOneWidget);
-      expect(find.text('选集'), findsOneWidget);
+      expect(find.text('Chọn tập'), findsOneWidget);
       expect(find.text('31–60'), findsOneWidget);
       expect(find.text('剧评 · 1'), findsOneWidget);
       await tester.tap(find.text('31–60'));

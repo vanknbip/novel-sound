@@ -99,7 +99,10 @@ class AiBudgetService {
     }
     final effective = _settings.resolve(bookId);
     if (!effective.enabled) {
-      return const AiBudgetDecision(allowed: false, reason: 'Tối ưu đọc AI chưa bật');
+      return const AiBudgetDecision(
+        allowed: false,
+        reason: 'Tối ưu đọc AI chưa bật',
+      );
     }
     final day = dayKey();
     final displayCurrency = effective.global.costCurrency;

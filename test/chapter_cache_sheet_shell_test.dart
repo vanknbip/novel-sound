@@ -47,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(HomeSheetFrame), findsOneWidget);
     expect(find.byType(ReaderSettingsSheetFrame), findsNothing);
-    expect(find.text('章节缓存'), findsOneWidget);
+    expect(find.text('Cache chương'), findsOneWidget);
   });
 
   testWidgets('the reader shell follows the reading preset', (tester) async {
@@ -60,6 +60,6 @@ void main() {
     );
     expect(frame.preset, ReaderThemePreset.dark);
     expect(find.byType(HomeSheetFrame), findsNothing);
-    expect(find.text('章节缓存'), findsOneWidget);
+    expect(find.text('Cache chương'), findsOneWidget);
   });
 }

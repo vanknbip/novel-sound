@@ -101,7 +101,8 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       _versionMatches && _case.status == AiFeedbackStatus.active;
 
   String? get _editBlockedReason {
-    if (!_versionMatches) return 'Phiên bản nguyên văn đã thay đổi, tạm thời không thể chỉnh sửa nội dung';
+    if (!_versionMatches)
+      return 'Phiên bản nguyên văn đã thay đổi, tạm thời không thể chỉnh sửa nội dung';
     if (_case.status != AiFeedbackStatus.active) return '先恢复这条反馈才能编辑';
     return null;
   }
@@ -179,9 +180,8 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
 
   void _snack(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _run(Future<void> Function() action, {String? success}) async {
@@ -257,7 +257,10 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
     if (_busy) return;
     final text = _case.anchor.sourceText;
     if (text.isEmpty) {
-      _setNotice('Phản hồi này không có đoạn văn bản gốc khả dụng, không thể tự động định vị lại', error: true);
+      _setNotice(
+        'Phản hồi này không có đoạn văn bản gốc khả dụng, không thể tự động định vị lại',
+        error: true,
+      );
       return;
     }
     final positions = <int>[];
@@ -269,7 +272,10 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       from = index + text.length;
     }
     if (positions.isEmpty) {
-      _setNotice('Nội dung hiện tại không tìm thấy đoạn gốc này, hãy giữ làm lịch sử hoặc tự thêm lại phản hồi', error: true);
+      _setNotice(
+        'Nội dung hiện tại không tìm thấy đoạn gốc này, hãy giữ làm lịch sử hoặc tự thêm lại phản hồi',
+        error: true,
+      );
       return;
     }
     var selected = positions.first;
@@ -337,7 +343,10 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       return;
     }
     if (kind == AiFeedbackKind.good && _case.originalObservation == null) {
-      _setNotice('「Sửa hay」 phải đến từ một chỉnh sửa AI đã được xác thực', error: true);
+      _setNotice(
+        '「Sửa hay」 phải đến từ một chỉnh sửa AI đã được xác thực',
+        error: true,
+      );
       return;
     }
     final previous = _case.kind;
@@ -350,7 +359,8 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       final message = switch (kind) {
         AiFeedbackKind.good => 'Đổi thành 「Sửa tốt」 sẽ khóa cách sửa đã được công nhận lúc đó thành kết quả hiển thị, bản sửa AI mới chồng lấn với nó sẽ bị bỏ qua toàn bộ.',
         AiFeedbackKind.shouldNotChange => 'Đổi thành 「Không nên sửa」 sẽ khóa đoạn văn gốc này, bản sửa AI mới chồng lấn với nó sẽ bị bỏ qua toàn bộ.',
-        _ => 'Đổi thành 「${kind.label}」 sẽ hủy bảo vệ hiển thị hiện tại của phản hồi này.',
+        _ =>
+          'Đổi thành 「${kind.label}」 sẽ hủy bảo vệ hiển thị hiện tại của phản hồi này.',
       };
       final confirmed = await showSettingsConfirmDialog(
         context: context,
@@ -527,7 +537,11 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
           ),
           const SizedBox(height: 10),
         ],
-        AiQuoteBlock(label: 'Văn bản gốc', text: _case.anchor.sourceText, maxLines: 6),
+        AiQuoteBlock(
+          label: 'Văn bản gốc',
+          text: _case.anchor.sourceText,
+          maxLines: 6,
+        ),
         if (approved.isNotEmpty && approved != _case.anchor.sourceText) ...[
           const SizedBox(height: 8),
           AiQuoteBlock(label: 'AI sửa thành', text: approved, maxLines: 6),
@@ -551,7 +565,11 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
                 value: approved.isEmpty ? 'Chưa ghi lại' : approved,
               )
             else if (_case.kind == AiFeedbackKind.shouldNotChange)
-              const _FieldRow(title: 'Kết quả kỳ vọng', subtitle: 'Giữ nguyên văn bản gốc', value: 'Giữ nguyên văn bản gốc')
+              const _FieldRow(
+                title: 'Kết quả kỳ vọng',
+                subtitle: 'Giữ nguyên văn bản gốc',
+                value: 'Giữ nguyên văn bản gốc',
+              )
             else
               _FieldRow(
                 title: 'Văn bản kỳ vọng',
@@ -578,7 +596,11 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
                 ),
               )
             else
-              const SettingsRow(title: 'Bảo vệ hiển thị', subtitle: 'Chỉ dùng làm trường hợp kiểm thử hồi quy', value: 'Không'),
+              const SettingsRow(
+                title: 'Bảo vệ hiển thị',
+                subtitle: 'Chỉ dùng làm trường hợp kiểm thử hồi quy',
+                value: 'Không',
+              ),
           ],
         ),
         const SizedBox(height: 14),
@@ -614,7 +636,9 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
             _techOpen ? LucideIcons.chevron_up : LucideIcons.chevron_down,
             size: 16,
           ),
-          label: Text(_techOpen ? 'Thu gọn chi tiết kỹ thuật' : 'Chi tiết kỹ thuật'),
+          label: Text(
+            _techOpen ? 'Thu gọn chi tiết kỹ thuật' : 'Chi tiết kỹ thuật',
+          ),
         ),
         if (_techOpen) _technicalDetails(palette),
       ],
@@ -847,7 +871,10 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       ('Hash nội dung', _case.canonicalHash),
       if (protection != null) ('保护 ID', protection.protectionId),
       if (protection?.approvedEdit?.sourceEditIndex != null)
-        ('Số thứ tự edit nguồn bảo vệ', '${protection!.approvedEdit!.sourceEditIndex}'),
+        (
+          'Số thứ tự edit nguồn bảo vệ',
+          '${protection!.approvedEdit!.sourceEditIndex}',
+        ),
       if (runId is String) ('Lần chạy nguồn', runId),
       if (editIndex is int) ('Số thứ tự edit nguồn', '$editIndex'),
     ];

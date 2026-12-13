@@ -51,7 +51,7 @@ void main() {
   }
 
   Future<void> openMore(WidgetTester tester) async {
-    await tester.tap(find.byTooltip('更多'));
+    await tester.tap(find.byTooltip('Thêm'));
     await tester.pumpAndSettle();
   }
 
@@ -64,7 +64,7 @@ void main() {
       find.byKey(const ValueKey('player-more-danmaku-row')),
       findsOneWidget,
     );
-    expect(find.text('弹幕'), findsOneWidget);
+    expect(find.text('Bình luận chạy'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('player-more-danmaku-switch')));
     await tester.pumpAndSettle();
     expect(toggles, 1);
@@ -73,7 +73,7 @@ void main() {
         find.byKey(const ValueKey('player-more-danmaku-row')),
       ),
       matchesSemantics(
-        label: '弹幕',
+        label: 'Bình luận chạy',
         hasToggledState: true,
         isToggled: false,
         hasTapAction: true,
@@ -137,7 +137,7 @@ void main() {
       await portrait(tester);
       await tester.pumpWidget(app(danmaku: const [entry], onToggle: () {}));
       await tester.pump();
-      expect(find.byTooltip('返回'), findsOneWidget);
+      expect(find.byTooltip('Quay lại'), findsOneWidget);
       final bar = tester.getRect(find.byKey(const ValueKey('player-top-bar')));
       expect(tester.getRect(moving).top, greaterThanOrEqualTo(bar.bottom));
     },

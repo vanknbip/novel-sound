@@ -45,7 +45,7 @@ MediaItem _book(int i, {String prefix = '榜书'}) => MediaItem(
 
 HomeCell _rankCell() => HomeCell(
   showType: 511,
-  name: '排行榜',
+  name: 'Bảng xếp hạng',
   id: 'rank-1',
   style: const {},
   items: [for (var i = 1; i <= 12; i++) _book(i)],
@@ -305,7 +305,7 @@ void main() {
         expect(find.text('40%'), findsOneWidget);
         expect(tester.getSize(find.byType(ClassicHomeContinueRow)).height, 48);
         await tester.tap(find.text('榜书1'));
-        await tester.tap(find.bySemanticsLabel('隐藏继续阅读'));
+        await tester.tap(find.bySemanticsLabel('Ẩn mục đọc tiếp'));
         expect(opened, 1);
         expect(dismissed, 1);
         style.value = AppThemeStyle.archive;
@@ -366,7 +366,7 @@ void main() {
       expect(find.byType(HomeSectionHeader), findsOneWidget);
       expect(find.byType(HomeSectionLabel), findsNothing);
       expect(find.byType(HomeCode), findsNothing);
-      expect(find.text('完整榜单'), findsNothing);
+      expect(find.text('Bảng xếp hạng đầy đủ'), findsNothing);
       for (var i = 1; i <= 3; i++) {
         expect(find.text('TOP $i'), findsOneWidget);
         final card = find.byKey(ValueKey('rank:book:榜书-$i'));
@@ -402,7 +402,7 @@ void main() {
       expect(more, 1, reason: '文字左侧留白必须可点');
       await tester.tapAt(Offset(moreBox.center.dx, moreBox.bottom - 2));
       expect(more, 2, reason: '文字下方的热区必须可点');
-      await tester.tap(find.text('更多'));
+      await tester.tap(find.text('Thêm'));
       expect(more, 3);
       await tester.drag(
         find.byKey(const Key('classic_home_rank_rail')),
@@ -693,7 +693,7 @@ void main() {
 
     // 标签文字底部 → 排行榜标题顶部。旧值 37.5，中间一片空白。
     final tabText = tester.getRect(find.text('推荐').first);
-    final title = tester.getRect(find.text('排行榜').first);
+    final title = tester.getRect(find.text('Bảng xếp hạng').first);
     final gap = title.top - tabText.bottom;
     expect(gap, lessThanOrEqualTo(24), reason: '标签到排行榜标题空出了 $gap dp');
     expect(gap, greaterThan(12), reason: '压得太狠会贴着标签文字');
@@ -703,7 +703,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('home_category_1')));
     await tester.pumpAndSettle();
     expect(find.text('小说'), findsOneWidget);
-    expect(find.text('排行榜'), findsOneWidget);
+    expect(find.text('Bảng xếp hạng'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -741,7 +741,7 @@ void main() {
     // 标题文字底部 → 「推荐榜」文字顶部。#372 把「更多」的 48dp 热区塞进
     // 标题行、榜单标签的 48dp 热区居中排，这里曾空到 48.5dp。修复后标题
     // 行只由文字决定、下方 padding 归零，标签热区上下各留 12.7dp。0
-    final title = tester.getRect(find.text('排行榜').first);
+    final title = tester.getRect(find.text('Bảng xếp hạng').first);
     final board = tester.getRect(find.text('推荐榜').first);
     final gap = board.top - title.bottom;
     expect(gap, lessThanOrEqualTo(20), reason: '标题到榜单标签空出了 $gap dp');
@@ -788,7 +788,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: [for (var i = 1; i <= 9; i++) '榜单$i'],
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -819,7 +819,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: const ['推荐榜'],
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -833,7 +833,7 @@ void main() {
     // 只有一个榜单没有可选项：标签行不渲染，间距回退到 homeHeaderGap
     // 与「让开 48dp 热区」两者的较大值（约 25dp）。
     expect(find.text('推荐榜'), findsNothing);
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final card = tester.getRect(find.byKey(const ValueKey('rank:book:榜书-1')));
     final gap = card.top - title.bottom;
     expect(gap, inInclusiveRange(8, 32), reason: '单榜单标题到卡片空出了 $gap dp');
@@ -857,7 +857,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: [for (var i = 1; i <= 9; i++) '榜单$i'],
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -871,7 +871,7 @@ void main() {
     // 标签文字在 48dp 热区里左右各内缩 10dp；列表两端抵消这段内缩后，
     // 首个标签的文字应与标题、卡片封面落在同一条竖线上（修复前左端会
     // 多出 10dp 空位）。
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final first = tester.getRect(find.text('榜单1'));
     final firstCard = tester.getRect(
       find.byKey(const ValueKey('rank:book:榜书-1')),
@@ -920,11 +920,21 @@ void main() {
     // 2 字榜名：文字 26dp + 左右内缩 20dp < 48dp，热区盒恒为 48dp，
     // 标签位置与字体度量无关；9 个共 476dp（6 + 9×48 + 8×4 + 6），超出
     // 390dp 视口，标签行占满全宽（这正是「更多」热区会被遮住的真实场景）。
-    const boardNames = ['推荐', '完本', '新书', '飙升', '热搜', '口碑', '收藏', '连载', '完结'];
+    const boardNames = [
+      '推荐',
+      '完本',
+      '新书',
+      '飙升',
+      '热搜',
+      '口碑',
+      'Yêu thích',
+      '连载',
+      '完结',
+    ];
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: boardNames,
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -959,11 +969,21 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
     var more = 0;
-    const boardNames = ['推荐', '完本', '新书', '飙升', '热搜', '口碑', '收藏', '连载', '完结'];
+    const boardNames = [
+      '推荐',
+      '完本',
+      '新书',
+      '飙升',
+      '热搜',
+      '口碑',
+      'Yêu thích',
+      '连载',
+      '完结',
+    ];
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: boardNames,
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1020,7 +1040,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: boardNames,
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1057,7 +1077,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: [for (var i = 1; i <= 9; i++) '榜单$i'],
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1095,16 +1115,25 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
     var more = 0;
-    const boardNames = ['推荐', '完本', '新书', '飙升', '热搜', '口碑', '收藏', '连载', '完结'];
+    const boardNames = [
+      '推荐',
+      '完本',
+      '新书',
+      '飙升',
+      '热搜',
+      '口碑',
+      'Yêu thích',
+      '连载',
+      '完结',
+    ];
     await tester.pumpWidget(
       _classic(
         Builder(
           builder: (context) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(0.8)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(0.8)),
             child: ClassicHomeRankRail(
-              title: '排行榜',
+              title: 'Bảng xếp hạng',
               names: boardNames,
               selectedIndex: 0,
               books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1138,8 +1167,12 @@ void main() {
     // 分支（#384 之后下划线随 Column 对齐一起贴边是视觉回归）。
     final cases = <(List<String>, String, String)>[
       ([for (var i = 1; i <= 9; i++) '榜单$i'], '榜单1', '榜单9'),
-      (['推荐', '完本', '新书', '飙升', '热搜', '口碑', '收藏', '连载', '完结'], '推荐', '完结'),
-      (['榜', '单', '剧', '新', '热', '收', '连', '完', '终'], '榜', '终'),
+      (
+        ['推荐', '完本', '新书', '飙升', '热搜', '口碑', 'Yêu thích', '连载', '完结'],
+        '推荐',
+        '完结',
+      ),
+      (['榜', '单', '剧', 'Mới', '热', '收', '连', '完', '终'], '榜', '终'),
     ];
     void expectCentered(String label) {
       final text = tester.getRect(find.text(label));
@@ -1174,7 +1207,7 @@ void main() {
           ClassicHomeRankRail(
             // 每轮换 key：否则 element 复用会带着上一轮滚到最右的位置。
             key: ValueKey('rank-indicator-$first'),
-            title: '排行榜',
+            title: 'Bảng xếp hạng',
             names: names,
             selectedIndex: 0,
             books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1197,13 +1230,23 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(390, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
-    const boardNames = ['推荐', '完本', '新书', '飙升', '热搜', '口碑', '收藏', '连载', '完结'];
+    const boardNames = [
+      '推荐',
+      '完本',
+      '新书',
+      '飙升',
+      '热搜',
+      '口碑',
+      'Yêu thích',
+      '连载',
+      '完结',
+    ];
     var selected = 0;
     await tester.pumpWidget(
       _classic(
         StatefulBuilder(
           builder: (context, setState) => ClassicHomeRankRail(
-            title: '排行榜',
+            title: 'Bảng xếp hạng',
             names: boardNames,
             selectedIndex: selected,
             books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1236,9 +1279,8 @@ void main() {
     Color indicatorColor(String name) =>
         (_boardIndicatorWidget(tester, name).decoration! as BoxDecoration)
             .color!;
-    final ink = HomePalette.of(
-      tester.element(find.byType(ClassicHomeRankRail)),
-    ).ink;
+    final ink = HomePalette.of(tester.element(find.byType(ClassicHomeRankRail)))
+        .ink;
     expect(indicatorColor(mid), Colors.transparent, reason: '未选中标签不应有下划线');
     expect(indicatorColor(boardNames.first), ink, reason: '初始选中第 0 个');
     final beforeRect = _boardIndicator(tester, mid);
@@ -1275,7 +1317,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: [for (var i = 1; i <= 3; i++) '榜单$i'],
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1304,14 +1346,24 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
     var more = 0;
-    const boardNames = ['推荐', '完本', '新书', '飙升', '热搜', '口碑', '收藏', '连载', '完结'];
+    const boardNames = [
+      '推荐',
+      '完本',
+      '新书',
+      '飙升',
+      '热搜',
+      '口碑',
+      'Yêu thích',
+      '连载',
+      '完结',
+    ];
     await tester.pumpWidget(
       _classic(
         SingleChildScrollView(
           child: Column(
             children: [
               ClassicHomeRankRail(
-                title: '排行榜',
+                title: 'Bảng xếp hạng',
                 names: boardNames,
                 selectedIndex: 0,
                 books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1327,7 +1379,7 @@ void main() {
       ),
     );
     final moreRect = _moreRect(tester);
-    final titleTop = tester.getRect(find.text('排行榜')).top;
+    final titleTop = tester.getRect(find.text('Bảng xếp hạng')).top;
     final railLeft = tester.getRect(find.text('推荐')).left;
     // 重叠带（y ≈ 40）在标签行的命中路径里，但竖向拖动应由外层页面
     // 赢得竞技场：标签行只认水平方向，竖向不能被它截走，也不能点中「更多」。
@@ -1337,7 +1389,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      tester.getRect(find.text('排行榜')).top,
+      tester.getRect(find.text('Bảng xếp hạng')).top,
       lessThan(titleTop - 100),
       reason: '重叠带内的竖向拖动应滚动页面',
     );
@@ -1358,12 +1410,11 @@ void main() {
       _classic(
         Builder(
           builder: (context) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(1.5)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(1.5)),
             child: ClassicHomeRankRail(
-              title: '排行榜',
-              names: const ['榜', '单', '剧', '新', '热', '收', '连', '完', '终'],
+              title: 'Bảng xếp hạng',
+              names: const ['榜', '单', '剧', 'Mới', '热', '收', '连', '完', '终'],
               selectedIndex: 0,
               books: [for (var i = 1; i <= 3; i++) _book(i)],
               loading: false,
@@ -1378,7 +1429,7 @@ void main() {
     // 1.5× 下单字文字 19.5dp > 16dp：指示条不再被夹窄，且首标签仍贴
     // gutter（盒宽 48 > 文字 + 内缩）。19.5dp 依赖 flutter_test 默认字体
     // （每字宽 = 字号）这一前提，换字体后需重算。
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final viewport = tester.getRect(find.byType(SingleChildScrollView));
     expect(viewport.right, closeTo(_moreRect(tester).left - 12, 1));
     final first = tester.getRect(find.text('榜'));
@@ -1403,7 +1454,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           // index 0 走 start，index 1 同时是 end（names.length − 1）。
           names: const ['推荐榜', '完本榜'],
           selectedIndex: 0,
@@ -1417,7 +1468,7 @@ void main() {
     );
     // 2 个标签内容约 134dp 不满屏：视口 shrink-wrap 到内容宽，首标签
     // 贴左 gutter、末标签贴视口右缘的 gutter（不是屏幕右缘）。
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final viewport = tester.getSize(find.byType(SingleChildScrollView));
     expect(
       tester.getRect(find.text('推荐榜')).left,
@@ -1442,7 +1493,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: const ['推荐榜', '完本榜'],
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1454,7 +1505,7 @@ void main() {
         ),
       ),
     );
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     expect(title.left, 8, reason: '标题应使用传入的 gutter 8');
     expect(
       tester.getRect(find.text('推荐榜')).left,
@@ -1483,7 +1534,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           // 单字文字宽 13dp，内容宽 33dp < 48dp 的触控盒：若内容居中，
           // 文字会被推到 6 + (48 − 13) / 2 = 23.5dp（偏 7.5dp）。
           names: const ['榜', '单', '剧'],
@@ -1496,7 +1547,7 @@ void main() {
         ),
       ),
     );
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final first = tester.getRect(find.text('榜'));
     expect(
       first.left,
@@ -1513,11 +1564,11 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           // 单字：盒宽仍是 48dp（内容 33dp < 48dp），9 个共 476dp 可滚动。
           // 末标签走 end 分支；若改回居中，文字右缘会比 gutter 多出
           // (48 − 13) / 2 − 10 = 7.5dp，closeTo(…, 1) 会立刻失败。
-          names: const ['榜', '单', '剧', '新', '热', '收', '连', '完', '终'],
+          names: const ['榜', '单', '剧', 'Mới', '热', '收', '连', '完', '终'],
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
           loading: false,
@@ -1527,7 +1578,7 @@ void main() {
         ),
       ),
     );
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final viewport = tester.getRect(find.byType(SingleChildScrollView));
     expect(viewport.right, closeTo(_moreRect(tester).left - 12, 1));
     await tester.drag(find.text('榜'), const Offset(-1600, 0));
@@ -1550,14 +1601,13 @@ void main() {
         _classic(
           Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(scale)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
               child: ClassicHomeRankRail(
                 // 每轮换 key：否则 element 复用会带着上一轮滚到最右的
                 // 位置，首标签还在屏外，左缘断言失去意义。
                 key: ValueKey('rank-rail-scale-$scale'),
-                title: '排行榜',
+                title: 'Bảng xếp hạng',
                 names: [for (var i = 1; i <= 9; i++) '榜单$i'],
                 selectedIndex: 0,
                 books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1570,7 +1620,7 @@ void main() {
           ),
         ),
       );
-      final title = tester.getRect(find.text('排行榜'));
+      final title = tester.getRect(find.text('Bảng xếp hạng'));
       final first = tester.getRect(find.text('榜单1'));
       expect(
         first.left,
@@ -1602,11 +1652,10 @@ void main() {
       _classic(
         Builder(
           builder: (context) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(2.0)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(2.0)),
             child: ClassicHomeRankRail(
-              title: '排行榜',
+              title: 'Bảng xếp hạng',
               names: const [
                 '推荐',
                 '完本',
@@ -1614,7 +1663,7 @@ void main() {
                 '飙升',
                 '热搜',
                 '口碑',
-                '收藏',
+                'Yêu thích',
                 '连载',
                 '完结',
               ],
@@ -1632,7 +1681,7 @@ void main() {
         ),
       ),
     );
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final viewport = tester.getRect(find.byType(SingleChildScrollView));
     expect(viewport.right, closeTo(_moreRect(tester).left - 12, 1));
     final first = tester.getRect(find.text('推荐'));
@@ -1665,7 +1714,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: [for (var i = 1; i <= 9; i++) '榜单$i'],
           selectedIndex: 0,
           books: [for (var i = 1; i <= 3; i++) _book(i)],
@@ -1676,7 +1725,7 @@ void main() {
         ),
       ),
     );
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final viewport = tester.getRect(find.byType(SingleChildScrollView));
     expect(viewport.right, closeTo(_moreRect(tester).left - 12, 1));
     final first = tester.getRect(find.text('榜单1'));
@@ -1699,7 +1748,7 @@ void main() {
     await tester.pumpWidget(
       _classic(
         ClassicHomeRankRail(
-          title: '排行榜',
+          title: 'Bảng xếp hạng',
           names: [for (var i = 1; i <= 9; i++) '榜单$i'],
           selectedIndex: 0,
           books: const [],
@@ -1712,7 +1761,7 @@ void main() {
     );
     // 数据未到时标签行照常渲染：对齐规则与 loading 无关，不能被加载分支
     // 吃掉。转圈是无限动画，这里不能用 pumpAndSettle。
-    final title = tester.getRect(find.text('排行榜'));
+    final title = tester.getRect(find.text('Bảng xếp hạng'));
     final viewport = tester.getRect(find.byType(SingleChildScrollView));
     expect(viewport.right, closeTo(_moreRect(tester).left - 12, 1));
     final first = tester.getRect(find.text('榜单1'));
@@ -1745,7 +1794,7 @@ void main() {
         _classic(
           ClassicHomeRankRail(
             key: ValueKey('rank-rail-loading-$label'),
-            title: '排行榜',
+            title: 'Bảng xếp hạng',
             names: names,
             selectedIndex: 0,
             books: const [],
@@ -1767,7 +1816,7 @@ void main() {
         findsNothing,
         reason: '$label：loading 态不应渲染卡片列表',
       );
-      expect(find.text('排行榜'), findsOneWidget);
+      expect(find.text('Bảng xếp hạng'), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
   });
@@ -1782,8 +1831,8 @@ void main() {
               children: [
                 const ClassicHomeFeedLoading(),
                 ClassicHomeFeedError(
-                  headline: '故事还在路上',
-                  message: '暂时无法加载推荐，稍后再试一次。',
+                  headline: 'Câu chuyện vẫn đang trên đường tới',
+                  message: 'Tạm thời không thể tải đề xuất, lát nữa thử lại.',
                   detail: 'offline',
                   onRetry: () async {},
                 ),
@@ -1796,11 +1845,11 @@ void main() {
         ),
       );
       expect(find.byType(HomeCode), findsNothing);
-      expect(find.text('正在刷新内容'), findsOneWidget);
+      expect(find.text('Đang làm mới nội dung'), findsOneWidget);
       expect(find.text('重试'), findsOneWidget);
-      expect(find.text('加载中...'), findsOneWidget);
+      expect(find.text('Đang tải...'), findsOneWidget);
       expect(find.text('加载失败，点击重试'), findsOneWidget);
-      expect(find.text('已显示全部内容'), findsOneWidget);
+      expect(find.text('Đã hiển thị toàn bộ nội dung'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

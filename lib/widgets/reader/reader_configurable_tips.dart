@@ -114,7 +114,8 @@ class ReaderConfigurableTips extends StatelessWidget {
                   File(image),
                   fit: BoxFit.contain,
                   errorBuilder: (_, error, _) => Semantics(
-                    label: 'Tải ảnh ${header ? 'Đầu trang' : 'Chân trang'} thất bại: $error',
+                    label:
+                        'Tải ảnh ${header ? 'Đầu trang' : 'Chân trang'} thất bại: $error',
                     child: Center(
                       child: Text(
                         'Tải ảnh ${header ? 'Đầu trang' : 'Chân trang'} thất bại, vui lòng chọn lại',

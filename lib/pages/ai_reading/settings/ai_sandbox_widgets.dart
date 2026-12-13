@@ -10,7 +10,8 @@ import '../../../widgets/home/home_design.dart';
 import 'ai_sandbox_request_page.dart';
 import 'ai_sandbox_style.dart';
 
-const aiSandboxSample = 'Anh ấy đả đợi ở cửa nửa tiếng.\n“Đệt, tôi thật sự chịu thua luôn.” Anh ấy thở dài.\nAnh ấy lấy điện thoại ra, mở ***** gửi tin nhắn cho bạn.';
+const aiSandboxSample =
+    'Anh ấy đả đợi ở cửa nửa tiếng.\n“Đệt, tôi thật sự chịu thua luôn.” Anh ấy thở dài.\nAnh ấy lấy điện thoại ra, mở ***** gửi tin nhắn cho bạn.';
 const aiSandboxExampleResponse =
     '{"edits":[{"original":"đả","replacement":"đã","category":"Lỗi chính tả","reason":"“đã” diễn tả hành động đã hoàn thành hoặc thời gian đã trôi qua."}]}';
 
@@ -236,9 +237,8 @@ class AiSandboxField extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: TextButtonTheme(
                     data: TextButtonThemeData(
-                      style: AiSandboxStyle(
-                        context,
-                      ).textButton(muted: true, size: 12),
+                      style: AiSandboxStyle(context)
+                          .textButton(muted: true, size: 12),
                     ),
                     child: action!,
                   ),
@@ -529,7 +529,11 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
         result.raw != null &&
         (result.request != null || widget.onValidate != null);
     final labels = valid
-        ? ['Xem trước nội dung', 'Chi tiết chỉnh sửa', if (showRawTab) 'JSON gốc']
+        ? [
+            'Xem trước nội dung',
+            'Chi tiết chỉnh sửa',
+            if (showRawTab) 'JSON gốc',
+          ]
         : <String>[];
     final muted = TextStyle(fontSize: 12, height: 1.5, color: palette.muted);
     return Column(

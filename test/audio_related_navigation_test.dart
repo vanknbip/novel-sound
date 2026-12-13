@@ -146,7 +146,7 @@ void main() {
     await _mount(tester, session);
     _openRelated(tester);
     await _flush(tester);
-    await tester.tap(find.byTooltip('下一章'));
+    await tester.tap(find.byTooltip('Chương tiếp theo'));
     await _flush(tester);
     release.complete();
     await _flush(tester);

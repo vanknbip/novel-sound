@@ -348,9 +348,8 @@ Future<void> _prepare(
 
 Widget _app(Widget child) => MaterialApp(
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(disableAnimations: true, highContrast: true),
+    data: MediaQuery.of(context)
+        .copyWith(disableAnimations: true, highContrast: true),
     child: PerformanceScope(
       preferences: const PerformancePreferences(enabled: true),
       explicitReduceMotion: true,
@@ -400,7 +399,7 @@ Future<Finder> _openAiPanel(WidgetTester tester) async {
   );
   onAi!();
   await pumpReaderAndSettle(tester);
-  final toggle = find.widgetWithText(SwitchListTile, '本次看原文');
+  final toggle = find.widgetWithText(SwitchListTile, 'Xem nguyên văn lần này');
   expect(toggle, findsOneWidget);
   await tester.ensureVisible(toggle);
   await pumpReaderAndSettle(tester);

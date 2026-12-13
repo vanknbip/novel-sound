@@ -276,9 +276,8 @@ class ReaderMenuSettings {
   Map<String, dynamic> toJson() => effective.toJson();
 
   factory ReaderMenuSettings.fromJson(Object? raw) => ReaderMenuSettings(
-    config: ReaderConfigValues(
-      defaults,
-    ).update(_sanitizeLegacy(ReaderConfigValues.fromJson(raw).values)),
+    config: ReaderConfigValues(defaults)
+        .update(_sanitizeLegacy(ReaderConfigValues.fromJson(raw).values)),
   );
 
   static Map<String, dynamic> _sanitizeLegacy(Map<String, dynamic> raw) {

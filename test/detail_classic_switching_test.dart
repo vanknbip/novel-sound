@@ -61,7 +61,7 @@ void main() {
 
       // Park the 目录 section exactly at the top: the section exists in both
       // layouts, so the anchor is the content the user is looking at.
-      final reviews = find.text('目录');
+      final reviews = find.text('Mục lục');
       expect(reviews, findsOneWidget);
       await _scrollToTop(tester, reviews, 'detail_scroll');
       final classicOffset = _offset(tester, 'detail_scroll');
@@ -142,7 +142,7 @@ void main() {
       expect(tester.takeException(), isNull);
       // The classic page only previews current ±1, so the fallback is the whole
       // 目录 section (the old preview heading), not a fabricated row.
-      final heading = find.text('目录');
+      final heading = find.text('Mục lục');
       expect(heading, findsOneWidget);
       final dy = _viewportDy(tester, heading, 'detail_scroll');
       expect(dy, greaterThanOrEqualTo(0));
@@ -167,26 +167,26 @@ void main() {
       await tester.pump();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(_synopsisMaxLines(tester), isNull);
 
       await store.select(AppThemeStyle.archive);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(_synopsisMaxLines(tester), isNull);
 
       await store.select(AppThemeStyle.classic);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(_synopsisMaxLines(tester), isNull);
 
       // The very same value drives both renderers: folding in one folds both.
       await tester.tap(find.byKey(const Key('detail_description_toggle')));
       await tester.pumpAndSettle();
-      expect(find.text('展开全部'), findsOneWidget);
+      expect(find.text('Mở rộng tất cả'), findsOneWidget);
       await store.select(AppThemeStyle.archive);
       await tester.pumpAndSettle();
-      expect(find.text('展开全部'), findsOneWidget);
+      expect(find.text('Mở rộng tất cả'), findsOneWidget);
       expect(_synopsisMaxLines(tester), 3);
     });
 
@@ -205,11 +205,11 @@ void main() {
       await tester.pump();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
 
       await store.select(AppThemeStyle.classic);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(_synopsisMaxLines(tester), isNull);
     });
 
@@ -243,7 +243,7 @@ void main() {
       await tester.pump();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
 
       // Pull to refresh: same book, different payload → collapsed again.
       await tester.drag(
@@ -259,7 +259,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(calls, 2);
       expect(find.text('另一本书的简介。'), findsOneWidget);
-      expect(find.text('收起'), findsNothing);
+      expect(find.text('Thu gọn'), findsNothing);
     });
   });
 
@@ -756,7 +756,7 @@ void main() {
       final store = await _pumpDetail(tester, size: const Size(393, 440));
       addTearDown(store.dispose);
 
-      final directory = find.text('目录');
+      final directory = find.text('Mục lục');
       expect(directory, findsOneWidget);
       await _scrollToTop(tester, directory, 'detail_scroll');
       expect(

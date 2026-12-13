@@ -39,11 +39,11 @@ void main() {
       await tester.pumpAndSettle();
       final row = find.byKey(const ValueKey('reader-scroll-chapter-mode'));
       expect(row, findsOneWidget);
-      expect(find.text('跨章'), findsOneWidget);
+      expect(find.text('Xuyên chương'), findsOneWidget);
       // 跨章设置紧跟转页 chips，位于自动翻页之前。
       expect(
         tester.getRect(row).top,
-        greaterThan(tester.getRect(find.text('仿真')).bottom),
+        greaterThan(tester.getRect(find.text('Mô phỏng')).bottom),
       );
       expect(
         tester.getRect(row).bottom,

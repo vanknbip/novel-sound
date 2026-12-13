@@ -18,7 +18,11 @@ void main() {
     final sent = <Uri>[];
     final transport = MockClient((request) async {
       sent.add(request.url);
-      return envelope({'book_id': 'book', 'book_name': '书名', 'tones': '2, 3'});
+      return envelope({
+        'book_id': 'book',
+        'book_name': 'Tên sách',
+        'tones': '2, 3',
+      });
     });
     addTearDown(transport.close);
     final api = ApiClient(client: transport, baseUrl: base);
@@ -27,7 +31,7 @@ void main() {
     expect(voices.map((voice) => voice.id), ['0', '2', '3']);
 
     final detail = await api.bookDetail('book');
-    expect(detail.title, '书名');
+    expect(detail.title, 'Tên sách');
     expect(sent, hasLength(1), reason: 'voices and metadata share one detail');
 
     // The payload is a one-shot handoff, not a cache: a later refresh

@@ -30,7 +30,7 @@ void main() {
           if (tabType == 1) {
             return [
               SearchTab(
-                title: '综合',
+                title: 'Tổng hợp',
                 items: offset == 0
                     ? [for (var i = 0; i < 30; i++) _item('b$i', '小说 $i')]
                     : [_item('b30', '末页小说')],
@@ -72,7 +72,7 @@ void main() {
         const Offset(300, 0),
       );
       await tester.pumpAndSettle();
-      await tester.tap(searchSegment('综合'));
+      await tester.tap(searchSegment('Tổng hợp'));
       await tester.pumpAndSettle();
       expect(requests, hasLength(3));
       await tester.drag(find.byType(CustomScrollView), const Offset(0, -3000));

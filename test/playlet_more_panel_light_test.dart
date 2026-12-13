@@ -22,8 +22,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('弹幕设置'), findsOneWidget);
-      await tester.tap(find.text('弹幕设置'));
+      expect(find.text('Cài đặt bình luận chạy'), findsOneWidget);
+      await tester.tap(find.text('Cài đặt bình luận chạy'));
       await tester.pumpAndSettle();
       expect(opened, 1);
       expect(tester.takeException(), isNull);
@@ -44,8 +44,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('弹幕设置'), findsNothing);
-      expect(find.text('弹幕'), findsOneWidget);
+      expect(find.text('Cài đặt bình luận chạy'), findsNothing);
+      expect(find.text('Bình luận chạy'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -71,14 +71,14 @@ void main() {
       isTrue,
     );
     // 开关行不关闭面板：点完不重开面板，开关必须立刻显示关闭。
-    await tester.tap(find.text('弹幕'));
+    await tester.tap(find.text('Bình luận chạy'));
     await tester.pump();
     expect(toggles, 1);
     expect(
       tester.getSemantics(row).flagsCollection.isToggled == ui.Tristate.isTrue,
       isFalse,
     );
-    await tester.tap(find.text('弹幕'));
+    await tester.tap(find.text('Bình luận chạy'));
     await tester.pump();
     expect(toggles, 2);
     expect(
@@ -116,7 +116,7 @@ void main() {
       isFalse,
     );
     // 同步后点击应从父级当前值翻转，而不是从旧 State 的旧值翻转。
-    await tester.tap(find.text('弹幕'));
+    await tester.tap(find.text('Bình luận chạy'));
     await tester.pump();
     expect(toggles, 1);
     expect(
@@ -203,7 +203,7 @@ void main() {
     expect(panel, findsOneWidget);
     expect(find.text('倍速'), findsOneWidget);
     expect(find.text('1.25x'), findsOneWidget);
-    expect(find.text('清晰度'), findsOneWidget);
+    expect(find.text('Độ phân giải'), findsOneWidget);
     expect(find.text('720P'), findsOneWidget);
     for (final label in ['0.75x', '1x', '1.5x', '2x', '3x']) {
       expect(find.text(label), findsNothing, reason: '$label 不该内联在面板里');
@@ -215,7 +215,7 @@ void main() {
     // 面板收起后重开，清晰度行走同一条路。
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('清晰度'));
+    await tester.tap(find.text('Độ phân giải'));
     await tester.pumpAndSettle();
     expect(qualities, 1);
     expect(tester.takeException(), isNull);
@@ -231,7 +231,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('倍速'), findsNothing);
-    expect(find.text('清晰度'), findsNothing);
+    expect(find.text('Độ phân giải'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -241,7 +241,7 @@ void main() {
       const MaterialApp(home: Scaffold(body: PlayletMorePanelLight())),
     );
     await tester.pumpAndSettle();
-    expect(find.text('画面撑满'), findsNothing);
+    expect(find.text('Kéo giãn đầy khung hình'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

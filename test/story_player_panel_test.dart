@@ -50,7 +50,7 @@ void main() {
     // 官方面板没有搜索、没有「正在播放/找集」工具行（`catalogdialog/v2`）。
     expect(find.byType(TextField), findsNothing);
     expect(find.text('找集'), findsNothing);
-    expect(find.textContaining('正在播放'), findsNothing);
+    expect(find.textContaining('Đang phát'), findsNothing);
     // 打开面板不暂停播放（官方 `k.smali` H0 无 pause）。
     expect(fixture.player.calls, callsBefore);
 

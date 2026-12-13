@@ -37,7 +37,10 @@ class WicHeifDecoder {
       });
       final png = result?['png'];
       if (png is! Uint8List || png.length < 8) {
-        throw const ReaderImageFailure('Kết quả giải mã minh họa không hợp lệ', retryable: false);
+        throw const ReaderImageFailure(
+          'Kết quả giải mã minh họa không hợp lệ',
+          retryable: false,
+        );
       }
       return png;
     } on MissingPluginException {

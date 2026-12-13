@@ -32,7 +32,7 @@ void main() {
     expect(find.text('旧内容'), findsOneWidget);
     expect(tester.widget<TextField>(find.byType(TextField)).style, isNull);
     await tester.enterText(find.byType(TextField), '新的完整提示词');
-    await tester.tap(find.text('保存'));
+    await tester.tap(find.text('Lưu'));
     await tester.pumpAndSettle();
     expect(result, '新的完整提示词');
   });
@@ -47,8 +47,10 @@ void main() {
               onPressed: () async {
                 result = await Navigator.of(context).push<String>(
                   MaterialPageRoute(
-                    builder: (_) =>
-                        const AiPromptEditorPage(title: '编辑本书提示词', initial: ''),
+                    builder: (_) => const AiPromptEditorPage(
+                      title: 'Chỉnh sửa prompt của cuốn này',
+                      initial: '',
+                    ),
                   ),
                 );
               },
@@ -60,9 +62,9 @@ void main() {
     );
     await tester.tap(find.text('打开'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('保存'));
+    await tester.tap(find.text('Lưu'));
     await tester.pump();
-    expect(find.text('提示词不能为空'), findsOneWidget);
+    expect(find.text('Prompt không được để trống'), findsOneWidget);
     expect(result, isNull);
   });
 
@@ -77,7 +79,7 @@ void main() {
                 result = await Navigator.of(context).push<String>(
                   MaterialPageRoute(
                     builder: (_) => const AiPromptEditorPage(
-                      title: '编辑全局提示词',
+                      title: 'Chỉnh sửa prompt toàn cục',
                       initial: '旧内容',
                       allowEmpty: true,
                     ),
@@ -93,7 +95,7 @@ void main() {
     await tester.tap(find.text('打开'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '');
-    await tester.tap(find.text('保存'));
+    await tester.tap(find.text('Lưu'));
     await tester.pumpAndSettle();
     expect(result, '');
   });

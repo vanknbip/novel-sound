@@ -1,4 +1,5 @@
 import 'platform_channel.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -21,7 +22,10 @@ class ExportTarget {
 
 /// Thrown when the platform could not store the exported text.
 class ExportWriteException implements Exception {
-  const ExportWriteException([this.message = 'Ghi thất bại', this.cancelled = false]);
+  const ExportWriteException([
+    this.message = 'Ghi thất bại',
+    this.cancelled = false,
+  ]);
 
   final String message;
   final bool cancelled;
@@ -69,7 +73,9 @@ class PlatformTxtSink implements TxtSink {
       );
     } on MissingPluginException {
       // Hosts without a registered adapter must never report success.
-      throw const ExportWriteException('Nền tảng hiện tại không hỗ trợ xuất vào Downloads');
+      throw const ExportWriteException(
+        'Nền tảng hiện tại không hỗ trợ xuất vào Downloads',
+      );
     }
     final path = result?['path'];
     if (path is! String || path.isEmpty) {
@@ -154,13 +160,17 @@ class BookTxtExport extends ValueNotifier<BookTxtExportState> {
       chapters = await directoryLoader(bookId).timeout(timeout);
     } catch (_) {
       if (_alive(job)) {
-        value = const BookTxtExportState(message: 'Xuất thất bại: lấy mục lục thất bại, vui lòng kiểm tra mạng rồi thử lại');
+        value = const BookTxtExportState(
+          message: 'Xuất thất bại: lấy mục lục thất bại, vui lòng kiểm tra mạng rồi thử lại',
+        );
       }
       return;
     }
     if (!_alive(job)) return;
     if (chapters.isEmpty) {
-      value = const BookTxtExportState(message: 'Xuất thất bại: cuốn này không có chương nào để xuất');
+      value = const BookTxtExportState(
+        message: 'Xuất thất bại: cuốn này không có chương nào để xuất',
+      );
       return;
     }
 
@@ -224,7 +234,9 @@ class BookTxtExport extends ValueNotifier<BookTxtExportState> {
       );
     } catch (_) {
       if (_alive(job)) {
-        value = const BookTxtExportState(message: 'Xuất thất bại: ghi tệp thất bại, vui lòng thử lại');
+        value = const BookTxtExportState(
+          message: 'Xuất thất bại: ghi tệp thất bại, vui lòng thử lại',
+        );
       }
       return;
     }
@@ -263,7 +275,9 @@ class BookTxtExport extends ValueNotifier<BookTxtExportState> {
 }
 
 String _report(String title, ExportTarget target, int completed, int failed) {
-  final where = target.isPublic ? target.path : '${target.path} (thư mục riêng của ứng dụng)';
+  final where = target.isPublic
+      ? target.path
+      : '${target.path} (thư mục riêng của ứng dụng)';
   final missing = failed == 0 ? '' : '，$failed 章取文失败，已保留标题';
   return 'Đã xuất 《$title》$completed chương$missing\n$where';
 }

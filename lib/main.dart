@@ -110,40 +110,53 @@ Future<void> main() async {
   // 「Zone mismatch」并把它当成框架异常抛出来（真机 app.log 每次启动一条
   // `[E] framework: Zone mismatch`，2026-10-25），把真正的异常淹没在启动
   // 噪声里。因此整条启动流程收进同一个受保护的 Zone。
-  await runZonedGuarded(() async {
-    WidgetsFlutterBinding.ensureInitialized();
-    // Explicitly clear Android's previous auto-enter parameters before playback.
-    unawaited(PipService.instance.update(auto: false, width: 16, height: 9));
-    unawaited(
-      PlayerPreferences.disableAutomaticWindows().catchError(
-        (Object error, StackTrace stack) => AppLog.w(
-          'startup',
-          'Dọn cài đặt cũ của cửa sổ nhỏ tự động thất bại, tính năng vẫn bị buộc tắt',
+  await runZonedGuarded(
+    () async {
+      WidgetsFlutterBinding.ensureInitialized();
+      // Explicitly clear Android's previous auto-enter parameters before playback.
+      unawaited(PipService.instance.update(auto: false, width: 16, height: 9));
+      unawaited(
+        PlayerPreferences.disableAutomaticWindows().catchError(
+          (Object error, StackTrace stack) => AppLog.w(
+            'startup',
+            'Dọn cài đặt cũ của cửa sổ nhỏ tự động thất bại, tính năng vẫn bị buộc tắt',
+            error: error,
+            stack: stack,
+          ),
+        ),
+      );
+      // 装配失败不许挡住界面：记一条错误后照常 runApp，各页面自行退化。
+      try {
+        await _prepareRuntime();
+      } catch (error, stack) {
+        AppLog.e(
+          'main',
+          'Lắp ráp khởi động thất bại, tiếp tục gắn giao diện',
           error: error,
           stack: stack,
-        ),
-      ),
-    );
-    // 装配失败不许挡住界面：记一条错误后照常 runApp，各页面自行退化。
-    try {
-      await _prepareRuntime();
-    } catch (error, stack) {
-      AppLog.e('main', 'Lắp ráp khởi động thất bại, tiếp tục gắn giao diện', error: error, stack: stack);
-    }
-    // 首帧主题：本地数据还没读完就画骨架，会让「系统浅色 + 应用内强制深色 /
-    // 墨水屏」的用户先闪一整屏浅色。外观偏好只有几个键，读它比整包本地数据
-    // 快得多，所以先单独预热一次，再进 runApp。
-    //
-    // 但这条 I/O 走平台通道，不能无上限地挡住 runApp：超时就用默认值启动，
-    // `_loadLocalData` 后面还会再读一次并纠正。
-    await primeWithBudget(const Duration(milliseconds: 300));
-    runApp(const ProviderScope(child: FqApp()));
-    if (isMacOSDesktop && Platform.environment['FQAPP_MACOS_SMOKE'] == '1') {
-      WidgetsBinding.instance.waitUntilFirstFrameRasterized
-          .then((_) => stderr.writeln('fqapp: first frame rasterized'))
-          .ignore();
-    }
-  }, (error, stack) => AppLog.e('zone', 'Ngoại lệ bất đồng bộ chưa bắt', error: error, stack: stack));
+        );
+      }
+      // 首帧主题：本地数据还没读完就画骨架，会让「系统浅色 + 应用内强制深色 /
+      // 墨水屏」的用户先闪一整屏浅色。外观偏好只有几个键，读它比整包本地数据
+      // 快得多，所以先单独预热一次，再进 runApp。
+      //
+      // 但这条 I/O 走平台通道，不能无上限地挡住 runApp：超时就用默认值启动，
+      // `_loadLocalData` 后面还会再读一次并纠正。
+      await primeWithBudget(const Duration(milliseconds: 300));
+      runApp(const ProviderScope(child: FqApp()));
+      if (isMacOSDesktop && Platform.environment['FQAPP_MACOS_SMOKE'] == '1') {
+        WidgetsBinding.instance.waitUntilFirstFrameRasterized
+            .then((_) => stderr.writeln('fqapp: first frame rasterized'))
+            .ignore();
+      }
+    },
+    (error, stack) => AppLog.e(
+      'zone',
+      'Ngoại lệ bất đồng bộ chưa bắt',
+      error: error,
+      stack: stack,
+    ),
+  );
 }
 
 /// `runApp` 之前的运行时装配：桌面窗口回调、应用内日志、分享与 Rust 日志的桥。
@@ -180,9 +193,8 @@ Future<void> _prepareRuntime() async {
   // 插件回 false 表示没能调起选择器（没有可分享的应用），必须原样返回：
   // 「调不起来」与「已分享」是两件事。
   SharePlusLite.handler = ({required title, required text}) async {
-    final launched = await const AppMethodChannel(
-      'fqapp/share',
-    ).invokeMethod<bool>('shareText', {'title': title, 'text': text});
+    final launched = await const AppMethodChannel('fqapp/share')
+        .invokeMethod<bool>('shareText', {'title': title, 'text': text});
     return launched ?? false;
   };
   // Rust 核心日志的读取入口：日志页「Rust」视图读 runtime_dir/rust.log。
@@ -195,12 +207,22 @@ Future<void> _prepareRuntime() async {
             try {
               await BossKeyService.instance.shutdown();
             } catch (error, stack) {
-              AppLog.w('exit', 'Hủy đăng ký phím sếp trước khi thoát thất bại', error: error, stack: stack);
+              AppLog.w(
+                'exit',
+                'Hủy đăng ký phím sếp trước khi thoát thất bại',
+                error: error,
+                stack: stack,
+              );
             }
             try {
               await PlaybackHotkeyService.instance.shutdown();
             } catch (error, stack) {
-              AppLog.w('exit', 'Hủy đăng ký phím tắt phát chung trước khi thoát thất bại', error: error, stack: stack);
+              AppLog.w(
+                'exit',
+                'Hủy đăng ký phím tắt phát chung trước khi thoát thất bại',
+                error: error,
+                stack: stack,
+              );
             }
             DramaDownloader.instance.pauseAll();
             AudioDownloader.instance.pauseAll();
@@ -209,12 +231,22 @@ Future<void> _prepareRuntime() async {
               if (isMediaDesktop) await NativePlayer.pauseOthers();
             } catch (error, stack) {
               // 退出路径继续往下走，但失败要留痕：否则「关闭后还有声音」无从查起。
-              AppLog.w('exit', 'Tạm dừng trình phát trước khi thoát thất bại', error: error, stack: stack);
+              AppLog.w(
+                'exit',
+                'Tạm dừng trình phát trước khi thoát thất bại',
+                error: error,
+                stack: stack,
+              );
             }
             try {
               await BackendService.instance.stop();
             } catch (error, stack) {
-              AppLog.w('exit', 'Dừng backend trước khi thoát thất bại', error: error, stack: stack);
+              AppLog.w(
+                'exit',
+                'Dừng backend trước khi thoát thất bại',
+                error: error,
+                stack: stack,
+              );
             }
             await MultiDeviceSyncService.instance.shutdown();
           } finally {
@@ -242,7 +274,12 @@ Future<void> _loadLocalData() async {
     } catch (error, stack) {
       // 可选项失败时启动照常继续，但必须留下可检索的记录，否则一个永远
       // 打不开的可选 box 会以「某功能默默不生效」的形式表现出来。
-      AppLog.w('startup', 'Khởi tạo dữ liệu cục bộ tùy chọn thất bại, đã bỏ qua', error: error, stack: stack);
+      AppLog.w(
+        'startup',
+        'Khởi tạo dữ liệu cục bộ tùy chọn thất bại, đã bỏ qua',
+        error: error,
+        stack: stack,
+      );
     }
   }
 
@@ -361,7 +398,10 @@ Future<void> _loadLocalData() async {
   } catch (_) {
     // 监听连通性只为自动暂停下载；拿不到不构成启动失败，但值得留一条记录，
     // 否则「断网没自动暂停」会被当成下载器自己的 bug。
-    AppLog.w('startup', 'Đăng ký lắng nghe kết nối thất bại, tự động tạm dừng tải xuống không khả dụng');
+    AppLog.w(
+      'startup',
+      'Đăng ký lắng nghe kết nối thất bại, tự động tạm dừng tải xuống không khả dụng',
+    );
   }
   // 海报缓存的字节预算清扫：超额时删最旧的图。失败不影响任何页面。
   unawaited(PosterCache.instance.enforceBudget());
@@ -728,14 +768,22 @@ class _AppBootstrapState extends State<AppBootstrap> {
     try {
       await Clipboard.setData(ClipboardData(text: _failureDiagnostics));
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Đã sao chép chẩn đoán, vui lòng dán vào phản hồi sự cố')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Đã sao chép chẩn đoán, vui lòng dán vào phản hồi sự cố',
+          ),
+        ),
+      );
     } on PlatformException {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Sao chép thất bại, vui lòng thử lại hoặc nhấn giữ nhật ký bên dưới để sao chép')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Sao chép thất bại, vui lòng thử lại hoặc nhấn giữ nhật ký bên dưới để sao chép',
+          ),
+        ),
+      );
     }
   }
 
@@ -1218,7 +1266,9 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Giao diện UI đã nâng cấp'),
-        content: const Text('Phiên bản mới mặc định dùng giao diện hồ sơ. Muốn tiếp tục dùng giao diện cổ điển, có thể vào 「Cài đặt → Chủ đề giao diện」 để chuyển.'),
+        content: const Text(
+          'Phiên bản mới mặc định dùng giao diện hồ sơ. Muốn tiếp tục dùng giao diện cổ điển, có thể vào 「Cài đặt → Chủ đề giao diện」 để chuyển.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -1232,9 +1282,8 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
       ),
     );
     if (!mounted || goToTheme != true) return;
-    await Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => const ThemePage()));
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const ThemePage()));
   }
 
   Future<void> _resetProxyAndRetry() async {
@@ -1243,7 +1292,11 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
       await NetworkProxyPreferences.instance.save(const NetworkProxyConfig());
       if (mounted) await _startBackend();
     } catch (_) {
-      if (mounted) setState(() => _backendError = 'Lưu cấu hình proxy thất bại, vui lòng thử lại.');
+      if (mounted)
+        setState(
+          () =>
+              _backendError = 'Lưu cấu hình proxy thất bại, vui lòng thử lại.',
+        );
     }
   }
 
@@ -1508,7 +1561,11 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
                 if (isWindowsDesktop || isLinuxDesktop)
                   TextButton(
                     onPressed: _resetProxyAndRetry,
-                    child: Text(isLinuxDesktop ? 'Đặt lại proxy thành kết nối mặc định và thử lại' : 'Đặt lại proxy thành kết nối trực tiếp và thử lại'),
+                    child: Text(
+                      isLinuxDesktop
+                          ? 'Đặt lại proxy thành kết nối mặc định và thử lại'
+                          : 'Đặt lại proxy thành kết nối trực tiếp và thử lại',
+                    ),
                   ),
               ],
             ),

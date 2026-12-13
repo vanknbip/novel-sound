@@ -59,7 +59,7 @@ void main() {
       // The archive shell and its glass dock are gone.
       expect(find.byType(WenkuPage), findsNothing);
       expect(find.byType(DetailArchiveDock), findsNothing);
-      expect(find.text('书籍详情'), findsNothing);
+      expect(find.text('Chi tiết sách'), findsNothing);
       // Old AppBar title carries the book name.
       expect(
         tester
@@ -68,7 +68,7 @@ void main() {
         '凡人修仙传',
       );
       expect(find.text('忘语'), findsOneWidget);
-      expect(find.text('来源'), findsOneWidget);
+      expect(find.text('Nguồn'), findsOneWidget);
       expect(find.byKey(const Key('shuqi-intro')), findsOneWidget);
       expect(find.text('共 2 章'), findsOneWidget);
       expect(find.text('书旗'), findsNWidgets(2));
@@ -76,7 +76,7 @@ void main() {
       expect(find.byKey(const ValueKey('shuqi-chapter-0')), findsOneWidget);
       expect(find.byKey(const ValueKey('shuqi-chapter-1')), findsOneWidget);
       // 章名为占位 hint still shows when the toc has no real titles.
-      expect(find.text('（章名为占位）'), findsNothing);
+      expect(find.text('(tên chương tạm)'), findsNothing);
     });
 
     testWidgets('a toc failure keeps the book and retries in place', (
@@ -106,12 +106,12 @@ void main() {
       expect(find.text('忘语'), findsOneWidget);
       expect(find.byKey(const Key('shuqi-intro')), findsOneWidget);
       expect(find.text('目录未加载'), findsOneWidget);
-      expect(find.text('加载失败，请稍后重试'), findsOneWidget);
+      expect(find.text('Tải thất bại, vui lòng thử lại sau'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('shuqi-toc-retry')));
       await tester.pumpAndSettle();
       expect(tocCalls, 2);
-      expect(find.text('加载失败，请稍后重试'), findsNothing);
+      expect(find.text('Tải thất bại, vui lòng thử lại sau'), findsNothing);
       expect(find.text('共 2 章'), findsOneWidget);
       expect(find.byKey(const ValueKey('shuqi-chapter-1')), findsOneWidget);
     });
@@ -278,7 +278,7 @@ void main() {
       // Same State: no reload when the shell changes.
       expect(calls, ['book:34078', 'toc:34078']);
       expect(find.byType(WenkuPage), findsOneWidget);
-      expect(find.text('书籍详情'), findsOneWidget);
+      expect(find.text('Chi tiết sách'), findsOneWidget);
       expect(find.byType(DetailArchiveDock), findsOneWidget);
 
       await store.select(AppThemeStyle.classic);
@@ -299,13 +299,13 @@ void main() {
       expect(find.byKey(const Key('author-classic-page')), findsOneWidget);
       expect(find.byType(ArchiveFeaturePage), findsNothing);
       expect(find.byType(HomeBackButton), findsOneWidget);
-      expect(find.text('作者作品'), findsNothing);
-      expect(find.text('作者'), findsOneWidget);
+      expect(find.text('Tác phẩm của tác giả'), findsNothing);
+      expect(find.text('Tác giả'), findsOneWidget);
       expect(find.byKey(const Key('author_name')), findsOneWidget);
       expect(find.text('作家Lv.5'), findsOneWidget);
       expect(find.text('2.1万粉丝 · 5 部作品'), findsOneWidget);
       expect(find.byKey(const Key('author_description')), findsOneWidget);
-      expect(find.text('全部作品'), findsOneWidget);
+      expect(find.text('Tất cả tác phẩm'), findsOneWidget);
       // Works are the home cards, not the archive rows.
       expect(find.byType(HomeMediaCard), findsNWidgets(2));
       expect(find.byType(SliverGrid), findsOneWidget);

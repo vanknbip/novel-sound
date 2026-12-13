@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:fqapp/services/desktop_platform.dart';
 import 'package:fqapp/services/native_player.dart';
@@ -320,7 +321,11 @@ void main() {
 
     // 取流在 messenger 取值之前完成，异常落到 catch 时 messenger 还是 null：
     // 不补取一次，用户什么提示都看不到。
-    expect(find.text('本集暂时无法收听'), findsOneWidget, reason: '取流抛异常必须有可见提示');
+    expect(
+      find.text('Tập này tạm thời không thể nghe'),
+      findsOneWidget,
+      reason: '取流抛异常必须有可见提示',
+    );
   });
 
   testWidgets('换集建播放器失败时释放新播放器，且不再驱动已释放的旧播放器', (tester) async {
@@ -363,7 +368,7 @@ void main() {
     created.first.completedEvents.add(true);
     await tester.pumpAndSettle();
     expect(created, hasLength(2));
-    expect(find.text('本集暂时无法收听'), findsOneWidget);
+    expect(find.text('Tập này tạm thời không thể nghe'), findsOneWidget);
     expect(created[1].disposed, isTrue, reason: 'create 失败的新播放器必须被释放，不能泄漏');
 
     // 旧播放器已被释放，`_player` 必须不再指向它：点播放不能驱动旧句柄。

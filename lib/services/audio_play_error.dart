@@ -22,9 +22,16 @@ String? audioPlayErrorMessage(Object error, {bool switchedTone = false}) {
   }
   final message = error is ApiException ? error.message : error.toString();
   if (message.contains('NO_THIS_TONE')) {
-    return switchedTone ? 'Giọng đọc này của chương này đã bị gỡ xuống, đã đổi sang giọng đọc khác cho bạn' : 'Giọng đọc này của chương này đã bị gỡ xuống';
+    return switchedTone
+        ? 'Giọng đọc này của chương này đã bị gỡ xuống, đã đổi sang giọng đọc khác cho bạn'
+        : 'Giọng đọc này của chương này đã bị gỡ xuống';
   }
-  const reviewMarkers = <String>['Kiểm duyệt', 'UNDER_REVIEW', 'AUDITING', 'REVIEWING'];
+  const reviewMarkers = <String>[
+    'Kiểm duyệt',
+    'UNDER_REVIEW',
+    'AUDITING',
+    'REVIEWING',
+  ];
   for (final marker in reviewMarkers) {
     if (message.contains(marker)) return '本章正在审核中，请先看其他章节';
   }

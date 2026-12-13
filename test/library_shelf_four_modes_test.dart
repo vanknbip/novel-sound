@@ -204,7 +204,7 @@ void main() {
     await tester.runAsync(() => ShelfGroupStore.instance.addGroup('空分类'));
     await tester.pumpAndSettle();
     await _chooseCategory(tester, '空分类');
-    expect(find.text('没有符合筛选的书籍'), findsOneWidget);
+    expect(find.text('Không có sách nào khớp bộ lọc'), findsOneWidget);
     await tester.tap(find.byKey(const Key('shelf-clear-filters')));
     await tester.pumpAndSettle();
     expect(_rowKeys(tester), hasLength(2));

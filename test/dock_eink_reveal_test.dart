@@ -26,7 +26,7 @@ void main() {
     id: id,
     title: '$id 作品',
     cover: '',
-    author: '作者',
+    author: 'Tác giả',
     badge: '',
     ep: '',
     kind: 'book',

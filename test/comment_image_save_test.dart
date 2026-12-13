@@ -315,14 +315,14 @@ void main() {
           find.byKey(const ValueKey('comment-image-save-action')),
           findsOneWidget,
         );
-        expect(find.text('保存图片'), findsOneWidget);
+        expect(find.text('Lưu hình ảnh'), findsOneWidget);
 
         await tester.tap(
           find.byKey(const ValueKey('comment-image-save-action')),
         );
         await tester.pumpAndSettle();
         expect(sink.calls, hasLength(1));
-        expect(find.text('已保存到系统相册'), findsOneWidget);
+        expect(find.text('Đã lưu vào album hệ thống'), findsOneWidget);
 
         // 2) Tap thumbnail -> fullscreen viewer -> top-right save button
         await tester.tap(find.byType(ReaderIllustration));
@@ -331,7 +331,7 @@ void main() {
           find.byKey(const ValueKey('reader-illustration-viewer')),
           findsOneWidget,
         );
-        expect(find.text('评论配图'), findsOneWidget);
+        expect(find.text('Ảnh kèm bình luận'), findsOneWidget);
         expect(
           find.byKey(const ValueKey('illustration-fullscreen-save')),
           findsOneWidget,
@@ -395,7 +395,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Cancelled exception must not surface an error banner.
-      sink.error = const ImageSaveException('已取消保存', cancelled: true);
+      sink.error = const ImageSaveException('Đã hủy lưu', cancelled: true);
       await tester.tap(find.byType(ReaderIllustration));
       await tester.pumpAndSettle();
       await tester.tap(
@@ -416,7 +416,7 @@ void main() {
               body: ReaderIllustration(
                 image: const ChapterImage(
                   url: 'https://cdn.example/ch.png',
-                  alt: '插图',
+                  alt: 'Minh họa',
                 ),
               ),
             ),

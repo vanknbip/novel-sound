@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import '../services/desktop_platform.dart';
 import '../services/linux_platform.dart';
 
@@ -229,7 +230,9 @@ class _ListenModePageState extends State<ListenModePage>
       if (!mounted || _popped) return;
       messenger = ScaffoldMessenger.maybeOf(context);
       if (source == null || source.url.isEmpty) {
-        messenger?.showSnackBar(const SnackBar(content: Text('Tập này tạm thời không thể nghe')));
+        messenger?.showSnackBar(
+          const SnackBar(content: Text('Tập này tạm thời không thể nghe')),
+        );
         return;
       }
       // 选当前画质档（同一地址），没有档位信息就用主地址。
@@ -295,7 +298,9 @@ class _ListenModePageState extends State<ListenModePage>
       // 抛出的路径——不补取一次，取流失败会被静默吞掉，界面毫无提示。
       final state =
           messenger ?? (mounted ? ScaffoldMessenger.maybeOf(context) : null);
-      state?.showSnackBar(const SnackBar(content: Text('Tập này tạm thời không thể nghe')));
+      state?.showSnackBar(
+        const SnackBar(content: Text('Tập này tạm thời không thể nghe')),
+      );
     } finally {
       _switching = false;
     }

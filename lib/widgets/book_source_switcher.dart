@@ -37,7 +37,9 @@ class BookSourceSwitcherChip extends StatelessWidget {
             ? activeLegado.bookSourceName
             : (isPlugin
                   ? activePlugin.name
-                  : (isUnavailable ? 'Nguồn truyện chưa sẵn sàng' : 'Nguồn truyện mặc định'));
+                  : (isUnavailable
+                        ? 'Nguồn truyện chưa sẵn sàng'
+                        : 'Nguồn truyện mặc định'));
 
         final bgColor = isUnavailable
             ? cs.errorContainer
@@ -208,7 +210,9 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                               : null,
                           leading: const Icon(Icons.menu_book_outlined),
                           title: const Text('Mặc định tích hợp sẵn (Fanqie)'),
-                          subtitle: const Text('Trang chủ / Tìm kiếm / Thể loại / Bảng xếp hạng / Chi tiết / Bình luận'),
+                          subtitle: const Text(
+                            'Trang chủ / Tìm kiếm / Thể loại / Bảng xếp hạng / Chi tiết / Bình luận',
+                          ),
                           trailing: activePlugin == null && activeLegado == null
                               ? Icon(Icons.check_circle, color: cs.primary)
                               : null,
@@ -238,7 +242,9 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                                       ? 'Nguồn truyện đa phương tiện chính thức (đã hỏng)'
                                       : 'Nguồn truyện đa phương tiện chính thức (chưa cài đặt)'),
                           ),
-                          subtitle: const Text('Nhấn để bật một chạm hoặc khôi phục plugin chính thức mặc định'),
+                          subtitle: const Text(
+                            'Nhấn để bật một chạm hoặc khôi phục plugin chính thức mặc định',
+                          ),
                           trailing: FilledButton.tonal(
                             onPressed: () async {
                               await LegadoSourceStore.instance.setActiveSource(
@@ -304,9 +310,8 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Text(
                             'Chưa có plugin nguồn truyện WASM đã bật, có thể đến 「Quản lý plugin」 khôi phục plugin chính thức mặc định hoặc nhập ZIP thủ công.',
-                            style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
-                              color: cs.onSurfaceVariant,
-                            ),
+                            style: Theme.of(ctx).textTheme.bodySmall
+                                ?.copyWith(color: cs.onSurfaceVariant),
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -321,8 +326,12 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                         ListTile(
                           dense: true,
                           leading: const Icon(Icons.add_circle_outline),
-                          title: const Text('Nhập nguồn truyện Legado JSON cộng đồng'),
-                          subtitle: const Text('Hỗ trợ tệp / bảng tạm / URL / hình ảnh mã QR'),
+                          title: const Text(
+                            'Nhập nguồn truyện Legado JSON cộng đồng',
+                          ),
+                          subtitle: const Text(
+                            'Hỗ trợ tệp / bảng tạm / URL / hình ảnh mã QR',
+                          ),
                           onTap: () {
                             Navigator.pop(sheetCtx);
                             Navigator.push(
@@ -383,7 +392,9 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                               );
                             },
                             icon: const Icon(Icons.manage_search, size: 18),
-                            label: const Text('Tìm kiếm tổng hợp toàn nguồn Legado'),
+                            label: const Text(
+                              'Tìm kiếm tổng hợp toàn nguồn Legado',
+                            ),
                           ),
                         ),
                       ],

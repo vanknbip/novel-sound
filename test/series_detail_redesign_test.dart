@@ -192,8 +192,8 @@ void main() {
       findsOneWidget,
     );
     // 空详情不报失败，也不影响选集。
-    expect(find.text('详情加载失败'), findsNothing);
-    expect(find.text('重试加载'), findsNothing);
+    expect(find.text('Tải chi tiết thất bại'), findsNothing);
+    expect(find.text('Thử tải lại'), findsNothing);
     await scrollToWidget(
       tester,
       find.byKey(const ValueKey('series-episode-grid')),
@@ -232,7 +232,7 @@ void main() {
       tester,
       find.byKey(const ValueKey('series-episode-status')),
     );
-    final title = tester.getRect(find.text('选集'));
+    final title = tester.getRect(find.text('Chọn tập'));
     final status = tester.getRect(
       find.byKey(const ValueKey('series-episode-status')),
     );
@@ -308,8 +308,8 @@ void main() {
     // 版式稿里没有 tab 行：区块标题直接连着内容。
     expect(find.byKey(const ValueKey('series-detail-tabs')), findsNothing);
     expect(find.text('基本信息'), findsNothing);
-    await scrollToWidget(tester, find.text('立即阅读'));
-    expect(find.text('原著小说'), findsOneWidget);
+    await scrollToWidget(tester, find.text('Đọc ngay'));
+    expect(find.text('Tiểu thuyết nguyên tác'), findsOneWidget);
     expect(find.text('三国：他们的武将技不太对劲'), findsOneWidget);
   });
 

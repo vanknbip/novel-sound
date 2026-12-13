@@ -109,7 +109,10 @@ class ReaderStatusBar extends StatelessWidget {
           else if (!compact && !paged)
             Flexible(
               child: _progressText(
-                Text('${chapterIndex + 1} / $chapterCount chương', style: textStyle),
+                Text(
+                  '${chapterIndex + 1} / $chapterCount chương',
+                  style: textStyle,
+                ),
               ),
             ),
           Expanded(

@@ -39,7 +39,9 @@ extension _ComicReaderBuild on _ComicReaderPageState {
                       final inShelfNow = inShelf(_shelfEntry);
                       return ComicChromeButton(
                         key: const Key('comic_reader_shelf_button'),
-                        tooltip: inShelfNow ? 'Đã có trong kệ sách' : 'Thêm vào kệ sách',
+                        tooltip: inShelfNow
+                            ? 'Đã có trong kệ sách'
+                            : 'Thêm vào kệ sách',
                         icon: inShelfNow
                             ? LucideIcons.bookmark_check
                             : LucideIcons.bookmark_plus,
@@ -159,11 +161,17 @@ extension _ComicReaderBuild on _ComicReaderPageState {
         primary: false,
         padding: const EdgeInsets.all(16),
         child: error == null
-            ? Text('Đang tải chương tiếp theo…', style: TextStyle(color: palette.muted))
+            ? Text(
+                'Đang tải chương tiếp theo…',
+                style: TextStyle(color: palette.muted),
+              )
             : Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Tải chương tiếp theo thất bại', style: TextStyle(color: palette.ink)),
+                  Text(
+                    'Tải chương tiếp theo thất bại',
+                    style: TextStyle(color: palette.ink),
+                  ),
                   Text(error, textAlign: TextAlign.center),
                   TextButton(
                     onPressed: () => unawaited(_joinNextChapter(retry: true)),

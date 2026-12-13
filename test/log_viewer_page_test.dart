@@ -34,10 +34,10 @@ void main() {
     expect(find.textContaining('接口超时', findRichText: true), findsOneWidget);
     expect(find.textContaining('未捕获异常', findRichText: true), findsOneWidget);
 
-    await tester.tap(find.byTooltip('筛选日志'));
+    await tester.tap(find.byTooltip('Lọc nhật ký'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(HomeChip, '错误'));
-    await tester.tap(find.text('应用筛选'));
+    await tester.tap(find.widgetWithText(HomeChip, 'Lỗi'));
+    await tester.tap(find.text('Áp dụng bộ lọc'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('未捕获异常', findRichText: true), findsOneWidget);
@@ -48,7 +48,7 @@ void main() {
   testWidgets('无日志时给出空态文案', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
     await tester.pump();
-    expect(find.text('暂无日志'), findsOneWidget);
+    expect(find.text('Chưa có nhật ký'), findsOneWidget);
   });
 
   testWidgets('清空按钮经确认后清空内存日志', (tester) async {
@@ -57,15 +57,15 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
     await tester.pump();
 
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('清空当前视图'));
+    await tester.tap(find.text('Xóa sạch chế độ xem hiện tại'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, '清空'));
+    await tester.tap(find.widgetWithText(TextButton, 'Xóa sạch'));
     await tester.pumpAndSettle();
 
     expect(AppLog.instance.entries, isEmpty);
-    expect(find.text('暂无日志'), findsOneWidget);
+    expect(find.text('Chưa có nhật ký'), findsOneWidget);
   });
 
   testWidgets('设置页「网络设置」的接口服务下有日志入口，点击进入日志页', (tester) async {
@@ -83,14 +83,14 @@ void main() {
     );
     await tester.tap(networkEntry);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('接口服务'));
+    await tester.tap(find.text('Dịch vụ giao diện'));
     await tester.pumpAndSettle();
 
     // The service category opens the local API console; the log entry lives at
     // the bottom of that page, so it has to be scrolled into view first.
     expect(find.byType(ApiServicePage), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('运行日志'),
+      find.text('Nhật ký chạy'),
       200,
       scrollable: find
           .descendant(
@@ -100,9 +100,9 @@ void main() {
           .first,
     );
     await tester.pumpAndSettle();
-    expect(find.text('运行日志'), findsOneWidget);
+    expect(find.text('Nhật ký chạy'), findsOneWidget);
 
-    await tester.tap(find.text('运行日志'));
+    await tester.tap(find.text('Nhật ký chạy'));
     await tester.pumpAndSettle();
     expect(find.byType(LogViewerPage), findsOneWidget);
   });
@@ -116,9 +116,9 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
     await tester.pump();
     // 应用来源为空时先给应用日志的空态。
-    expect(find.text('暂无日志'), findsOneWidget);
+    expect(find.text('Chưa có nhật ký'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(HomeChip, '核心'));
+    await tester.tap(find.widgetWithText(HomeChip, 'Lõi'));
     await tester.pump();
     await tester.pump();
     await tester.pump();
@@ -127,10 +127,10 @@ void main() {
     expect(find.textContaining('上游超时', findRichText: true), findsOneWidget);
 
     // Rust 日志由核心追加写入，应用内不提供清空。
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
     final clearTile = tester.widget<SettingsRow>(
-      find.widgetWithText(SettingsRow, '清空当前视图'),
+      find.widgetWithText(SettingsRow, 'Xóa sạch chế độ xem hiện tại'),
     );
     expect(clearTile.enabled, isFalse);
 
@@ -144,12 +144,12 @@ void main() {
 
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
     await tester.pump();
-    await tester.tap(find.widgetWithText(HomeChip, '核心'));
+    await tester.tap(find.widgetWithText(HomeChip, 'Lõi'));
     await tester.pump();
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('暂无核心日志'), findsOneWidget);
+    expect(find.text('Chưa có nhật ký lõi'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -173,7 +173,7 @@ void main() {
     await tester.pump();
     expect(find.textContaining('没有匹配', findRichText: true), findsOneWidget);
 
-    await tester.tap(find.byTooltip('清除搜索'));
+    await tester.tap(find.byTooltip('Xóa tìm kiếm'));
     await tester.pump();
     expect(find.textContaining('服务已启动', findRichText: true), findsOneWidget);
   });
@@ -187,23 +187,23 @@ void main() {
 
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
     await tester.pump();
-    await tester.tap(find.widgetWithText(HomeChip, '核心'));
+    await tester.tap(find.widgetWithText(HomeChip, 'Lõi'));
     await tester.pump();
     await tester.pump();
     await tester.pump();
     expect(find.textContaining('很久以前', findRichText: true), findsOneWidget);
 
-    await tester.tap(find.byTooltip('筛选日志'));
+    await tester.tap(find.byTooltip('Lọc nhật ký'));
     await tester.pump();
     // 用显式时长推进弹层动画：Rust 来源开着 2s 轮询，pumpAndSettle 会一直不收敛。
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('最近 5 分钟'));
-    await tester.tap(find.text('应用筛选'));
+    await tester.tap(find.text('Áp dụng bộ lọc'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.textContaining('很久以前', findRichText: true), findsNothing);
-    expect(find.textContaining('刚刚', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Vừa xong', findRichText: true), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -233,18 +233,18 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: LogViewerPage(exportSink: sink)));
     await tester.enterText(find.byType(TextField), '播放超时');
     await tester.pump();
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
     expect(find.text('1 条 · 当前查看的结果'), findsOneWidget);
-    await tester.tap(find.text('复制筛选结果'));
+    await tester.tap(find.text('Sao chép kết quả lọc'));
     await tester.pumpAndSettle();
     expect(copied, contains('播放超时'));
     expect(copied, isNot(contains('request-')));
 
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
     expect(find.text('601 条 · 当前来源，不受筛选影响'), findsOneWidget);
-    await tester.tap(find.text('导出全部'));
+    await tester.tap(find.text('Xuất tất cả'));
     await tester.pumpAndSettle();
     expect(sink.text, contains('共 601 条'));
     expect(sink.text, contains('request-0\n'));
@@ -278,7 +278,7 @@ void main() {
     await tester.tap(find.byType(LogEntryCard));
     await tester.pump();
     expect(find.widgetWithText(SelectableText, message), findsOneWidget);
-    await tester.tap(find.text('复制单条'));
+    await tester.tap(find.text('Sao chép một mục'));
     await tester.pump();
     expect(copied, AppLog.instance.entries.single.format());
   });
@@ -293,11 +293,11 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'no-match');
     await tester.pump();
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
-    expect(find.text('导出应用 + 核心'), findsOneWidget);
+    expect(find.text('Xuất ứng dụng + lõi'), findsOneWidget);
     expect(find.text('应用 1 条 + 核心日志 · 导出前读取最新内容'), findsOneWidget);
-    await tester.tap(find.text('导出应用 + 核心'));
+    await tester.tap(find.text('Xuất ứng dụng + lõi'));
     await tester.pumpAndSettle();
 
     expect(sink.fileName, startsWith('fqapp-all-logs-'));
@@ -315,9 +315,9 @@ void main() {
         '[I] 2026-10-12T10:00:00Z core: core-only\n';
     addTearDown(() => RustLogSource.reader = null);
     await tester.pumpWidget(MaterialApp(home: LogViewerPage(exportSink: sink)));
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('导出应用 + 核心'));
+    await tester.tap(find.text('Xuất ứng dụng + lõi'));
     await tester.pumpAndSettle();
     expect(sink.text, contains('应用日志：0 条'));
     expect(sink.text, contains('核心日志：1 条'));
@@ -330,9 +330,9 @@ void main() {
     RustLogSource.reader = () async => throw StateError('read failed');
     addTearDown(() => RustLogSource.reader = null);
     await tester.pumpWidget(MaterialApp(home: LogViewerPage(exportSink: sink)));
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('导出应用 + 核心'));
+    await tester.tap(find.text('Xuất ứng dụng + lõi'));
     await tester.pumpAndSettle();
     expect(sink.text, contains('application-error'));
     expect(sink.text, contains('核心日志：未获取（文件不存在或读取失败）'));
@@ -351,7 +351,7 @@ void main() {
     final controller = tester.widget<ListView>(list).controller!;
     final oldOffset = controller.offset;
     expect(oldOffset, greaterThan(24));
-    expect(find.text('回到最新'), findsOneWidget);
+    expect(find.text('Quay về mới nhất'), findsOneWidget);
     AppLog.w('network', 'new-while-paused');
     await tester.pump();
     expect(AppLog.instance.entries.length, AppLog.defaultCapacity);
@@ -361,7 +361,7 @@ void main() {
     await tester.tap(find.text('新增 1 条'));
     await tester.pumpAndSettle();
     expect(find.text('new-while-paused'), findsOneWidget);
-    expect(find.text('实时跟随'), findsOneWidget);
+    expect(find.text('Theo dõi thời gian thực'), findsOneWidget);
     expect(controller.offset, 0);
   });
 
@@ -371,14 +371,16 @@ void main() {
     RustLogSource.reader = () async => null;
     addTearDown(() => RustLogSource.reader = null);
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
-    await tester.tap(find.widgetWithText(HomeChip, '核心'));
+    await tester.tap(find.widgetWithText(HomeChip, 'Lõi'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(HomeChip, '播放诊断'));
+    await tester.tap(find.widgetWithText(HomeChip, 'Chẩn đoán phát'));
     await tester.pumpAndSettle();
     expect(find.text('播放阶段耗时'), findsOneWidget);
     expect(find.text('body mentions player-load'), findsNothing);
     expect(
-      tester.widget<HomeChip>(find.widgetWithText(HomeChip, '应用')).selected,
+      tester
+          .widget<HomeChip>(find.widgetWithText(HomeChip, 'Áp dụng'))
+          .selected,
       isTrue,
     );
   });
@@ -388,14 +390,14 @@ void main() {
     RustLogSource.reader = () async => text;
     addTearDown(() => RustLogSource.reader = null);
     await tester.pumpWidget(const MaterialApp(home: LogViewerPage()));
-    await tester.tap(find.widgetWithText(HomeChip, '核心'));
+    await tester.tap(find.widgetWithText(HomeChip, 'Lõi'));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(LogEntryCard));
     await tester.pump();
     expect(find.widgetWithText(SelectableText, 'first'), findsOneWidget);
     await tester.pump(LogViewerPage.rustRefresh);
     expect(find.widgetWithText(SelectableText, 'first'), findsOneWidget);
-    await tester.tap(find.text('实时跟随'));
+    await tester.tap(find.text('Theo dõi thời gian thực'));
     await tester.pump();
     text += '[W] 2026-10-12T10:00:01Z core: second\n';
     await tester.pump(LogViewerPage.rustRefresh);
@@ -413,15 +415,15 @@ void main() {
     final sink = _RecordingSink()..fail = true;
     AppLog.e('api', 'timeout');
     await tester.pumpWidget(MaterialApp(home: LogViewerPage(exportSink: sink)));
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('导出筛选结果'));
+    await tester.tap(find.text('Xuất kết quả lọc'));
     await tester.pumpAndSettle();
     expect(find.text('导出失败：磁盘空间不足'), findsOneWidget);
     sink.fail = false;
-    await tester.tap(find.byTooltip('日志操作'));
+    await tester.tap(find.byTooltip('Thao tác nhật ký'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('导出筛选结果'));
+    await tester.tap(find.text('Xuất kết quả lọc'));
     await tester.pumpAndSettle();
     expect(sink.text, contains('范围：当前筛选结果'));
     expect(find.text('已导出 1 条：Download/test.txt'), findsOneWidget);
@@ -438,9 +440,8 @@ void main() {
         MaterialApp(
           theme: AppTheme.createTheme(brightness),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: const TextScaler.linear(1.8)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(1.8)),
             child: child!,
           ),
           home: const LogViewerPage(),
@@ -451,7 +452,7 @@ void main() {
       await tester.tap(find.byType(LogEntryCard));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      await tester.tap(find.byTooltip('筛选日志'));
+      await tester.tap(find.byTooltip('Lọc nhật ký'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

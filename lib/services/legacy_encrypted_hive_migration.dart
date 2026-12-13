@@ -25,7 +25,10 @@ class LegacyEncryptedHiveMigration {
     if (names.isEmpty) return;
     final key = await (keys ?? SecureKeyProvider.instance).readHiveKey();
     if (key == null) {
-      AppLog.w('hive', 'Khóa Hive cũ không dùng được, giữ tệp gốc hộp mã hóa, tiếp tục khởi động bằng hộp văn bản thuần; dữ liệu cũ chưa khôi phục');
+      AppLog.w(
+        'hive',
+        'Khóa Hive cũ không dùng được, giữ tệp gốc hộp mã hóa, tiếp tục khởi động bằng hộp văn bản thuần; dữ liệu cũ chưa khôi phục',
+      );
       return;
     }
     for (final name in names.toList()..sort()) {
@@ -40,7 +43,9 @@ class LegacyEncryptedHiveMigration {
   ) async {
     final encryptedName = '${name}_enc';
     if (Hive.isBoxOpen(name) || Hive.isBoxOpen(encryptedName)) {
-      throw StateError('Chuyển hộp mã hóa cũ phải chạy trước khi khởi tạo store: $name');
+      throw StateError(
+        'Chuyển hộp mã hóa cũ phải chạy trước khi khởi tạo store: $name',
+      );
     }
     var source = File('${home.path}/$encryptedName.hive');
     if (!source.existsSync()) {
@@ -97,21 +102,28 @@ class LegacyEncryptedHiveMigration {
       plain = await Hive.openLazyBox<dynamic>(name, crashRecovery: false);
       for (final entryKey in encrypted.keys) {
         if (!plain.containsKey(entryKey)) {
-          throw StateError('Xác minh chuyển đổi hộp mã hóa cũ $encryptedName thất bại, giữ tệp gốc');
+          throw StateError(
+            'Xác minh chuyển đổi hộp mã hóa cũ $encryptedName thất bại, giữ tệp gốc',
+          );
         }
         final persisted = await plain.get(entryKey);
         if (!copied.contains(entryKey)) continue;
         final (readable, value) = await _readEncrypted(encrypted, entryKey);
         if (!readable) return;
         if (!_sameValue(value, persisted)) {
-          throw StateError('Xác minh chuyển đổi hộp mã hóa cũ $encryptedName thất bại, giữ tệp gốc');
+          throw StateError(
+            'Xác minh chuyển đổi hộp mã hóa cũ $encryptedName thất bại, giữ tệp gốc',
+          );
         }
       }
       await plain.close();
       await encrypted.close();
       // No original ciphertext is removed until every entry is durable.
       await Hive.deleteBoxFromDisk(encryptedName);
-      AppLog.i('hive', 'Hộp mã hóa cũ $encryptedName đã chuyển sang hộp văn bản thuần $name');
+      AppLog.i(
+        'hive',
+        'Hộp mã hóa cũ $encryptedName đã chuyển sang hộp văn bản thuần $name',
+      );
     } finally {
       try {
         await plain?.close();
@@ -120,7 +132,12 @@ class LegacyEncryptedHiveMigration {
         try {
           await scratch.delete(recursive: true);
         } catch (error, stack) {
-          AppLog.w('hive', 'Dọn dẹp bản sao tạm khi chuyển hộp mã hóa cũ thất bại', error: error, stack: stack);
+          AppLog.w(
+            'hive',
+            'Dọn dẹp bản sao tạm khi chuyển hộp mã hóa cũ thất bại',
+            error: error,
+            stack: stack,
+          );
         }
       }
     }

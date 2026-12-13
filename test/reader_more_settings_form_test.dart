@@ -30,11 +30,14 @@ void main() {
             closeTooltip: '关闭样式测试',
             scrollKey: const ValueKey('reader-style-test-scroll'),
             children: [
-              const ReaderSettingsSectionHeader(title: '界面'),
+              const ReaderSettingsSectionHeader(title: 'Giao diện'),
               ReaderMenuChoice(
-                title: '屏幕方向',
+                title: 'Hướng màn hình',
                 value: 'system',
-                options: const {'system': '跟随系统', 'portrait': '竖屏'},
+                options: const {
+                  'system': 'Theo hệ thống',
+                  'portrait': 'Màn hình dọc',
+                },
                 onChanged: (value) => selected = value,
               ),
             ],
@@ -77,10 +80,10 @@ void main() {
           (input.decoration.enabledBorder! as OutlineInputBorder).borderRadius,
           BorderRadius.circular(radius),
         );
-        await tester.tap(find.text('跟随系统'));
+        await tester.tap(find.text('Theo hệ thống'));
         await tester.pumpAndSettle();
-        expect(find.text('竖屏').hitTestable(), findsOneWidget);
-        await tester.tap(find.text('竖屏').hitTestable());
+        expect(find.text('Màn hình dọc').hitTestable(), findsOneWidget);
+        await tester.tap(find.text('Màn hình dọc').hitTestable());
         await tester.pumpAndSettle();
         expect(selected, 'portrait');
         expect(tester.takeException(), isNull);
@@ -131,15 +134,15 @@ void main() {
       // 16dp outside each card plus the uniform 16dp row inset.
       const gutter = 32.0;
       for (final label in const [
-        '字号',
-        '字距',
-        '标题字号',
-        '行距',
-        '段距',
-        '上边距',
-        '下边距',
-        '左边距',
-        '右边距',
+        'Cỡ chữ',
+        'Khoảng cách chữ',
+        'Cỡ chữ tiêu đề',
+        'Khoảng cách dòng',
+        'Khoảng cách đoạn',
+        'Lề trên',
+        'Lề dưới',
+        'Lề trái',
+        'Lề phải',
       ]) {
         final control = _slider(label);
         await tester.ensureVisible(control);
@@ -175,7 +178,7 @@ void main() {
         }
         expect(tester.takeException(), isNull, reason: label);
       }
-      final finalAction = find.text('正文替换');
+      final finalAction = find.text('Thay thế nội dung');
       await tester.ensureVisible(finalAction);
       await tester.pumpAndSettle();
       expect(finalAction.hitTestable(), findsOneWidget);
@@ -186,10 +189,10 @@ void main() {
     tester,
   ) async {
     await _pumpForm(tester);
-    final font = _slider('字号');
+    final font = _slider('Cỡ chữ');
     expect(tester.getSize(font).height, 48);
     final labelRect = tester.getRect(
-      find.descendant(of: font, matching: find.text('字号')),
+      find.descendant(of: font, matching: find.text('Cỡ chữ')),
     );
     final valueRect = tester.getRect(
       find.descendant(
@@ -226,7 +229,7 @@ void main() {
           .getTopLeft(find.byKey(const ValueKey('reader-font-weight-400')))
           .dy,
     );
-    final alignment = find.text('标题对齐');
+    final alignment = find.text('Căn chỉnh tiêu đề');
     await tester.ensureVisible(alignment);
     await tester.pumpAndSettle();
     expect(
@@ -254,7 +257,7 @@ void main() {
     expect(changes.last.fontSize, preview);
     expect(
       find.descendant(
-        of: _slider('字号'),
+        of: _slider('Cỡ chữ'),
         matching: find.text('${preview.round()} pt'),
       ),
       findsOneWidget,
@@ -292,15 +295,15 @@ void main() {
     tester,
   ) async {
     await _pumpForm(tester, style: AppThemeStyle.archive);
-    expect(tester.widget<ReaderValueSlider>(_slider('字号')).inline, isFalse);
-    expect(find.text('文字与标题'), findsNothing);
-    expect(find.text('排版'), findsOneWidget);
+    expect(tester.widget<ReaderValueSlider>(_slider('Cỡ chữ')).inline, isFalse);
+    expect(find.text('Văn bản và tiêu đề'), findsNothing);
+    expect(find.text('Bố cục'), findsOneWidget);
 
     await _pumpForm(tester, embeddedListening: true);
     expect(find.byType(ReaderSettingsFormLayout), findsNothing);
     expect(find.byType(ReaderValueSlider), findsNothing);
-    expect(find.text('跟随翻页'), findsOneWidget);
-    expect(find.text('朗读句高亮'), findsOneWidget);
+    expect(find.text('Theo lật trang'), findsOneWidget);
+    expect(find.text('Tô sáng câu đang đọc thành tiếng'), findsOneWidget);
     final style = find.byKey(const ValueKey('reader-narration-style-auto'));
     expect(tester.getSize(style).height, lessThan(48));
     expect(tester.takeException(), isNull);
@@ -311,13 +314,13 @@ void main() {
   ) async {
     await _pumpForm(tester);
     final lastIndex = ReaderPreferences.fontSizes.length - 1;
-    final font = tester.widget<ReaderValueSlider>(_slider('字号'));
+    final font = tester.widget<ReaderValueSlider>(_slider('Cỡ chữ'));
     expect(font.min, 5);
     expect(font.max, 50);
     expect(font.divisions, lastIndex, reason: '字号每格增加 1 pt');
     expect(font.format(font.max), '50 pt');
     expect(font.format(font.min), '5 pt');
-    final title = tester.widget<ReaderValueSlider>(_slider('标题字号'));
+    final title = tester.widget<ReaderValueSlider>(_slider('Cỡ chữ tiêu đề'));
     expect(title.min, 0, reason: '标题字号相对正文增加，不得小于正文');
     expect(title.max, 20, reason: '标题字号相对正文最多增加 20 pt');
     expect(title.format(title.max), '+20 pt');

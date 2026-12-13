@@ -107,7 +107,8 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
       options: [
         (
           key: 'inherit',
-          label: 'Kế thừa toàn cục (hiện tại ${global.enabled ? 'Bật' : 'Tắt'})',
+          label:
+              'Kế thừa toàn cục (hiện tại ${global.enabled ? 'Bật' : 'Tắt'})',
           selected: effective.sources['enabled'] != 'book',
         ),
         (
@@ -186,11 +187,13 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
     final choice = await showAiChoiceDialog(
       context,
       title: 'Nhà cung cấp',
-      message: 'Chọn nhà cung cấp dùng cho sách này; mô hình chọn ở dòng tiếp theo.',
+      message:
+          'Chọn nhà cung cấp dùng cho sách này; mô hình chọn ở dòng tiếp theo.',
       options: [
         (
           key: '__inherit__',
-          label: 'Kế thừa toàn cục (${globalProvider?.label ?? 'Chưa cấu hình'})',
+          label:
+              'Kế thừa toàn cục (${globalProvider?.label ?? 'Chưa cấu hình'})',
           selected: effective.sources['providerId'] != 'book',
         ),
         for (final profile in providers)
@@ -285,7 +288,11 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
       options: [
         (key: 'edit', label: 'Chỉnh sửa prompt của cuốn này', selected: false),
         (key: 'inherit', label: 'Khôi phục kế thừa toàn cục', selected: false),
-        (key: 'factory', label: 'Khôi phục prompt gốc (ghi vào cuốn này)', selected: false),
+        (
+          key: 'factory',
+          label: 'Khôi phục prompt gốc (ghi vào cuốn này)',
+          selected: false,
+        ),
       ],
     );
     if (choice == null) return;
@@ -725,7 +732,9 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                     SettingsRow(
                       icon: Icons.link_outlined,
                       title: 'Sách cục bộ chờ liên kết',
-                      value: _statsLoading ? 'Đang kiểm tra' : '$_pendingBindings mục',
+                      value: _statsLoading
+                          ? 'Đang kiểm tra'
+                          : '$_pendingBindings mục',
                       onTap: () => Navigator.of(context).push<void>(
                         MaterialPageRoute(
                           builder: (_) => AiLocalRebindPage(

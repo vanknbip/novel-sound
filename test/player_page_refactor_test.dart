@@ -203,7 +203,7 @@ void main() {
     );
     const comment = PlayletComment(
       id: 'c-1',
-      text: '热评',
+      text: 'Bình luận nổi bật',
       userName: '观众',
       dataType: UgcRelativeType.comment,
     );

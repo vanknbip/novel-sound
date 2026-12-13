@@ -32,10 +32,8 @@ void main() {
         isTrue,
       );
       expect(
-        SearchCue.fromPayload(const {
-          'data_v1': [],
-          'rotate_interval_ms': 0,
-        }).rotateIntervalMs,
+        SearchCue.fromPayload(const {'data_v1': [], 'rotate_interval_ms': 0})
+            .rotateIntervalMs,
         SearchCue.defaultIntervalMs,
       );
     });

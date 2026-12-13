@@ -20,7 +20,7 @@ Widget _host({
           start: .2,
           end: .75,
           placeholder: const Text('骨架'),
-          child: const Text('内容'),
+          child: const Text('Nội dung'),
         ),
       ),
     ),
@@ -34,7 +34,7 @@ void main() {
     await tester.pumpWidget(_host(animation: clock, crossfade: true));
 
     expect(find.text('骨架'), findsOneWidget);
-    expect(find.text('内容'), findsOneWidget);
+    expect(find.text('Nội dung'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(LoadingHandoff),
@@ -49,7 +49,7 @@ void main() {
     addTearDown(clock.dispose);
     await tester.pumpWidget(_host(animation: clock, crossfade: true));
 
-    expect(find.text('内容'), findsOneWidget);
+    expect(find.text('Nội dung'), findsOneWidget);
     expect(find.text('骨架'), findsNothing);
   });
 
@@ -59,7 +59,7 @@ void main() {
     await tester.pumpWidget(_host(animation: clock, crossfade: false));
 
     expect(find.text('骨架'), findsOneWidget);
-    expect(find.text('内容'), findsOneWidget);
+    expect(find.text('Nội dung'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(LoadingHandoff),
@@ -76,7 +76,7 @@ void main() {
       _host(animation: clock, crossfade: true, disableAnimations: true),
     );
 
-    expect(find.text('内容'), findsOneWidget);
+    expect(find.text('Nội dung'), findsOneWidget);
     expect(find.text('骨架'), findsNothing);
   });
 }

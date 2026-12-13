@@ -166,7 +166,11 @@ class LegadoReaderBridge {
     if (!context.mounted) return true;
     if (remembered == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Không tìm thấy siêu dữ liệu nguồn truyện Legado của 「${item.title}」')),
+        SnackBar(
+          content: Text(
+            'Không tìm thấy siêu dữ liệu nguồn truyện Legado của 「${item.title}」',
+          ),
+        ),
       );
       return true;
     }

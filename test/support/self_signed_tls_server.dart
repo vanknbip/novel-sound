@@ -170,9 +170,9 @@ class SelfSignedWebDavServer {
         await response.close();
         return;
       }
-      final baseSegments = Uri(
-        path: dir,
-      ).pathSegments.where((s) => s.isNotEmpty).toList();
+      final baseSegments = Uri(path: dir).pathSegments
+          .where((s) => s.isNotEmpty)
+          .toList();
       final buffer = StringBuffer(
         '<?xml version="1.0" encoding="utf-8"?>'
         '<d:multistatus xmlns:d="DAV:">',
@@ -184,9 +184,9 @@ class SelfSignedWebDavServer {
       );
       for (final col in collections) {
         if (col == dir || !col.startsWith(dir)) continue;
-        final segs = Uri(
-          path: col,
-        ).pathSegments.where((s) => s.isNotEmpty).toList();
+        final segs = Uri(path: col).pathSegments
+            .where((s) => s.isNotEmpty)
+            .toList();
         if (segs.length != baseSegments.length + 1) continue;
         buffer.write(
           '<d:response><d:href>$col</d:href>'
@@ -196,9 +196,9 @@ class SelfSignedWebDavServer {
       }
       for (final filePath in files.keys) {
         if (!filePath.startsWith(dir)) continue;
-        final segs = Uri(
-          path: filePath,
-        ).pathSegments.where((s) => s.isNotEmpty).toList();
+        final segs = Uri(path: filePath).pathSegments
+            .where((s) => s.isNotEmpty)
+            .toList();
         if (segs.length != baseSegments.length + 1) continue;
         buffer.write(
           '<d:response><d:href>$filePath</d:href>'

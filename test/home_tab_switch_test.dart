@@ -245,7 +245,7 @@ void main() {
 
     expect(find.byType(HomeSkeleton), findsNothing, reason: '切分类不该铺整页骨架');
     expect(find.byType(HomeFeedLoading), findsOneWidget);
-    expect(find.text('正在刷新内容'), findsOneWidget);
+    expect(find.text('Đang làm mới nội dung'), findsOneWidget);
 
     gate.complete();
     for (var frame = 0; frame < 30; frame++) {

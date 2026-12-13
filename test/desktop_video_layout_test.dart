@@ -183,7 +183,7 @@ void main() {
         expect(tester.takeException(), isNull);
       }
 
-      await openAndScroll('清晰度', '360P');
+      await openAndScroll('Độ phân giải', '360P');
       expect(selected, same(variants.last));
       await openAndScroll('倍速', '3.0x');
       expect(await PlayerPreferences.loadPlaybackRate(), 3);
@@ -200,10 +200,10 @@ void main() {
         tester,
         size: const Size(900, 300),
         episodeCount: 619,
-        synopsis: '简介' * 100,
+        synopsis: 'Giới thiệu' * 100,
         onSelectEpisode: (index) async => selected = index,
       );
-      await tester.tap(find.byTooltip('选集'));
+      await tester.tap(find.byTooltip('Chọn tập'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       final headerScroll = find
@@ -230,11 +230,11 @@ void main() {
   ) async {
     await pumpChrome(tester, size: const Size(1366, 768), synopsis: '这是一段作品简介');
     // 停靠面板在场：选集网格、简介、剧名（面板头部）；标题栏的剧名让位。
-    expect(find.text('选集'), findsOneWidget);
+    expect(find.text('Chọn tập'), findsOneWidget);
     expect(find.text('这是一段作品简介'), findsOneWidget);
     expect(find.text('测试作品'), findsOneWidget);
     expect(find.text('测试剧集'), findsNothing);
-    expect(find.byTooltip('收起面板'), findsOneWidget);
+    expect(find.byTooltip('Thu gọn bảng'), findsOneWidget);
     // 收起按钮已经搬进面板头部：它是面板（深灰底色块）的后代，标题行
     // 里不再有它，展开按钮此时也还没出现。
     final panel = find.byWidgetPredicate(
@@ -242,29 +242,29 @@ void main() {
     );
     expect(panel, findsOneWidget);
     expect(
-      find.descendant(of: panel, matching: find.byTooltip('收起面板')),
+      find.descendant(of: panel, matching: find.byTooltip('Thu gọn bảng')),
       findsOneWidget,
     );
-    expect(find.byTooltip('展开面板'), findsNothing);
+    expect(find.byTooltip('Mở rộng bảng'), findsNothing);
 
-    await tester.tap(find.byTooltip('收起面板'));
+    await tester.tap(find.byTooltip('Thu gọn bảng'));
     await tester.pumpAndSettle();
-    expect(find.text('选集'), findsNothing);
+    expect(find.text('Chọn tập'), findsNothing);
     expect(find.text('这是一段作品简介'), findsNothing);
     expect(find.text('测试剧集'), findsOneWidget);
-    expect(find.byTooltip('展开面板'), findsOneWidget);
-    expect(find.byTooltip('收起面板'), findsNothing);
+    expect(find.byTooltip('Mở rộng bảng'), findsOneWidget);
+    expect(find.byTooltip('Thu gọn bảng'), findsNothing);
 
-    await tester.tap(find.byTooltip('展开面板'));
+    await tester.tap(find.byTooltip('Mở rộng bảng'));
     await tester.pumpAndSettle();
-    expect(find.text('选集'), findsOneWidget);
+    expect(find.text('Chọn tập'), findsOneWidget);
     expect(find.text('这是一段作品简介'), findsOneWidget);
     // 展开后收起按钮回到面板头部，标题行的展开按钮消失。
     expect(
-      find.descendant(of: panel, matching: find.byTooltip('收起面板')),
+      find.descendant(of: panel, matching: find.byTooltip('Thu gọn bảng')),
       findsOneWidget,
     );
-    expect(find.byTooltip('展开面板'), findsNothing);
+    expect(find.byTooltip('Mở rộng bảng'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     debugDefaultTargetPlatformOverride = null;
   });
@@ -273,11 +273,11 @@ void main() {
     tester,
   ) async {
     await pumpChrome(tester, size: const Size(900, 700), synopsis: '窄窗简介');
-    expect(find.text('选集'), findsNothing);
+    expect(find.text('Chọn tập'), findsNothing);
     expect(find.text('窄窗简介'), findsNothing);
-    expect(find.byTooltip('选集与作品信息'), findsOneWidget);
-    expect(find.byTooltip('收起面板'), findsNothing);
-    expect(find.byTooltip('展开面板'), findsNothing);
+    expect(find.byTooltip('Chọn tập và thông tin tác phẩm'), findsOneWidget);
+    expect(find.byTooltip('Thu gọn bảng'), findsNothing);
+    expect(find.byTooltip('Mở rộng bảng'), findsNothing);
     expect(find.text('测试剧集'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     debugDefaultTargetPlatformOverride = null;
@@ -289,10 +289,10 @@ void main() {
     DesktopPlatform.fullscreen.value = true;
     addTearDown(() => DesktopPlatform.fullscreen.value = false);
     await pumpChrome(tester, size: const Size(1366, 768), synopsis: '全屏简介');
-    expect(find.text('选集'), findsNothing);
+    expect(find.text('Chọn tập'), findsNothing);
     expect(find.text('全屏简介'), findsNothing);
-    expect(find.byTooltip('返回'), findsNothing);
-    expect(find.byTooltip('收起面板'), findsNothing);
+    expect(find.byTooltip('Quay lại'), findsNothing);
+    expect(find.byTooltip('Thu gọn bảng'), findsNothing);
     // 先退全屏再拆树，避免 dispose 走 window_manager 通道。
     DesktopPlatform.fullscreen.value = false;
     await tester.pumpWidget(const SizedBox.shrink());
@@ -383,7 +383,7 @@ void main() {
     expect(inGrid('1'), isTrue);
     expect(inGrid('121'), isFalse);
     // 「当前集」chip 随时把网格带回当前集。
-    await tester.tap(find.text('当前集'));
+    await tester.tap(find.text('Tập hiện tại'));
     await tester.pumpAndSettle();
     expect(inGrid('121'), isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -407,7 +407,13 @@ void main() {
     // 流式换行后每枚 chip 都完整落在面板宽度内。旧版横向滚动列表里
     // 第 4 段起被面板右缘切掉（视口外甚至不构建），这里逐枚核对。
     final rowTops = <double>{};
-    for (final label in ['当前集', '1-50', '51-100', '101-150', '151-196']) {
+    for (final label in [
+      'Tập hiện tại',
+      '1-50',
+      '51-100',
+      '101-150',
+      '151-196',
+    ]) {
       final chip = find.text(label);
       expect(chip, findsOneWidget, reason: label);
       final rect = tester.getRect(chip);
@@ -452,7 +458,7 @@ void main() {
     );
     final panelRect = tester.getRect(panel);
     final labels = [
-      '当前集',
+      'Tập hiện tại',
       for (var start = 0; start < 619; start += 50)
         '${start + 1}-${start + 50 > 619 ? 619 : start + 50}',
     ];
@@ -505,11 +511,11 @@ void main() {
       seriesTitle: longTitle,
       synopsis: longIntro,
     );
-    await tester.tap(find.byTooltip('选集与作品信息'));
+    await tester.tap(find.byTooltip('Chọn tập và thông tin tác phẩm'));
     await tester.pumpAndSettle();
     expect(tester.widget<Text>(find.text(longTitle)).maxLines, 3);
     expect(tester.widget<Text>(find.text(longIntro)).maxLines, 5);
-    expect(find.byTooltip('收起面板'), findsNothing);
+    expect(find.byTooltip('Thu gọn bảng'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     debugDefaultTargetPlatformOverride = null;
   });

@@ -123,7 +123,7 @@ void main() {
         '第二句同步字幕',
       );
 
-      await tester.tap(find.byTooltip('下一章'));
+      await tester.tap(find.byTooltip('Chương tiếp theo'));
       await _flush(tester);
       expect(
         find.byKey(const Key('audio_real_subtitle_current')),
@@ -234,7 +234,7 @@ void main() {
     final slot = tester.getRect(find.byKey(const Key('audio_real_subtitle')));
     expect(rect.right, closeTo(slot.right - 20, 0.6));
     expect(rect.bottom, closeTo(slot.bottom - 6, 0.6));
-    final label = tester.widget<Text>(find.text('展开'));
+    final label = tester.widget<Text>(find.text('Mở rộng'));
     expect(label.style?.fontSize, 12);
 
     // S6：点「展开」进入页内全文，238dp 字幕区让位给正文。
@@ -358,10 +358,10 @@ void main() {
           .onTap,
       isNull,
     );
-    expect(find.text('暂无原著章节映射'), findsOneWidget);
+    expect(find.text('Chưa có ánh xạ chương nguyên tác'), findsOneWidget);
     expect(find.text('主播：老恒'), findsOneWidget);
     expect(find.byType(AudioVoiceRow), findsOneWidget);
-    expect(find.text('声音'), findsOneWidget);
+    expect(find.text('Âm thanh'), findsOneWidget);
     // S2：换版本行外边距收窄到 (12, 10, 12, 0)。
     expect(tester.getRect(find.byKey(const ValueKey('audio-voice'))).left, 12);
 
@@ -373,7 +373,7 @@ void main() {
     await _unmount(tester);
 
     await _mount(tester, _RealSession(narratorTones: const []));
-    expect(find.text('暂无可选音色'), findsOneWidget);
+    expect(find.text('Chưa có giọng đọc để chọn'), findsOneWidget);
   });
 
   testWidgets('a recording counts episodes in the catalog and the more panel', (
@@ -387,8 +387,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // 真人模式的书籍行没有目录入口，目录改由控制行的「目录」按钮打开。
-    await tester.ensureVisible(find.text('目录'));
-    await tester.tap(find.text('目录'));
+    await tester.ensureVisible(find.text('Mục lục'));
+    await tester.tap(find.text('Mục lục'));
     await tester.pumpAndSettle();
     expect(find.text('目录 · 3 集'), findsOneWidget);
     expect(find.text('搜索集名或序号'), findsOneWidget);
@@ -398,28 +398,28 @@ void main() {
     await _mount(tester, _RealSession());
     // bin.xml: 目录(axr) 与 定时(i58) 是同构的「图标 + 12sp 文字」，
     // 截图里那颗橙色圆钮是广告浮层，不是定时入口。
-    expect(find.text('目录'), findsOneWidget);
-    expect(find.text('定时'), findsOneWidget);
+    expect(find.text('Mục lục'), findsOneWidget);
+    expect(find.text('Hẹn giờ'), findsOneWidget);
     expect(find.byKey(const Key('audio_sleep')), findsOneWidget);
     expect(
       tester.getSize(find.byKey(const Key('audio_play'))),
       const Size(60, 60),
     );
-    expect(find.byTooltip('上一章'), findsOneWidget);
-    expect(find.byTooltip('下一章'), findsOneWidget);
+    expect(find.byTooltip('Chương trước'), findsOneWidget);
+    expect(find.byTooltip('Chương tiếp theo'), findsOneWidget);
     // bjg + AudioLabelSeekBar: 两端是 -15 s / +15 s 文字，播放头挂时间药丸。
     expect(find.byKey(const ValueKey('audio-seek')), findsOneWidget);
     expect(find.text('-15 s'), findsOneWidget);
     expect(find.text('+15 s'), findsOneWidget);
     expect(find.byKey(const Key('audio-time-pill')), findsOneWidget);
-    expect(find.byTooltip('后退15秒'), findsNothing);
-    expect(find.byTooltip('前进15秒'), findsNothing);
+    expect(find.byTooltip('Lùi 15 giây'), findsNothing);
+    expect(find.byTooltip('Tiến tới 15 giây'), findsNothing);
   });
 
   testWidgets('the transport row fits a narrow screen', (tester) async {
     await _mount(tester, _RealSession(), size: const Size(320, 640));
     expect(tester.takeException(), isNull);
-    expect(find.text('目录'), findsOneWidget);
+    expect(find.text('Mục lục'), findsOneWidget);
     expect(find.byKey(const Key('audio_sleep')), findsOneWidget);
     expect(
       tester.getSize(find.byKey(const Key('audio_play'))),
@@ -561,7 +561,7 @@ void main() {
     );
 
     // 两侧槽位 48dp，图标-文字间距 4dp，文字 ink。
-    final catalog = find.byTooltip('目录');
+    final catalog = find.byTooltip('Mục lục');
     final catalogIcon = find.descendant(
       of: catalog,
       matching: find.byType(Icon),
@@ -582,8 +582,8 @@ void main() {
     expect(tester.widget<Text>(catalogLabel).style?.color, theme.ink);
 
     // 换章图标 26dp，播放键与换章的间距 40dp。
-    final previous = find.byTooltip('上一章');
-    final next = find.byTooltip('下一章');
+    final previous = find.byTooltip('Chương trước');
+    final next = find.byTooltip('Chương tiếp theo');
     expect(tester.getSize(previous), const Size(26, 26));
     expect(tester.getSize(next), const Size(26, 26));
     expect(
@@ -646,10 +646,10 @@ void main() {
         ),
       ),
     );
-    expect(find.text('目录'), findsNothing);
-    expect(find.text('定时'), findsNothing);
-    expect(find.byTooltip('目录'), findsOneWidget);
-    expect(find.byTooltip('定时'), findsOneWidget);
+    expect(find.text('Mục lục'), findsNothing);
+    expect(find.text('Hẹn giờ'), findsNothing);
+    expect(find.byTooltip('Mục lục'), findsOneWidget);
+    expect(find.byTooltip('Hẹn giờ'), findsOneWidget);
     expect(find.byIcon(LucideIcons.list), findsOneWidget);
     expect(find.byIcon(LucideIcons.timer), findsOneWidget);
   });
@@ -710,7 +710,7 @@ class _RealSession {
       kind: 'book',
       id: '7180279419959774247',
       title: '原著小说同名作品',
-      label: '原著小说',
+      label: 'Tiểu thuyết nguyên tác',
     ),
   ];
   final List<_AudioPlayer> players = [];
@@ -721,7 +721,9 @@ class _RealSession {
     this.narratorTones = const [
       AudioTone(id: '7239243941252598845', title: '主播：老恒'),
     ],
-    this.ttsTones = const [AudioTone(id: '96', title: '多角色对话升级版')],
+    this.ttsTones = const [
+      AudioTone(id: '96', title: 'Bản nâng cấp đối thoại đa nhân vật'),
+    ],
     this.genreType = 1,
   });
 

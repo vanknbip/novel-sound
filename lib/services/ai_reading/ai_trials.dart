@@ -108,7 +108,9 @@ class AiTrialService {
             restoreCensoredWords: restoreCensoredWords,
           );
           if (result.needsBudgetConfirmation) {
-            throw AiTrialNeedsBudget(result.budgetMessage ?? 'Lần thử nghiệm này sẽ vượt ngân sách');
+            throw AiTrialNeedsBudget(
+              result.budgetMessage ?? 'Lần thử nghiệm này sẽ vượt ngân sách',
+            );
           }
           resultsByHash[snapshot.canonicalHash] = result;
         }

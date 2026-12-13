@@ -143,13 +143,13 @@ void main() {
       await tester.tap(find.text('more'));
       await tester.pumpAndSettle();
       expect(find.text('自动换源'), findsNothing);
-      Navigator.of(tester.element(find.text('更多设置'))).pop();
+      Navigator.of(tester.element(find.text('Thêm cài đặt'))).pop();
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('floating'));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.text('选中文字工具栏'),
+        find.text('Thanh công cụ văn bản đã chọn'),
         200,
         scrollable: find.byType(Scrollable).last,
       );

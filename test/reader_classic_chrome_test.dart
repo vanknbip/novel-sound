@@ -378,7 +378,7 @@ void main() {
       ]) {
         expect(find.byKey(ValueKey(key)), findsOneWidget);
       }
-      expect(find.text('加入书架'), findsOneWidget);
+      expect(find.text('Thêm vào kệ sách'), findsOneWidget);
       for (final key in [
         'reader-header-book-title',
         'reader-classic-chapter-label',
@@ -397,7 +397,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.byType(Slider), findsOneWidget);
-      expect(find.text('本章'), findsOneWidget);
+      expect(find.text('Chương này'), findsOneWidget);
       expect(find.byKey(const ValueKey('reader-chapter-seek')), findsNothing);
       expect(
         find.byKey(const ValueKey('reader-classic-chapter-seek-semantics')),
@@ -415,9 +415,9 @@ void main() {
         find.text('${pager.pageIndex + 1}/${pager.layout.pages.length}'),
         findsOneWidget,
       );
-      expect(find.text('本章进度'), findsNothing);
-      expect(find.text('上一章'), findsNothing);
-      expect(find.text('下一章'), findsNothing);
+      expect(find.text('Tiến độ chương này'), findsNothing);
+      expect(find.text('Chương trước'), findsNothing);
+      expect(find.text('Chương tiếp theo'), findsNothing);
       _expectClassicActionGrid(tester);
       for (final key in [
         'reader-full-search-entry',
@@ -482,9 +482,9 @@ void main() {
         find.byKey(const ValueKey('reader-classic-action-row')),
         findsOneWidget,
       );
-      expect(find.text('目录'), findsOneWidget);
-      expect(find.text('自动'), findsOneWidget);
-      expect(find.text('设置'), findsOneWidget);
+      expect(find.text('Mục lục'), findsOneWidget);
+      expect(find.text('Tự động'), findsOneWidget);
+      expect(find.text('Cài đặt'), findsOneWidget);
       expect(find.text('AI 校对'), findsOneWidget);
       expect(find.text('夜间'), findsNothing);
       expect(find.text('查找'), findsNothing);
@@ -548,10 +548,10 @@ void main() {
       findsOneWidget,
     );
     for (final entry in const {
-      'classic-reader-details': '书籍详情',
-      'classic-reader-add-bookmark': '添加书签',
-      'classic-reader-bookmarks': '书签管理',
-      'classic-reader-full-search': '全文搜索',
+      'classic-reader-details': 'Chi tiết sách',
+      'classic-reader-add-bookmark': 'Thêm dấu trang',
+      'classic-reader-bookmarks': 'Quản lý dấu trang',
+      'classic-reader-full-search': 'Tìm kiếm toàn văn',
     }.entries) {
       final button = find.byKey(ValueKey(entry.key));
       expect(button.hitTestable(), findsOneWidget);
@@ -565,7 +565,12 @@ void main() {
       find.descendant(of: sheet, matching: find.byType(TextButton)),
       findsNWidgets(4),
     );
-    for (final label in ['评分', '加入书架', '缓存', '本章评论']) {
+    for (final label in [
+      '评分',
+      'Thêm vào kệ sách',
+      'Cache',
+      'Bình luận chương này',
+    ]) {
       expect(
         find.descendant(of: sheet, matching: find.text(label)),
         findsNothing,
@@ -795,11 +800,17 @@ void main() {
         text: '经典外壳测试\nhttps://fanqienovel.com/page/reader-classic-chrome',
       ),
     ]);
-    expect(find.text('暂时无法打开系统分享面板'), findsNothing);
+    expect(
+      find.text('Tạm thời không thể mở bảng chia sẻ hệ thống'),
+      findsNothing,
+    );
     SharePlusLite.handler = ({required title, required text}) async => false;
     await tester.tap(find.byKey(const ValueKey('reader-share')));
     await pumpReaderAndSettle(tester);
-    expect(find.text('暂时无法打开系统分享面板'), findsOneWidget);
+    expect(
+      find.text('Tạm thời không thể mở bảng chia sẻ hệ thống'),
+      findsOneWidget,
+    );
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -814,7 +825,7 @@ void main() {
     await _openControls(tester);
     await tester.tap(find.byKey(const ValueKey('reader-share')));
     await pumpReaderAndSettle(tester);
-    _expectClassicToast(tester, '暂时无法打开系统分享面板');
+    _expectClassicToast(tester, 'Tạm thời không thể mở bảng chia sẻ hệ thống');
     expect(find.byType(SnackBar), findsNothing);
     await _closeControls(tester);
     expect(find.byKey(const ValueKey('reader-toast')), findsNothing);
@@ -833,7 +844,10 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('reader-share')));
     await pumpReaderAndSettle(tester);
     await _closeControls(tester);
-    expect(find.text('暂时无法打开系统分享面板'), findsNothing);
+    expect(
+      find.text('Tạm thời không thể mở bảng chia sẻ hệ thống'),
+      findsNothing,
+    );
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -848,11 +862,14 @@ void main() {
     await _openControls(tester);
     await tester.tap(find.byKey(const ValueKey('reader-share')));
     await pumpReaderAndSettle(tester);
-    _expectClassicToast(tester, '暂时无法打开系统分享面板');
+    _expectClassicToast(tester, 'Tạm thời không thể mở bảng chia sẻ hệ thống');
     await tester.tap(find.byKey(const ValueKey('reader-shelf-button')));
-    await _settleShelfWrite(tester, '已加入书架');
-    expect(find.text('暂时无法打开系统分享面板'), findsNothing);
-    _expectClassicToast(tester, '已加入书架');
+    await _settleShelfWrite(tester, 'Đã thêm vào kệ sách');
+    expect(
+      find.text('Tạm thời không thể mở bảng chia sẻ hệ thống'),
+      findsNothing,
+    );
+    _expectClassicToast(tester, 'Đã thêm vào kệ sách');
     expect(find.byType(SnackBar), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -869,16 +886,19 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('reader-share')));
     await pumpReaderAndSettle(tester);
     await tester.pump(const Duration(milliseconds: 1100));
-    _expectClassicToast(tester, '暂时无法打开系统分享面板');
+    _expectClassicToast(tester, 'Tạm thời không thể mở bảng chia sẻ hệ thống');
     await tester.tap(find.byKey(const ValueKey('reader-share')));
     await pumpReaderAndSettle(tester);
     await tester.pump(const Duration(milliseconds: 1100));
-    _expectClassicToast(tester, '暂时无法打开系统分享面板');
+    _expectClassicToast(tester, 'Tạm thời không thể mở bảng chia sẻ hệ thống');
     await tester.pump(const Duration(seconds: 1));
     await pumpReaderAndSettle(tester);
     expect(find.byKey(const ValueKey('reader-toast')), findsNothing);
     await tester.pump(const Duration(seconds: 2));
-    expect(find.text('暂时无法打开系统分享面板'), findsNothing);
+    expect(
+      find.text('Tạm thời không thể mở bảng chia sẻ hệ thống'),
+      findsNothing,
+    );
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -887,7 +907,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    const message = '书签删除失败，请重试';
+    const message = 'Xóa dấu trang thất bại, vui lòng thử lại';
     await tester.pumpWidget(
       const MaterialApp(
         home: MediaQuery(
@@ -926,7 +946,10 @@ void main() {
       await _openControls(tester);
       await tester.tap(find.byKey(const ValueKey('reader-share')));
       await pumpReaderAndSettle(tester);
-      expect(find.text('暂时无法打开系统分享面板'), findsOneWidget);
+      expect(
+        find.text('Tạm thời không thể mở bảng chia sẻ hệ thống'),
+        findsOneWidget,
+      );
       switch (change) {
         case '弹层':
           await tester.tap(find.byKey(const ValueKey('reader-classic-more')));
@@ -936,7 +959,10 @@ void main() {
           tester.view.physicalSize = const Size(844, 390);
       }
       await pumpReaderAndSettle(tester);
-      expect(find.text('暂时无法打开系统分享面板'), findsNothing);
+      expect(
+        find.text('Tạm thời không thể mở bảng chia sẻ hệ thống'),
+        findsNothing,
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     });
@@ -959,13 +985,13 @@ void main() {
       SnackBar(
         content: const Text('长驻操作提示'),
         duration: const Duration(days: 1),
-        action: SnackBarAction(label: '操作', onPressed: () {}),
+        action: SnackBarAction(label: 'Thao tác', onPressed: () {}),
       ),
     );
     await pumpReaderAndSettle(tester);
     await tester.tap(find.byKey(const ValueKey('reader-share')));
     await pumpReaderAndSettle(tester);
-    _expectClassicToast(tester, '暂时无法打开系统分享面板');
+    _expectClassicToast(tester, 'Tạm thời không thể mở bảng chia sẻ hệ thống');
     expect(find.text('长驻操作提示'), findsOneWidget);
     await _closeControls(tester);
     expect(find.byKey(const ValueKey('reader-toast')), findsNothing);
@@ -1185,8 +1211,16 @@ void main() {
       );
       await _openControls(tester);
       for (final (key, icon, label) in [
-        ('reader-classic-previous-chapter', LucideIcons.chevron_first, '上一章'),
-        ('reader-classic-next-chapter', LucideIcons.chevron_last, '下一章'),
+        (
+          'reader-classic-previous-chapter',
+          LucideIcons.chevron_first,
+          'Chương trước',
+        ),
+        (
+          'reader-classic-next-chapter',
+          LucideIcons.chevron_last,
+          'Chương tiếp theo',
+        ),
       ]) {
         final entry = find.byKey(ValueKey(key));
         expect(tester.widget<IconButton>(entry).tooltip, label);
@@ -1209,7 +1243,7 @@ void main() {
       expect(
         tester.getSemantics(seek),
         matchesSemantics(
-          label: '整书选章',
+          label: 'Chọn chương cho cả cuốn sách',
           value: '第 1 章 / 共 4 章',
           increasedValue: '第 2 章 / 共 4 章',
           decreasedValue: '第 1 章 / 共 4 章',
@@ -1352,7 +1386,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  for (final config in ['减少动态', '墨水屏']) {
+  for (final config in ['减少动态', 'Màn hình mực điện tử']) {
     testWidgets('$config 时经典底板直接到终态', (tester) async {
       final store = AppThemeStyleStore();
       addTearDown(store.dispose);
@@ -1360,7 +1394,7 @@ void main() {
       await _mountReader(
         tester,
         store,
-        preferences: config == '墨水屏'
+        preferences: config == 'Màn hình mực điện tử'
             ? const {'reader_theme_preset': 'eink'}
             : const {},
         disableAnimations: config == '减少动态',
@@ -1446,9 +1480,8 @@ void main() {
     await openAction('reader-toolbar-chapter-comments');
     expect(find.byKey(const Key('reader-ideas-title')), findsOneWidget);
     expect(find.text('第一段评论'), findsOneWidget);
-    Navigator.of(
-      tester.element(find.byKey(const Key('reader-ideas-title'))),
-    ).pop();
+    Navigator.of(tester.element(find.byKey(const Key('reader-ideas-title'))))
+        .pop();
     await pumpReaderAndSettle(tester);
 
     // 界面：夜间通过外观预设切换；操作项仍从更多设置里的“操作”分类进入。
@@ -1457,7 +1490,7 @@ void main() {
       find.byKey(const ValueKey('reader-appearance-scroll')),
       findsOneWidget,
     );
-    expect(find.text('阅读设置'), findsOneWidget);
+    expect(find.text('Cài đặt đọc'), findsOneWidget);
     expect(find.byKey(const ValueKey('reader-settings-marks')), findsNothing);
     expect(
       find.byKey(const ValueKey('reader-settings-category-grid')),
@@ -1477,9 +1510,9 @@ void main() {
       find.byKey(const ValueKey('reader-more-settings-scroll')),
       findsOneWidget,
     );
-    expect(find.text('点击区域'), findsOneWidget);
-    expect(find.text('音量键翻页'), findsOneWidget);
-    Navigator.of(tester.element(find.text('点击区域'))).pop();
+    expect(find.text('Vùng nhấn'), findsOneWidget);
+    expect(find.text('Lật trang bằng phím âm lượng'), findsOneWidget);
+    Navigator.of(tester.element(find.text('Vùng nhấn'))).pop();
     await pumpReaderAndSettle(tester);
     await closePanel('reader-appearance-scroll');
     expect(
@@ -1528,21 +1561,26 @@ void main() {
 
     // AI：真实面板（本章已启用 AI）。
     await openAction('reader-ai');
-    expect(find.widgetWithText(SwitchListTile, '本次看原文'), findsOneWidget);
+    expect(
+      find.widgetWithText(SwitchListTile, 'Xem nguyên văn lần này'),
+      findsOneWidget,
+    );
     Navigator.of(
-      tester.element(find.widgetWithText(SwitchListTile, '本次看原文')),
+      tester.element(
+        find.widgetWithText(SwitchListTile, 'Xem nguyên văn lần này'),
+      ),
     ).pop();
     await pumpReaderAndSettle(tester);
 
     // 入架：真实书架写入 + 提示 + 顶栏状态。
     await openAction('reader-shelf-button');
-    await _settleShelfWrite(tester, '已加入书架');
+    await _settleShelfWrite(tester, 'Đã thêm vào kệ sách');
     expect(ShelfStore.instance.contains('book', bookId), isTrue);
-    expect(find.text('已加入书架'), findsOneWidget);
+    expect(find.text('Đã thêm vào kệ sách'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('reader-shelf-button')),
-        matching: find.text('已加书架'),
+        matching: find.text('Đã thêm vào kệ sách'),
       ),
       findsOneWidget,
     );
@@ -1580,7 +1618,7 @@ void main() {
     await pumpReaderAndSettle(tester);
     // 官方档位表下一档：默认 24 → 25（不是 ±1 之外的跳变）。
     expect(find.text('25'), findsOneWidget);
-    await tester.tap(find.byTooltip('关闭排版设置'));
+    await tester.tap(find.byTooltip('Đóng cài đặt dàn trang'));
     await pumpReaderAndSettle(tester);
     expect(find.byType(ReaderVideoButton), findsNothing);
 
@@ -1711,8 +1749,7 @@ void main() {
       tester,
       store,
       preferences: const {
-        ReaderMenuSettings.preferenceKey:
-            '{"readBottomToolbarHidden":["page_turning","content","floating","characters","ai"]}',
+        ReaderMenuSettings.preferenceKey: '{"readBottomToolbarHidden":["page_turning","content","floating","characters","ai"]}',
       },
     );
     await _openControls(tester);
@@ -1821,7 +1858,12 @@ void main() {
       } else {
         await pumpReaderAndSettle(tester);
         expect(find.byType(ReaderPage), findsOneWidget);
-        expect(find.text('改编剧暂时无法打开，请稍后重试'), findsOneWidget);
+        expect(
+          find.text(
+            'Phim chuyển thể tạm thời không mở được, vui lòng thử lại sau',
+          ),
+          findsOneWidget,
+        );
       }
       await tester.pumpWidget(const SizedBox.shrink());
       if (canPlay) {

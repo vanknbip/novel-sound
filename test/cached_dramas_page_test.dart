@@ -147,8 +147,8 @@ void main() {
           find.byKey(const ValueKey('drama-episode-delete-ep0')),
         );
         await tester.pumpAndSettle();
-        expect(find.text('删除这一集'), findsOneWidget);
-        await tester.tap(find.text('删除'));
+        expect(find.text('Xóa tập này'), findsOneWidget);
+        await tester.tap(find.text('Xóa'));
         await tester.pumpAndSettle();
 
         expect(await store.isDownloaded('ep0'), isFalse);
@@ -165,7 +165,7 @@ void main() {
   testWidgets('缓存页标题与设置入口使用同一名称', (tester) async {
     await pumpPage(tester);
     expect(find.byType(ArchiveFeaturePage), findsOneWidget);
-    expect(find.text('短剧离线缓存'), findsOneWidget);
+    expect(find.text('Cache offline phim ngắn'), findsOneWidget);
     expect(find.byType(ArchiveSection), findsOneWidget);
     expect(find.byType(SettingsSectionHeader), findsNothing);
   });
@@ -175,17 +175,21 @@ void main() {
       testWidgets('$platform 经典=$classic：空态引导符合平台能力', (tester) async {
         await pumpDramaCacheWithStyle(tester, classic: classic);
 
-        expect(find.textContaining('暂无离线缓存'), findsOneWidget);
+        expect(find.textContaining('Chưa có cache offline'), findsOneWidget);
         if (!supportsVideoPlayback) {
           expect(
-            find.text('当前平台暂不支持视频播放，可在此查看和删除已有缓存；缓存不会被自动清理。'),
+            find.text(
+              'Nền tảng hiện tại tạm thời không hỗ trợ phát video, bạn có thể xem và xóa cache hiện có tại đây; cache sẽ không bị tự động dọn dẹp.',
+            ),
             findsOneWidget,
           );
           expect(find.textContaining('更多 → 离线缓存'), findsNothing);
           expect(find.textContaining('加密离线播放'), findsNothing);
         } else {
           expect(
-            find.text('播放页「更多 → 离线缓存」选择想下载的集；下载的内容不会被自动清理。'),
+            find.text(
+              'Trang phát «Thêm → Cache offline» chọn tập muốn tải xuống; nội dung đã tải sẽ không bị tự động dọn dẹp.',
+            ),
             findsOneWidget,
           );
         }
@@ -274,12 +278,12 @@ void main() {
 
     await tester.tap(find.byTooltip('删除《测试剧》缓存'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('删除'));
+    await tester.tap(find.text('Xóa'));
     await tester.pumpAndSettle();
 
     expect(await store.isDownloaded('ep0'), isFalse);
-    expect(find.textContaining('暂无离线缓存'), findsOneWidget);
-    expect(find.text('已完成'), findsNothing);
+    expect(find.textContaining('Chưa có cache offline'), findsOneWidget);
+    expect(find.text('Đã hoàn thành'), findsNothing);
   });
 
   testWidgets('经典主题恢复缓存统计、设置卡列表与 AppBar 管理动作', (tester) async {
@@ -320,13 +324,13 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('dramas-clear-all')));
     await tester.pumpAndSettle();
-    expect(find.text('清空全部离线缓存'), findsOneWidget);
-    await tester.tap(find.text('删除'));
+    expect(find.text('Xóa sạch toàn bộ cache offline'), findsOneWidget);
+    await tester.tap(find.text('Xóa'));
     await tester.pumpAndSettle();
 
     expect(await store.isDownloaded('ep0'), isFalse);
     expect(find.byType(CacheEmptyState), findsOneWidget);
-    expect(find.textContaining('暂无离线缓存'), findsOneWidget);
+    expect(find.textContaining('Chưa có cache offline'), findsOneWidget);
   });
 
   testWidgets('切换主题保留展开的剧集与页面 State', (tester) async {
@@ -363,7 +367,7 @@ void main() {
           Chapter(
             itemId: 'ep0',
             title: '',
-            volumeName: '剧集',
+            volumeName: 'Tập phim',
             hasKnownIndex: false,
           ),
         ],
@@ -413,7 +417,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('download-task-ep9')), findsOneWidget);
-    expect(find.byTooltip('继续下载'), findsOneWidget);
+    expect(find.byTooltip('Tiếp tục tải xuống'), findsOneWidget);
     expect(pendingDownloader.value.single.status, DramaDownloadStatus.paused);
 
     // 主题切换只恢复内容锚点，不能把暂停任务重新入队。
@@ -426,7 +430,7 @@ void main() {
     expect(pendingDownloader.value.single.status, DramaDownloadStatus.paused);
     expect(pendingDownloader.resumes, 0);
 
-    await tester.tap(find.byTooltip('继续下载'));
+    await tester.tap(find.byTooltip('Tiếp tục tải xuống'));
     await tester.pump();
 
     expect(

@@ -240,9 +240,8 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
       if (startMs == null && paragraphAnchored) {
         if (!_chapterContent.timelineChecked) {
           _showMessage('Đang lấy âm thanh đoạn này…');
-          await _refreshCachedChapter(
-            chapter,
-          ).timeout(const Duration(seconds: 12), onTimeout: () {});
+          await _refreshCachedChapter(chapter)
+              .timeout(const Duration(seconds: 12), onTimeout: () {});
           // The user may have turned the page while the timeline was in flight.
           // Serving another chapter's paragraph position would start playback at
           // a place nobody asked for.
@@ -283,7 +282,9 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
         }
         if (!mounted) return;
         if (!jumped) {
-          _showMessage('Âm thanh hiện tại không có chương này, tiếp tục phát tiến độ cũ');
+          _showMessage(
+            'Âm thanh hiện tại không có chương này, tiếp tục phát tiến độ cũ',
+          );
         }
         if (!openPage) {
           return;
@@ -328,9 +329,8 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
         _readerPanelOpen = false;
         _syncSystemBars();
         // 「听书」：跳转听书详情页。会话由 scope 持有，页面只是视图。
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => request));
+        await Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => request));
         return;
       }
       // 「从本页播放」：后台起播，阅读页留在原处跟随。
@@ -341,10 +341,15 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
       if (!accepted && mounted) {
         _showMessage('Không thể bắt đầu phát, vui lòng kiểm tra mạng');
       } else if (accepted && mounted) {
-        _showMessage('Đã gửi yêu cầu phát, có thể xem trạng thái từ thanh nổi phía dưới');
+        _showMessage(
+          'Đã gửi yêu cầu phát, có thể xem trạng thái từ thanh nổi phía dưới',
+        );
       }
     } catch (_) {
-      if (mounted) _showMessage('Không thể bắt đầu phát, vui lòng kiểm tra mạng rồi thử lại');
+      if (mounted)
+        _showMessage(
+          'Không thể bắt đầu phát, vui lòng kiểm tra mạng rồi thử lại',
+        );
     } finally {
       if (mounted) _setState(() => _openingListening = false);
     }

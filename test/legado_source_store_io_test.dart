@@ -154,39 +154,36 @@ void main() {
     },
   );
 
-  test(
-    'LegadoSourceStore isolates cookies, login headers, and variables per source',
-    () async {
-      final store = LegadoSourceStore.instance;
-      final sources = LegadoBookSource.parseJsonText(sampleJsonArray);
-      await store.upsertAll(sources);
+  test('LegadoSourceStore isolates cookies, login headers, and variables per source', () async {
+    final store = LegadoSourceStore.instance;
+    final sources = LegadoBookSource.parseJsonText(sampleJsonArray);
+    await store.upsertAll(sources);
 
-      final keyA = sources[0].sourceKey;
-      final keyB = sources[1].sourceKey;
-      expect(keyA, isNot(equals(keyB)));
+    final keyA = sources[0].sourceKey;
+    final keyB = sources[1].sourceKey;
+    expect(keyA, isNot(equals(keyB)));
 
-      await store.mergeCookiesFromHeader(
-        keyA,
-        'session=tokenA; Path=/; HttpOnly',
-      );
-      await store.mergeCookiesFromHeader(keyB, 'session=tokenB');
-      await store.putLoginHeader(keyA, '{"Authorization":"Bearer A"}');
-      await store.setSourceVariable(keyA, 'varA');
+    await store.mergeCookiesFromHeader(
+      keyA,
+      'session=tokenA; Path=/; HttpOnly',
+    );
+    await store.mergeCookiesFromHeader(keyB, 'session=tokenB');
+    await store.putLoginHeader(keyA, '{"Authorization":"Bearer A"}');
+    await store.setSourceVariable(keyA, 'varA');
 
-      expect(await store.getCookieHeader(keyA, key: 'session'), 'tokenA');
-      expect(await store.getCookieHeader(keyB, key: 'session'), 'tokenB');
-      expect(await store.getLoginHeader(keyA), '{"Authorization":"Bearer A"}');
-      expect(await store.getLoginHeader(keyB), isEmpty);
-      expect(await store.getSourceVariable(keyA), 'varA');
-      expect(await store.getSourceVariable(keyB), isEmpty);
+    expect(await store.getCookieHeader(keyA, key: 'session'), 'tokenA');
+    expect(await store.getCookieHeader(keyB, key: 'session'), 'tokenB');
+    expect(await store.getLoginHeader(keyA), '{"Authorization":"Bearer A"}');
+    expect(await store.getLoginHeader(keyB), isEmpty);
+    expect(await store.getSourceVariable(keyA), 'varA');
+    expect(await store.getSourceVariable(keyB), isEmpty);
 
-      await store.clearSourceSession(keyA);
-      expect(await store.getCookieHeader(keyA), isEmpty);
-      expect(await store.getLoginHeader(keyA), isEmpty);
-      // Source B session remains intact.
-      expect(await store.getCookieHeader(keyB, key: 'session'), 'tokenB');
-    },
-  );
+    await store.clearSourceSession(keyA);
+    expect(await store.getCookieHeader(keyA), isEmpty);
+    expect(await store.getLoginHeader(keyA), isEmpty);
+    // Source B session remains intact.
+    expect(await store.getCookieHeader(keyB, key: 'session'), 'tokenB');
+  });
 
   testWidgets(
     'LegadoSourceManagerPage batch-validates and disables failed sources',
@@ -215,13 +212,13 @@ void main() {
       expect(find.text('社区测试源A'), findsOneWidget);
       expect(find.text('失效测试源B'), findsOneWidget);
 
-      await tester.tap(find.byTooltip('批量校验失效源'));
+      await tester.tap(find.byTooltip('Kiểm tra hàng loạt nguồn hết hiệu lực'));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('可用 1 个，失效 1 个'), findsOneWidget);
       expect(find.textContaining('校验失败（搜索校验）：连接超时'), findsOneWidget);
 
-      await tester.tap(find.text('禁用失效源'));
+      await tester.tap(find.text('Tắt nguồn đã hỏng'));
       await tester.pumpAndSettle();
 
       expect(store.findByUrl('https://dead-source.test')?.enabled, isFalse);

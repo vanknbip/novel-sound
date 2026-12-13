@@ -50,9 +50,8 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: const MinePage(),
@@ -60,12 +59,12 @@ void main() {
       );
       await tester.pumpAndSettle();
       await openMineStatistics(tester);
-      expect(find.text('阅读总览'), findsOneWidget);
+      expect(find.text('Tổng quan đọc'), findsOneWidget);
       await _scrollToCalendar(tester);
-      expect(find.text('阅读日历'), findsOneWidget);
+      expect(find.text('Lịch đọc'), findsOneWidget);
       // 16 weeks split at 14 weeks per segment: two segments in this layout.
       const segments = 2;
-      for (final weekday in {0: '一', 2: '三', 4: '五'}.entries) {
+      for (final weekday in {0: 'Một', 2: 'Ba', 4: 'Năm'}.entries) {
         final labels = find.text(weekday.value);
         expect(labels, findsNWidgets(segments));
         for (var segment = 0; segment < segments; segment++) {
@@ -94,8 +93,8 @@ void main() {
     expect(find.text('沉浸阅读，记录每一个好故事'), findsNothing);
     expect(find.text('每日记录'), findsNothing);
     expect(find.text('最近封面'), findsNothing);
-    await tester.scrollUntilVisible(find.text('关于'), 200);
-    for (final label in ['离线缓存', '备份与导入', '关于']) {
+    await tester.scrollUntilVisible(find.text('Giới thiệu'), 200);
+    for (final label in ['Cache offline', 'Sao lưu và nhập', 'Giới thiệu']) {
       expect(find.text(label), findsOneWidget);
     }
   });
@@ -107,7 +106,7 @@ void main() {
       MaterialApp(navigatorObservers: [observer], home: const MinePage()),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('设置'));
+    await tester.tap(find.text('Cài đặt'));
     final context = tester.element(find.byType(MinePage));
     final route = observer.lastRoute! as MaterialPageRoute;
     expect(route.builder(context), isA<SettingsPage>());
@@ -119,11 +118,11 @@ void main() {
     addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
     await tester.pumpWidget(const MaterialApp(home: MinePage()));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('离线缓存'), 200);
-    await tester.tap(find.text('离线缓存'));
+    await tester.scrollUntilVisible(find.text('Cache offline'), 200);
+    await tester.tap(find.text('Cache offline'));
     await tester.pumpAndSettle();
-    expect(find.text('小说离线缓存'), findsOneWidget);
-    expect(find.text('短剧离线缓存'), findsOneWidget);
+    expect(find.text('Bộ nhớ đệm offline truyện'), findsOneWidget);
+    expect(find.text('Cache offline phim ngắn'), findsOneWidget);
   });
 
   testWidgets('mine list leaves room for the floating navigation bar', (
@@ -198,9 +197,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final index = readingHeatmapDates(
-      today,
-    ).indexWhere((day) => DateUtils.isSameDay(day, today));
+    final index = readingHeatmapDates(today)
+        .indexWhere((day) => DateUtils.isSameDay(day, today));
     final todayCell = find.byKey(ValueKey('reading-heatmap-cell-$index'));
     final zero = tester.widget<DecoratedBox>(
       find.descendant(of: todayCell, matching: find.byType(DecoratedBox)),
@@ -286,9 +284,9 @@ void main() {
     final context = tester.element(find.byType(ReadingStatisticsPage));
     await tester.tap(last);
     await tester.pump();
-    final page =
-        (observer.lastRoute! as MaterialPageRoute).builder(context)
-            as DetailPage;
+    final page = (observer.lastRoute! as MaterialPageRoute).builder(
+      context,
+    ) as DetailPage;
     expect(page.item.id, 'book6');
     expect(page.item.kind, 'audio');
   });

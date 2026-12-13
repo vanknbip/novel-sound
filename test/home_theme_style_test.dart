@@ -23,7 +23,7 @@ MediaItem _book(int index) => MediaItem(
   id: '$index',
   title: '小说 $index',
   cover: '',
-  author: '作者',
+  author: 'Tác giả',
   badge: '',
   ep: '',
   kind: 'book',
@@ -151,13 +151,13 @@ void main() {
         final clip = tester.widget<ClipRRect>(_coverClip(card));
         expect(clip.borderRadius, BorderRadius.circular(classic ? 12 : 3));
         expect(find.text('NOV-00001'), classic ? findsNothing : findsOneWidget);
-        expect(find.text('作者'), findsOneWidget);
+        expect(find.text('Tác giả'), findsOneWidget);
         final height = tester.getSize(card).height;
         heights[style] = height;
         expect(extent - height, closeTo(2, 1.1));
         if (classic) {
           final titleTop = tester.getTopLeft(find.text('小说 1')).dy;
-          final metaTop = tester.getTopLeft(find.text('作者')).dy;
+          final metaTop = tester.getTopLeft(find.text('Tác giả')).dy;
           expect(metaTop - titleTop, closeTo(15 * scale * 1.35 * 2 + 4, .01));
           expect(tester.widget<Text>(find.text('小说 1')).style!.fontSize, 15);
         }

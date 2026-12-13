@@ -122,7 +122,9 @@ class _PlayletMorePanelState extends State<PlayletMorePanel> {
                     if (widget.onToggleClearScreen != null)
                       _actionRow(
                         'clear',
-                        widget.clearScreen ? 'Thoát xóa màn hình' : 'Phát ẩn giao diện',
+                        widget.clearScreen
+                            ? 'Thoát xóa màn hình'
+                            : 'Phát ẩn giao diện',
                         widget.clearScreen ? 'clear_exit' : 'clear',
                         () {
                           widget.onToggleClearScreen!();
@@ -137,20 +139,35 @@ class _PlayletMorePanelState extends State<PlayletMorePanel> {
                     // V2 的 options 在 actions 上方；保留 o() 中撑满、
                     // 静音、弹幕的相对顺序，省略用户排除及未接入的项目。
                     if (widget.onFillScreenChanged != null)
-                      _switchRow('fill', 'Kéo giãn đầy khung hình', _fillScreen, () {
-                        setState(() => _fillScreen = !_fillScreen);
-                        widget.onFillScreenChanged!(_fillScreen);
-                      }),
+                      _switchRow(
+                        'fill',
+                        'Kéo giãn đầy khung hình',
+                        _fillScreen,
+                        () {
+                          setState(() => _fillScreen = !_fillScreen);
+                          widget.onFillScreenChanged!(_fillScreen);
+                        },
+                      ),
                     if (widget.onDefaultMuteChanged != null)
-                      _switchRow('mute', 'Mặc định tắt tiếng', _defaultMute, () {
-                        setState(() => _defaultMute = !_defaultMute);
-                        widget.onDefaultMuteChanged!(_defaultMute);
-                      }),
+                      _switchRow(
+                        'mute',
+                        'Mặc định tắt tiếng',
+                        _defaultMute,
+                        () {
+                          setState(() => _defaultMute = !_defaultMute);
+                          widget.onDefaultMuteChanged!(_defaultMute);
+                        },
+                      ),
                     if (widget.onToggleDanmaku != null)
-                      _switchRow('danmaku', 'Bình luận chạy', _danmakuEnabled, () {
-                        setState(() => _danmakuEnabled = !_danmakuEnabled);
-                        widget.onToggleDanmaku!();
-                      }),
+                      _switchRow(
+                        'danmaku',
+                        'Bình luận chạy',
+                        _danmakuEnabled,
+                        () {
+                          setState(() => _danmakuEnabled = !_danmakuEnabled);
+                          widget.onToggleDanmaku!();
+                        },
+                      ),
                     // 官方 jm3.e：弹幕设置入口只认它自己的门（宿主接得上
                     // 设置面板即可），不跟着弹幕开关回调缺席——与浅色支同门。
                     if (widget.onOpenDanmakuSettings != null)

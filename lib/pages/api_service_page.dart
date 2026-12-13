@@ -255,9 +255,8 @@ class _ApiServicePageState extends State<ApiServicePage> {
     if (value.isEmpty) return;
     await Clipboard.setData(ClipboardData(text: value));
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Đã sao chép $label')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Đã sao chép $label')));
   }
 
   /// Endpoint reference: name, relative path, one-line purpose.

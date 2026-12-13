@@ -253,7 +253,8 @@ class ReaderCharacterStore extends ChangeNotifier {
 
   Future<void> upsertProfile(ReaderCharacterProfile value) async {
     await load();
-    if (value.workKey.isEmpty) throw const FormatException('Mã định danh tác phẩm không được để trống');
+    if (value.workKey.isEmpty)
+      throw const FormatException('Mã định danh tác phẩm không được để trống');
     await _profiles!.put(
       value.workKey,
       value.copyWith({
@@ -276,10 +277,10 @@ class ReaderCharacterStore extends ChangeNotifier {
       throw const FormatException('Hãy tạo hồ sơ nhân vật của tác phẩm trước');
     }
     final name = value.name.trim();
-    if (name.isEmpty) throw const FormatException('Tên nhân vật không được để trống');
-    if (characters(
-      value.workKey,
-    ).any((old) => old.id != value.id && old.name == name)) {
+    if (name.isEmpty)
+      throw const FormatException('Tên nhân vật không được để trống');
+    if (characters(value.workKey)
+        .any((old) => old.id != value.id && old.name == name)) {
       throw const FormatException('Tác phẩm này đã có nhân vật trùng tên');
     }
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -361,9 +362,9 @@ class ReaderCharacterStore extends ChangeNotifier {
     for (final candidate in candidates) {
       final name = candidate['name'];
       if (name is! String || name.trim().isEmpty) continue;
-      final old = characters(
-        workKey,
-      ).where((item) => item.name == name.trim()).firstOrNull;
+      final old = characters(workKey)
+          .where((item) => item.name == name.trim())
+          .firstOrNull;
       final aliases = candidate['aliases'];
       await putCharacter(
         ReaderCharacter({

@@ -52,7 +52,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('TUN/VPN'), findsOneWidget);
       expect(find.textContaining('保留环境代理'), findsOneWidget);
-      expect(find.text('检测本机代理'), findsNothing);
+      expect(find.text('Phát hiện proxy trên máy này'), findsNothing);
       expect((await NetworkProxyPreferences.instance.load()).enabled, isFalse);
       debugDefaultTargetPlatformOverride = null;
     },
@@ -79,7 +79,7 @@ void main() {
         },
       );
       expect(detections, 0);
-      await tester.tap(find.text('检测本机代理'));
+      await tester.tap(find.text('Phát hiện proxy trên máy này'));
       await tester.pumpAndSettle();
       expect(detections, 1);
       await tester.tap(find.text('HTTP · 127.0.0.1:17890'));
@@ -89,14 +89,17 @@ void main() {
         'http://127.0.0.1:17890',
       );
       expect((await NetworkProxyPreferences.instance.load()).enabled, isFalse);
-      await tester.tap(find.text('保存并应用'));
+      await tester.tap(find.text('Lưu và áp dụng'));
       await tester.pumpAndSettle();
       expect(applied, 1);
       expect((await NetworkProxyPreferences.instance.load()).toJson(), {
         'enabled': true,
         'url': 'http://127.0.0.1:17890',
       });
-      expect(find.text('已应用，核心请求使用指定代理'), findsOneWidget);
+      expect(
+        find.text('Đã áp dụng, yêu cầu lõi sử dụng proxy đã chỉ định'),
+        findsOneWidget,
+      );
     },
   );
 
@@ -110,13 +113,13 @@ void main() {
           applied++;
         },
       );
-      await tester.tap(find.text('检测本机代理'));
+      await tester.tap(find.text('Phát hiện proxy trên máy này'));
       await tester.pumpAndSettle();
       expect(find.textContaining('未发现'), findsOneWidget);
-      await tester.tap(find.text('使用指定代理'));
+      await tester.tap(find.text('Sử dụng proxy được chỉ định'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'bad address');
-      await tester.tap(find.text('保存并应用'));
+      await tester.tap(find.text('Lưu và áp dụng'));
       await tester.pumpAndSettle();
       expect(applied, 0);
       expect((await NetworkProxyPreferences.instance.load()).enabled, isFalse);
@@ -134,19 +137,22 @@ void main() {
         if (fail) throw StateError('down');
       },
     );
-    await tester.tap(find.text('使用指定代理'));
+    await tester.tap(find.text('Sử dụng proxy được chỉ định'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'http://127.0.0.1:7890');
-    await tester.tap(find.text('保存并应用'));
+    await tester.tap(find.text('Lưu và áp dụng'));
     await tester.pumpAndSettle();
     expect(find.textContaining('核心启动失败'), findsOneWidget);
     fail = false;
-    await tester.tap(find.text('使用指定代理'));
+    await tester.tap(find.text('Sử dụng proxy được chỉ định'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('保存并应用'));
+    await tester.tap(find.text('Lưu và áp dụng'));
     await tester.pumpAndSettle();
     expect((await NetworkProxyPreferences.instance.load()).enabled, isFalse);
-    expect(find.text('已应用，核心请求直接连接'), findsOneWidget);
+    expect(
+      find.text('Đã áp dụng, yêu cầu lõi kết nối trực tiếp'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('slow detection shows progress and prevents overlapping calls', (
@@ -161,13 +167,13 @@ void main() {
         return pending.future;
       },
     );
-    await tester.tap(find.text('检测本机代理'));
+    await tester.tap(find.text('Phát hiện proxy trên máy này'));
     await tester.pump();
-    expect(find.text('正在检测…'), findsOneWidget);
+    expect(find.text('Đang phát hiện…'), findsOneWidget);
     expect(calls, 1);
     pending.complete([]);
     await tester.pumpAndSettle();
-    expect(find.text('检测本机代理'), findsOneWidget);
+    expect(find.text('Phát hiện proxy trên máy này'), findsOneWidget);
   });
 
   for (final brightness in Brightness.values) {
@@ -219,14 +225,17 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('检测本机代理'));
+        await tester.tap(find.text('Phát hiện proxy trên máy này'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('HTTP · 127.0.0.1:17890'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('保存并应用'));
-        await tester.tap(find.text('保存并应用'));
+        await tester.ensureVisible(find.text('Lưu và áp dụng'));
+        await tester.tap(find.text('Lưu và áp dụng'));
         await tester.pumpAndSettle();
-        expect(find.text('已应用，核心请求使用指定代理'), findsOneWidget);
+        expect(
+          find.text('Đã áp dụng, yêu cầu lõi sử dụng proxy đã chỉ định'),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
         if (Platform.environment['FQAPP_CAPTURE_PROXY_UI'] == '1') {
           await tester.runAsync(() async {
@@ -238,9 +247,8 @@ void main() {
               format: ui.ImageByteFormat.png,
             );
             await Directory('.dart_tool/proxy-ui').create(recursive: true);
-            await File(
-              '.dart_tool/proxy-ui/${brightness.name}.png',
-            ).writeAsBytes(bytes!.buffer.asUint8List());
+            await File('.dart_tool/proxy-ui/${brightness.name}.png')
+                .writeAsBytes(bytes!.buffer.asUint8List());
             image.dispose();
           });
         }

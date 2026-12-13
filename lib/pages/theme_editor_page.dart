@@ -224,23 +224,27 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
         );
       }, fallbackError: 'Không thể chọn ảnh nền vùng chứa, vui lòng thử lại.');
 
-  Future<void> _pickNavIcon(String slot) => _pickAssetWithFeedback(() async {
-    final path = await _files.pickImageAsset();
-    if (path == null) return;
-    _imagePaths.add(path);
-    if (!mounted) {
-      await _cleanupImages();
-      return;
-    }
-    final nextIcons = Map<String, String>.from(
-      _presentation.navigation.customIcons,
-    )..[slot] = path;
-    _changePresentation(
-      _presentation.copyWith(
-        navigation: _presentation.navigation.copyWith(customIcons: nextIcons),
-      ),
-    );
-  }, fallbackError: 'Không thể chọn ảnh biểu tượng điều hướng, vui lòng thử lại.');
+  Future<void> _pickNavIcon(String slot) => _pickAssetWithFeedback(
+    () async {
+      final path = await _files.pickImageAsset();
+      if (path == null) return;
+      _imagePaths.add(path);
+      if (!mounted) {
+        await _cleanupImages();
+        return;
+      }
+      final nextIcons = Map<String, String>.from(
+        _presentation.navigation.customIcons,
+      )..[slot] = path;
+      _changePresentation(
+        _presentation.copyWith(
+          navigation: _presentation.navigation.copyWith(customIcons: nextIcons),
+        ),
+      );
+    },
+    fallbackError:
+        'Không thể chọn ảnh biểu tượng điều hướng, vui lòng thử lại.',
+  );
 
   Future<void> _pickDefaultCover() => _pickAssetWithFeedback(() async {
     final path = await _files.pickImageAsset();
@@ -340,7 +344,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
           context: context,
           builder: (context) => AlertDialog(
             title: const Text('Bỏ các thay đổi chưa lưu?'),
-            content: const Text('Chủ đề giao diện trong thư viện chủ đề sẽ không thay đổi.'),
+            content: const Text(
+              'Chủ đề giao diện trong thư viện chủ đề sẽ không thay đổi.',
+            ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
@@ -401,7 +407,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Các tổ hợp sau thấp hơn mức khuyến nghị 4.5:1, có thể ảnh hưởng việc đọc. Chạm để quay lại màu tương ứng điều chỉnh, cũng có thể tiếp tục lưu.'),
+                  const Text(
+                    'Các tổ hợp sau thấp hơn mức khuyến nghị 4.5:1, có thể ảnh hưởng việc đọc. Chạm để quay lại màu tương ứng điều chỉnh, cũng có thể tiếp tục lưu.',
+                  ),
                   const SizedBox(height: 12),
                   for (var i = 0; i < issues.length; i++)
                     Padding(
@@ -458,9 +466,11 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
         if (mounted) Navigator.pop(context);
       });
     } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Không lưu được chủ đề giao diện, vui lòng thử lại.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Không lưu được chủ đề giao diện, vui lòng thử lại.'),
+        ),
+      );
     }
   }
 
@@ -536,7 +546,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                   key: const ValueKey('theme-name'),
                   controller: _name,
                   maxLength: 40,
-                  decoration: const InputDecoration(labelText: 'Tên chủ đề giao diện'),
+                  decoration: const InputDecoration(
+                    labelText: 'Tên chủ đề giao diện',
+                  ),
                   onChanged: (_) => setState(() => _dirty = true),
                   validator: (value) =>
                       value == null || value.trim().isEmpty ? '请输入主题名称' : null,
@@ -649,9 +661,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                                         _seed.enabled &&
                                             _seed.seedColor?.toARGB32() ==
                                                 swatch.toARGB32()
-                                        ? Theme.of(
-                                            context,
-                                          ).colorScheme.onSurface
+                                        ? Theme.of(context)
+                                              .colorScheme
+                                              .onSurface
                                         : colors.line,
                                     width:
                                         _seed.enabled &&
@@ -699,7 +711,10 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                           key: const ValueKey('theme-seed-contrast'),
                           segments: const [
                             ButtonSegment(value: -1.0, label: Text('Thấp')),
-                            ButtonSegment(value: 0.0, label: Text('Tiêu chuẩn')),
+                            ButtonSegment(
+                              value: 0.0,
+                              label: Text('Tiêu chuẩn'),
+                            ),
                             ButtonSegment(value: 0.5, label: Text('Giữa')),
                             ButtonSegment(value: 1.0, label: Text('Cao')),
                           ],
@@ -712,7 +727,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                           key: const ValueKey('theme-seed-pure-black'),
                           contentPadding: EdgeInsets.zero,
                           title: const Text('Đen tuyền chế độ tối (OLED)'),
-                          subtitle: const Text('Nền chế độ tối dùng đen tuyền #000000'),
+                          subtitle: const Text(
+                            'Nền chế độ tối dùng đen tuyền #000000',
+                          ),
                           value: _seed.pureBlack,
                           onChanged: (value) =>
                               _applySeed(_seed.copyWith(pureBlack: value)),
@@ -829,7 +846,8 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                 _EditorSection(
                   key: const ValueKey('theme-section-background'),
                   title: 'Nền',
-                  subtitle: 'Ảnh nền ngày đêm, làm mờ tối và hiệu ứng ánh sáng cảnh',
+                  subtitle:
+                      'Ảnh nền ngày đêm, làm mờ tối và hiệu ứng ánh sáng cảnh',
                   expanded: _backgroundExpanded,
                   onToggle: () => setState(
                     () => _backgroundExpanded = !_backgroundExpanded,
@@ -855,7 +873,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: const Icon(Icons.image_outlined),
-                        title: Text(_picking ? 'Đang xử lý ảnh…' : 'Chọn hình ảnh'),
+                        title: Text(
+                          _picking ? 'Đang xử lý ảnh…' : 'Chọn hình ảnh',
+                        ),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: _picking || _saving ? null : _pickBackground,
                       ),
@@ -940,8 +960,14 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                         key: const ValueKey('theme-background-effect'),
                         segments: const [
                           ButtonSegment(value: 'none', label: Text('Không')),
-                          ButtonSegment(value: 'gradient', label: Text('Dải chuyển màu')),
-                          ButtonSegment(value: 'aurora', label: Text('Cảnh sáng động')),
+                          ButtonSegment(
+                            value: 'gradient',
+                            label: Text('Dải chuyển màu'),
+                          ),
+                          ButtonSegment(
+                            value: 'aurora',
+                            label: Text('Cảnh sáng động'),
+                          ),
                         ],
                         selected: {_presentation.effects.resolvedMode},
                         onSelectionChanged: (values) => _changePresentation(
@@ -962,10 +988,16 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                       SegmentedButton<String>(
                         key: const ValueKey('theme-container-slot'),
                         segments: const [
-                          ButtonSegment(value: 'detail', label: Text('Chi tiết sách')),
+                          ButtonSegment(
+                            value: 'detail',
+                            label: Text('Chi tiết sách'),
+                          ),
                           ButtonSegment(value: 'panel', label: Text('Bảng')),
                           ButtonSegment(value: 'search', label: Text('搜索')),
-                          ButtonSegment(value: 'drawer', label: Text('Ngăn kéo')),
+                          ButtonSegment(
+                            value: 'drawer',
+                            label: Text('Ngăn kéo'),
+                          ),
                         ],
                         selected: {_containerSlot},
                         onSelectionChanged: (values) =>
@@ -1012,9 +1044,13 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                                   icon: const Icon(
                                     Icons.image_not_supported_outlined,
                                   ),
-                                  label: const Text('Gỡ ảnh vùng chứa hiện tại'),
+                                  label: const Text(
+                                    'Gỡ ảnh vùng chứa hiện tại',
+                                  ),
                                 ),
-                              Text('Làm mờ kính mờ · ${slotSpec.glassBlur.round()} dp'),
+                              Text(
+                                'Làm mờ kính mờ · ${slotSpec.glassBlur.round()} dp',
+                              ),
                               Slider(
                                 key: const ValueKey('theme-container-blur'),
                                 value: slotSpec.glassBlur,
@@ -1146,7 +1182,8 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                 _EditorSection(
                   key: const ValueKey('theme-section-other'),
                   title: 'Khác',
-                  subtitle: 'Biểu tượng điều hướng, phông chữ giao diện và kiểu bìa',
+                  subtitle:
+                      'Biểu tượng điều hướng, phông chữ giao diện và kiểu bìa',
                   expanded: _otherExpanded,
                   onToggle: () =>
                       setState(() => _otherExpanded = !_otherExpanded),
@@ -1161,9 +1198,15 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                       SegmentedButton<String>(
                         key: const ValueKey('theme-navigation-icons'),
                         segments: const [
-                          ButtonSegment(value: 'outline', label: Text('Khung nét')),
+                          ButtonSegment(
+                            value: 'outline',
+                            label: Text('Khung nét'),
+                          ),
                           ButtonSegment(value: 'filled', label: Text('Đặc')),
-                          ButtonSegment(value: 'rounded', label: Text('Bo tròn')),
+                          ButtonSegment(
+                            value: 'rounded',
+                            label: Text('Bo tròn'),
+                          ),
                         ],
                         selected: {_presentation.navigation.iconSet},
                         onSelectionChanged: (values) => _changePresentation(
@@ -1178,13 +1221,18 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                       DropdownButtonFormField<String>(
                         key: const ValueKey('theme-interface-font'),
                         initialValue: _presentation.typography.fontFamily,
-                        decoration: const InputDecoration(labelText: 'Phông chữ giao diện'),
+                        decoration: const InputDecoration(
+                          labelText: 'Phông chữ giao diện',
+                        ),
                         items: const [
                           DropdownMenuItem(
                             value: 'system',
                             child: Text('Mặc định của hệ thống'),
                           ),
-                          DropdownMenuItem(value: 'serif', child: Text('Serif hệ thống')),
+                          DropdownMenuItem(
+                            value: 'serif',
+                            child: Text('Serif hệ thống'),
+                          ),
                           DropdownMenuItem(
                             value: 'Home Serif',
                             child: Text('Phông Songti tích hợp sẵn'),
@@ -1214,9 +1262,18 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                       SegmentedButton<String>(
                         key: const ValueKey('theme-cover-shape'),
                         segments: const [
-                          ButtonSegment(value: 'rounded', label: Text('Bo góc')),
-                          ButtonSegment(value: 'square', label: Text('Hình vuông')),
-                          ButtonSegment(value: 'oval', label: Text('Hình bầu dục')),
+                          ButtonSegment(
+                            value: 'rounded',
+                            label: Text('Bo góc'),
+                          ),
+                          ButtonSegment(
+                            value: 'square',
+                            label: Text('Hình vuông'),
+                          ),
+                          ButtonSegment(
+                            value: 'oval',
+                            label: Text('Hình bầu dục'),
+                          ),
                         ],
                         selected: {_presentation.covers.shape},
                         onSelectionChanged: (values) => _changePresentation(
@@ -1356,7 +1413,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                             ),
                           ),
                           icon: const Icon(Icons.restore_outlined),
-                          label: const Text('Khôi phục biểu tượng điều hướng tích hợp'),
+                          label: const Text(
+                            'Khôi phục biểu tượng điều hướng tích hợp',
+                          ),
                         ),
                       const Divider(height: 20),
                       Text(
@@ -1367,10 +1426,19 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                       SegmentedButton<String>(
                         key: const ValueKey('theme-launcher-icon'),
                         segments: const [
-                          ButtonSegment(value: 'default', label: Text('Mặc định')),
+                          ButtonSegment(
+                            value: 'default',
+                            label: Text('Mặc định'),
+                          ),
                           ButtonSegment(value: 'archive', label: Text('Hồ sơ')),
-                          ButtonSegment(value: 'study', label: Text('Thư phòng')),
-                          ButtonSegment(value: 'minimal', label: Text('Tối giản')),
+                          ButtonSegment(
+                            value: 'study',
+                            label: Text('Thư phòng'),
+                          ),
+                          ButtonSegment(
+                            value: 'minimal',
+                            label: Text('Tối giản'),
+                          ),
                         ],
                         selected: {_presentation.navigation.launcherIcon},
                         onSelectionChanged: (values) => _changePresentation(
@@ -1441,7 +1509,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                         key: const ValueKey('theme-meta-author'),
                         controller: _author,
                         maxLength: 40,
-                        decoration: const InputDecoration(labelText: 'Tác giả (tùy chọn)'),
+                        decoration: const InputDecoration(
+                          labelText: 'Tác giả (tùy chọn)',
+                        ),
                         onChanged: (_) => setState(() => _dirty = true),
                       ),
                       const SizedBox(height: 8),
@@ -1460,7 +1530,9 @@ class _ThemeEditorPageState extends State<ThemeEditorPage> {
                         controller: _description,
                         maxLength: 200,
                         maxLines: 3,
-                        decoration: const InputDecoration(labelText: 'Mô tả (tùy chọn)'),
+                        decoration: const InputDecoration(
+                          labelText: 'Mô tả (tùy chọn)',
+                        ),
                         onChanged: (_) => setState(() => _dirty = true),
                       ),
                     ],
@@ -1897,7 +1969,9 @@ class _ColorPickerState extends State<_ColorPicker> {
                       ? int.tryParse(hex, radix: 16)
                       : null;
                   if (parsed == null) {
-                    setState(() => _error = 'Hãy nhập màu thập lục phân sáu ký tự');
+                    setState(
+                      () => _error = 'Hãy nhập màu thập lục phân sáu ký tự',
+                    );
                     return;
                   }
                   setState(() {

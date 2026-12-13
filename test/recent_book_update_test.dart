@@ -46,7 +46,7 @@ void main() {
         tester.getCenter(find.byKey(const ValueKey('reader-page-surface'))),
       );
       await pumpReaderAndSettle(tester);
-      await tester.tap(find.text('目录'));
+      await tester.tap(find.text('Mục lục'));
       await pumpReaderAndSettle(tester);
       expect(find.byTooltip('搜索'), findsOneWidget);
       expect(find.text('已读 2 / 3 章 · 66.7%'), findsOneWidget);
@@ -58,7 +58,7 @@ void main() {
     });
   }
 
-  for (final result in ['失败', '空目录']) {
+  for (final result in ['Thất bại', '空目录']) {
     testWidgets('目录$result 保留缓存并可在返回前台后重试', (tester) async {
       final pending = Completer<List<Chapter>>();
       var attempt = 0;
@@ -66,7 +66,7 @@ void main() {
         attempt++;
         return attempt == 1 ? pending.future : Future.value(_chapters);
       });
-      if (result == '失败') {
+      if (result == 'Thất bại') {
         pending.completeError(StateError('offline'));
       } else {
         pending.complete([]);

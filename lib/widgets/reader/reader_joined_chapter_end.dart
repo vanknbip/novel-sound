@@ -46,7 +46,10 @@ class ReaderJoinedChapterEnd extends StatelessWidget {
           const Expanded(child: Divider()),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text('Hết chương này', style: TextStyle(fontSize: 12, height: 1.4)),
+            child: Text(
+              'Hết chương này',
+              style: TextStyle(fontSize: 12, height: 1.4),
+            ),
           ),
           const Expanded(child: Divider()),
         ],

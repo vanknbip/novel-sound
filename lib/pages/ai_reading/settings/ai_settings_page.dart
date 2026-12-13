@@ -147,7 +147,8 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
     final providerChoice = await showAiChoiceDialog(
       context,
       title: 'Chọn nhà cung cấp',
-      message: 'Chọn nhà cung cấp trước, rồi chọn mô hình thuộc nhà cung cấp này.',
+      message:
+          'Chọn nhà cung cấp trước, rồi chọn mô hình thuộc nhà cung cấp này.',
       options: [
         for (final profile in providers)
           (
@@ -254,9 +255,8 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
   }
 
   Future<void> _openProviders() async {
-    await Navigator.of(
-      context,
-    ).push<bool>(MaterialPageRoute(builder: (_) => const AiProviderPage()));
+    await Navigator.of(context)
+        .push<bool>(MaterialPageRoute(builder: (_) => const AiProviderPage()));
     if (!mounted) return;
     final global = _settings.global;
     var profile = _settings.provider(global.providerId);
@@ -296,7 +296,10 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
       if (error.code != 'BUDGET_CONFIRM' || !mounted) rethrow;
       final confirmed = await showAiBudgetDialog(context, error.message);
       if (!confirmed) {
-        throw const AiNetworkException('BUDGET_CANCELLED', 'Đã hủy kiểm tra kết nối lần này');
+        throw const AiNetworkException(
+          'BUDGET_CANCELLED',
+          'Đã hủy kiểm tra kết nối lần này',
+        );
       }
       return attempt(confirmedOverBudget: true);
     }
@@ -336,7 +339,9 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
       setState(() => _probeResult = capability);
       aiShowSnack(
         context,
-        capability.ok ? '连接通过' : 'Kết nối thất bại: ${capability.detail ?? 'Nguyên nhân không rõ'}',
+        capability.ok
+            ? '连接通过'
+            : 'Kết nối thất bại: ${capability.detail ?? 'Nguyên nhân không rõ'}',
       );
       await _reloadBudget();
     } catch (error) {
@@ -655,7 +660,9 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
       children: [
         SettingsRow(
           icon: Icons.download_for_offline_outlined,
-          title: global.maxPrefetchChapters > 1 ? 'Hiệu đính trước các chương tiếp theo' : 'Hiệu đính trước chương tiếp theo',
+          title: global.maxPrefetchChapters > 1
+              ? 'Hiệu đính trước các chương tiếp theo'
+              : 'Hiệu đính trước chương tiếp theo',
           subtitle:
               'Tự động rà soát khi đọc đến ${aiFormatPercent(ratio)}'
               '${global.maxPrefetchChapters > 1 ? '${global.maxPrefetchChapters} chương tiếp theo' : 'Chương sau'}',
@@ -910,7 +917,8 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
         SettingsRow(
           icon: Icons.delete_sweep_outlined,
           title: 'Quản lý cache AI',
-          subtitle: 'Dọn kết quả hiệu đính chính thức theo sách hoặc theo chương',
+          subtitle:
+              'Dọn kết quả hiệu đính chính thức theo sách hoặc theo chương',
           onTap: () => Navigator.of(context).push<void>(
             MaterialPageRoute(builder: (_) => const AiCacheManagePage()),
           ),
@@ -930,7 +938,9 @@ class _AiSettingsPageState extends State<AiSettingsPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Dùng để xử lý sự cố. Sau khi bật, mọi sách không còn gửi yêu cầu; cache và phản hồi vẫn giữ.'),
+              const Text(
+                'Dùng để xử lý sự cố. Sau khi bật, mọi sách không còn gửi yêu cầu; cache và phản hồi vẫn giữ.',
+              ),
               const SizedBox(height: 8),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,

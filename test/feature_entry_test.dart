@@ -18,15 +18,15 @@ void main() {
             body: Column(
               children: [
                 FeatureEntry(
-                  title: '主题',
+                  title: 'Chủ đề giao diện',
                   subtitle: '经典主题、档案主题',
                   icon: Icons.palette_outlined,
-                  trailingText: '经典主题',
+                  trailingText: 'Chủ đề giao diện cổ điển',
                   onTap: _noop,
                 ),
                 FeatureEntry(
-                  title: '外观',
-                  subtitle: '主题模式、OLED 纯黑',
+                  title: 'Giao diện',
+                  subtitle: 'Chế độ chủ đề giao diện, OLED đen tuyền',
                   icon: Icons.brightness_6_outlined,
                   onTap: _noop,
                 ),
@@ -74,7 +74,7 @@ void main() {
             child: SizedBox(
               width: 240,
               child: FeatureEntry(
-                title: '主题',
+                title: 'Chủ đề giao diện',
                 subtitle: '经典主题、档案主题',
                 icon: Icons.palette_outlined,
                 trailingText: '一个非常非常长的主题名称',

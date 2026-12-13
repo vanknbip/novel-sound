@@ -201,8 +201,11 @@ void main() {
     // gx1/n0.java:698-708：计数 >0 -> 无相关剧评；==0 -> 期待你的第一条剧评。
     const withComments = PlayletCommentPage(totalCount: 3);
     const withoutComments = PlayletCommentPage();
-    expect(withComments.emptyText, '无相关剧评');
-    expect(withoutComments.emptyText, '期待你的第一条剧评');
+    expect(withComments.emptyText, 'Không có bình luận phim liên quan');
+    expect(
+      withoutComments.emptyText,
+      'Mong chờ bình luận phim đầu tiên của bạn',
+    );
   });
 
   test('the entry label falls back to 评论 when the count is zero', () {
@@ -260,17 +263,20 @@ void main() {
     const lead = PlayletComment(playletRoleType: 0);
     const actor = PlayletComment(playletRoleType: 1);
     const plain = PlayletComment(playletRoleType: 2);
-    expect(lead.rolePrefix, '主演说：');
-    expect(actor.rolePrefix, '演员说：');
-    expect(plain.rolePrefix, '热评：');
+    expect(lead.rolePrefix, 'Diễn viên chính nói:');
+    expect(actor.rolePrefix, 'Diễn viên nói:');
+    expect(plain.rolePrefix, 'Bình luận nổi bật:');
   });
 
   test('official copy constants match the decompiled strings', () {
-    expect(shareCopyLinkLabel, '复制链接');
-    expect(shareCopiedToast, '链接已复制，快去分享吧');
-    expect(shareUnavailableToast, '网络错误，请重试');
-    expect(danmakuEnabledToast, '弹幕已开启');
-    expect(danmakuDisabledToast, '弹幕已关闭，长按视频可开启');
-    expect(danmakuHint, '发条友善的弹幕吧');
+    expect(shareCopyLinkLabel, 'Sao chép liên kết');
+    expect(shareCopiedToast, 'Đã sao chép liên kết, mau chia sẻ đi');
+    expect(shareUnavailableToast, 'Lỗi mạng, vui lòng thử lại');
+    expect(danmakuEnabledToast, 'Đã bật bình luận chạy');
+    expect(
+      danmakuDisabledToast,
+      'Đã tắt bình luận chạy, nhấn giữ video để bật',
+    );
+    expect(danmakuHint, 'Gửi một danmaku thân thiện nhé');
   });
 }

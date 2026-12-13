@@ -44,9 +44,8 @@ Widget _app(
 }) => MaterialApp(
   home: Builder(
     builder: (context) => MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(disableAnimations: disableAnimations),
+      data: MediaQuery.of(context)
+          .copyWith(disableAnimations: disableAnimations),
       child: Scaffold(
         body: SingleChildScrollView(
           child: preferences == null

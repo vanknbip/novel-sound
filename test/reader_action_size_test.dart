@@ -80,7 +80,7 @@ void main() {
     );
     await tester.pump();
 
-    final text = tester.widget<Text>(find.text('听'));
+    final text = tester.widget<Text>(find.text('Nghe'));
     final fontSize = text.style!.fontSize!;
     expect(fontSize, 28);
     // 字框四角离圆心 = 字号×√2/2，超出半径就会被 CircleBorder 裁掉。
@@ -104,6 +104,6 @@ void main() {
     );
     await tester.pump();
 
-    expect(tester.widget<Text>(find.text('看')).style?.fontSize, 28);
+    expect(tester.widget<Text>(find.text('Xem')).style?.fontSize, 28);
   });
 }

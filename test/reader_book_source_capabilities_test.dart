@@ -90,7 +90,7 @@ void main() {
         expect(directory.bookId, book.id);
         expect(directory.cachedIds, {'chapter-1'});
         expect(detailLoads, 0);
-        await tester.tap(find.byTooltip('返回'));
+        await tester.tap(find.byTooltip('Quay lại'));
         await pumpReaderAndSettle(tester);
         await _openMore(tester);
         final metadata = tester.widget<FutureBuilder<BookDetail>>(

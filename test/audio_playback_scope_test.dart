@@ -74,7 +74,7 @@ void main() {
       await tester.tap(pill);
       await _flush(tester);
       expect(player.isPlaying, isFalse);
-      expect(find.text('继续播放'), findsOneWidget);
+      expect(find.text('Tiếp tục phát'), findsOneWidget);
       await tester.tap(pill);
       await _flush(tester);
       expect(player.isPlaying, isTrue);
@@ -293,7 +293,7 @@ Future<_Harness> _mount(
       navigatorKey: app.navigator,
       builder: (_, child) =>
           AudioPlaybackScope(navigatorKey: app.navigator, child: child!),
-      home: const Scaffold(body: Text('书架')),
+      home: const Scaffold(body: Text('Kệ sách')),
     ),
   );
   return app;

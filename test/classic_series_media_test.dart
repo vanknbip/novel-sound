@@ -32,7 +32,7 @@ void main() {
         home: const Scaffold(
           body: Padding(
             padding: EdgeInsets.all(16),
-            child: SeriesSectionHeader(title: '选集'),
+            child: SeriesSectionHeader(title: 'Chọn tập'),
           ),
         ),
       ),
@@ -40,20 +40,20 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ArchiveSection), findsNothing);
-    final classicTitle = tester.widget<Text>(find.text('选集'));
+    final classicTitle = tester.widget<Text>(find.text('Chọn tập'));
     expect(classicTitle.style?.fontSize, 15);
     expect(classicTitle.style?.height, 1.35);
     expect(classicTitle.style?.fontWeight, FontWeight.w600);
     expect(
       classicTitle.style?.color,
-      HomePalette.of(tester.element(find.text('选集'))).ink,
+      HomePalette.of(tester.element(find.text('Chọn tập'))).ink,
     );
 
     await store.select(AppThemeStyle.archive);
     await tester.pumpAndSettle();
 
     expect(find.byType(ArchiveSection), findsOneWidget);
-    final archiveTitle = tester.widget<Text>(find.text('选集'));
+    final archiveTitle = tester.widget<Text>(find.text('Chọn tập'));
     expect(archiveTitle.style?.fontSize, 18);
   });
 
@@ -64,8 +64,8 @@ void main() {
       item: _seriesItem(),
       loader: (_, _) async => [
         [
-          Chapter(itemId: 'ep0', title: '第一集', volumeName: '剧集'),
-          Chapter(itemId: 'ep1', title: '第二集', volumeName: '剧集'),
+          Chapter(itemId: 'ep0', title: '第一集', volumeName: 'Tập phim'),
+          Chapter(itemId: 'ep1', title: '第二集', volumeName: 'Tập phim'),
         ],
       ],
       onEpisodeSelected: (index, _) => selected.add(index),
@@ -99,14 +99,14 @@ void main() {
       onEpisodeSelected: (index, _) => selected.add(index),
     );
 
-    expect(find.text('完整目录暂不可用'), findsOneWidget);
-    expect(find.text('上次看到：当前视频'), findsOneWidget);
-    expect(find.text('当前'), findsOneWidget);
+    expect(find.text('Mục lục đầy đủ tạm thời không khả dụng'), findsOneWidget);
+    expect(find.text('Xem lần trước: video hiện tại'), findsOneWidget);
+    expect(find.text('Hiện tại'), findsOneWidget);
     expect(find.text('共1集'), findsNothing);
     expect(find.text('第1集'), findsNothing);
     expect(find.text('上次看到：第1集'), findsNothing);
 
-    await tester.tap(find.text('当前'));
+    await tester.tap(find.text('Hiện tại'));
     await tester.pumpAndSettle();
     expect(selected, [0]);
   });
@@ -115,12 +115,13 @@ void main() {
     await _pumpQuickCatalogue(
       tester,
       item: _seriesItem(episodeId: 'only'),
-      loader: (_, _) async => throw const ApiException('剧集列表暂时无法加载'),
+      loader: (_, _) async =>
+          throw const ApiException('Danh sách tập phim tạm thời không thể tải'),
       onEpisodeSelected: (_, _) {},
     );
 
-    expect(find.text('完整目录暂不可用'), findsOneWidget);
-    expect(find.text('当前'), findsOneWidget);
+    expect(find.text('Mục lục đầy đủ tạm thời không khả dụng'), findsOneWidget);
+    expect(find.text('Hiện tại'), findsOneWidget);
     expect(find.text('共1集'), findsNothing);
   });
 }

@@ -67,25 +67,25 @@ void main() {
 
     final button = find.byKey(const ValueKey('reader-shelf-button'));
     expect(button, findsOneWidget);
-    expect(tester.widget<GlassMenuItem>(button).label, '加入书架');
+    expect(tester.widget<GlassMenuItem>(button).label, 'Thêm vào kệ sách');
 
     await tester.tap(button);
-    await _settleShelfWrite(tester, '已加入书架');
+    await _settleShelfWrite(tester, 'Đã thêm vào kệ sách');
 
     expect(ShelfStore.instance.contains('book', 'reader-shelf'), isTrue);
-    expect(find.text('已加入书架'), findsOneWidget);
+    expect(find.text('Đã thêm vào kệ sách'), findsOneWidget);
 
     await _openReaderMoreMenu(tester);
-    expect(tester.widget<GlassMenuItem>(button).label, '已在书架');
+    expect(tester.widget<GlassMenuItem>(button).label, 'Đã có trong kệ sách');
 
     await tester.tap(button);
-    await _settleShelfWrite(tester, '已移出书架');
+    await _settleShelfWrite(tester, 'Đã đưa ra khỏi kệ sách');
 
     expect(ShelfStore.instance.contains('book', 'reader-shelf'), isFalse);
-    expect(find.text('已移出书架'), findsOneWidget);
+    expect(find.text('Đã đưa ra khỏi kệ sách'), findsOneWidget);
 
     await _openReaderMoreMenu(tester);
-    expect(tester.widget<GlassMenuItem>(button).label, '加入书架');
+    expect(tester.widget<GlassMenuItem>(button).label, 'Thêm vào kệ sách');
   });
 
   testWidgets('漫画阅读器里可以直接加入书架', (tester) async {
@@ -117,14 +117,20 @@ void main() {
     expect(button, findsOneWidget);
     // 漫画顶栏改用项目自有 chrome（HomePressable + Lucide），书架键位挂在
     // ComicChromeButton 上，tooltip 不再是 Material IconButton 的属性。
-    expect(tester.widget<ComicChromeButton>(button).tooltip, '加入书架');
+    expect(
+      tester.widget<ComicChromeButton>(button).tooltip,
+      'Thêm vào kệ sách',
+    );
 
     await tester.tap(button);
-    await _settleShelfWrite(tester, '已加入书架');
+    await _settleShelfWrite(tester, 'Đã thêm vào kệ sách');
 
     expect(ShelfStore.instance.contains('manga', 'comic-shelf'), isTrue);
-    expect(find.text('已加入书架'), findsOneWidget);
-    expect(tester.widget<ComicChromeButton>(button).tooltip, '已在书架');
+    expect(find.text('Đã thêm vào kệ sách'), findsOneWidget);
+    expect(
+      tester.widget<ComicChromeButton>(button).tooltip,
+      'Đã có trong kệ sách',
+    );
   });
 }
 

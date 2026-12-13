@@ -148,7 +148,7 @@ void main() {
   ) async {
     final session = _Session();
     await _mount(tester, session);
-    await tester.tap(find.byTooltip('暂停'));
+    await tester.tap(find.byTooltip('Tạm dừng'));
     await _flush(tester);
     await _chooseVoice(tester, '96');
     expect(session.requests.last, '$_novelChapter:96');
@@ -201,7 +201,7 @@ void main() {
       final original = session.players.single;
       original.emitPosition(const Duration(seconds: 31));
       await _flush(tester);
-      await tester.tap(find.byTooltip('暂停'));
+      await tester.tap(find.byTooltip('Tạm dừng'));
       await _flush(tester);
       await _chooseVoice(tester, '96');
       final choice = await AudioSourcePreferences.instance.load(_novelBook);
@@ -214,7 +214,7 @@ void main() {
       expect(recordingAlias?.toneId, '96');
       expect(original.disposed, isFalse);
       final candidate = session.players.last;
-      await tester.tap(find.byTooltip('播放'));
+      await tester.tap(find.byTooltip('Phát'));
       await _flush(tester);
       candidate.errors.add(StateError('late preparation failure'));
       await _flush(tester);
@@ -337,7 +337,10 @@ void main() {
     expect(session.requests, ['$_audioChapter:0']);
     expect(session.players.single.disposed, isFalse);
     expect(session.players.single.isPlaying, isTrue);
-    expect(find.text('暂时无法切换声音，请稍后重试'), findsOneWidget);
+    expect(
+      find.text('Tạm thời không thể chuyển giọng, vui lòng thử lại sau'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('cross-work cache hit checks the actual book identity', (
@@ -378,7 +381,7 @@ void main() {
       await _showVoices(tester);
       await tester.tap(find.byKey(const ValueKey('voice_option_96')));
       await _flush(tester);
-      expect(find.text('声音设置'), findsOneWidget);
+      expect(find.text('Cài đặt âm thanh'), findsOneWidget);
       // 书名行按官方默认隐藏，改用面板仍在 + 播放器未释放来断言「停住」。
       expect(find.byKey(const ValueKey('voice_option_96')), findsOneWidget);
       expect(session.players, hasLength(1));
@@ -390,7 +393,7 @@ void main() {
       ]);
       await tester.pumpAndSettle();
       await _flush(tester);
-      expect(find.text('声音设置'), findsNothing);
+      expect(find.text('Cài đặt âm thanh'), findsNothing);
       expect(find.byType(AudioPage), findsOneWidget);
       expect(find.byKey(ValueKey('audio_session_$_novelBook')), findsOneWidget);
       // 官方书名行 b1g 默认 gone、页头中央是模式分段而非「听书」标题。

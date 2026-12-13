@@ -1,6 +1,9 @@
 import 'dart:io';
+
 import 'package:path_provider/path_provider.dart';
+
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_windows/webview_windows.dart';
 
@@ -12,9 +15,8 @@ class DesktopLogin extends StatefulWidget {
   static Future<void> _initialize() => _initializing ??=
       (() async {
         final root = await getApplicationSupportDirectory();
-        final profile = await Directory(
-          '${root.path}/webview',
-        ).create(recursive: true);
+        final profile = await Directory('${root.path}/webview')
+            .create(recursive: true);
         await WebviewController.initializeEnvironment(
           userDataPath: profile.path,
         );
@@ -45,7 +47,8 @@ class DesktopLogin extends StatefulWidget {
 }
 
 class _DesktopLoginState extends State<DesktopLogin> {
-  String _hint = 'Hãy hoàn tất đăng nhập và xác minh trên trang web chính thức của Fanqie, rồi nhấn “Đọc kệ sách”. Tài khoản chỉ dùng để đọc.';
+  String _hint =
+      'Hãy hoàn tất đăng nhập và xác minh trên trang web chính thức của Fanqie, rồi nhấn “Đọc kệ sách”. Tài khoản chỉ dùng để đọc.';
   bool _reading = false;
   StreamSubscription<String>? _navigation;
   @override
@@ -66,7 +69,10 @@ class _DesktopLoginState extends State<DesktopLogin> {
             'zijieapi.com',
           ].any((host) => uri.host == host || uri.host.endsWith('.$host'))) {
         unawaited(DesktopLogin._controller.stop());
-        if (mounted) setState(() => _hint = 'Đã chặn rời khỏi tên miền đăng nhập chính thức.');
+        if (mounted)
+          setState(
+            () => _hint = 'Đã chặn rời khỏi tên miền đăng nhập chính thức.',
+          );
       }
     });
     unawaited(
@@ -108,14 +114,20 @@ class _DesktopLoginState extends State<DesktopLogin> {
             ['sessionid', 'sessionid_ss', 'sid_tt'].contains(cookie['name']) &&
             (cookie['value'] as String? ?? '').isNotEmpty,
       )) {
-        if (mounted) setState(() => _hint = 'Chưa lấy được trạng thái đăng nhập hợp lệ, vui lòng hoàn tất đăng nhập chính thức trước.');
+        if (mounted)
+          setState(
+            () => _hint = 'Chưa lấy được trạng thái đăng nhập hợp lệ, vui lòng hoàn tất đăng nhập chính thức trước.',
+          );
         return;
       }
       final value = cookies.map((c) => '${c['name']}=${c['value']}').join('; ');
       if (value.length > 12 * 1024) throw StateError('cookie size');
       if (mounted) Navigator.pop(context, value);
     } catch (_) {
-      if (mounted) setState(() => _hint = 'Không thể đọc trạng thái đăng nhập chính thức, vui lòng thử lại.');
+      if (mounted)
+        setState(
+          () => _hint = 'Không thể đọc trạng thái đăng nhập chính thức, vui lòng thử lại.',
+        );
     } finally {
       if (mounted) setState(() => _reading = false);
     }

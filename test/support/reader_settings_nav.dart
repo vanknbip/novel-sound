@@ -23,14 +23,14 @@ const readerSettingsCategories = <String>[
 
 /// 分类卡片的标题，用于断言面板当前停在哪一层。
 const readerSettingsCategoryTitles = <String, String>{
-  'font': '字体',
-  'paragraph': '段落',
-  'page': '屏幕',
-  'theme': '主题',
-  'turn': '翻页',
+  'font': 'Phông chữ',
+  'paragraph': 'Đoạn văn',
+  'page': 'Màn hình',
+  'theme': 'Chủ đề giao diện',
+  'turn': 'Lật trang',
   'listening': '听书',
-  'operations': '操作',
-  'bookmarks': '书签',
+  'operations': 'Thao tác',
+  'bookmarks': 'Dấu trang',
 };
 
 /// Chapter-local find and bookmarks live in the archive toolbar's overflow.

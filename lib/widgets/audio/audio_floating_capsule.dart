@@ -50,7 +50,8 @@ Future<RecentListen?> loadRecentListen() async {
         tab: '听书',
       );
       final chapters = [for (final volume in volumes) ...volume];
-      if (chapters.isEmpty) throw const FormatException('Chưa có mục lục nghe sách');
+      if (chapters.isEmpty)
+        throw const FormatException('Chưa có mục lục nghe sách');
       await ReaderChapterOrder.instance.load();
       final startIndex =
           ReaderChapterOrder.instance.resolveResumeSourceIndex(
@@ -336,7 +337,9 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
                   ),
                 ),
                 subtitle: Text(
-                  smart ? 'Tác phẩm có sẵn âm thanh đọc thành tiếng, có thể đổi giọng đọc, cần kết nối mạng' : 'Engine TTS đã cài trên điện thoại, dùng offline được, giọng đọc do hệ thống quyết định',
+                  smart
+                      ? 'Tác phẩm có sẵn âm thanh đọc thành tiếng, có thể đổi giọng đọc, cần kết nối mạng'
+                      : 'Engine TTS đã cài trên điện thoại, dùng offline được, giọng đọc do hệ thống quyết định',
                   style: TextStyle(fontSize: 12.5, color: palette.muted),
                 ),
                 trailing: engine == current

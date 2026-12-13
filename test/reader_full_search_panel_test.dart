@@ -72,7 +72,7 @@ void main() {
         return _text(chapter.itemId == 'a' ? '他的书' : '他的书和他的笔');
       });
       expect(calls, 0);
-      expect(find.text('输入关键词，查找全书内容'), findsOneWidget);
+      expect(find.text('Nhập từ khóa, tìm trong toàn bộ sách'), findsOneWidget);
       await tester.enterText(
         find.byKey(const ValueKey('reader-full-search-field')),
         '他的',
@@ -111,13 +111,13 @@ void main() {
         tester.getTopLeft(second).dy,
         lessThan(tester.getTopLeft(first).dy),
       );
-      await tester.tap(find.byTooltip('清空搜索'));
+      await tester.tap(find.byTooltip('Xóa sạch tìm kiếm'));
       await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey('reader-full-search-results')),
         findsNothing,
       );
-      expect(find.text('输入关键词，查找全书内容'), findsOneWidget);
+      expect(find.text('Nhập từ khóa, tìm trong toàn bộ sách'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -141,14 +141,14 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
       expect(calls, 0);
-      expect(find.text('完成输入后搜索'), findsOneWidget);
+      expect(find.text('Tìm kiếm sau khi nhập xong'), findsOneWidget);
       field.controller!.value = const TextEditingValue(
         text: '他的',
         selection: TextSelection.collapsed(offset: 2),
       );
       await tester.pump(const Duration(milliseconds: 310));
       expect(calls, 1);
-      await tester.tap(find.text('停止'));
+      await tester.tap(find.text('Dừng'));
       await tester.pump();
       pending.complete(_text('他的书'));
       await tester.pumpAndSettle();
@@ -179,7 +179,7 @@ void main() {
       findsOneWidget,
     );
     fail = false;
-    await tester.tap(find.text('重新搜索'));
+    await tester.tap(find.text('Tìm kiếm lại'));
     await tester.pumpAndSettle();
     expect(find.text('全书 2 章 · 2 处匹配'), findsOneWidget);
     expect(find.textContaining('未能搜索'), findsNothing);

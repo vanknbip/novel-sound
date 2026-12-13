@@ -21,13 +21,13 @@ void main() {
   test(
     'channel and revision formatting handles all channels and SHA forms',
     () {
-      expect(AppBuildInfo.channelLabelFor('release'), '正式版');
-      expect(AppBuildInfo.channelLabelFor('preview'), '预览版');
-      expect(AppBuildInfo.channelLabelFor('ci'), 'CI 构建');
-      expect(AppBuildInfo.channelLabelFor('experimental'), '实验版');
-      expect(AppBuildInfo.channelLabelFor('local'), '本地构建');
-      expect(AppBuildInfo.channelLabelFor('nightly'), '渠道未知');
-      expect(AppBuildInfo.channelLabelFor(''), '渠道未知');
+      expect(AppBuildInfo.channelLabelFor('release'), 'Bản chính thức');
+      expect(AppBuildInfo.channelLabelFor('preview'), 'Bản xem trước');
+      expect(AppBuildInfo.channelLabelFor('ci'), 'Bản dựng CI');
+      expect(AppBuildInfo.channelLabelFor('experimental'), 'Bản thử nghiệm');
+      expect(AppBuildInfo.channelLabelFor('local'), 'Bản dựng cục bộ');
+      expect(AppBuildInfo.channelLabelFor('nightly'), 'Kênh không xác định');
+      expect(AppBuildInfo.channelLabelFor(''), 'Kênh không xác định');
 
       expect(
         AppBuildInfo.shortRevisionFor(

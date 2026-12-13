@@ -216,9 +216,8 @@ class ChapterCacheStore implements ChapterCache {
     const limit = Duration(seconds: 10);
     Future<void> pending;
     do {
-      await Future.wait(
-        _wordCountFlushes.values.toList(),
-      ).timeout(limit, onTimeout: () => throw StateError('stuck: flushes'));
+      await Future.wait(_wordCountFlushes.values.toList())
+          .timeout(limit, onTimeout: () => throw StateError('stuck: flushes'));
       pending = _writes;
       await pending.timeout(
         limit,
@@ -388,7 +387,8 @@ class ChapterCacheStore implements ChapterCache {
   }) => _serialize((box) async {
     if (bookId.isEmpty || chapterId.isEmpty || text.trim().isEmpty) return;
     final bytes = utf8.encode(text).length;
-    if (bytes > maxBytes) throw StateError('Chương này vượt quá giới hạn dung lượng cache');
+    if (bytes > maxBytes)
+      throw StateError('Chương này vượt quá giới hạn dung lượng cache');
     final key = _key(bookId, chapterId);
     final previous = await box.get(key);
     final previousValid = _isChapter(previous);

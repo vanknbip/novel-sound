@@ -1,6 +1,7 @@
 // Real runner/channel/SSIP/D-Bus acceptance target. Never uses a daily profile.
 import 'dart:async';
 import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart';
@@ -107,9 +108,8 @@ Future<void> main() async {
       signal('reject-cancel');
       bool failed = false;
       try {
-        await const MethodChannel(
-          'fqapp/system_tts',
-        ).invokeMethod<dynamic>(method);
+        await const MethodChannel('fqapp/system_tts')
+            .invokeMethod<dynamic>(method);
       } on PlatformException catch (e) {
         failed = e.code == 'TTS_ERROR';
       }
@@ -134,9 +134,8 @@ Future<void> main() async {
           property == 'Volume' ? 'setVolume' : 'setRate',
           {property == 'Volume' ? 'volume' : 'rate': value},
         );
-        final actual = await const MethodChannel(
-          'fqapp/system_tts',
-        ).invokeMapMethod<String, dynamic>('getPlaybackSettings');
+        final actual = await const MethodChannel('fqapp/system_tts')
+            .invokeMapMethod<String, dynamic>('getPlaybackSettings');
         return (actual![property == 'Volume' ? 'volume' : 'rate'] as num)
             .toDouble();
       },
@@ -196,9 +195,11 @@ Future<void> main() async {
           seeks[2] == 0,
       'seek payload: $seeks',
     );
-    final seekRange = File(
-      '$root/rate-seek-range',
-    ).readAsStringSync().split(' ').map(int.parse).toList();
+    final seekRange = File('$root/rate-seek-range')
+        .readAsStringSync()
+        .split(' ')
+        .map(int.parse)
+        .toList();
     check(
       seeks[3] >= seekRange[0] && seeks[3] <= seekRange[1],
       'rate change moved the relative seek base: ${seeks[3]} / $seekRange',
@@ -233,9 +234,8 @@ Future<void> main() async {
     stdout.writeln(
       'PASS real D-Bus owner/metadata/status/position/transport/seek/release',
     );
-    final caps = await const MethodChannel(
-      'fqapp/desktop_session',
-    ).invokeMapMethod<String, dynamic>('capabilities');
+    final caps = await const MethodChannel('fqapp/desktop_session')
+        .invokeMapMethod<String, dynamic>('capabilities');
     check(
       caps?['lockEvents'] == false,
       'subscription falsely promises reliable lock',
@@ -243,16 +243,14 @@ Future<void> main() async {
     // A private bus without a desktop inhibitor must report failure, not success.
     rejected = false;
     try {
-      await const MethodChannel(
-        'fqapp/desktop_session',
-      ).invokeMethod<void>('setKeepScreenOn', {'on': true});
+      await const MethodChannel('fqapp/desktop_session')
+          .invokeMethod<void>('setKeepScreenOn', {'on': true});
     } on PlatformException catch (e) {
       rejected = e.code == 'INHIBIT_UNAVAILABLE';
     }
     check(rejected, 'inhibit falsely acknowledged');
-    await const MethodChannel(
-      'fqapp/desktop_session',
-    ).invokeMethod<void>('setKeepScreenOn', {'on': false});
+    await const MethodChannel('fqapp/desktop_session')
+        .invokeMethod<void>('setKeepScreenOn', {'on': false});
     await SystemTts.speak(List.filled(100, '关窗测试。').join(), 'close');
     await until(
       () => received.any((e) => e['type'] == 'start' && e['id'] == 'close'),

@@ -167,7 +167,9 @@ class LibraryBackup {
       if (text.startsWith('\uFEFF')) text = text.substring(1);
       raw = jsonDecode(text);
     } on FormatException {
-      throw const FormatException('Tệp không phải bản sao lưu JSON UTF-8 hợp lệ');
+      throw const FormatException(
+        'Tệp không phải bản sao lưu JSON UTF-8 hợp lệ',
+      );
     }
     return LibraryBackup._fromJson(_map(raw));
   }
@@ -176,7 +178,9 @@ class LibraryBackup {
     final version = raw['version'];
     if (raw['format'] != _format ||
         (version != 1 && version != 2 && version != 3)) {
-      throw const FormatException('Không phải bản sao lưu FQApp được hỗ trợ, vui lòng dùng tệp xuất từ phiên bản tương thích');
+      throw const FormatException(
+        'Không phải bản sao lưu FQApp được hỗ trợ, vui lòng dùng tệp xuất từ phiên bản tương thích',
+      );
     }
     String? aiData;
     if (version == 2 || version == 3) {
@@ -186,11 +190,17 @@ class LibraryBackup {
       // valid. This keeps v3 reusable for source-qualified history with or
       // without the optional AI payload.
       if ((required || ai != null) && (ai is! String || ai.isEmpty)) {
-        throw const FormatException('Phân đoạn AI trong bản sao lưu bị thiếu hoặc không hợp lệ');
+        throw const FormatException(
+          'Phân đoạn AI trong bản sao lưu bị thiếu hoặc không hợp lệ',
+        );
       }
       if (ai is String) aiData = ai;
     }
-    final createdAt = _integer(raw['createdAt'], 'Thời gian sao lưu', 8640000000000000);
+    final createdAt = _integer(
+      raw['createdAt'],
+      'Thời gian sao lưu',
+      8640000000000000,
+    );
     final shelf = <ShelfRecord>[];
     final shelfKeys = <String>{};
     for (final value in _list(raw['shelf'])) {
@@ -211,7 +221,11 @@ class LibraryBackup {
         categories: _categories(record['categories']),
         creationStatus: record['creationStatus'] == null
             ? -1
-            : _integer(record['creationStatus'], 'Trạng thái đang ra', 2147483647),
+            : _integer(
+                record['creationStatus'],
+                'Trạng thái đang ra',
+                2147483647,
+              ),
         wordNumber: record['wordNumber'] == null
             ? 0
             : _integer(record['wordNumber'], 'Số chữ', 2147483647),
@@ -219,7 +233,9 @@ class LibraryBackup {
         episodeId: common['episodeId'] as String?,
       );
       if (!shelfKeys.add(ShelfStore.keyOf(item))) {
-        throw const FormatException('Trong bản sao lưu có mục yêu thích bị trùng');
+        throw const FormatException(
+          'Trong bản sao lưu có mục yêu thích bị trùng',
+        );
       }
       final pinnedRaw = record['pinnedAt'];
       final int? pinnedAt;
@@ -235,7 +251,11 @@ class LibraryBackup {
         ShelfRecord(
           item: item,
           addedAt: DateTime.fromMillisecondsSinceEpoch(
-            _integer(record['addedAt'], 'Thời gian yêu thích', 8640000000000000),
+            _integer(
+              record['addedAt'],
+              'Thời gian yêu thích',
+              8640000000000000,
+            ),
           ),
           pinnedAt: pinnedAt,
           note: note,
@@ -249,10 +269,14 @@ class LibraryBackup {
       final record = _map(value);
       final source = _historySource(record);
       if (source != ShelfIdentity.fanqie && source != shuqiSourceId) {
-        throw const FormatException('Nguồn lịch sử trong bản sao lưu không được hỗ trợ');
+        throw const FormatException(
+          'Nguồn lịch sử trong bản sao lưu không được hỗ trợ',
+        );
       }
       if (source != ShelfIdentity.fanqie && version != 3) {
-        throw const FormatException('Bản sao lưu phiên bản cũ không thể mang theo tiến độ lịch sử giới hạn theo nguồn');
+        throw const FormatException(
+          'Bản sao lưu phiên bản cũ không thể mang theo tiến độ lịch sử giới hạn theo nguồn',
+        );
       }
       final clean = _common(record);
       for (final key in ['bookId', 'chapterId', 'toneId', 'requestedToneId']) {
@@ -266,7 +290,9 @@ class LibraryBackup {
         if (clean['kind'] != 'book' ||
             !_shuqiBookIdPattern.hasMatch(id) ||
             bookId != id) {
-          throw const FormatException('Mã định danh tiến độ Shuqi trong bản sao lưu không hợp lệ');
+          throw const FormatException(
+            'Mã định danh tiến độ Shuqi trong bản sao lưu không hợp lệ',
+          );
         }
         clean['source'] = source;
         clean['bookId'] = id;
@@ -305,7 +331,9 @@ class LibraryBackup {
       if (record['positionUnit'] != null) {
         if (record['positionUnit'] != 'comic-page' ||
             clean['kind'] != 'manga') {
-          throw const FormatException('Đơn vị tiến độ truyện tranh không được hỗ trợ');
+          throw const FormatException(
+            'Đơn vị tiến độ truyện tranh không được hỗ trợ',
+          );
         }
         clean['positionUnit'] = 'comic-page';
       }
@@ -316,7 +344,8 @@ class LibraryBackup {
         'automaticTone',
       ]) {
         if (record[key] == null) continue;
-        if (record[key] is! bool) throw FormatException('Trường sao lưu $key không hợp lệ');
+        if (record[key] is! bool)
+          throw FormatException('Trường sao lưu $key không hợp lệ');
         clean[key] = record[key];
       }
       history.add(Map.unmodifiable(clean));
@@ -329,10 +358,15 @@ class LibraryBackup {
       if (watched.containsKey(id)) throw const FormatException('备份中有重复的已看记录');
       final episodes = _map(record['episodes']);
       count += episodes.length;
-      if (count > _maxEpisodes) throw const FormatException('Tập đã xem vượt quá 100000 mục');
+      if (count > _maxEpisodes)
+        throw const FormatException('Tập đã xem vượt quá 100000 mục');
       watched[id] = Map.unmodifiable({
         for (final entry in episodes.entries)
-          _id(entry.key): _integer(entry.value, 'Thời gian đã xem', 8640000000000000),
+          _id(entry.key): _integer(
+            entry.value,
+            'Thời gian đã xem',
+            8640000000000000,
+          ),
       });
     }
     return LibraryBackup._(
@@ -427,7 +461,8 @@ class LibraryBackup {
 
   Uint8List encode() {
     final bytes = Uint8List.fromList(utf8.encode(jsonEncode(toJson())));
-    if (bytes.length > maxBytes) throw const FormatException('Dữ liệu sao lưu vượt quá 16 MB');
+    if (bytes.length > maxBytes)
+      throw const FormatException('Dữ liệu sao lưu vượt quá 16 MB');
     return bytes;
   }
 
@@ -529,7 +564,8 @@ class LibraryBackup {
   static Map<String, dynamic> _groups(dynamic value) {
     if (value == null) return const {};
     if (value is Map && value.isEmpty) return const {};
-    if (value is! Map) throw const FormatException('Định dạng dữ liệu thể loại có lỗi');
+    if (value is! Map)
+      throw const FormatException('Định dạng dữ liệu thể loại có lỗi');
     final valid = ShelfGroupStore.validateOrganization(value);
     // An explicit but empty organization is the same as no groups (D-B1):
     // never make restore require a ready group store for it.
@@ -558,12 +594,16 @@ class LibraryBackup {
   static List<String> _categories(dynamic value) {
     if (value == null) return const [];
     if (value is! List || value.length > _maxCategories) {
-      throw const FormatException('Trường sao lưu categories không hợp lệ hoặc quá nhiều');
+      throw const FormatException(
+        'Trường sao lưu categories không hợp lệ hoặc quá nhiều',
+      );
     }
     final result = <String>[];
     for (final entry in value) {
       if (entry is! String || entry.length > 256) {
-        throw const FormatException('Trường sao lưu categories không hợp lệ hoặc quá dài');
+        throw const FormatException(
+          'Trường sao lưu categories không hợp lệ hoặc quá dài',
+        );
       }
       if (entry.isNotEmpty) result.add(entry);
     }
@@ -600,7 +640,9 @@ class LibraryBackup {
     if (value is! String ||
         !_idPattern.hasMatch(value) ||
         value.startsWith('local_')) {
-      throw const FormatException('Bản sao lưu chứa mã định danh tác phẩm không hợp lệ hoặc bản ghi sách cục bộ');
+      throw const FormatException(
+        'Bản sao lưu chứa mã định danh tác phẩm không hợp lệ hoặc bản ghi sách cục bộ',
+      );
     }
     return value;
   }
@@ -613,13 +655,16 @@ class LibraryBackup {
   }
 
   static Map<String, dynamic> _map(dynamic value) {
-    if (value is! Map<String, dynamic>) throw const FormatException('Định dạng bản ghi sao lưu không hợp lệ');
+    if (value is! Map<String, dynamic>)
+      throw const FormatException('Định dạng bản ghi sao lưu không hợp lệ');
     return value;
   }
 
   static List<dynamic> _list(dynamic value) {
     if (value is! List || value.length > _maxRecords) {
-      throw const FormatException('Danh sách sao lưu không hợp lệ hoặc vượt quá 10000 mục');
+      throw const FormatException(
+        'Danh sách sao lưu không hợp lệ hoặc vượt quá 10000 mục',
+      );
     }
     return value;
   }

@@ -225,7 +225,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       var actions = 0;
       void visit(SemanticsNode node) {
-        if (node.getSemanticsData().label == '暂停播放') actions++;
+        if (node.getSemanticsData().label == 'Tạm dừng phát') actions++;
         node.visitChildren((child) {
           visit(child);
           return true;

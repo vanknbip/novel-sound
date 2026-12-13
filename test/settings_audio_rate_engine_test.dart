@@ -62,17 +62,17 @@ void main() {
         addTearDown(() => tester.binding.setSurfaceSize(null));
         await tester.pumpWidget(const MaterialApp(home: SettingsPage()));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('听书设置'));
+        await tester.tap(find.text('Cài đặt nghe sách'));
         await tester.pumpAndSettle();
         expect(find.text('默认音色'), findsOneWidget);
-        expect(find.text('默认倍速'), findsOneWidget);
-        expect(find.text('听书变速引擎'), findsNothing);
-        expect(find.textContaining('系统朗读'), findsNothing);
+        expect(find.text('Tốc độ mặc định'), findsOneWidget);
+        expect(find.text('Công cụ đổi tốc độ nghe sách'), findsNothing);
+        expect(find.textContaining('Đọc thành tiếng (hệ thống)'), findsNothing);
         expect(
-          tester.getTopLeft(find.text('默认倍速')).dy,
+          tester.getTopLeft(find.text('Tốc độ mặc định')).dy,
           greaterThan(tester.getTopLeft(find.text('默认音色')).dy),
         );
-        await tester.tap(find.text('默认倍速'));
+        await tester.tap(find.text('Tốc độ mặc định'));
         await tester.pumpAndSettle();
         await tester.tap(menuOption('1.75x'));
         await tester.pumpAndSettle();
@@ -93,16 +93,16 @@ void main() {
     try {
       await tester.pumpWidget(const MaterialApp(home: SettingsPage()));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('听书设置'));
+      await tester.ensureVisible(find.text('Cài đặt nghe sách'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('听书设置'));
+      await tester.tap(find.text('Cài đặt nghe sách'));
       await tester.pumpAndSettle();
 
-      expect(find.text('听书变速引擎'), findsOneWidget);
+      expect(find.text('Công cụ đổi tốc độ nghe sách'), findsOneWidget);
       expect(find.text(AudioRateEngine.builtIn.label), findsOneWidget);
 
-      await tester.ensureVisible(find.text('听书变速引擎'));
-      await tester.tap(find.text('听书变速引擎'));
+      await tester.ensureVisible(find.text('Công cụ đổi tốc độ nghe sách'));
+      await tester.tap(find.text('Công cụ đổi tốc độ nghe sách'));
       await tester.pumpAndSettle();
       expect(menuOption(AudioRateEngine.wsola.label), findsOneWidget);
       expect(menuOption(AudioRateEngine.builtIn.label), findsOneWidget);

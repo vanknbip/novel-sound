@@ -39,7 +39,7 @@ void main() {
     });
     await tester.enterText(find.byType(TextField), '修仙');
     await tester.pump(const Duration(milliseconds: 250));
-    await tester.enterText(find.byType(TextField), '都市');
+    await tester.enterText(find.byType(TextField), 'Đô thị');
     first.complete(const [SearchSuggestion(text: '修仙旧建议')]);
     await tester.pump();
     expect(calls, ['修仙']);
@@ -60,7 +60,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
       await tester.pump();
       expect(find.text('修仙旧建议'), findsOneWidget);
-      await tester.enterText(find.byType(TextField), '都市');
+      await tester.enterText(find.byType(TextField), 'Đô thị');
       await tester.pump();
       expect(find.text('修仙旧建议'), findsNothing);
     },
@@ -91,7 +91,7 @@ void main() {
       tester
           .widget<IconButton>(
             find.byWidgetPredicate(
-              (widget) => widget is IconButton && widget.tooltip == '暂停',
+              (widget) => widget is IconButton && widget.tooltip == 'Tạm dừng',
             ),
           )
           .onPressed!();
@@ -145,7 +145,7 @@ void main() {
     await _flush(tester);
     await tester.tap(find.byKey(const ValueKey('reader-page-surface')));
     await pumpReaderAndSettle(tester);
-    await tester.tap(find.text('目录'));
+    await tester.tap(find.text('Mục lục'));
     await pumpReaderAndSettle(tester);
     // 目录搜索默认收起（与上游一致），展开后才挂载输入框。
     expect(find.byType(TextField), findsNothing);

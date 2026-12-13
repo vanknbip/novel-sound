@@ -1,4 +1,5 @@
 import '../services/tablet_preferences.dart';
+
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -184,7 +185,8 @@ class _SettingsPageState extends State<SettingsPage> {
           SettingsItem(
             icon: LucideIcons.sparkles,
             title: 'Tối ưu đọc AI',
-            subtitle: 'Hiệu đính, bảo vệ phản hồi, hiệu đính trước và ngân sách',
+            subtitle:
+                'Hiệu đính, bảo vệ phản hồi, hiệu đính trước và ngân sách',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const AiSettingsPage()),
@@ -195,7 +197,9 @@ class _SettingsPageState extends State<SettingsPage> {
       SettingsCategory(
         icon: SettingsCategoryIcons.listening,
         title: 'Cài đặt nghe sách',
-        subtitle: supportsSystemTts ? 'Giọng đọc mặc định, tốc độ mặc định, phát nền và đọc thành tiếng của hệ thống' : 'Giọng đọc mặc định, tốc độ mặc định và phát nền',
+        subtitle: supportsSystemTts
+            ? 'Giọng đọc mặc định, tốc độ mặc định, phát nền và đọc thành tiếng của hệ thống'
+            : 'Giọng đọc mặc định, tốc độ mặc định và phát nền',
         items: [
           _defaultVoiceItem(),
           _defaultRateItem(),
@@ -310,7 +314,9 @@ class _SettingsPageState extends State<SettingsPage> {
             SettingsItem(
               icon: CupertinoIcons.play_rectangle,
               title: 'Cache offline phim ngắn',
-              subtitle: isLinuxDesktop ? 'Quản lý tệp đã tải xuống và tác vụ tải xuống' : 'Tải xuống phim ngắn, phát offline và dọn cache',
+              subtitle: isLinuxDesktop
+                  ? 'Quản lý tệp đã tải xuống và tác vụ tải xuống'
+                  : 'Tải xuống phim ngắn, phát offline và dọn cache',
               onTap: (context, _) => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const CachedDramasPage()),
@@ -328,7 +334,8 @@ class _SettingsPageState extends State<SettingsPage> {
           SettingsItem(
             icon: Icons.sync,
             title: 'Đồng bộ đa thiết bị',
-            subtitle: 'Chỉ đồng bộ yêu thích Fanqie, lịch sử đọc/phát và phim đã xem',
+            subtitle:
+                'Chỉ đồng bộ yêu thích Fanqie, lịch sử đọc/phát và phim đã xem',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const MultiDeviceSyncPage()),
@@ -366,7 +373,9 @@ class _SettingsPageState extends State<SettingsPage> {
       SettingsCategory(
         icon: CupertinoIcons.square_stack_3d_up,
         title: 'Thư viện lõi',
-        subtitle: isIOSPlatform ? 'Xem lõi tích hợp sẵn, iOS không hỗ trợ nhập' : 'Xem, nhập hoặc khôi phục thư viện lõi trên máy này',
+        subtitle: isIOSPlatform
+            ? 'Xem lõi tích hợp sẵn, iOS không hỗ trợ nhập'
+            : 'Xem, nhập hoặc khôi phục thư viện lõi trên máy này',
         group: SettingsCategoryGroup.system,
         pageBuilder: (_) => const CoreLibraryPage(),
         items: const [],
@@ -509,9 +518,11 @@ class _SettingsPageState extends State<SettingsPage> {
       await setAppAppearance(mode: mode, eink: eink);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Giao diện đã cập nhật, nhưng không thể lưu')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Giao diện đã cập nhật, nhưng không thể lưu'),
+          ),
+        );
       }
     }
   }
@@ -519,7 +530,9 @@ class _SettingsPageState extends State<SettingsPage> {
   SettingsItem _themeTransitionItem() => SettingsItem(
     icon: Icons.water_drop_outlined,
     title: 'Hiệu ứng chuyển chủ đề giao diện',
-    subtitle: einkModeNotifier.value ? 'Tự động tắt trong chế độ màn hình mực điện tử' : 'Khi chuyển sáng/tối, chủ đề mới hiện ra như chất lỏng dâng lên',
+    subtitle: einkModeNotifier.value
+        ? 'Tự động tắt trong chế độ màn hình mực điện tử'
+        : 'Khi chuyển sáng/tối, chủ đề mới hiện ra như chất lỏng dâng lên',
     rowBuilder: (context) => ListenableBuilder(
       listenable: Listenable.merge([
         themeTransitionEnabledNotifier,
@@ -544,7 +557,11 @@ class _SettingsPageState extends State<SettingsPage> {
                   } catch (_) {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Cài đặt hoạt ảnh đã cập nhật nhưng không thể lưu')),
+                        const SnackBar(
+                          content: Text(
+                            'Cài đặt hoạt ảnh đã cập nhật nhưng không thể lưu',
+                          ),
+                        ),
                       );
                     }
                   }
@@ -571,9 +588,13 @@ class _SettingsPageState extends State<SettingsPage> {
             await TabletPreferences.instance.setEnabled(value);
           } catch (_) {
             if (context.mounted) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('Lưu chế độ máy tính bảng thất bại, vui lòng thử lại')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Lưu chế độ máy tính bảng thất bại, vui lòng thử lại',
+                  ),
+                ),
+              );
             }
           }
         },
@@ -598,9 +619,13 @@ class _SettingsPageState extends State<SettingsPage> {
             await DramaFeaturePreferences.instance.setEnabled(value);
           } catch (_) {
             if (context.mounted) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('Lưu cài đặt phim ngắn thất bại, vui lòng thử lại')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Lưu cài đặt phim ngắn thất bại, vui lòng thử lại',
+                  ),
+                ),
+              );
             }
           }
         },
@@ -626,9 +651,13 @@ class _SettingsPageState extends State<SettingsPage> {
             await AudioPreferences.instance.setDefaultVoice(voice);
           } catch (_) {
             if (context.mounted) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('Lưu giọng đọc mặc định thất bại, vui lòng thử lại')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Lưu giọng đọc mặc định thất bại, vui lòng thử lại',
+                  ),
+                ),
+              );
             }
           }
         },
@@ -654,9 +683,13 @@ class _SettingsPageState extends State<SettingsPage> {
             await AudioPreferences.instance.setDefaultRate(rate);
           } catch (_) {
             if (context.mounted) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('Lưu tốc độ mặc định thất bại, vui lòng thử lại')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Lưu tốc độ mặc định thất bại, vui lòng thử lại',
+                  ),
+                ),
+              );
             }
           }
         },
@@ -679,9 +712,13 @@ class _SettingsPageState extends State<SettingsPage> {
         onChanged: (enabled) async {
           final saved = await HapticPreferences.instance.setEnabled(enabled);
           if (!saved && context.mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Không thể áp dụng hoặc lưu đầy đủ cài đặt rung, vui lòng thử lại')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Không thể áp dụng hoặc lưu đầy đủ cài đặt rung, vui lòng thử lại',
+                ),
+              ),
+            );
           }
         },
       ),
@@ -693,13 +730,15 @@ class _SettingsPageState extends State<SettingsPage> {
   SettingsItem _oledModeItem() => SettingsItem(
     icon: CupertinoIcons.device_phone_portrait,
     title: 'Đen thuần OLED',
-    subtitle: 'Vùng đen tuyền lớn tiết kiệm pin, chỉ có hiệu lực ở giao diện tối',
+    subtitle:
+        'Vùng đen tuyền lớn tiết kiệm pin, chỉ có hiệu lực ở giao diện tối',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: oledModeNotifier,
       builder: (context, value, _) => SettingsToggleRow(
         icon: CupertinoIcons.device_phone_portrait,
         title: 'Đen thuần OLED',
-        description: 'Vùng đen tuyền lớn tiết kiệm pin, chỉ có hiệu lực ở giao diện tối',
+        description:
+            'Vùng đen tuyền lớn tiết kiệm pin, chỉ có hiệu lực ở giao diện tối',
         value: value,
         onChanged: (v) => _setOledMode(context, v),
       ),
@@ -715,9 +754,11 @@ class _SettingsPageState extends State<SettingsPage> {
       }
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Đen thuần OLED đã cập nhật, nhưng không lưu được')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Đen thuần OLED đã cập nhật, nhưng không lưu được'),
+          ),
+        );
       }
     }
   }
@@ -758,9 +799,13 @@ class _SettingsPageState extends State<SettingsPage> {
       // 落盘失败就退回原选择，避免界面显示与实际不一致。
       PlayerLayoutPreferences.mode.value = previous;
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Không lưu được bố cục trang phát, đã khôi phục cài đặt gốc')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Không lưu được bố cục trang phát, đã khôi phục cài đặt gốc',
+            ),
+          ),
+        );
       }
     }
   }
@@ -806,9 +851,13 @@ class _SettingsPageState extends State<SettingsPage> {
       await StartupPreferences.instance.setDefaultPage(page);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Không lưu được cài đặt trang mặc định khi khởi động, vui lòng thử lại')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Không lưu được cài đặt trang mặc định khi khởi động, vui lòng thử lại',
+            ),
+          ),
+        );
       }
     }
   }
@@ -835,9 +884,13 @@ class _SettingsPageState extends State<SettingsPage> {
       await StartupPreferences.instance.setAutoOpenLastRead(enabled);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Không thể lưu cài đặt tự động mở lần đọc trước, vui lòng thử lại')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Không thể lưu cài đặt tự động mở lần đọc trước, vui lòng thử lại',
+            ),
+          ),
+        );
       }
     }
   }
@@ -934,7 +987,8 @@ class _SettingsPageState extends State<SettingsPage> {
       builder: (context, value, _) => SettingsToggleRow(
         icon: CupertinoIcons.volume_off,
         title: 'Mặc định tắt tiếng khi mở ứng dụng',
-        description: 'Khi vào phim ngắn sẽ phát tắt tiếng, có thể hủy ở trang phát',
+        description:
+            'Khi vào phim ngắn sẽ phát tắt tiếng, có thể hủy ở trang phát',
         value: value,
         onChanged: DramaMutePreferences.instance.set,
       ),
@@ -982,15 +1036,14 @@ class _SettingsPageState extends State<SettingsPage> {
     try {
       await action();
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Đã xóa sạch')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Đã xóa sạch')));
       }
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Xóa sạch thất bại, vui lòng thử lại')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Xóa sạch thất bại, vui lòng thử lại')),
+        );
       }
     }
   }
@@ -1032,9 +1085,9 @@ class _VideoDecoderMenuState extends State<_VideoDecoderMenu> {
       if (mounted) setState(() => _value = value);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Không lưu được cài đặt bộ giải mã')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Không lưu được cài đặt bộ giải mã')),
+        );
       }
     }
   }

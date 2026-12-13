@@ -124,7 +124,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       // diggCount 0 renders the literal 点赞 label in the muted meta style.
-      return tester.widget<Text>(find.text('点赞')).style?.color;
+      return tester.widget<Text>(find.text('Thích')).style?.color;
     }
 
     testWidgets('comes from the preset rather than the old #999999', (

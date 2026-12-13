@@ -326,7 +326,10 @@ class InlineVideoPlayback {
   }) async {
     if (_disposed) return;
     if (!isVideoKind(series.kind)) {
-      AppLog.w('drama-inline', 'Từ chối khởi động trình phát cho nội dung không phải video: ${series.kind}:${series.id}');
+      AppLog.w(
+        'drama-inline',
+        'Từ chối khởi động trình phát cho nội dung không phải video: ${series.kind}:${series.id}',
+      );
       return;
     }
     final generation = ++_generation;
@@ -421,7 +424,8 @@ class InlineVideoPlayback {
     try {
       final episodes = await _episodesFor(contentId, tab, series);
       if (!_current(generation)) return;
-      if (episodes.isEmpty) throw const ApiException('Danh sách tập phim tạm thời không thể tải');
+      if (episodes.isEmpty)
+        throw const ApiException('Danh sách tập phim tạm thời không thể tải');
       Map<String, dynamic>? saved;
       try {
         saved = await _history.load(contentId);
@@ -1150,13 +1154,20 @@ class InlineVideoPlayback {
     final episode = activeEpisode;
     if (episode != null) _sources.invalidate(episode.itemId);
     _currentSource = null;
-    AppLog.e('drama', 'Lấy luồng hoặc phát phim ngắn nội tuyến thất bại', error: failure);
+    AppLog.e(
+      'drama',
+      'Lấy luồng hoặc phát phim ngắn nội tuyến thất bại',
+      error: failure,
+    );
     if (retry == null) {
       error.value = failure is NativePlaybackException
           ? issue.title
           : userFacingError(failure);
     } else {
-      AppLog.w('drama-inline', 'Phương tiện lỗi trước khung hình đầu tiên, lặng lẽ lấy lại luồng một lần: ${issue.name}');
+      AppLog.w(
+        'drama-inline',
+        'Phương tiện lỗi trước khung hình đầu tiên, lặng lẽ lấy lại luồng một lần: ${issue.name}',
+      );
     }
     firstFrame.value = false;
     playing.value = false;
@@ -1203,10 +1214,9 @@ class InlineVideoPlayback {
         }
       }
     }();
-    _releases = Future.wait([
-      _releases,
-      release,
-    ]).then<void>((_) {}).catchError((Object _) {});
+    _releases = Future.wait([_releases, release])
+        .then<void>((_) {})
+        .catchError((Object _) {});
     return _releases;
   }
 
@@ -1226,10 +1236,9 @@ class InlineVideoPlayback {
       }
       await player.dispose();
     }();
-    _releases = Future.wait([
-      _releases,
-      release,
-    ]).then<void>((_) {}).catchError((Object _) {});
+    _releases = Future.wait([_releases, release])
+        .then<void>((_) {})
+        .catchError((Object _) {});
   }
 
   Map<String, dynamic> _historyEntry(

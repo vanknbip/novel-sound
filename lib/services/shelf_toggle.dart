@@ -22,9 +22,13 @@ Future<void> toggleShelf(
       if (onMessage != null) {
         onMessage('Kệ sách cục bộ tạm thời không khả dụng, vui lòng thử lại');
       } else {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Kệ sách cục bộ tạm thời không khả dụng, vui lòng thử lại')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Kệ sách cục bộ tạm thời không khả dụng, vui lòng thử lại',
+            ),
+          ),
+        );
       }
     }
     return;

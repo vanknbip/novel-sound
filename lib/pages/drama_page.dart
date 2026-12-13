@@ -1362,7 +1362,10 @@ class _DramaPageState extends ConsumerState<DramaPage>
   /// 清晰度切换（官方 `bgw`）：Toast 立即出，不等换流完成。
   void _switchFeedQuality(EpisodeVariant variant) {
     if (!mounted) return;
-    PlayerToast.show(context, 'Đã chuyển độ phân giải thành công sang ${variant.name}');
+    PlayerToast.show(
+      context,
+      'Đã chuyển độ phân giải thành công sang ${variant.name}',
+    );
     unawaited(_inline.switchVariant(variant));
   }
 
@@ -1994,9 +1997,15 @@ class _DramaPageState extends ConsumerState<DramaPage>
     }
     if (items.isEmpty) {
       if (state.isLoading || state.hasMore) {
-        return const _GridMessage(message: 'Đang làm mới nội dung', showSpinner: true);
+        return const _GridMessage(
+          message: 'Đang làm mới nội dung',
+          showSpinner: true,
+        );
       }
-      return _GridMessage(key: Key('$gridKey.empty'), message: 'Chưa có nội dung');
+      return _GridMessage(
+        key: Key('$gridKey.empty'),
+        message: 'Chưa có nội dung',
+      );
     }
     final wide =
         isWindowsDesktop ||
@@ -2134,13 +2143,19 @@ class _DramaPageState extends ConsumerState<DramaPage>
     }
     if (items.isEmpty) {
       if (state.isLoading || state.hasMore) {
-        return const _FeedMessage(message: 'Đang làm mới nội dung', showSpinner: true);
+        return const _FeedMessage(
+          message: 'Đang làm mới nội dung',
+          showSpinner: true,
+        );
       }
       // Official single-column feed logs + hides loading on an empty list
       // (`SeriesBookMallTabFragment`); it has no dedicated empty card. The
       // copy `@string/d0n` still exists as a shared empty string, so the
       // page shows that and nothing else.
-      return const _FeedMessage(key: Key('drama_empty'), message: 'Chưa có phim ngắn phù hợp điều kiện');
+      return const _FeedMessage(
+        key: Key('drama_empty'),
+        message: 'Chưa có phim ngắn phù hợp điều kiện',
+      );
     }
 
     return NotificationListener<ScrollNotification>(
@@ -2345,7 +2360,8 @@ class _DramaPageState extends ConsumerState<DramaPage>
                   shortSeries: true,
                   onSelectEpisode: (index) =>
                       _inline.activate(item, startEpisodeIndex: index),
-                  onError: (_) => _inline.error.value = 'Phát thất bại, vui lòng thử lại',
+                  onError: (_) =>
+                      _inline.error.value = 'Phát thất bại, vui lòng thử lại',
                   series: PlayerSeriesChromeMeta(
                     seriesTitle: item.title,
                     synopsis: item.intro,
@@ -2507,7 +2523,8 @@ class _DramaPageState extends ConsumerState<DramaPage>
             title: item.title,
             loader: loader == null ? null : () => loader(contentId, tab),
           );
-      if (eps.isEmpty) throw const ApiException('Danh sách tập phim tạm thời không thể tải');
+      if (eps.isEmpty)
+        throw const ApiException('Danh sách tập phim tạm thời không thể tải');
       final saved = await PlayerHistory(
         widget.historyStore ?? LibraryStore.instance,
       ).load(contentId);
@@ -5272,7 +5289,9 @@ class _LocalListState extends State<_LocalList> {
           final empty = _HistoryEmpty(
             key: Key('drama_${widget.channel.label}_empty'),
             // 官方空态：最近「暂无浏览历史」；收藏 = 「暂无」+f()+「内容」。
-            message: fromShelf ? 'Chưa có nội dung yêu thích' : 'Chưa có lịch sử duyệt',
+            message: fromShelf
+                ? 'Chưa có nội dung yêu thích'
+                : 'Chưa có lịch sử duyệt',
             onFind: widget.onFind,
             buttonLabel: fromShelf ? 'Tìm video' : 'Tìm phim ngắn',
           );
@@ -5603,9 +5622,11 @@ class _LocalListState extends State<_LocalList> {
           item,
     ];
     if (targets.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Đã thêm video vào danh sách theo dõi phim')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Đã thêm video vào danh sách theo dõi phim'),
+        ),
+      );
       return;
     }
     for (final item in targets) {
@@ -5674,9 +5695,9 @@ class _LocalListState extends State<_LocalList> {
       );
     }
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(removed > 0 ? 'Xóa thành công' : 'Xóa thất bại')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(removed > 0 ? 'Xóa thành công' : 'Xóa thất bại')),
+    );
     // 官方删除两条路径都在 500ms 后退编辑（`ThreadUtils.postInForeground(500)`）。
     Timer(const Duration(milliseconds: 500), () {
       if (mounted) _setEditing(false);

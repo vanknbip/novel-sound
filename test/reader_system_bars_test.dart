@@ -14,6 +14,7 @@ import 'package:fqapp/services/app_theme.dart';
 import 'package:fqapp/services/chapter_text_formatter.dart';
 import 'package:fqapp/services/reader_preferences.dart';
 import 'package:fqapp/widgets/reader/reader_paged_view.dart';
+
 import 'support/fakes.dart';
 import 'support/reader_settings_nav.dart';
 
@@ -156,7 +157,10 @@ void main() {
       // 状态栏/导航栏开关在「屏幕」分类里。
       await openReaderSettingsCategory(tester, 'page');
       final row = find
-          .ancestor(of: find.text('系统状态栏'), matching: find.byType(Row))
+          .ancestor(
+            of: find.text('Thanh trạng thái hệ thống'),
+            matching: find.byType(Row),
+          )
           .first;
       final toggle = find.descendant(
         of: row,
@@ -397,7 +401,7 @@ void main() {
   testWidgets('empty reader does not hide system navigation', (tester) async {
     await pumpReaderWidget(tester, MaterialApp(home: _reader(empty: true)));
     await pumpReaderAndSettle(tester);
-    expect(find.text('暂无可阅读章节'), findsOneWidget);
+    expect(find.text('Chưa có chương đọc được'), findsOneWidget);
     expect(immersiveRequests(), isNot(contains(true)));
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -443,7 +447,7 @@ void main() {
         await tester.tapAt(viewport.center);
         await pumpReaderAndSettle(tester);
         expect(
-          tester.getRect(find.byTooltip('返回书籍')).top,
+          tester.getRect(find.byTooltip('Quay lại sách')).top,
           greaterThanOrEqualTo(40),
         );
         expect(tester.getRect(_surface), viewport);
@@ -469,9 +473,8 @@ void main() {
           tester,
           MaterialApp(
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(padding: padding, viewPadding: padding),
+              data: MediaQuery.of(context)
+                  .copyWith(padding: padding, viewPadding: padding),
               child: child!,
             ),
             home: _reader(),

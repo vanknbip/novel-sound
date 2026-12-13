@@ -40,8 +40,8 @@ void main() {
         official.storageNamespaceKey,
         isNot(equals(unsignedSameId.storageNamespaceKey)),
       );
-      expect(official.publisherTrustLabel, '官方签名');
-      expect(unsignedSameId.publisherTrustLabel, '未签名第三方');
+      expect(official.publisherTrustLabel, 'Chữ ký chính thức');
+      expect(unsignedSameId.publisherTrustLabel, 'Bên thứ ba chưa ký');
 
       final roundTrip = InstalledPlugin.fromJson(official.toJson());
       expect(roundTrip.publisher, official.publisher);

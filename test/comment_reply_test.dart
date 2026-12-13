@@ -111,16 +111,16 @@ void main() {
     test('only direct replies fall back to the comment author', () {
       final direct = CommentReplyPage.fromPayload(_payload()).replies.first;
       expect(direct.replyTargetLabel('楼主'), '回复 @楼主');
-      expect(direct.replyTargetLabel(''), '回复本条评论');
+      expect(direct.replyTargetLabel(''), 'Trả lời bình luận này');
 
       final unresolved = CommentReply.fromRaw({
         'reply_id': 'nested',
         'reply_to_reply_id': 'another-reply',
         'Common': {
-          'content': {'text': '回复'},
+          'content': {'text': 'Trả lời'},
         },
       });
-      expect(unresolved?.replyTargetLabel('楼主'), '回复对象未知');
+      expect(unresolved?.replyTargetLabel('楼主'), 'Đối tượng trả lời không rõ');
     });
 
     test('resolves ID-only recipients from loaded replies and the parent', () {
@@ -145,7 +145,7 @@ void main() {
       expect(target.userId, 'u1');
       expect(nested.replyToReplyId, 'r1');
       expect(nested.replyToUserId, 'u1');
-      expect(nested.replyTargetLabel('楼主'), '回复对象未知');
+      expect(nested.replyTargetLabel('楼主'), 'Đối tượng trả lời không rõ');
       expect(
         nested.replyTargetLabel('楼主', loadedReplies: [target, nested]),
         '回复 @第一位读者',
@@ -155,9 +155,8 @@ void main() {
         '回复 @第一位读者',
       );
       expect(
-        const CommentReply(
-          replyToUserId: 'u1',
-        ).replyTargetLabel('楼主', loadedReplies: [target]),
+        const CommentReply(replyToUserId: 'u1')
+            .replyTargetLabel('楼主', loadedReplies: [target]),
         '回复 @第一位读者',
       );
       expect(
@@ -168,10 +167,9 @@ void main() {
         '回复 @接口昵称',
       );
       expect(
-        const CommentReply(
-          replyToUserId: 'missing',
-        ).replyTargetLabel('楼主', loadedReplies: [target]),
-        '回复对象未知',
+        const CommentReply(replyToUserId: 'missing')
+            .replyTargetLabel('楼主', loadedReplies: [target]),
+        'Đối tượng trả lời không rõ',
       );
     });
 
@@ -203,7 +201,7 @@ void main() {
 
     test('a zero total still yields a header', () {
       final page = CommentReplyPage.fromPayload(_payload(total: 0));
-      expect(page.headerLabel, '回复');
+      expect(page.headerLabel, 'Trả lời');
     });
 
     test('parses the publish time from seconds', () {
@@ -217,7 +215,10 @@ void main() {
       final now = DateTime(2026, 9, 11, 12);
       CommentReply at(Duration ago) =>
           CommentReply(text: 'x', createdAt: now.subtract(ago));
-      expect(at(const Duration(seconds: 30)).relativeTime(now: now), '刚刚');
+      expect(
+        at(const Duration(seconds: 30)).relativeTime(now: now),
+        'Vừa xong',
+      );
       expect(at(const Duration(minutes: 5)).relativeTime(now: now), '5分钟前');
       expect(at(const Duration(hours: 3)).relativeTime(now: now), '3小时前');
       expect(at(const Duration(days: 2)).relativeTime(now: now), '2天前');

@@ -801,7 +801,9 @@ class PluginManager extends ChangeNotifier {
         (p) => p.id == normalized && p.enabled && !p.isRevoked,
       );
       if (!exists) {
-        throw StateError('Plugin chưa cài hoặc chưa bật, không thể chuyển thành nguồn truyện hiện tại');
+        throw StateError(
+          'Plugin chưa cài hoặc chưa bật, không thể chuyển thành nguồn truyện hiện tại',
+        );
       }
     }
     if (_activeSourceId == normalized) return;
@@ -1008,7 +1010,9 @@ class PluginManager extends ChangeNotifier {
     if (override != null) return override(zipPath);
     final host = PluginHostFfi.tryOpen();
     if (host == null) {
-      throw StateError('Thư viện máy chủ plugin WASM (fq_plugin_host) chưa tải');
+      throw StateError(
+        'Thư viện máy chủ plugin WASM (fq_plugin_host) chưa tải',
+      );
     }
     final res = host.inspectZip(zipPath);
     if (res['ok'] != true) {
@@ -1200,7 +1204,9 @@ class PluginManager extends ChangeNotifier {
       _invalidateLoadedPlugin(plugin.id);
       _corruptedPluginIds.add(plugin.id);
       notifyListeners();
-      throw StateError('Tệp plugin thiếu hoặc đã hỏng, hãy sửa hoặc khôi phục plugin mặc định');
+      throw StateError(
+        'Tệp plugin thiếu hoặc đã hỏng, hãy sửa hoặc khôi phục plugin mặc định',
+      );
     }
     final host = PluginHostFfi.tryOpen();
     if (host == null) {

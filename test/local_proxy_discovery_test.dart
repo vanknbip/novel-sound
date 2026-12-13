@@ -27,9 +27,9 @@ Active Connections
   TCP    garbage:88             0.0.0.0:0              LISTENING       90
 ''';
       expect(
-        LocalProxyDiscovery.parseWindowsNetstat(
-          output,
-        ).map((endpoint) => endpoint.authority).toSet(),
+        LocalProxyDiscovery.parseWindowsNetstat(output)
+            .map((endpoint) => endpoint.authority)
+            .toSet(),
         {'127.0.0.1:18888', '127.0.0.1:1080', '[::1]:18889', '[::1]:1081'},
       );
     },
@@ -276,9 +276,8 @@ Future<void> _httpProxy(Socket socket, _Server owner) async {
         continue;
       }
       final line = ascii.decode(bytes).split('\r\n').first;
-      final match = RegExp(
-        r'^CONNECT (\[[^\]]+\]|[^: ]+):(\d+) HTTP/1\.[01]$',
-      ).firstMatch(line);
+      final match = RegExp(r'^CONNECT (\[[^\]]+\]|[^: ]+):(\d+) HTTP/1\.[01]$')
+          .firstMatch(line);
       if (match == null) return;
       final host = match[1]!.replaceAll('[', '').replaceAll(']', '');
       // Test fixture also enforces that discovery never asks for an Internet target.

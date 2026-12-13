@@ -48,7 +48,7 @@ void main() {
 
   test('splits the comma separated tag string', () {
     final detail = BookDetail.fromPayload(payload());
-    expect(detail.tags, ['都市脑洞', '都市', '多女主', '穿书', '开局', '搞笑轻松']);
+    expect(detail.tags, ['都市脑洞', 'Đô thị', '多女主', '穿书', '开局', '搞笑轻松']);
   });
 
   test('derives the display labels used by the masthead and stats row', () {

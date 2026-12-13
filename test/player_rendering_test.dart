@@ -142,7 +142,7 @@ void main() {
       expect(player.calls, ['volume:0.5', 'rate:2.0']);
       expect(player.isPlaying, isFalse);
       expect(player.position, const Duration(seconds: 35));
-      expect(find.text('恢复'), findsOneWidget);
+      expect(find.text('Khôi phục'), findsOneWidget);
       expect(await PlayerPreferences.loadPlaybackRate(), 2);
       await tester.tap(find.byKey(const ValueKey('player-settings-text')));
       await tester.pumpAndSettle();

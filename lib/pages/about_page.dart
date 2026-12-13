@@ -76,7 +76,10 @@ class AboutPage extends StatelessWidget {
         // grouped card straight under the intro paragraph.
         if (!mobile && !classic) ...[
           const SizedBox(height: 12),
-          const SettingsSection(title: 'Thông tin ứng dụng', code: 'FQAPP / ABOUT'),
+          const SettingsSection(
+            title: 'Thông tin ứng dụng',
+            code: 'FQAPP / ABOUT',
+          ),
           const SizedBox(height: 14),
         ],
         const _AboutInfoCard(),
@@ -466,9 +469,8 @@ Future<void> _launchExternalUrl(BuildContext context, String url) async {
     // Report launch failures through the same visible fallback.
   }
   if (!launched && context.mounted) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Không thể mở liên kết')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Không thể mở liên kết')));
   }
 }
 

@@ -14,14 +14,14 @@ MediaItem _item(String id, {String kind = 'video'}) => MediaItem(
   id: id,
   title: '剧 $id',
   cover: 'https://example.com/$id.jpg',
-  author: '作者',
+  author: 'Tác giả',
   badge: '12集',
   ep: '',
   kind: kind,
   tag: MediaTag(text: '爆款', lightColors: ['#FF0000']),
   intro: '简介 $id',
   followerCount: 7,
-  categories: const ['都市'],
+  categories: const ['Đô thị'],
   episodeListText: '观看全集·12集',
 );
 
@@ -96,7 +96,7 @@ void main() {
     final cache = HomeFeedCache();
     const rankCell = HomeCell(
       showType: 511,
-      name: '排行榜',
+      name: 'Bảng xếp hạng',
       id: 'rank-1',
       style: {'cover_size': 2},
       items: [],
@@ -136,7 +136,7 @@ void main() {
 
     final restoredRank = snapshot.cells.first;
     expect(restoredRank.showType, 511);
-    expect(restoredRank.name, '排行榜');
+    expect(restoredRank.name, 'Bảng xếp hạng');
     expect(restoredRank.id, 'rank-1');
     expect(restoredRank.url, 'dragon1967://rank');
     expect(restoredRank.style['cover_size'], 2);
@@ -184,7 +184,7 @@ void main() {
     await box.put('4', preservedRaw);
     final preserved = cache.load(4)!;
     expect(preserved.cells.map((cell) => cell.showType), [511, 407]);
-    expect(preserved.cells.first.name, '排行榜');
+    expect(preserved.cells.first.name, 'Bảng xếp hạng');
     expect(preserved.cells.last.name, '视频流');
     await cache.close();
   });
@@ -290,9 +290,11 @@ void main() {
         () => HomeNotifier(
           feedCache: cache,
           initialTabIndex: 3,
-          homepageLoader:
-              ({int tabType = 2, int offset = 0, String? sessionId}) async =>
-                  throw StateError('offline'),
+          homepageLoader: ({
+            int tabType = 2,
+            int offset = 0,
+            String? sessionId,
+          }) async => throw StateError('offline'),
           searchLoader: (query, {int page = 1}) async =>
               throw StateError('offline'),
         ),
