@@ -11,6 +11,7 @@ import '../media_card.dart';
 import '../wenku/wenku_archive.dart';
 import '../wenku/wenku_glass.dart';
 import '../wenku/wenku_icons.dart';
+import '../translated_title_text.dart';
 
 String _fileCode(MediaItem item) {
   final prefix = isShuqiItem(item) ? 'SQ' : 'FQ';
@@ -80,7 +81,7 @@ class SearchNovelRow extends StatelessWidget {
                       ArchiveCode(_fileCode(item)),
                       const SizedBox(height: 4),
                     ],
-                    Text(
+                    TranslatedTitleText(
                       item.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -156,7 +157,7 @@ class SearchBookGridTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Text(
+                TranslatedTitleText(
                   item.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,

@@ -8,6 +8,7 @@ import '../../services/media_history_store.dart';
 import 'classic_home_continue_row.dart';
 import 'home_archive.dart';
 import 'home_design.dart';
+import '../translated_title_text.dart';
 
 // 「继续阅读」——推荐页顶上的一张档案条，不是卡片。
 //
@@ -168,7 +169,7 @@ class HomeContinueRow extends StatelessWidget {
                         textBaseline: TextBaseline.alphabetic,
                         children: [
                           Flexible(
-                            child: Text(
+                            child: TranslatedTitleText(
                               now.item.title,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,

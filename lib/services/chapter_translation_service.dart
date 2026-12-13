@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:http/http.dart' as http;
 
@@ -375,6 +376,55 @@ class ChapterTranslationService {
         targetLanguage: TranslateLanguage.vietnamese,
       );
 
+  /// Lỗi tải/kiểm tra model offline gần nhất, dạng đọc được để hiển thị
+  /// cho người dùng chụp màn hình chẩn đoán. Null khi chưa lỗi hoặc đã
+  /// tải thành công.
+  String? lastOfflineError;
+
+  /// Diễn giải exception từ ML Kit thành thông báo tiếng Việt kèm chi
+  /// tiết kỹ thuật ngắn (mã lỗi + thông điệp gốc rút gọn). Plugin trả
+  /// PlatformException code 'error', message là exception gốc phía
+  /// Android (thường là MlKitException kèm mã số trong nội dung).
+  static String describeOfflineError(Object error) {
+    final String raw;
+    if (error is PlatformException) {
+      raw = [
+        if (error.code.isNotEmpty) error.code,
+        if (error.message != null && error.message!.isNotEmpty) error.message,
+      ].join(': ');
+    } else {
+      raw = error.toString();
+    }
+    final lower = raw.toLowerCase();
+    final String hint;
+    if (lower.contains('play services') ||
+        lower.contains('googleplayservices') ||
+        lower.contains('service_missing') ||
+        lower.contains('service_version_update_required') ||
+        lower.contains('service_disabled') ||
+        lower.contains('service_invalid')) {
+      hint =
+          'Máy thiếu Google Play services hoặc Play services quá cũ/bị tắt '
+          '— ML Kit cần Play services để tải model. Hãy cập nhật/bật '
+          'Google Play services rồi thử lại.';
+    } else if (lower.contains('unknownhost') ||
+        lower.contains('no internet') ||
+        lower.contains('network') ||
+        lower.contains('unable to resolve host') ||
+        lower.contains('connection')) {
+      hint =
+          'Không kết nối được máy chủ tải model — kiểm tra mạng rồi thử lại.';
+    } else if (lower.contains('not enough space') ||
+        lower.contains('no space') ||
+        lower.contains('storage')) {
+      hint = 'Bộ nhớ máy không đủ chỗ cho model (khoảng 60 MB cho cả hai).';
+    } else {
+      hint = 'Tải model thất bại, sẽ dùng Google online.';
+    }
+    final detail = raw.length > 220 ? '${raw.substring(0, 220)}…' : raw;
+    return detail.isEmpty ? hint : '$hint\nChi tiết: $detail';
+  }
+
   /// Đã tải đủ model zh + vi trên máy chưa.
   Future<bool> offlineModelsReady() async {
     if (!offlineSupported) return false;
@@ -387,14 +437,18 @@ class ChapterTranslationService {
         TranslateLanguage.vietnamese.bcpCode,
       );
       return zh && vi;
-    } catch (_) {
+    } catch (e) {
+      lastOfflineError = describeOfflineError(e);
       return false;
     }
   }
 
   /// Tải model zh + vi (mỗi model khoảng 30 MB) một lần; [onStatus] nhận
-  /// thông báo tiếng Việt để hiển thị. Trả về true khi sẵn sàng dịch
-  /// offline. Cho phép tải qua mạng di động (người dùng chủ động bấm tải).
+  /// thông báo tiếng Việt để hiển thị, khi lỗi kèm mã lỗi + thông điệp
+  /// gốc của ML Kit. Trả về true khi sẵn sàng dịch offline. Cho phép tải
+  /// qua mạng di động (người dùng chủ động bấm tải). Thất bại xong gọi
+  /// lại được ngay (future được reset trong finally) để nút thử lại hoạt
+  /// động.
   Future<bool> downloadOfflineModels({void Function(String status)? onStatus}) {
     return _offlineReadyFuture ??= () async {
       try {
@@ -415,24 +469,57 @@ class ChapterTranslationService {
             language.bcpCode,
             isWifiRequired: false,
           );
-          if (!ok) {
+          if (!ok || !await manager.isModelDownloaded(language.bcpCode)) {
+            // Đường dự phòng trong plugin: translateText gọi
+            // downloadModelIfNeeded() phía native, khác đường
+            // RemoteModelManager.download ở trên; thử một lần trước khi
+            // báo thất bại.
             onStatus?.call(
-              'Tải model dịch $label thất bại, sẽ dùng Google online',
+              'Tải model dịch $label chưa được, đang thử đường tải dự phòng…',
+            );
+            if (await _probeOfflineDownload()) break;
+            final detail = lastOfflineError;
+            onStatus?.call(
+              'Tải model dịch $label thất bại'
+              '${detail == null ? ', sẽ dùng Google online' : '.\n$detail'}',
             );
             return false;
           }
         }
+        if (!await offlineModelsReady()) {
+          onStatus?.call(
+            'Tải model chưa hoàn tất, sẽ dùng Google online'
+            '${lastOfflineError == null ? '' : '.\n$lastOfflineError'}',
+          );
+          return false;
+        }
+        lastOfflineError = null;
         onStatus?.call('Đã sẵn sàng dịch offline trên máy');
         return true;
-      } catch (_) {
-        onStatus?.call(
-          'Tải model dịch offline thất bại, sẽ dùng Google online',
-        );
+      } catch (e) {
+        lastOfflineError = describeOfflineError(e);
+        onStatus?.call(lastOfflineError!);
         return false;
       } finally {
         _offlineReadyFuture = null;
       }
     }();
+  }
+
+  /// Thử tải model qua đường `downloadModelIfNeeded()` của translator
+  /// (kích hoạt bằng một lần dịch thử). True khi sau đó đủ cả hai model.
+  Future<bool> _probeOfflineDownload() async {
+    try {
+      await _translator
+          .translateText('你好')
+          .timeout(const Duration(seconds: 120));
+      return await offlineModelsReady();
+    } catch (e) {
+      // Lỗi đường dự phòng thường chung chung ('Error building
+      // translator'); chỉ ghi khi chưa có chi tiết từ đường chính.
+      lastOfflineError ??= describeOfflineError(e);
+      return false;
+    }
   }
 
   /// Dịch offline tiêu đề + các đoạn, giữ nguyên số đoạn/thứ tự; đoạn
@@ -466,7 +553,8 @@ class ChapterTranslationService {
         paragraphs: out,
         engineUsed: TranslationEngine.offline,
       );
-    } catch (_) {
+    } catch (e) {
+      lastOfflineError = describeOfflineError(e);
       return null;
     }
   }

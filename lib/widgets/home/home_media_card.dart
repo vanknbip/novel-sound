@@ -7,6 +7,7 @@ import '../../services/app_style_tokens.dart';
 import '../../services/poster_cache.dart';
 import '../cover_tag_chip.dart';
 import '../media_card.dart' show mediaLengthLabel;
+import '../translated_title_text.dart';
 import 'classic_home_cover_artwork.dart';
 import 'home_archive.dart';
 import 'home_design.dart';
@@ -305,7 +306,7 @@ class HomeMediaCard extends StatelessWidget {
             const SizedBox(height: 8),
             SizedBox(
               height: scaler.scale(titleSize) * 1.35 * 2,
-              child: Text(
+              child: TranslatedTitleText(
                 item.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

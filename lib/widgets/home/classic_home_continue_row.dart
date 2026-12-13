@@ -5,6 +5,7 @@ import '../../services/desktop_platform.dart';
 import 'home_design.dart';
 import 'home_reading_row.dart' show ReadingNow;
 import 'home_shelf.dart';
+import '../translated_title_text.dart';
 
 /// The text-only continue row from f329399. Reading history and dismissals
 /// still belong to HomePage; this widget only restores their presentation.
@@ -68,7 +69,7 @@ class ClassicHomeContinueRow extends StatelessWidget {
                               verb,
                               const SizedBox(width: 8),
                               Expanded(
-                                child: Text(
+                                child: TranslatedTitleText(
                                   now.item.title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,

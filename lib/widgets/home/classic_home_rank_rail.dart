@@ -7,6 +7,7 @@ import '../../models/media_item.dart';
 import 'home_design.dart';
 import 'home_media_card.dart';
 import 'home_shelf.dart';
+import '../translated_title_text.dart';
 
 const double _rankCardWidth = 100;
 const double _rankCoverHeight = 140;
@@ -362,7 +363,7 @@ class _RankCard extends StatelessWidget {
             const SizedBox(height: 8),
             SizedBox(
               height: scaler.scale(13) * 1.35 * 2,
-              child: Text(
+              child: TranslatedTitleText(
                 item.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

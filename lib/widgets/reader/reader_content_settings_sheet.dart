@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../services/chapter_translation_service.dart';
+import '../../services/list_title_translation.dart';
 import '../../services/reader_config_values.dart';
 import '../../services/reader_content_config.dart';
 import '../../services/reader_preferences.dart';
@@ -56,11 +57,13 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
   String? error;
   String? _modelStatus;
   bool _downloadingModel = false;
+  bool _modelFailed = false;
 
   Future<void> _downloadOfflineModel() async {
     if (_downloadingModel) return;
     setState(() {
       _downloadingModel = true;
+      _modelFailed = false;
       _modelStatus = 'Đang chuẩn bị tải model dịch offline…';
     });
     final ok = await ChapterTranslationService.instance.downloadOfflineModels(
@@ -71,10 +74,15 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
     if (!mounted) return;
     setState(() {
       _downloadingModel = false;
-      _modelStatus = ok
+      _modelFailed = !ok;
+      // Khi thất bại giữ nguyên trạng thái chi tiết (mã lỗi + thông điệp
+      // gốc) mà service đã gửi qua onStatus, không ghi đè bằng câu chung.
+      if (ok) _modelStatus = 'Đã sẵn sàng dịch offline trên máy';
+      _modelStatus ??= ok
           ? 'Đã sẵn sàng dịch offline trên máy'
           : 'Tải model thất bại, tạm dùng Google online';
     });
+    if (ok) ListTitleTranslator.instance.settingsChanged();
   }
 
   Future<void> change(Future<void> Function() action) async {
@@ -192,9 +200,25 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
               child: Text('Offline trên máy (ML Kit)'),
             ),
           ],
-          onChanged: (v) => change(
-            () => ReaderContentConfig.saveGlobal({'translateEngine': v}),
+          onChanged: (v) => change(() async {
+            await ReaderContentConfig.saveGlobal({'translateEngine': v});
+            ListTitleTranslator.instance.settingsChanged();
+          }),
+        ),
+        SwitchListTile(
+          title: const Text('Dịch tên truyện trong danh sách'),
+          subtitle: const Text(
+            'Dịch tên truyện ở trang chủ, kệ sách, tìm kiếm, thể loại và '
+            'bảng xếp hạng. Mặc định bật với engine offline, tắt với '
+            'Google online; bản dịch được cache.',
           ),
+          value: ListTitleTranslator.enabled,
+          onChanged: (v) => change(() async {
+            await ReaderContentConfig.saveGlobal({
+              ListTitleTranslator.settingKey: v,
+            });
+            ListTitleTranslator.instance.settingsChanged();
+          }),
         ),
         if (global.text('translateEngine', 'google') == 'offline')
           ListTile(
@@ -202,7 +226,8 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
             subtitle: Text(
               _modelStatus ??
                   'Model Trung + Việt khoảng 30 MB mỗi model, tải một lần '
-                      'rồi dịch hoàn toàn offline, không cần khóa API.',
+                      'rồi dịch hoàn toàn offline, không cần khóa API. '
+                      'Cần Google Play services để tải model.',
             ),
             trailing: _downloadingModel
                 ? const SizedBox(
@@ -212,7 +237,7 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
                   )
                 : TextButton(
                     onPressed: _downloadOfflineModel,
-                    child: const Text('Tải model'),
+                    child: Text(_modelFailed ? 'Thử lại' : 'Tải model'),
                   ),
           ),
         const ReaderSettingsSectionHeader(title: 'Biểu tượng bình luận đoạn'),

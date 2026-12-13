@@ -4,6 +4,7 @@ import '../../models/media_item.dart';
 import '../../models/shuqi_book.dart';
 import '../home/home_design.dart';
 import 'search_media_tile.dart';
+import '../translated_title_text.dart';
 
 /// 经典搜索的列表行：无封面，书名 + 一行次级信息。
 ///
@@ -46,7 +47,7 @@ class ClassicSearchResultRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  TranslatedTitleText(
                     item.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -86,7 +87,7 @@ class ClassicSearchResultRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              TranslatedTitleText(
                 item.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

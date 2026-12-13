@@ -20,6 +20,7 @@ import '../widgets/plugin_source_unavailable_view.dart';
 import 'legado_book_pages.dart';
 import 'plugin_novel_pages.dart';
 import 'search_page.dart';
+import '../widgets/translated_title_text.dart';
 
 /// Unified search entry point shared by HomePage, LibraryPage, Desktop title
 /// bar, and desktop video chrome. Enforces strict book-source separation:
@@ -544,8 +545,9 @@ class _PluginSourceBanner extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Nguồn truyện hiện tại: ${zhViLabel(plugin.name)} (v${plugin.version}) · $caps',
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: palette.ink),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: palette.ink),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -982,7 +984,7 @@ class _PluginSourceRankPageState extends State<PluginSourceRankPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                TranslatedTitleText(
                                   item.title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,

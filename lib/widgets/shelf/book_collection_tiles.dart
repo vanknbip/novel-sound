@@ -37,6 +37,7 @@ import '../wenku/wenku_archive.dart';
 import '../wenku/wenku_glass.dart';
 import '../wenku/wenku_icons.dart';
 import 'shelf_cover_image.dart';
+import '../translated_title_text.dart';
 
 /// FQ-/SQ- archive file code, matching the search result tiles.
 ///
@@ -199,7 +200,7 @@ class ShelfNovelRow extends StatelessWidget {
                         ArchiveCode(archiveFileCode(item)),
                         const SizedBox(height: 4),
                       ],
-                      AppText(
+                      TranslatedTitleText(
                         item.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -355,9 +356,9 @@ class ShelfBookGridTile extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12,
                             height: 1.4,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurfaceVariant,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       if (progress != null && progress!.isNotEmpty) ...[
@@ -409,7 +410,7 @@ class ShelfBookGridTile extends StatelessWidget {
                 const SizedBox(height: 10),
                 SizedBox(
                   height: geometry?.viewport.titleHeight,
-                  child: AppText(
+                  child: TranslatedTitleText(
                     item.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -475,8 +476,9 @@ class ShelfBookGridFailure extends StatelessWidget {
           onTap: onRetry,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onSurface
-                  .withValues(alpha: .04),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: .04),
               border: Border.all(color: Theme.of(context).dividerColor),
               borderRadius: BorderRadius.circular(
                 AppStyleTokens.of(context).coverRadius,
@@ -511,7 +513,7 @@ class ShelfBookGridFailure extends StatelessWidget {
         const SizedBox(height: 10),
         SizedBox(
           height: geometry?.viewport.titleHeight,
-          child: AppText(
+          child: TranslatedTitleText(
             title,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
