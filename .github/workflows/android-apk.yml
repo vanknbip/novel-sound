@@ -394,7 +394,8 @@ jobs:
         env:
           FQAPP_BUILD_CHANNEL: ${{ github.ref_type == 'tag' && 'release' || (github.event_name == 'push' && github.ref == 'refs/heads/master' && 'preview') || 'ci' }}
         run: >-
-          flutter build apk --release --target-platform android-arm,android-arm64 --split-per-abi
+          # Fork Việt hoá: ML Kit dịch offline không hỗ trợ armv7 nên chỉ build arm64.
+          flutter build apk --release --target-platform android-arm64 --split-per-abi
           --dart-define="FQAPP_BUILD_CHANNEL=$FQAPP_BUILD_CHANNEL"
           --dart-define="FQAPP_BUILD_SHA=$GITHUB_SHA"
 
@@ -446,7 +447,7 @@ jobs:
           # (16 KiB alignment, packaged native libraries) still runs.
           # Each split APK is verified with its own ABI, into its own report
           # directory, so the two reports never overwrite each other.
-          for abi in arm64-v8a armeabi-v7a; do
+          for abi in arm64-v8a; do
             python3 scripts/verify_android_apk.py \
               --apk "build/app/outputs/flutter-apk/app-$abi-release.apk" \
               --abi "$abi" \
@@ -480,7 +481,7 @@ jobs:
           import pathlib
           import zipfile
           rows = []
-          for abi in ('arm64-v8a', 'armeabi-v7a'):
+          for abi in ('arm64-v8a',):
               apk = pathlib.Path(f'build/app/outputs/flutter-apk/app-{abi}-release.apk')
               with zipfile.ZipFile(apk) as archive:
                   native = [name for name in archive.namelist() if name.startswith('lib/') and name.endswith('.so')]
@@ -512,27 +513,6 @@ jobs:
             app/build/ci-artifacts/verification/arm64-v8a/*.json
             app/build/ci-artifacts/verification/arm64-v8a/*.sha256
             app/build/ci-artifacts/verification/arm64-v8a/*.log
-
-      - name: Upload ARMv7 (32-bit) APK and verification reports
-        id: artifact-armv7
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          # Same retention as the ARM64 artifact. Older 32-bit devices
-          # (including many e-readers) install this one; the ARM64 APK
-          # refuses to install on them.
-          name: fqapp-armv7-${{ steps.artifact-ids.outputs.safe_ref }}-${{ steps.artifact-ids.outputs.short_sha }}-${{ github.run_number }}
-          retention-days: 14
-          if-no-files-found: error
-          compression-level: 0
-          path: |
-            app/build/ci-artifacts/app-armeabi-v7a-release.apk
-            app/build/ci-artifacts/android-media-boundary.json
-            app/build/ci-artifacts/build-info.txt
-            app/build/ci-artifacts/rust-core-symbols-armeabi-v7a.txt
-            app/build/ci-artifacts/rust-core-program-headers-armeabi-v7a.txt
-            app/build/ci-artifacts/verification/armeabi-v7a/*.json
-            app/build/ci-artifacts/verification/armeabi-v7a/*.sha256
-            app/build/ci-artifacts/verification/armeabi-v7a/*.log
 
       - name: Retain diagnostics if a build or APK check fails
         if: failure()
