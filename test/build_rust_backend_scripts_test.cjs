@@ -68,7 +68,7 @@ test('Android staging retains both ABIs and the 16 KiB alignment gate', () => {
   );
 });
 
-test('the APK workflow stages and verifies both ABIs', () => {
+test('the APK workflow stages and verifies the arm64 ABI (fork: ML Kit offline has no armv7)', () => {
   const workflow = fs.readFileSync(
     path.join(appDir, '.github/workflows/android-apk.yml'),
     'utf8',
@@ -77,7 +77,8 @@ test('the APK workflow stages and verifies both ABIs', () => {
   assert.ok(workflow.includes('for abi in arm64-v8a armeabi-v7a; do'));
   assert.ok(workflow.includes('--split-per-abi'));
   assert.ok(workflow.includes('app-$abi-release.apk'));
-  assert.ok(workflow.includes('fqapp-armv7-'));
+  assert.ok(workflow.includes('fqapp-arm64-'));
+  assert.ok(workflow.includes('--target-platform android-arm64'));
 });
 
 test('public platform workflows consume checked-in binaries without private access or Rust', () => {
