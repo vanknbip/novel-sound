@@ -54,7 +54,7 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
         _loading = false;
         _loadFailed = true;
         _error = true;
-        _message = '读取代理配置失败，请选择连接方式后重新保存。';
+        _message = 'Đọc cấu hình proxy thất bại, hãy chọn cách kết nối rồi lưu lại.';
       });
     }
   }
@@ -73,12 +73,12 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
       setState(() {
         _candidates = candidates;
         _discoveryMessage = candidates.isEmpty
-            ? '未发现可用的本机代理，请先启动代理软件或手动填写地址。'
-            : '点击选择代理，再保存应用。';
+            ? 'Không phát hiện proxy cục bộ khả dụng, vui lòng khởi động phần mềm proxy trước hoặc điền địa chỉ thủ công.'
+            : 'Nhấn để chọn proxy, rồi lưu để áp dụng.';
       });
     } catch (_) {
       if (!mounted) return;
-      setState(() => _discoveryMessage = '检测失败，请重试或手动填写代理地址。');
+      setState(() => _discoveryMessage = 'Phát hiện thất bại, vui lòng thử lại hoặc điền thủ công địa chỉ proxy.');
     } finally {
       if (mounted) setState(() => _discovering = false);
     }
@@ -108,10 +108,10 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
         _error = false;
         _loadFailed = false;
         _message = _enabled
-            ? '已应用，核心请求使用指定代理'
+            ? 'Đã áp dụng, yêu cầu lõi sử dụng proxy đã chỉ định'
             : isLinuxDesktop
-            ? '已应用，核心请求使用默认网络连接'
-            : '已应用，核心请求直接连接';
+            ? 'Đã áp dụng, yêu cầu lõi sử dụng kết nối mạng mặc định'
+            : 'Đã áp dụng, yêu cầu lõi kết nối trực tiếp';
       });
     } catch (_) {
       if (!mounted) return;
@@ -119,9 +119,9 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
         _error = true;
         _message = persisted
             ? (isLinuxDesktop
-                  ? '已保存，但核心启动失败。请检查配置后重新应用，或恢复默认连接。'
-                  : '已保存，但核心启动失败。请检查配置后重新应用，或选择直连。')
-            : '代理配置保存失败，请重试。';
+                  ? 'Đã lưu, nhưng khởi động lõi thất bại. Vui lòng kiểm tra cấu hình rồi áp dụng lại, hoặc khôi phục kết nối mặc định.'
+                  : 'Đã lưu, nhưng khởi động lõi thất bại. Vui lòng kiểm tra cấu hình rồi áp dụng lại, hoặc chọn kết nối trực tiếp.')
+            : 'Lưu cấu hình proxy thất bại, vui lòng thử lại.';
       });
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -143,22 +143,22 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const AppText(
-            '核心网络代理',
+            'Proxy mạng lõi',
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
           SettingsToggleRow(
             icon: CupertinoIcons.arrow_right_arrow_left,
-            title: '使用指定代理',
+            title: 'Sử dụng proxy được chỉ định',
             description: _loading
-                ? '正在读取配置…'
+                ? 'Đang đọc cấu hình…'
                 : _loadFailed
-                ? '配置读取失败，重新保存后生效'
+                ? 'Đọc cấu hình thất bại, lưu lại rồi sẽ có hiệu lực'
                 : _enabled
-                ? 'Rust 核心 API、加密媒体分段和视频下载统一走代理'
+                ? 'API lõi Rust, phân đoạn media mã hóa và tải video đều đi qua proxy'
                 : isLinuxDesktop
-                ? '默认连接保留系统路由与环境代理'
-                : '默认直连，忽略系统代理与代理环境变量',
+                ? 'Kết nối mặc định giữ tuyến hệ thống và proxy môi trường'
+                : 'Mặc định kết nối trực tiếp, bỏ qua proxy hệ thống và biến môi trường proxy',
             value: _enabled,
             optimistic: false,
             onChanged: busy
@@ -172,7 +172,7 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
           if (isLinuxDesktop) ...[
             const SizedBox(height: 10),
             const AppText(
-              '普通网络和 TUN/VPN 无需填写代理端口。默认连接保留环境代理；仅需指定 HTTP/SOCKS 代理时启用。',
+              'Mạng thường và TUN/VPN không cần điền cổng proxy. Kết nối mặc định giữ proxy môi trường; chỉ bật khi cần chỉ định proxy HTTP/SOCKS.',
               style: TextStyle(fontSize: 12, height: 1.6),
             ),
           ],
@@ -191,7 +191,7 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
             }),
             onSubmitted: (_) => _save(),
             decoration: InputDecoration(
-              labelText: '代理地址',
+              labelText: 'Địa chỉ proxy',
               hintText: 'http://127.0.0.1:7890',
               errorText: _addressError,
               errorMaxLines: 3,
@@ -200,7 +200,7 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
           ),
           const SizedBox(height: 10),
           AppText(
-            '支持 HTTP、HTTPS、SOCKS5 / SOCKS5h，无需账号密码。代理故障时直接报错，不回退直连。',
+            'Hỗ trợ HTTP, HTTPS, SOCKS5 / SOCKS5h, không cần tài khoản mật khẩu. Khi proxy lỗi sẽ báo lỗi trực tiếp, không quay về kết nối trực tiếp.',
             style: TextStyle(
               fontSize: 12,
               height: 1.6,
@@ -225,13 +225,13 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
                     else
                       const ArchiveIcon(CupertinoIcons.search, size: 16),
                     const SizedBox(width: 8),
-                    AppText(_discovering ? '正在检测…' : '检测本机代理'),
+                    AppText(_discovering ? 'Đang phát hiện…' : 'Phát hiện proxy trên máy này'),
                   ],
                 ),
               ),
             ),
             AppText(
-              '检测 Windows 本机监听端口，系统代理关闭时也可发现。检测仅访问本机。',
+              'Phát hiện cổng lắng nghe trên máy Windows này, ngay cả khi proxy hệ thống tắt cũng có thể phát hiện. Việc phát hiện chỉ truy cập máy này.',
               style: TextStyle(
                 fontSize: 12,
                 height: 1.6,
@@ -272,7 +272,7 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
             ),
           const Divider(height: 24),
           AppText(
-            '保存后重启核心，进行中的核心请求会中断一次。Flutter 下载器、网页登录与非加密播放不受此设置控制。',
+            'Sau khi lưu sẽ khởi động lại lõi, các yêu cầu lõi đang thực hiện sẽ bị gián đoạn một lần. Trình tải xuống Flutter, đăng nhập web và phát không mã hóa không chịu sự kiểm soát của cài đặt này.',
             style: TextStyle(
               fontSize: 12,
               height: 1.6,
@@ -284,7 +284,7 @@ class _CoreProxySettingsPanelState extends State<CoreProxySettingsPanel> {
             alignment: Alignment.centerRight,
             child: GlassTextButton(
               onPressed: busy ? null : _save,
-              child: AppText(_saving ? '正在应用…' : '保存并应用'),
+              child: AppText(_saving ? 'Đang áp dụng…' : 'Lưu và áp dụng'),
             ),
           ),
           if (_message != null) ...[

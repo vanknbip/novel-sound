@@ -76,7 +76,7 @@ class _SettingsArchivePageState extends State<SettingsArchivePage> {
         leading: canPop
             ? GlassIconButton(
                 icon: CupertinoIcons.back,
-                label: '返回',
+                label: 'Quay lại',
                 onPressed: () => Navigator.maybePop(context),
               )
             : const SizedBox.shrink(),

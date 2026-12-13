@@ -34,10 +34,10 @@ class ReaderListenButton extends StatelessWidget {
       button: true,
       enabled: !loading && onTap != null,
       label: loading
-          ? '正在开始听书'
+          ? 'Đang bắt đầu nghe sách'
           : unavailable
-          ? '听书，暂无可用资源'
-          : '听当前书',
+          ? 'Nghe sách, tạm thời không có tài nguyên khả dụng'
+          : 'Nghe cuốn hiện tại',
       child: Material(
         color: preset.isEink ? Colors.white : Colors.transparent,
         shape: CircleBorder(
@@ -56,7 +56,7 @@ class ReaderListenButton extends StatelessWidget {
                 children: [
                   if (preset.isEink)
                     const Text(
-                      '听',
+                      'Nghe',
                       // 42 圆里字框四角离圆心 = 字号×√2/2，要 ≤ 半径 21，
                       // 字号上限约 29。28 贴住上限留一点余量；32 会出圆被裁。
                       style: TextStyle(color: Colors.black, fontSize: 28),

@@ -116,11 +116,11 @@ class UpstreamWebDavExchange {
         return plan.document;
       }
     }
-    throw const SyncFailure('WebDAV 文件同时被修改，请重试同步');
+    throw const SyncFailure('Tệp WebDAV đồng thời bị sửa, vui lòng thử đồng bộ lại');
   }
 
   static Never _interrupted() =>
-      throw const SyncFailure('上游文件在上次同步中途被修改，已保留云端文件和本机进度，请检查该目录的备份。');
+      throw const SyncFailure('Tệp phía nguồn đã bị sửa giữa lúc đồng bộ lần trước, đã giữ tệp trên mây và tiến độ máy này, vui lòng kiểm tra bản sao lưu của thư mục đó.');
 
   static Future<SyncDocument> _mergeForPreview(
     _RemoteState state,
@@ -171,7 +171,7 @@ class UpstreamWebDavExchange {
   Future<_RemoteState> _read({required bool requireJournal}) async {
     final metadata = await journal.read();
     if (requireJournal && metadata.bytes == null) {
-      throw const SyncFailure('云端 WebDAV 合并日志已消失，已停止自动重建');
+      throw const SyncFailure('Nhật ký hợp nhất WebDAV trên mây đã biến mất, đã dừng tự động tạo lại');
     }
     final file = await publicFile.read();
     return _decodeInBackground(file, metadata);
@@ -191,17 +191,17 @@ class UpstreamWebDavExchange {
       if (raw is! Map<String, dynamic> ||
           raw['format'] != 'fqapp.webdav-state' ||
           raw['version'] != 1) {
-        throw const FormatException('WebDAV 合并日志格式不受支持');
+        throw const FormatException('Định dạng nhật ký hợp nhất WebDAV không được hỗ trợ');
       }
       if (raw['committed'] case final Map<String, dynamic> saved) {
         committed = SyncDocument.fromJson(saved);
       } else if (raw['committed'] != null) {
-        throw const FormatException('WebDAV 合并日志损坏');
+        throw const FormatException('Nhật ký hợp nhất WebDAV bị hỏng');
       }
       if (raw['pending'] case final Map<String, dynamic> candidate) {
         pending = _Proposal.fromJson(candidate);
       } else if (raw['pending'] != null) {
-        throw const FormatException('WebDAV 待提交记录损坏');
+        throw const FormatException('Bản ghi chờ gửi WebDAV bị hỏng');
       }
     }
     return _RemoteState(file, metadata, document, committed, pending);
@@ -218,7 +218,7 @@ class UpstreamWebDavExchange {
     }
     final remote = state.publicDocument;
     if (remote == null && base != null) {
-      throw const SyncFailure('云端 fqapp-sync.json 已消失，已停止自动重建');
+      throw const SyncFailure('fqapp-sync.json trên mây đã biến mất, đã dừng tự động tạo lại');
     }
     final upstream = base?.copy() ?? SyncDocument();
     if (remote != null) {
@@ -476,7 +476,7 @@ class _Proposal {
     );
     if (syncJson(SyncSnapshot.fromBackup(projection.backup).values) !=
         syncJson(SyncSnapshot.fromDocument(document).values)) {
-      throw const FormatException('WebDAV 待提交文件与合并日志不一致');
+      throw const FormatException('Tệp chờ gửi WebDAV không khớp nhật ký hợp nhất');
     }
     return _Proposal(
       json['base'] as String?,

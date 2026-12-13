@@ -31,59 +31,59 @@ class TxtTocRule {
   static const builtInRules = <TxtTocRule>[
     TxtTocRule(
       id: legacyDefaultId,
-      name: '综合章节（默认兼容）',
+      name: 'Chương tổng hợp (mặc định tương thích)',
       rule:
           r'^\s*(?:第[0-9０-９零〇一二三四五六七八九十百千万两]+[章节回卷部集篇].*|'
           r'[0-9]{1,5}[.、 ]+\S.*|'
           r'卷[0-9０-９零〇一二三四五六七八九十百千万两]+.*|'
           r'序章|序言|楔子|前言|后记|尾声|番外(?:第.*)?|正文)\s*$',
-      example: '第一章 初始 / 001 序幕 / 卷一',
+      example: 'Chương một Khởi đầu / 001 Mở đầu / Quyển một',
       serialNumber: 0,
       enable: true,
       builtIn: true,
     ),
     TxtTocRule(
       id: 'builtin_zh_standard',
-      name: '标准中文章节（第X章/节/回/卷）',
+      name: 'Chương tiếng Trung tiêu chuẩn (第X章/节/回/卷)',
       rule:
           r'^[ \t\u3000]*(?:第[0-9０-９零〇一二三四五六七八九十百千万两壹贰叁肆伍陆柒捌玖拾佰仟萬]+[章节回卷部集篇讲].*|'
           r'序章.*|序言.*|楔子.*|前言.*|后记.*|尾声.*|番外.*)$',
-      example: '第一百二十三章 风起云涌',
+      example: 'Chương một trăm hai mươi ba Phong khởi vân dũng',
       serialNumber: 1,
       enable: true,
       builtIn: true,
     ),
     TxtTocRule(
       id: 'builtin_numeric_dot',
-      name: '数字序号（1. / 001、/ 1 标题）',
+      name: 'Số thứ tự dạng số (1. / 001、/ 1 tiêu đề)',
       rule: r'^[ \t\u3000]*[0-9０-９]{1,5}[.、．:：\s]+\S.*$',
-      example: '001. 启程 / 12、暗流',
+      example: '001. Khởi hành / 12, Mạch ngầm',
       serialNumber: 2,
       enable: true,
       builtIn: true,
     ),
     TxtTocRule(
       id: 'builtin_zh_num_list',
-      name: '中文数字序号（一、/ 十二 标题）',
+      name: 'Số thứ tự bằng chữ số Trung Quốc (Một, / Mười hai Tiêu đề)',
       rule: r'^[ \t\u3000]*[零〇一二三四五六七八九十百千万两]{1,6}[、.．:：\s]+\S.*$',
-      example: '一、初见 / 十二 山雨欲来',
+      example: 'Một, Lần đầu gặp gỡ / Mười hai Mưa núi sắp đến',
       serialNumber: 3,
       enable: true,
       builtIn: true,
     ),
     TxtTocRule(
       id: 'builtin_bracket',
-      name: '括号章节（【第一章】/（一）/(1)）',
+      name: 'Chương trong ngoặc (/(một)/(1))',
       rule:
           r'^[ \t\u3000]*[\[【（(]\s*(?:第?[0-9０-９零〇一二三四五六七八九十百千万两]+[章节回卷部集篇]?|[0-9]{1,5})\s*[\]】）)].*$',
-      example: '【第一章】风起 / (01) 序曲',
+      example: '【Chương 1】Gió nổi / (01) Khúc dạo đầu',
       serialNumber: 4,
       enable: true,
       builtIn: true,
     ),
     TxtTocRule(
       id: 'builtin_english',
-      name: '英文 Chapter / Section / Part',
+      name: 'Tiếng Anh Chapter / Section / Part',
       rule:
           r'(?i)^[ \t\u3000]*(?:chapter|section|part|book|prologue|epilogue)\b.*$',
       example: 'Chapter 1: The Beginning',
@@ -93,19 +93,19 @@ class TxtTocRule {
     ),
     TxtTocRule(
       id: 'builtin_markdown',
-      name: 'Markdown 标题（# / ## 标题）',
+      name: 'Tiêu đề Markdown (# / ## tiêu đề)',
       rule: r'^[ \t]*#{1,4}[ \t]+\S.*$',
-      example: '# 第一章 清风',
+      example: '# Chương 1 Thanh Phong',
       serialNumber: 6,
       enable: true,
       builtIn: true,
     ),
     TxtTocRule(
       id: 'builtin_volume_chapter',
-      name: '分卷与章节（卷一 / 第一章）',
+      name: 'Quyển và chương (Quyển một / Chương một)',
       rule:
           r'^[ \t\u3000]*(?:第?[0-9０-９零〇一二三四五六七八九十百千万两]+[卷部集].*|第[0-9０-９零〇一二三四五六七八九十百千万两]+[章节回篇].*)$',
-      example: '第一卷 少年游 / 第一章 出山',
+      example: 'Quyển một Thiếu niên du / Chương một Xuất sơn',
       serialNumber: 7,
       enable: true,
       builtIn: true,
@@ -131,11 +131,11 @@ class TxtTocRule {
   );
 
   void validateStructure() {
-    if (id.trim().isEmpty) throw const FormatException('规则 ID 不能为空');
-    if (name.trim().isEmpty) throw const FormatException('规则名称不能为空');
-    if (rule.trim().isEmpty) throw const FormatException('目录正则不能为空');
+    if (id.trim().isEmpty) throw const FormatException('ID quy tắc không được để trống');
+    if (name.trim().isEmpty) throw const FormatException('Tên quy tắc không được để trống');
+    if (rule.trim().isEmpty) throw const FormatException('Biểu thức chính quy mục lục không được trống');
     if (name.length > 200 || rule.length > 2048 || example.length > 500) {
-      throw const FormatException('规则字段超过长度限制');
+      throw const FormatException('Trường quy tắc vượt giới hạn độ dài');
     }
   }
 
@@ -173,7 +173,7 @@ class TxtTocRule {
   }
 
   factory TxtTocRule.fromJson(Object? value, {String? fallbackId}) {
-    if (value is! Map) throw const FormatException('TXT 目录规则格式无效');
+    if (value is! Map) throw const FormatException('Định dạng quy tắc mục lục TXT không hợp lệ');
     final rawFqId = value['fqId'];
     final rawId = value['id'];
     final String id;
@@ -186,13 +186,13 @@ class TxtTocRule {
     } else if (fallbackId != null && fallbackId.isNotEmpty) {
       id = fallbackId;
     } else {
-      throw const FormatException('TXT 目录规则缺少 ID');
+      throw const FormatException('Quy tắc mục lục TXT thiếu ID');
     }
 
     final rawName = value['name'];
     final rawRule = value['rule'];
     if (rawName is! String || rawRule is! String) {
-      throw const FormatException('TXT 目录规则名称或正则无效');
+      throw const FormatException('Tên quy tắc mục lục TXT hoặc biểu thức chính quy không hợp lệ');
     }
     final rawExample = value['example'];
     final rawSerial = value['serialNumber'];
@@ -224,15 +224,15 @@ class TxtTocRuleCodec {
     final cleaned = rawText.startsWith('\uFEFF')
         ? rawText.substring(1).trim()
         : rawText.trim();
-    if (cleaned.isEmpty) throw const FormatException('导入内容为空');
+    if (cleaned.isEmpty) throw const FormatException('Nội dung nhập trống');
     if (utf8.encode(cleaned).length > maxImportBytes) {
-      throw const FormatException('导入文件超过 2 MB 限制');
+      throw const FormatException('Tệp nhập vượt quá giới hạn 2 MB');
     }
     final Object? decoded;
     try {
       decoded = jsonDecode(cleaned);
     } on FormatException {
-      throw const FormatException('不是有效的 JSON 目录规则文件');
+      throw const FormatException('Không phải tệp quy tắc mục lục JSON hợp lệ');
     }
     final List<Object?> items;
     if (decoded is List) {
@@ -242,7 +242,7 @@ class TxtTocRuleCodec {
     } else if (decoded is Map && decoded.containsKey('rule')) {
       items = [decoded];
     } else {
-      throw const FormatException('未识别的 TXT 目录规则 JSON 结构');
+      throw const FormatException('Cấu trúc JSON quy tắc mục lục TXT không nhận diện được');
     }
     final rules = <TxtTocRule>[];
     final ids = <String>{};
@@ -264,7 +264,7 @@ class TxtTocRuleCodec {
         skipped++;
       }
     }
-    if (rules.isEmpty) throw const FormatException('未找到有效的 TXT 目录规则');
+    if (rules.isEmpty) throw const FormatException('Không tìm thấy quy tắc mục lục TXT hợp lệ');
     return (rules: rules, skipped: skipped);
   }
 

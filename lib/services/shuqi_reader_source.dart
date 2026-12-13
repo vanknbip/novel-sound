@@ -22,7 +22,7 @@ Future<List<Chapter>> loadShuqiDirectory(
 }) async {
   final payload = await (loader ?? ApiClient.instance.shuqiToc)(bookId);
   final data = payload['data'];
-  if (data is! Map) throw StateError('没有取到书旗目录');
+  if (data is! Map) throw StateError('Không lấy được mục lục Shuqi');
   return ShuqiToc.fromJson(Map<String, dynamic>.from(data)).toReaderChapters();
 }
 
@@ -38,7 +38,7 @@ Future<String> loadShuqiChapter(
   final data = payload['data'];
   final text = data is Map ? data['content'] : null;
   if (text is! String || text.trim().isEmpty) {
-    throw StateError('这一章没有取到正文（${chapter.title}）');
+    throw StateError('Chương này không lấy được nội dung (${chapter.title})');
   }
   return text;
 }

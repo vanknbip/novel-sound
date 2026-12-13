@@ -74,20 +74,20 @@ class ShelfEmptyState extends StatelessWidget {
   Widget build(BuildContext context) => _archiveNotice(
     context,
     icon: LucideIcons.book_open,
-    title: '书架暂无书籍',
-    message: '去书城发现海量故事，随时随地畅读',
+    title: 'Kệ sách chưa có sách',
+    message: 'Đến nhà sách khám phá vô vàn câu chuyện, đọc thỏa thích mọi lúc mọi nơi',
     actions: [
       GlassPillButton(
         key: const Key('shelf-browse-button'),
         icon: LucideIcons.compass,
-        label: '去书城找书',
+        label: 'Đến nhà sách tìm sách',
         onPressed: onBrowse,
       ),
       if (onCachedBooks != null)
         GlassTextButton(
           key: const Key('shelf-cached-books-button'),
           onPressed: onCachedBooks,
-          child: const AppText('查看已缓存'),
+          child: const AppText('Xem đã cache'),
         ),
     ],
   );
@@ -115,7 +115,7 @@ class ShelfCollectionEmptyState extends StatelessWidget {
         GlassPillButton(
           key: const Key('collection-find-drama-button'),
           icon: LucideIcons.clapperboard,
-          label: '找短剧',
+          label: 'Tìm phim ngắn',
           onPressed: onFindDrama,
         ),
     ],
@@ -130,13 +130,13 @@ class ShelfCachedEmptyState extends StatelessWidget {
   Widget build(BuildContext context) => _archiveNotice(
     context,
     icon: LucideIcons.book_open,
-    title: '暂无已缓存内容',
-    message: '去书城发现故事，缓存后可离线阅读或收听',
+    title: 'Chưa có nội dung đã cache',
+    message: 'Đến nhà sách khám phá câu chuyện, sau khi cache có thể đọc hoặc nghe offline',
     actions: [
       GlassPillButton(
         key: const Key('cached-browse-button'),
         icon: LucideIcons.compass,
-        label: '去书城找书',
+        label: 'Đến nhà sách tìm sách',
         onPressed: onBrowse,
       ),
     ],
@@ -174,7 +174,7 @@ class ShelfFilteredEmptyState extends StatelessWidget {
       GlassTextButton(
         key: const Key('shelf-clear-filters'),
         onPressed: onClearFilters,
-        child: const AppText('清除筛选'),
+        child: const AppText('Xóa bộ lọc'),
       ),
     ],
   );

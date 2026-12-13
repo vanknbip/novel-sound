@@ -52,7 +52,7 @@ class PlayletFullscreenPill extends StatelessWidget {
             const SizedBox(width: 4),
             Flexible(
               child: Text(
-                fullScreen ? '退出全屏' : '全屏观看',
+                fullScreen ? 'Thoát toàn màn hình' : 'Xem toàn màn hình',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(

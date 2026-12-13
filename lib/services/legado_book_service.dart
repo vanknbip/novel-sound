@@ -296,7 +296,7 @@ class LegadoBookService {
   }) async {
     final rule = source.ruleSearch;
     if (!source.supportsSearch || rule == null) {
-      throw StateError('书源「${source.bookSourceName}」未配置搜索规则');
+      throw StateError('Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc tìm kiếm');
     }
     final ctx = LegadoJsContext(
       source: source,
@@ -373,7 +373,7 @@ class LegadoBookService {
         ? re!.bookList
         : (rs?.bookList ?? '');
     if (bookListRule.isEmpty) {
-      throw StateError('书源「${source.bookSourceName}」未配置发现解析规则');
+      throw StateError('Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc phân tích khám phá');
     }
     final ctx = LegadoJsContext(
       source: source,
@@ -526,7 +526,7 @@ class LegadoBookService {
   ) async {
     final rule = source.ruleToc;
     if (rule == null || rule.chapterList.trim().isEmpty) {
-      throw StateError('书源「${source.bookSourceName}」未配置目录规则');
+      throw StateError('Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc mục lục');
     }
 
     final startUrl = book.tocUrl.isNotEmpty ? book.tocUrl : book.bookUrl;
@@ -624,7 +624,7 @@ class LegadoBookService {
   ) async {
     final rule = source.ruleContent;
     if (rule == null || rule.content.trim().isEmpty) {
-      throw StateError('书源「${source.bookSourceName}」未配置正文规则');
+      throw StateError('Nguồn truyện 「${source.bookSourceName}」 chưa cấu hình quy tắc nội dung');
     }
 
     final visited = <String>{};
@@ -720,7 +720,7 @@ class LegadoBookService {
   /// Real end-to-end source validation: Search/Explore → Detail → TOC → Content.
   Future<LegadoSourceCheckResult> validateSource(
     LegadoBookSource source, {
-    String defaultKeyword = '我的',
+    String defaultKeyword = 'Của tôi',
   }) async {
     final sw = Stopwatch()..start();
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -741,8 +741,8 @@ class LegadoBookService {
           sourceUrl: source.bookSourceUrl,
           ok: false,
           elapsedMs: sw.elapsedMilliseconds,
-          stage: '规则校验',
-          message: '未配置搜索或发现规则',
+          stage: 'Kiểm tra quy tắc',
+          message: 'Chưa cấu hình quy tắc tìm kiếm hoặc khám phá',
           checkedAtMs: now,
         );
       }
@@ -752,8 +752,8 @@ class LegadoBookService {
           sourceUrl: source.bookSourceUrl,
           ok: false,
           elapsedMs: sw.elapsedMilliseconds,
-          stage: '搜索/发现',
-          message: '返回 0 条书籍结果',
+          stage: 'Tìm kiếm/Khám phá',
+          message: 'Trả về 0 kết quả sách',
           checkedAtMs: now,
         );
       }
@@ -765,8 +765,8 @@ class LegadoBookService {
           sourceUrl: source.bookSourceUrl,
           ok: false,
           elapsedMs: sw.elapsedMilliseconds,
-          stage: '目录解析',
-          message: '未解析到章节目录',
+          stage: 'Phân tích mục lục',
+          message: 'Chưa phân tích được mục lục chương',
           checkedAtMs: now,
         );
       }
@@ -777,8 +777,8 @@ class LegadoBookService {
           sourceUrl: source.bookSourceUrl,
           ok: false,
           elapsedMs: sw.elapsedMilliseconds,
-          stage: '正文解析',
-          message: '首章正文为空',
+          stage: 'Phân tích nội dung',
+          message: 'Nội dung chương đầu trống',
           checkedAtMs: now,
         );
       }
@@ -788,9 +788,9 @@ class LegadoBookService {
         sourceUrl: source.bookSourceUrl,
         ok: true,
         elapsedMs: sw.elapsedMilliseconds,
-        stage: '全链通过',
+        stage: 'Toàn bộ chuỗi đã thông qua',
         message:
-            '搜索 ${books.length} 本 · 目录 ${chapters.length} 章 · 正文 ${chContent.paragraphs.length} 段',
+            'Tìm kiếm ${books.length} cuốn · Mục lục ${chapters.length} chương · Nội dung ${chContent.paragraphs.length} đoạn',
         checkedAtMs: now,
       );
     } catch (e) {
@@ -799,7 +799,7 @@ class LegadoBookService {
         sourceUrl: source.bookSourceUrl,
         ok: false,
         elapsedMs: sw.elapsedMilliseconds,
-        stage: '链路异常',
+        stage: 'Liên kết bất thường',
         message: e.toString(),
         checkedAtMs: now,
       );

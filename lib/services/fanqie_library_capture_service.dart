@@ -123,13 +123,13 @@ class _Collection {
         await _metadata(id);
       }
     } on BackendRequestAborted {
-      stopReason = '用户取消；已收到的数据保留，尚未请求的部分没有采集';
+      stopReason = 'Người dùng hủy; dữ liệu đã nhận được giữ lại, phần chưa yêu cầu chưa được thu thập';
     } on _CaptureLimit catch (error) {
       stopReason = error.message;
     } on _CaptureStorage {
-      stopReason = '本机分卷保存失败；保留已保存的分卷，部分响应未落盘';
+      stopReason = 'Lưu phân đoạn trên máy này thất bại; giữ lại các phân đoạn đã lưu, một phần phản hồi chưa được ghi xuống đĩa';
     } on _IdentityChanged {
-      stopReason = '采集设备不一致，已停止；此文件是部分采集';
+      stopReason = 'Thiết bị thu thập không nhất quán, đã dừng; tệp này là thu thập một phần';
     }
     return _finish();
   }
@@ -165,11 +165,11 @@ class _Collection {
         if (!completed.contains(id)) await _metadata(id);
       }
     } on BackendRequestAborted {
-      stopReason = '用户取消；已保存的分卷保留，可继续补取详情';
+      stopReason = 'Người dùng hủy; các phần đã lưu được giữ lại, có thể tiếp tục lấy bổ sung chi tiết';
     } on _CaptureLimit catch (error) {
       stopReason = error.message;
     } on _CaptureStorage {
-      stopReason = '本机分卷保存失败；保留已保存的分卷，部分响应未落盘';
+      stopReason = 'Lưu phân đoạn trên máy này thất bại; giữ lại các phân đoạn đã lưu, một phần phản hồi chưa được ghi xuống đĩa';
     }
     return _finish(resumedFrom: seed.document['createdAt']);
   }
@@ -178,10 +178,10 @@ class _Collection {
     try {
       await _flush();
     } on _CaptureStorage {
-      stopReason = '本机分卷保存失败；保留已保存的分卷，部分响应未落盘';
+      stopReason = 'Lưu phân đoạn trên máy này thất bại; giữ lại các phân đoạn đã lưu, một phần phản hồi chưa được ghi xuống đĩa';
       for (final summary in pendingSummaries) {
         summary['status'] = 'failed';
-        summary['note'] = '已收到但未能保存原始响应，请重新采集该来源';
+        summary['note'] = 'Đã nhận nhưng không lưu được phản hồi gốc, vui lòng thu thập lại nguồn này';
       }
     }
     return FanqieLibraryCapture({
@@ -195,14 +195,14 @@ class _Collection {
       'totalResponseBytes': usedBytes,
       'credentialFieldsRemoved': redactedFields,
       'knownLimits': [
-        '仅采集固定白名单读取接口，不含正文、账号凭证或上游写操作',
-        '接口失败、未授权、分页上限均单独记录，不表示账号无数据',
-        '书架 server_time=0 单次快照保留 is_all，不把服务端版本当分页游标',
-        'progress_list 为单次观察；按采集到的作品 ID 批量补查进度',
-        '原始响应在 parts 列出的 JSON 分卷内；sources 是响应索引，不含正文载荷',
-        '续取仅补充公开书籍详情，不刷新之前采集的账号快照',
-        '接口版本与网页登录兼容性须以每个响应为准；不保证发现所有云端数据',
-        '字段原样保留（移除凭证字段），未映射为本机章节和收藏',
+        'Chỉ thu thập giao diện đọc trong danh sách trắng cố định, không gồm nội dung, thông tin đăng nhập tài khoản hay thao tác ghi phía nguồn',
+        'Lỗi giao diện, chưa ủy quyền, giới hạn phân trang đều ghi riêng, không có nghĩa tài khoản không có dữ liệu',
+        'Kệ sách server_time=0 ảnh chụp một lần giữ is_all, không dùng phiên bản máy chủ làm con trỏ phân trang',
+        'progress_list là quan sát một lần; tra cứu bổ sung tiến độ theo loạt ID tác phẩm đã thu thập',
+        'Phản hồi gốc nằm trong các phân quyển JSON được liệt kê ở parts; sources là chỉ mục phản hồi, không chứa dữ liệu nội dung',
+        'Lấy bổ sung chỉ bổ sung chi tiết sách công khai, không làm mới ảnh chụp tài khoản đã thu thập trước đó',
+        'Phiên bản giao diện và tính tương thích đăng nhập web phải theo từng phản hồi; không đảm bảo khám phá mọi dữ liệu đám mây',
+        'Trường được giữ nguyên (loại bỏ trường thông tin xác thực), không ánh xạ thành chương và mục yêu thích trên máy',
       ],
       'bookCountsByType': {
         for (final e in books.entries) '${e.key}': e.value.length,
@@ -212,16 +212,16 @@ class _Collection {
   }
 
   void _check() {
-    if (request.isCancelled) throw BackendRequestAborted('已取消');
+    if (request.isCancelled) throw BackendRequestAborted('Đã hủy');
     if (sources.length >= 2000) {
-      throw _CaptureLimit('达到 2000 个响应上限；已保存分卷，可保留部分数据');
+      throw _CaptureLimit('Đạt giới hạn 2000 phản hồi; đã lưu các phần, có thể giữ lại một phần dữ liệu');
     }
   }
 
   Future<void> _add(Map<String, dynamic> source) async {
     final size = utf8.encode(jsonEncode(source)).length;
     if (size > FanqieLibraryCapture.maxBytes - 128 * 1024) {
-      throw _CaptureLimit('单个响应超过分卷大小上限；其他已保存的响应保留');
+      throw _CaptureLimit('Một phản hồi vượt quá giới hạn kích thước quyển; các phản hồi đã lưu khác được giữ lại');
     }
     if (pending.isNotEmpty && pendingBytes + size > 4 * 1024 * 1024) {
       await _flush();
@@ -274,7 +274,7 @@ class _Collection {
     String? folder,
   }) async {
     _check();
-    progress('正在采集 $resource，已保存 ${sources.length} 个响应');
+    progress('Đang thu thập $resource, đã lưu ${sources.length} phản hồi');
     final source = <String, dynamic>{
       'resource': resource,
       'bookType': type,
@@ -311,7 +311,7 @@ class _Collection {
         'upstreamStatus': result['upstream_status'],
         if (result['error'] is String) 'adapterError': _clean(result['error']),
         'payload': _clean(payload),
-        if (!success) 'note': '接口未成功；保留响应供后续分析，未当成空书架',
+        if (!success) 'note': 'Giao diện không thành công; giữ phản hồi để phân tích sau, không coi là kệ sách trống',
       });
       if (!success) return null;
       _identities(payload, type);
@@ -328,7 +328,7 @@ class _Collection {
       await _add({
         ...source,
         'status': 'failed',
-        'note': '读取失败或响应无效，未保存异常详情和请求凭证',
+        'note': 'Đọc thất bại hoặc phản hồi không hợp lệ, chưa lưu chi tiết ngoại lệ và thông tin xác thực yêu cầu',
       });
       return null;
     }
@@ -351,7 +351,7 @@ class _Collection {
           'bookType': type,
           'folderId': ?folder,
           'status': 'incomplete',
-          'note': '缺少明确分页字段，未假定已采集完毕',
+          'note': 'Thiếu trường phân trang rõ ràng, chưa giả định đã thu thập xong',
         });
         return;
       }
@@ -363,7 +363,7 @@ class _Collection {
           'bookType': type,
           'folderId': ?folder,
           'status': 'incomplete',
-          'note': '分页未前进或超过游标范围',
+          'note': 'Phân trang không tiến lên hoặc vượt phạm vi con trỏ',
         });
         return;
       }
@@ -374,13 +374,13 @@ class _Collection {
       'bookType': type,
       'folderId': ?folder,
       'status': 'incomplete',
-      'note': '达到 200 页上限',
+      'note': 'Đạt giới hạn 200 trang',
     });
   }
 
   Future<void> _metadata(String id) async {
     _check();
-    progress('正在补充书籍详情，已保存 ${sources.length} 个响应');
+    progress('Đang bổ sung chi tiết sách, đã lưu ${sources.length} phản hồi');
     try {
       final payload = await ApiClient.instance.fanqieBookMetadata(id);
       await _add({
@@ -400,7 +400,7 @@ class _Collection {
         'resource': 'book_detail',
         'bookId': id,
         'status': 'failed',
-        'note': '详情未能获取，保留其他来源记录',
+        'note': 'Không lấy được chi tiết, giữ lại bản ghi từ nguồn khác',
       });
     }
   }
@@ -443,7 +443,7 @@ class _Collection {
     caseSensitive: false,
   );
   dynamic _clean(dynamic node, [int depth = 0]) {
-    if (depth > 48) throw const FormatException('响应嵌套过深');
+    if (depth > 48) throw const FormatException('Phản hồi lồng nhau quá sâu');
     if (node is Map) {
       final result = <String, dynamic>{};
       for (final entry in node.entries) {

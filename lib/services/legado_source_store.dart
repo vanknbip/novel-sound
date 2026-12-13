@@ -195,7 +195,7 @@ class LegadoSourceStore extends ChangeNotifier {
     if (norm != null) {
       final found = findByUrl(norm);
       if (found == null || !found.enabled) {
-        throw StateError('该 Legado 书源未安装或未启用');
+        throw StateError('Nguồn truyện Legado này chưa được cài đặt hoặc chưa bật');
       }
     }
     if (_activeSourceUrl == norm) return;

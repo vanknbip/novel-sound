@@ -10,11 +10,11 @@ import '../shelf/shelf_design.dart';
 
 /// 下载状态的中文标签（管理页与任务行共用）。
 String dramaTaskLabel(DramaDownloadStatus status) => switch (status) {
-  DramaDownloadStatus.waiting => '排队中',
+  DramaDownloadStatus.waiting => 'Đang xếp hàng',
   DramaDownloadStatus.downloading => '下载中',
-  DramaDownloadStatus.paused => '已暂停',
-  DramaDownloadStatus.completed => '已完成',
-  DramaDownloadStatus.failed => '失败',
+  DramaDownloadStatus.paused => 'Đã tạm dừng',
+  DramaDownloadStatus.completed => 'Đã hoàn thành',
+  DramaDownloadStatus.failed => 'Thất bại',
 };
 
 Color _deleteColor(HomePalette palette) =>
@@ -43,7 +43,7 @@ class TaskTrailing extends StatelessWidget {
       DramaDownloadStatus.failed => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('失败', style: TextStyle(color: _deleteColor(palette))),
+          Text('Thất bại', style: TextStyle(color: _deleteColor(palette))),
           IconButton(
             tooltip: '重试',
             onPressed: onRetry,
@@ -52,7 +52,7 @@ class TaskTrailing extends StatelessWidget {
         ],
       ),
       DramaDownloadStatus.paused => IconButton(
-        tooltip: '继续下载',
+        tooltip: 'Tiếp tục tải xuống',
         onPressed: onRetry,
         icon: Icon(LucideIcons.play, size: 20, color: palette.ink),
       ),
@@ -155,14 +155,14 @@ class _CachedDramaCardState extends State<CachedDramaCard> {
       key: ValueKey('drama-episode-${episode.itemId}'),
       icon: LucideIcons.play,
       title:
-          '${position == null ? '集号未知' : '第 ${position + 1} 集'}'
+          '${position == null ? 'Không rõ số tập' : 'Tập ${position + 1}'}'
           '${episode.title.isEmpty ? '' : ' · ${episode.title}'}',
       subtitle:
           '${formatCacheBytes(episode.bytes)} · '
-          '${episode.variantName.isEmpty ? '默认画质' : episode.variantName}',
+          '${episode.variantName.isEmpty ? 'Chất lượng mặc định' : episode.variantName}',
       trailing: IconButton(
         key: ValueKey('drama-episode-delete-${episode.itemId}'),
-        tooltip: '删除该集',
+        tooltip: 'Xóa tập này',
         onPressed: () => widget.onDeleteEpisode(episode),
         icon: Icon(LucideIcons.trash, size: 20, color: _deleteColor(palette)),
       ),
@@ -201,14 +201,14 @@ class _CachedDramaCardState extends State<CachedDramaCard> {
             iconTile: true,
             title: summary.drama.title,
             subtitle:
-                '${summary.episodes.length} 集'
+                '${summary.episodes.length} tập'
                 ' · ${formatCacheBytes(summary.bytes)}',
             onTap: () => setState(() => _expanded = !_expanded),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: '删除《${summary.drama.title}》缓存',
+                  tooltip: 'Xóa cache 《${summary.drama.title}》',
                   onPressed: widget.onDeleteDrama,
                   icon: Icon(
                     LucideIcons.trash,

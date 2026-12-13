@@ -69,9 +69,9 @@ class PlayerPreferences {
 /// [automatic] 交给 ExoPlayer 自己挑（默认，硬解优先）；[software] 只在用户
 /// 明确遇到硬解异常时选用——软解对所有分辨率都更耗电，不能当默认。
 enum VideoDecoderPreference {
-  automatic('自动'),
-  hardware('硬解'),
-  software('软解');
+  automatic('Tự động'),
+  hardware('Giải mã phần cứng'),
+  software('Giải mã mềm');
 
   const VideoDecoderPreference(this.label);
 

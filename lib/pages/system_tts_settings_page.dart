@@ -134,7 +134,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('设置保存失败，请重试')));
+        ).showSnackBar(const SnackBar(content: Text('Lưu cài đặt thất bại, vui lòng thử lại')));
       }
       return false;
     } finally {
@@ -181,12 +181,12 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
           await showDialog<void>(
             context: context,
             builder: (context) => AlertDialog(
-              title: const Text('语音配置指引'),
+              title: const Text('Hướng dẫn cấu hình giọng nói'),
               content: Text(SystemTts.errorMessage(e)),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('知道了'),
+                  child: const Text('Đã hiểu'),
                 ),
               ],
             ),
@@ -203,8 +203,8 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
   String get _selectedVoiceLabel {
     final voice = _prefs.voice;
     if (voice == null || voice.isEmpty) {
-      if (_loadingVoices) return '引擎默认音色（加载中…）';
-      return _voices.isEmpty ? '引擎默认音色' : '引擎默认音色（共 ${_voices.length} 个可选）';
+      if (_loadingVoices) return 'Giọng đọc mặc định của engine (đang tải…)';
+      return _voices.isEmpty ? '引擎默认音色' : 'Giọng đọc mặc định của động cơ (tổng ${_voices.length} giọng có thể chọn)';
     }
     for (final v in _voices) {
       if (v.name == voice) return v.displayLabel;
@@ -222,7 +222,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
         .firstOrNull
         ?.label;
     return SettingsArchivePage(
-      title: '系统朗读',
+      title: 'Đọc thành tiếng (hệ thống)',
       code: 'AUDIO / SYSTEM ENGINES',
       child: !supportsSystemTts
           ? const Center(child: Text(windowsSystemTtsUnavailableMessage))
@@ -236,15 +236,15 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                   padding: featurePadding(context),
                   children: [
                     const SettingsHint(
-                      '从小说或本地书阅读页点“听书”即可使用。支持已安装的系统 TTS '
-                      '引擎（如 Google TTS、MultiTTS）；可在此调节音色、语速与音调。',
+                      'Từ trang đọc truyện hoặc sách trên máy, chạm “Nghe sách” để dùng. Hỗ trợ TTS hệ thống đã cài '
+                      'Engine (như Google TTS, MultiTTS); có thể chỉnh giọng đọc, tốc độ đọc và cao độ tại đây.',
                     ),
                     const SizedBox(height: 16),
                     if (_error case final error?)
                       SettingsNotice(
                         icon: CupertinoIcons.wifi_exclamationmark,
                         classicIcon: LucideIcons.circle_alert,
-                        title: '无法读取朗读引擎',
+                        title: 'Không thể đọc công cụ đọc thành tiếng',
                         message: error,
                         actionLabel: '重试',
                         onAction: _load,
@@ -254,13 +254,13 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                         const SettingsNotice(
                           icon: CupertinoIcons.volume_off,
                           classicIcon: LucideIcons.volume_x,
-                          title: '没有找到朗读引擎',
-                          message: '请先安装并在引擎应用中配置中文语音，以下语速与音调设置可预先保存。',
+                          title: 'Không tìm thấy công cụ đọc thành tiếng',
+                          message: 'Hãy cài đặt và cấu hình giọng tiếng Trung trong ứng dụng engine trước; các cài đặt tốc độ và cao độ dưới đây có thể lưu trước.',
                         ),
                         const SizedBox(height: 12),
                         Center(
                           child: SettingsAction(
-                            label: isLinuxDesktop ? '查看语音配置指引' : '打开系统语音设置',
+                            label: isLinuxDesktop ? 'Xem hướng dẫn cấu hình giọng nói' : 'Mở cài đặt giọng nói hệ thống',
                             icon: LucideIcons.settings_2,
                             style: SettingsActionStyle.outlined,
                             expand: true,
@@ -280,7 +280,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                                 0,
                               ),
                               child: SettingsHint(
-                                '之前选择的引擎已不可用，请重新选择。',
+                                'Công cụ đã chọn trước đó không còn khả dụng, vui lòng chọn lại.',
                                 emphasis: true,
                               ),
                             ),
@@ -293,15 +293,15 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                       ),
                       const SizedBox(height: 12),
                       const SettingsHint(
-                        '语速、音调与音色修改在朗读中立即生效；切换引擎会自动无缝续播当前句。'
-                        '朗读定时可在阅读页听书胶囊的「··· → 调速、音调与定时」中随时设置。',
+                        'Thay đổi tốc độ nói, cao độ và giọng đọc có hiệu lực ngay khi đọc thành tiếng; chuyển engine sẽ tự động phát tiếp câu hiện tại liền mạch.'
+                        'Hẹn giờ đọc thành tiếng có thể đặt bất cứ lúc nào trong viên nang nghe sách ở trang đọc 「··· → Điều chỉnh tốc độ, cao độ và hẹn giờ」.',
                       ),
                       if (_engines.isNotEmpty) ...[
                         const SizedBox(height: 14),
                         Center(
                           child: SettingsAction(
                             key: const ValueKey('tts-preview-button'),
-                            label: _previewing ? '正在试听…' : '试听当前语音效果',
+                            label: _previewing ? 'Đang nghe thử…' : 'Nghe thử hiệu ứng giọng hiện tại',
                             icon: LucideIcons.volume_2,
                             style: SettingsActionStyle.outlined,
                             expand: true,
@@ -314,7 +314,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
                       const SizedBox(height: 14),
                       Center(
                         child: SettingsAction(
-                          label: isLinuxDesktop ? '查看语音配置指引' : '打开系统语音设置',
+                          label: isLinuxDesktop ? 'Xem hướng dẫn cấu hình giọng nói' : 'Mở cài đặt giọng nói hệ thống',
                           icon: LucideIcons.settings_2,
                           style: SettingsActionStyle.outlined,
                           expand: true,
@@ -334,7 +334,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
     final options = <String, String>{
       '': '系统默认${defaultLabel == null ? '' : ' · $defaultLabel'}',
       for (final engine in _engines) engine.package: engine.label,
-      ?missingEngine: '已不可用 · $missingEngine',
+      ?missingEngine: 'Đã không khả dụng · $missingEngine',
     };
     if (AppUiScope.isClassic(context)) {
       final selected = options.containsKey(_prefs.engine ?? '')
@@ -343,7 +343,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
       return SettingsCardRow(
         classicPadding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: InputDecorator(
-          decoration: const InputDecoration(labelText: '朗读引擎'),
+          decoration: const InputDecoration(labelText: 'Công cụ đọc thành tiếng'),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               key: const ValueKey('tts-engine-classic'),
@@ -377,7 +377,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
     }
     return GlassSettingMenu<String>(
       icon: CupertinoIcons.waveform,
-      label: '朗读引擎',
+      label: 'Công cụ đọc thành tiếng',
       value: _prefs.engine ?? '',
       options: options,
       reduceMotion: MediaQuery.disableAnimationsOf(context),
@@ -401,7 +401,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
         leading: Icon(LucideIcons.audio_lines, size: 18, color: palette.muted),
         title: Text(
-          '朗读音色',
+          'Giọng đọc thành tiếng',
           style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w600,
@@ -426,7 +426,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
       key: const ValueKey('tts-voice-picker'),
       icon: CupertinoIcons.speaker_2,
       classicIcon: LucideIcons.audio_lines,
-      title: '朗读音色',
+      title: 'Giọng đọc thành tiếng',
       subtitle: _selectedVoiceLabel,
       enabled: !_saving,
       onPressed: _pickVoice,
@@ -443,7 +443,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '语速 ${rate.toStringAsFixed(1)}×',
+              'Tốc độ nói ${rate.toStringAsFixed(1)}×',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -477,7 +477,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
           children: [
             const Expanded(
               child: AppText(
-                '语速',
+                'Tốc độ nói',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
@@ -520,7 +520,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '音调 ${pitch.toStringAsFixed(1)}×',
+              'Cao độ ${pitch.toStringAsFixed(1)}×',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -554,7 +554,7 @@ class _SystemTtsSettingsPageState extends State<SystemTtsSettingsPage>
           children: [
             const Expanded(
               child: AppText(
-                '音调',
+                'Cao độ',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
             ),

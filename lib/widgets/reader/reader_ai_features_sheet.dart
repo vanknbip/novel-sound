@@ -120,7 +120,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         });
       }
     } catch (error) {
-      if (mounted) setState(() => _error = 'AI 配置加载失败：$error');
+      if (mounted) setState(() => _error = 'Tải cấu hình AI thất bại: $error');
     }
   }
 
@@ -147,7 +147,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       await _store.saveRoute(_feature, value);
       if (mounted) setState(() => _error = null);
     } catch (error) {
-      if (mounted) setState(() => _error = '功能配置保存失败：$error');
+      if (mounted) setState(() => _error = 'Lưu cấu hình tính năng thất bại: $error');
     }
   }
 
@@ -157,13 +157,13 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       widget.onChanged();
       if (mounted) setState(() => _error = null);
     } catch (error) {
-      if (mounted) setState(() => _error = '本书插图设置保存失败：$error');
+      if (mounted) setState(() => _error = 'Lưu cài đặt ảnh minh họa của cuốn này thất bại: $error');
     }
   }
 
   Future<bool> _consent(ReaderAiFeature feature) async {
     if (_settings.device.deviceDisabled) {
-      setState(() => _error = '本机已停用 AI 请求，请在 AI 设置中恢复后再试');
+      setState(() => _error = 'Máy này đã tắt yêu cầu AI, vui lòng khôi phục trong cài đặt AI rồi thử lại');
       return false;
     }
     final selected = _store.route(feature);
@@ -172,7 +172,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       setState(() {
         _page = _Page.route;
         _feature = feature;
-        _error = '请选择支持${feature.label}的提供商和模型';
+        _error = 'Hãy chọn nhà cung cấp và mô hình hỗ trợ ${feature.label}';
       });
       return false;
     }
@@ -180,18 +180,18 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
     final accepted = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('允许发送正文给 AI？'),
+        title: const Text('Cho phép gửi nội dung cho AI?'),
         content: Text(
-          '本次${feature.label}会把所选正文及已开启的匹配人物头像发送至 ${provider.host}，使用模型 ${selected.modelId}。内容会离开本机；服务商可能收费。每次生成均由你手动触发，可在 AI 设置中撤回授权及设置预算。',
+          '${feature.label} lần này sẽ gửi nội dung đã chọn và ảnh đại diện nhân vật khớp đã bật tới ${provider.host}, sử dụng mô hình ${selected.modelId}. Nội dung sẽ rời khỏi máy này; nhà cung cấp có thể tính phí. Mỗi lần tạo đều do bạn kích hoạt thủ công, bạn có thể thu hồi ủy quyền và đặt ngân sách trong cài đặt AI.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('同意并继续'),
+            child: const Text('Đồng ý và tiếp tục'),
           ),
         ],
       ),
@@ -241,7 +241,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                 setState(() {
                   _candidates = candidates.toList();
                   _page = _Page.characters;
-                  _message = '已生成 ${candidates.length} 位人物候选，请逐条审阅后保存';
+                  _message = 'Đã tạo ${candidates.length} ứng viên nhân vật, vui lòng xem xét từng mục rồi lưu';
                 });
               }
             case ReaderAiFeature.scene:
@@ -260,7 +260,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
               if (mounted) {
                 setState(() {
                   _page = _Page.gallery;
-                  _message = '插图已保存到本书图库';
+                  _message = 'Đã lưu minh họa vào thư viện ảnh của cuốn này';
                 });
               }
             case ReaderAiFeature.readAloud:
@@ -277,7 +277,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
               );
               _audioPath = path;
               if (mounted) await _playSavedAudio();
-              if (mounted) setState(() => _message = '语音已保存，可在本面板重复播放而无需重新生成');
+              if (mounted) setState(() => _message = 'Giọng nói đã lưu, có thể phát lại trong bảng này mà không cần tạo lại');
           }
           break;
         } on AiNetworkException catch (error) {
@@ -295,14 +295,14 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       if (mounted) {
         setState(() {
           if (error.code == 'REQUEST_ABORTED') {
-            _message = '请求已停止；已发送的请求可能已产生用量，可在用量页查看';
+            _message = 'Yêu cầu đã dừng; yêu cầu đã gửi có thể đã phát sinh mức sử dụng, xem tại trang mức sử dụng';
           } else {
             _error = '${error.message}（${error.code}）';
           }
         });
       }
     } catch (error) {
-      if (mounted) setState(() => _error = '操作未完成：$error');
+      if (mounted) setState(() => _error = 'Thao tác chưa hoàn thành: $error');
     } finally {
       if (mounted) {
         setState(() {
@@ -344,8 +344,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
   Future<void> _editSource() async {
     final value = await showAiTextInputDialog(
       context,
-      title: '本次使用的正文',
-      hint: '人物提取、场景插图及 AI 朗读使用此文本',
+      title: 'Nội dung sử dụng lần này',
+      hint: 'Trích xuất nhân vật, minh họa cảnh và đọc thành tiếng bằng AI dùng văn bản này',
       initial: _source,
       maxLines: 10,
     );
@@ -358,8 +358,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       setState(() => _busy = true);
       final value = await showAiTextInputDialog(
         context,
-        title: '准备场景插图',
-        hint: '确认要绘制的正文片段；生成后插入该段下方',
+        title: 'Chuẩn bị hình minh họa cảnh',
+        hint: 'Xác nhận đoạn nội dung cần vẽ; sau khi tạo sẽ chèn xuống dưới đoạn đó',
         initial: _source,
         maxLines: 8,
       );
@@ -389,26 +389,26 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
   );
 
   List<Widget> _home() => [
-    _heading('当前书籍'),
+    _heading('Sách hiện tại'),
     _link(
-      '本书场景插图设置',
+      'Cài đặt ảnh minh họa cảnh của cuốn này',
       widget.bookName,
       () => setState(() => _page = _Page.scene),
     ),
     _link(
-      '本书插图库',
-      '已保存 ${_store.scenesFor(widget.bookId).length} 张',
+      'Thư viện ảnh minh họa của cuốn này',
+      'Đã lưu ${_store.scenesFor(widget.bookId).length} ảnh',
       () => setState(() => _page = _Page.gallery),
     ),
-    _heading('本次操作'),
+    _heading('Thao tác lần này'),
     _link(
-      '使用的正文',
-      '${widget.chapterTitle} · ${_source.length} 字，点击检查或修改',
+      'Nội dung đang sử dụng',
+      '${widget.chapterTitle} · ${_source.length} chữ, nhấn để kiểm tra hoặc sửa',
       _editSource,
       icon: Icons.edit_outlined,
     ),
     Text(
-      '仅点击下方操作才会请求提供商。人物候选经你审阅保存后加入人物库，图像和音频保存于本机。',
+      'Chỉ khi chạm thao tác bên dưới mới yêu cầu nhà cung cấp. Ứng viên nhân vật sau khi bạn xem xét và lưu sẽ được thêm vào thư viện nhân vật, hình ảnh và âm thanh lưu trên máy này.',
       style: Theme.of(context).textTheme.bodySmall,
     ),
     const SizedBox(height: 10),
@@ -419,29 +419,29 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         OutlinedButton.icon(
           onPressed: _busy ? null : () => _run(ReaderAiFeature.purify),
           icon: const Icon(Icons.auto_fix_high),
-          label: const Text('本章净化'),
+          label: const Text('Làm sạch chương này'),
         ),
         OutlinedButton.icon(
           onPressed: _busy ? null : () => _run(ReaderAiFeature.characters),
           icon: const Icon(Icons.people_outline),
-          label: const Text('提取人物卡'),
+          label: const Text('Trích xuất thẻ nhân vật'),
         ),
         OutlinedButton.icon(
           onPressed: _busy ? null : _generateScene,
           icon: const Icon(Icons.image_outlined),
-          label: const Text('生成场景插图'),
+          label: const Text('Tạo hình minh họa cảnh'),
         ),
         OutlinedButton.icon(
           onPressed: _busy ? null : () => _run(ReaderAiFeature.readAloud),
           icon: const Icon(Icons.record_voice_over_outlined),
-          label: const Text('生成 AI 朗读'),
+          label: const Text('Tạo giọng đọc AI'),
         ),
       ],
     ),
     if (_candidates.isNotEmpty)
       _link(
-        '审阅人物候选',
-        '${_candidates.length} 位尚未保存',
+        'Xem xét ứng viên nhân vật',
+        '${_candidates.length} người chưa được lưu',
         () => setState(() => _page = _Page.characters),
       ),
     if (_audioPath != null && _narration.path != _audioPath)
@@ -450,10 +450,10 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
             ? null
             : () => _audioAction(_playSavedAudio),
         icon: const Icon(Icons.play_arrow),
-        label: const Text('播放本次正文的已保存语音'),
+        label: const Text('Phát giọng nói đã lưu của nội dung lần này'),
       ),
     if (_narration.path != null) _audioControls(),
-    _heading('全局功能配置'),
+    _heading('Cấu hình tính năng toàn cục'),
     for (final feature in ReaderAiFeature.values)
       _link(
         feature.label,
@@ -464,8 +464,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         }),
       ),
     _link(
-      '提供商、授权与预算',
-      '复用现有 AI 提供商与安全凭据',
+      'Nhà cung cấp, ủy quyền và ngân sách',
+      'Dùng lại nhà cung cấp AI và thông tin xác thực an toàn hiện có',
       _openSettings,
       icon: Icons.settings_outlined,
     ),
@@ -475,7 +475,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
     final selected = _store.route(feature);
     final provider = _settings.provider(selected.providerId);
     return provider == null || selected.modelId.isEmpty
-        ? '尚未配置'
+        ? 'Chưa cấu hình'
         : '${provider.label} · ${selected.modelId}';
   }
 
@@ -483,7 +483,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
     try {
       await operation();
     } catch (error) {
-      if (mounted) setState(() => _error = '音频播放失败：$error');
+      if (mounted) setState(() => _error = 'Phát âm thanh thất bại: $error');
     }
   }
 
@@ -502,8 +502,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('AI 朗读 · ${_narration.title}'),
-            Text('关闭面板后继续播放', style: Theme.of(context).textTheme.bodySmall),
+            Text('Đọc thành tiếng AI · ${_narration.title}'),
+            Text('Tiếp tục phát sau khi đóng bảng', style: Theme.of(context).textTheme.bodySmall),
             Slider(
               value: position.toDouble(),
               max: duration > 0 ? duration.toDouble() : 1,
@@ -525,7 +525,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    '${_audioTime(Duration(milliseconds: position))} / ${duration > 0 ? _audioTime(_narration.duration) : '读取时长中'}',
+                    '${_audioTime(Duration(milliseconds: position))} / ${duration > 0 ? _audioTime(_narration.duration) : 'Đang đọc thời lượng'}',
                   ),
                 ),
                 TextButton.icon(
@@ -535,10 +535,10 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                   icon: Icon(
                     _narration.playing ? Icons.pause : Icons.play_arrow,
                   ),
-                  label: Text(_narration.playing ? '暂停' : '播放'),
+                  label: Text(_narration.playing ? 'Tạm dừng' : 'Phát'),
                 ),
                 IconButton(
-                  tooltip: '停止 AI 朗读',
+                  tooltip: 'Dừng đọc thành tiếng AI',
                   onPressed: _narration.busy
                       ? null
                       : () => _audioAction(_narration.stop),
@@ -572,7 +572,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       if (mounted) {
         setState(() {
           _candidates.remove(candidate);
-          _message = '已保存人物「${value.name}」';
+          _message = 'Đã lưu nhân vật 「${value.name}」';
           _error = null;
         });
       }
@@ -581,7 +581,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         setState(() {
           final index = _candidates.indexOf(candidate);
           if (index >= 0) _candidates[index] = value;
-          _error = '人物尚未保存：$error';
+          _error = 'Nhân vật chưa được lưu: $error';
         });
       }
     } finally {
@@ -590,11 +590,11 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
   }
 
   List<Widget> _characterCandidates() => [
-    const Text('逐条审阅后才会写入人物库。已有卡片的非空资料已保留，你可以在编辑页明确修改。'),
+    const Text('Chỉ ghi vào thư viện nhân vật sau khi xem xét từng mục. Dữ liệu không trống của thẻ hiện có đã được giữ lại, bạn có thể sửa rõ ràng ở trang chỉnh sửa.'),
     if (_candidates.isEmpty)
       const Padding(
         padding: EdgeInsets.symmetric(vertical: 24),
-        child: Text('没有待保存的人物候选'),
+        child: Text('Không có nhân vật ứng viên nào chờ lưu'),
       ),
     for (final candidate in _candidates)
       Card(
@@ -603,7 +603,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
             ListTile(
               title: Text(candidate.name),
               subtitle: Text(
-                '${candidate.id > 0 ? '更新已有卡片' : '新建人物卡片'}\n${candidate.displayIntro}',
+                '${candidate.id > 0 ? 'Cập nhật thẻ sẵn có' : 'Tạo thẻ nhân vật mới'}\n${candidate.displayIntro}',
               ),
               isThreeLine: true,
             ),
@@ -614,12 +614,12 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                   onPressed: _busy
                       ? null
                       : () => setState(() => _candidates.remove(candidate)),
-                  child: const Text('放弃候选'),
+                  child: const Text('Bỏ ứng viên'),
                 ),
                 TextButton.icon(
                   onPressed: _busy ? null : () => _reviewCandidate(candidate),
                   icon: const Icon(Icons.edit_outlined),
-                  label: const Text('审阅并编辑'),
+                  label: const Text('Xem xét và chỉnh sửa'),
                 ),
               ],
             ),
@@ -634,8 +634,8 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       _heading('《${widget.bookName}》'),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('使用人物头像参考'),
-        subtitle: const Text('匹配本段人物头像；提供商需支持图像编辑接口'),
+        title: const Text('Sử dụng tham chiếu ảnh đại diện nhân vật'),
+        subtitle: const Text('Khớp ảnh đại diện nhân vật của đoạn này; nhà cung cấp cần hỗ trợ giao diện chỉnh sửa hình ảnh'),
         value: value.avatarReference,
         onChanged: _busy
             ? null
@@ -645,9 +645,9 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         initialValue: sceneStyles.containsKey(value.styleId)
             ? value.styleId
             : '',
-        decoration: const InputDecoration(labelText: '默认画风'),
+        decoration: const InputDecoration(labelText: 'Phong cách vẽ mặc định'),
         items: [
-          const DropdownMenuItem(value: '', child: Text('未指定')),
+          const DropdownMenuItem(value: '', child: Text('Chưa chỉ định')),
           for (final entry in sceneStyles.entries)
             DropdownMenuItem(value: entry.key, child: Text(entry.value.label)),
         ],
@@ -659,15 +659,15 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       ),
       const SizedBox(height: 12),
       _link(
-        '默认图片尺寸 / 比例',
+        'Kích thước / tỷ lệ ảnh mặc định',
         value.imageSizeKey?.isNotEmpty == true
             ? value.imageSizeKey!
-            : '跟随提供商默认',
+            : 'Theo mặc định của nhà cung cấp',
         () async {
           final size = await showAiTextInputDialog(
             context,
-            title: '图像尺寸',
-            hint: '例如 1024x1024、1536x1024、1024x1536；留空跟随提供商',
+            title: 'Kích thước hình ảnh',
+            hint: 'Ví dụ 1024x1024, 1536x1024, 1024x1536; để trống để theo nhà cung cấp',
             initial: value.imageSizeKey ?? '',
             maxLines: 1,
           );
@@ -678,19 +678,19 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         icon: Icons.aspect_ratio,
       ),
       Text(
-        '尺寸须由所选模型支持。横向 1536x1024、方形 1024x1024、竖向 1024x1536 可直接填写。',
+        'Kích thước phải được mô hình đã chọn hỗ trợ. Ngang 1536x1024, vuông 1024x1024, dọc 1024x1536 có thể điền trực tiếp.',
         style: Theme.of(context).textTheme.bodySmall,
       ),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('简化生成流程'),
-        subtitle: const Text('手动生成时直接使用已选择的正文，跳过片段编辑'),
+        title: const Text('Đơn giản hóa quy trình tạo'),
+        subtitle: const Text('Khi tạo thủ công dùng trực tiếp nội dung đã chọn, bỏ qua chỉnh sửa đoạn'),
         value: value.simple,
         onChanged: _busy
             ? null
             : (enabled) => _saveScene(value.copyWith(simple: enabled)),
       ),
-      _heading('正文图片高度上限 · ${value.heightLimitPercent}%'),
+      _heading('Giới hạn chiều cao ảnh nội dung · ${value.heightLimitPercent}%'),
       Slider(
         value: value.heightLimitPercent.toDouble(),
         min: 30,
@@ -704,18 +704,18 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       ),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('在正文显示已保存插图'),
+        title: const Text('Hiển thị hình minh họa đã lưu trong nội dung'),
         value: !value.hideSavedInText,
         onChanged: _busy
             ? null
             : (enabled) =>
                   _saveScene(value.copyWith(hideSavedInText: !enabled)),
       ),
-      _link('本书插图库', '预览与删除已保存插图', () => setState(() => _page = _Page.gallery)),
+      _link('Thư viện ảnh minh họa của cuốn này', 'Xem trước và xóa tranh minh họa đã lưu', () => setState(() => _page = _Page.gallery)),
       FilledButton.icon(
         onPressed: _busy ? null : _generateScene,
         icon: const Icon(Icons.image_outlined),
-        label: const Text('手动生成场景插图'),
+        label: const Text('Tạo minh họa cảnh thủ công'),
       ),
     ];
   }
@@ -726,7 +726,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
     return [
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('在正文显示已保存插图'),
+        title: const Text('Hiển thị hình minh họa đã lưu trong nội dung'),
         value: !preferences.hideSavedInText,
         onChanged: _busy
             ? null
@@ -736,7 +736,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       if (images.isEmpty)
         const Padding(
           padding: EdgeInsets.symmetric(vertical: 30),
-          child: Text('本书还没有保存的场景插图'),
+          child: Text('Cuốn này chưa có ảnh minh họa cảnh đã lưu'),
         ),
       for (final image in images)
         Card(
@@ -752,19 +752,19 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                   fit: BoxFit.contain,
                   errorBuilder: (_, error, stack) => const SizedBox(
                     height: 100,
-                    child: Center(child: Text('图片文件不可用')),
+                    child: Center(child: Text('Tệp ảnh không khả dụng')),
                   ),
                 ),
               ),
               ListTile(
                 title: Text(image.chapterTitle),
                 subtitle: Text(
-                  '第 ${image.paragraphIndex + 1} 段后 · ${image.createdAt.toLocal().toString().substring(0, 16)}',
+                  'Sau đoạn ${image.paragraphIndex + 1} · ${image.createdAt.toLocal().toString().substring(0, 16)}',
                 ),
                 onTap: _busy ? null : () => _selectScene(image),
                 onLongPress: _busy ? null : () => _preview(image),
                 trailing: IconButton(
-                  tooltip: '删除插图',
+                  tooltip: 'Xóa hình minh họa',
                   icon: const Icon(Icons.delete_outline),
                   onPressed: _busy ? null : () => _removeScene(image),
                 ),
@@ -801,7 +801,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                   ),
                 ),
                 IconButton(
-                  tooltip: '关闭预览',
+                  tooltip: 'Đóng xem trước',
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close),
                 ),
@@ -814,7 +814,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                 child: Center(
                   child: Image.file(
                     File(image.path),
-                    errorBuilder: (_, error, stack) => const Text('图片文件不可用'),
+                    errorBuilder: (_, error, stack) => const Text('Tệp ảnh không khả dụng'),
                   ),
                 ),
               ),
@@ -829,16 +829,16 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('删除这张场景插图？'),
-        content: Text('将从本书图库与正文移除《${image.chapterTitle}》的这张插图。'),
+        title: const Text('Xóa hình minh họa cảnh này?'),
+        content: Text('Sẽ xóa hình minh họa này của 《${image.chapterTitle}》 khỏi thư viện ảnh và nội dung cuốn này.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('删除'),
+            child: const Text('Xóa'),
           ),
         ],
       ),
@@ -849,7 +849,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       widget.onChanged();
       if (mounted) setState(() {});
     } catch (error) {
-      if (mounted) setState(() => _error = '删除失败：$error');
+      if (mounted) setState(() => _error = 'Xóa thất bại: $error');
     }
   }
 
@@ -858,14 +858,14 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
     final providers = _settings.providers;
     final provider = _settings.provider(selected.providerId);
     return [
-      _heading('全局 · ${_feature.label}'),
+      _heading('Toàn cục · ${_feature.label}'),
       Text(switch (_feature) {
-        ReaderAiFeature.purify => '使用现有正文校对链路；可为净化单独选择聊天模型。',
+        ReaderAiFeature.purify => 'Sử dụng quy trình hiệu đính nội dung hiện có; có thể chọn riêng mô hình chat cho việc làm sạch.',
         ReaderAiFeature.characters =>
-          '使用 chat/completions 提取人物候选，逐条审阅保存到本书人物库。',
+          'Sử dụng chat/completions để trích xuất ứng viên nhân vật, xem xét từng mục và lưu vào thư viện nhân vật của sách này.',
         ReaderAiFeature.scene =>
-          '使用 images/generations；启用头像参考且存在匹配头像时使用 images/edits。需要图像模型。',
-        ReaderAiFeature.readAloud => '使用 audio/speech 生成 MP3。需要支持语音合成的模型。',
+          'Sử dụng images/generations; khi bật tham chiếu ảnh đại diện và có ảnh đại diện khớp thì sử dụng images/edits. Cần mô hình hình ảnh.',
+        ReaderAiFeature.readAloud => 'Sử dụng audio/speech để tạo MP3. Cần mô hình hỗ trợ tổng hợp giọng nói.',
       }),
       const SizedBox(height: 14),
       DropdownButtonFormField<String>(
@@ -873,7 +873,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         initialValue: providers.any((item) => item.id == selected.providerId)
             ? selected.providerId
             : null,
-        decoration: const InputDecoration(labelText: '提供商'),
+        decoration: const InputDecoration(labelText: 'Nhà cung cấp'),
         items: [
           for (final item in providers)
             DropdownMenuItem(value: item.id, child: Text(item.label)),
@@ -889,16 +889,16 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
       if (providers.isEmpty)
         const Padding(
           padding: EdgeInsets.only(top: 10),
-          child: Text('请先在 AI 设置中添加提供商和 API Key'),
+          child: Text('Hãy thêm nhà cung cấp và API Key trong Cài đặt AI trước'),
         ),
       _link(
-        '模型',
-        selected.modelId.isEmpty ? '点击填写模型 ID' : selected.modelId,
+        'Mô hình',
+        selected.modelId.isEmpty ? 'Nhấn để điền ID mô hình' : selected.modelId,
         () async {
           final model = await showAiTextInputDialog(
             context,
-            title: '${_feature.label}模型',
-            hint: '输入服务商提供的模型 ID',
+            title: 'Mô hình ${_feature.label}',
+            hint: 'Nhập ID mô hình do nhà cung cấp cung cấp',
             initial: selected.modelId,
             maxLines: 1,
           );
@@ -921,11 +921,11 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
           ],
         ),
       if (_feature == ReaderAiFeature.readAloud) ...[
-        _link('音色', selected.voice, () async {
+        _link('Giọng đọc', selected.voice, () async {
           final voice = await showAiTextInputDialog(
             context,
-            title: '语音音色',
-            hint: '例如 alloy、nova；须由模型支持',
+            title: 'Giọng đọc',
+            hint: 'Ví dụ alloy, nova; phải được mô hình hỗ trợ',
             initial: selected.voice,
             maxLines: 1,
           );
@@ -933,7 +933,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
             await _saveRoute(selected.copyWith(voice: voice));
           }
         }, icon: Icons.record_voice_over_outlined),
-        _heading('生成语速 · ${selected.speed.toStringAsFixed(2)}×'),
+        _heading('Tốc độ tạo giọng · ${selected.speed.toStringAsFixed(2)}×'),
         Slider(
           value: selected.speed,
           min: .25,
@@ -946,13 +946,13 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
         ),
       ],
       _link(
-        '提供商、API Key、授权与预算',
-        '打开现有 AI 设置',
+        'Nhà cung cấp, API Key, ủy quyền và ngân sách',
+        'Mở cài đặt AI hiện có',
         _openSettings,
         icon: Icons.settings_outlined,
       ),
       Text(
-        '图片与音频接口未报告完整用量或没有对应费率时，账本显示未知用量或费用；请求次数仍计入现有预算。',
+        'Khi giao diện hình ảnh và âm thanh không báo cáo đầy đủ mức sử dụng hoặc không có biểu giá tương ứng, sổ ghi hiển thị mức sử dụng hoặc chi phí không rõ; số lần yêu cầu vẫn tính vào ngân sách hiện có.',
         style: Theme.of(context).textTheme.bodySmall,
       ),
     ];
@@ -961,10 +961,10 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
   @override
   Widget build(BuildContext context) {
     final title = switch (_page) {
-      _Page.home => 'AI 功能设置',
-      _Page.characters => '审阅人物候选',
-      _Page.scene => '本书场景插图',
-      _Page.gallery => '本书插图库',
+      _Page.home => 'Cài đặt chức năng AI',
+      _Page.characters => 'Xem xét ứng viên nhân vật',
+      _Page.scene => 'Ảnh minh họa cảnh của cuốn này',
+      _Page.gallery => 'Thư viện ảnh minh họa của cuốn này',
       _Page.route => _feature.label,
     };
     return PopScope(
@@ -986,7 +986,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                 children: [
                   if (_page != _Page.home)
                     IconButton(
-                      tooltip: '返回',
+                      tooltip: 'Quay lại',
                       onPressed: _busy
                           ? null
                           : () => setState(
@@ -1003,7 +1003,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                     ),
                   ),
                   IconButton(
-                    tooltip: '关闭 AI 面板',
+                    tooltip: 'Đóng bảng AI',
                     onPressed: _busy ? null : () => Navigator.pop(context),
                     icon: const Icon(Icons.close),
                   ),
@@ -1017,10 +1017,10 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                     ? null
                     : () {
                         _cancellation!.cancel();
-                        setState(() => _message = '正在停止本次请求…');
+                        setState(() => _message = 'Đang dừng yêu cầu lần này…');
                       },
                 icon: const Icon(Icons.stop_circle_outlined),
-                label: const Text('停止本次请求'),
+                label: const Text('Dừng yêu cầu lần này'),
               ),
             if (_error != null)
               Padding(
@@ -1042,7 +1042,7 @@ class _ReaderAiFeaturesSheetState extends State<_ReaderAiFeaturesSheet> {
                           ? const CircularProgressIndicator()
                           : TextButton(
                               onPressed: _load,
-                              child: const Text('重新加载'),
+                              child: const Text('Tải lại'),
                             ),
                     )
                   : ListView(
@@ -1144,27 +1144,27 @@ class _CharacterCandidateEditorState extends State<_CharacterCandidateEditor> {
         ),
         children: [
           Text(
-            widget.candidate.id > 0 ? '审阅已有卡片更新' : '审阅新人物卡片',
+            widget.candidate.id > 0 ? 'Xem xét cập nhật thẻ hiện có' : 'Xem xét thẻ nhân vật mới',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 12),
           TextFormField(
             controller: _name,
-            decoration: const InputDecoration(labelText: '姓名'),
+            decoration: const InputDecoration(labelText: 'Họ tên'),
             validator: (value) =>
                 value?.trim().isNotEmpty == true ? null : '请填写人物姓名',
           ),
           TextFormField(
             controller: _aliases,
-            decoration: const InputDecoration(labelText: '别名，以顿号或逗号分隔'),
+            decoration: const InputDecoration(labelText: 'Bí danh, ngăn cách bằng dấu liệt kê hoặc dấu phẩy'),
           ),
           DropdownButtonFormField<String>(
             initialValue: _gender,
-            decoration: const InputDecoration(labelText: '性别'),
+            decoration: const InputDecoration(labelText: 'Giới tính'),
             items: const [
-              DropdownMenuItem(value: 'unknown', child: Text('未知')),
-              DropdownMenuItem(value: 'male', child: Text('男')),
-              DropdownMenuItem(value: 'female', child: Text('女')),
+              DropdownMenuItem(value: 'unknown', child: Text('Không xác định')),
+              DropdownMenuItem(value: 'male', child: Text('Nam')),
+              DropdownMenuItem(value: 'female', child: Text('Nữ')),
             ],
             onChanged: (value) {
               if (value != null) setState(() => _gender = value);
@@ -1172,13 +1172,13 @@ class _CharacterCandidateEditorState extends State<_CharacterCandidateEditor> {
           ),
           DropdownButtonFormField<String>(
             initialValue: _role,
-            decoration: const InputDecoration(labelText: '角色定位'),
+            decoration: const InputDecoration(labelText: 'Định vị nhân vật'),
             items: const [
-              DropdownMenuItem(value: 'unknown', child: Text('未知')),
-              DropdownMenuItem(value: 'male_lead', child: Text('男主角')),
-              DropdownMenuItem(value: 'female_lead', child: Text('女主角')),
-              DropdownMenuItem(value: 'important_support', child: Text('重要配角')),
-              DropdownMenuItem(value: 'general_support', child: Text('一般配角')),
+              DropdownMenuItem(value: 'unknown', child: Text('Không xác định')),
+              DropdownMenuItem(value: 'male_lead', child: Text('Nam chính')),
+              DropdownMenuItem(value: 'female_lead', child: Text('Nữ chính')),
+              DropdownMenuItem(value: 'important_support', child: Text('Nhân vật phụ quan trọng')),
+              DropdownMenuItem(value: 'general_support', child: Text('Nhân vật phụ thông thường')),
             ],
             onChanged: (value) {
               if (value != null) setState(() => _role = value);
@@ -1186,16 +1186,16 @@ class _CharacterCandidateEditorState extends State<_CharacterCandidateEditor> {
           ),
           TextFormField(
             controller: _identity,
-            decoration: const InputDecoration(labelText: '身份'),
+            decoration: const InputDecoration(labelText: 'Danh tính'),
           ),
           TextFormField(
             controller: _shortIntro,
-            decoration: const InputDecoration(labelText: '一句话简介'),
+            decoration: const InputDecoration(labelText: 'Giới thiệu một câu'),
             maxLines: 2,
           ),
           TextFormField(
             controller: _intro,
-            decoration: const InputDecoration(labelText: '人物介绍'),
+            decoration: const InputDecoration(labelText: 'Giới thiệu nhân vật'),
             minLines: 3,
             maxLines: 8,
           ),
@@ -1203,11 +1203,11 @@ class _CharacterCandidateEditorState extends State<_CharacterCandidateEditor> {
           FilledButton.icon(
             onPressed: _confirm,
             icon: const Icon(Icons.save_outlined),
-            label: const Text('确认并保存人物卡'),
+            label: const Text('Xác nhận và lưu thẻ nhân vật'),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('返回，暂不保存'),
+            child: const Text('Quay lại, chưa lưu'),
           ),
         ],
       ),

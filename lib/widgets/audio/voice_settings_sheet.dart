@@ -60,7 +60,7 @@ class VoiceSettingsSheet extends StatelessWidget {
     return HomeSheetFrame(
       key: const Key('voice_settings_surface'),
       closeKey: const Key('voice_settings_close'),
-      title: '声音设置',
+      title: 'Cài đặt âm thanh',
       contentPadding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: [
         if (discoveryState == VoiceDiscoveryState.loading)
@@ -74,7 +74,7 @@ class VoiceSettingsSheet extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 10),
-                Text('正在加载声音…', style: TextStyle(color: palette.muted)),
+                Text('Đang tải giọng…', style: TextStyle(color: palette.muted)),
               ],
             ),
           ),
@@ -86,7 +86,7 @@ class VoiceSettingsSheet extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '声音加载失败，暂时无法确认全部可用声音',
+                    'Tải âm thanh thất bại, tạm thời không thể xác nhận tất cả âm thanh khả dụng',
                     style: TextStyle(color: palette.muted, fontSize: 13),
                   ),
                 ),
@@ -104,7 +104,7 @@ class VoiceSettingsSheet extends StatelessWidget {
           Padding(
             key: const Key('voice_discovery_empty'),
             padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text('暂无可选声音', style: TextStyle(color: palette.muted)),
+            child: Text('Chưa có giọng để chọn', style: TextStyle(color: palette.muted)),
           ),
         // 只在阅读页胶囊进来时出现：把「切真人讲书会停止跟随」说在前面。
         // 水平内边距交给 HomeSheetFrame 的 contentPadding（已是 16）。

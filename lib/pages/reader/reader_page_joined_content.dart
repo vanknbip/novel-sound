@@ -48,34 +48,22 @@ extension _ReaderJoinedContent on _ReaderPageState {
     final loaded = await _chapterText(chapter);
     final content = ChapterContent.fromCacheText(loaded.text);
     if (!_nativeEpub && content.withoutLeadingTitle(chapter.title).isEmpty) {
-      throw ApiException('正文为空');
+      throw ApiException('Nội dung trống');
     }
     await _replacementStore.load();
-    final bookConfig = ReaderStyleStore.instance.book(widget.bookId);
-    final storedSnapshot = _replacementStore.snapshot;
-    final snapshot = bookConfig.flag('useReplaceRule', true)
-        ? storedSnapshot
-        : TextReplacementSnapshot(
-            enabled: false,
-            rules: storedSnapshot.rules,
-            revision: storedSnapshot.revision,
-          );
-    final view = await AiReadingController.instance.viewFor(
-      bookId: widget.bookId,
-      chapterId: chapter.itemId,
-      chapterTitle: chapter.title,
+    // Dùng chung compose với chương hiện tại để chương kề cũng qua lớp
+    // dịch Việt + quy tắc thay thế; cache trượt thì dịch nền rồi
+    // _scheduleJoinedAiRefresh sẽ nạp lại chương kề khi dịch xong.
+    final composed = await _composeChapterDisplay(
       content: content,
-      customSnapshot: snapshot,
-      temporaryOriginal: _aiTemporaryOriginal,
-      previewSourceStart: index == _index ? _aiPreviewSourceStart : null,
-      previewSourceEnd: index == _index ? _aiPreviewSourceEnd : null,
-      replacementEngine: widget.replacementEngine,
-      replacementContext: _replacementContext,
+      title: chapter.title,
+      chapterId: chapter.itemId,
+      trackCurrent: false,
+      preview: index == _index,
+      stillValid: () => mounted,
     );
-    final replacement = ReaderContentConfig.transformReplacement(
-      view.composition.replacement,
-      bookConfig,
-    );
+    final view = composed.view;
+    final replacement = composed.result;
     final ideas = await ideasFuture;
     final marks = await marksFuture;
     if (!mounted) throw StateError('Reader disposed');
@@ -119,7 +107,7 @@ extension _ReaderJoinedContent on _ReaderPageState {
       ideas: ideas,
       underlines: marks.ids,
       rangeUnderlines: marks.ranges,
-      displayRevision: view.composition.displayRevision,
+      displayRevision: composed.displayRevision,
       sceneRevision: _readerSceneRevision,
       aiView: view,
     );
@@ -172,8 +160,11 @@ extension _ReaderJoinedContent on _ReaderPageState {
         _chapterContent = chapter.content;
         _replacement = chapter.replacement;
         _aiView = chapter.aiView;
-        _aiRevision = chapter.displayRevision;
-        _layoutDisplayRevision = chapter.displayRevision;
+        _aiRevision =
+            chapter.aiView?.composition.displayRevision ??
+            chapter.displayRevision;
+        _displayRevision = chapter.displayRevision;
+        _layoutDisplayRevision = _aiRevision;
         _aiPreviewSourceStart = null;
         _aiPreviewSourceEnd = null;
         _keepChapterEndAnchor = false;
@@ -228,7 +219,7 @@ extension _ReaderJoinedContent on _ReaderPageState {
         ideas: _ideas,
         underlines: _underlines,
         rangeUnderlines: _rangeUnderlines,
-        displayRevision: _aiRevision,
+        displayRevision: _displayRevision,
         sceneRevision: _layoutSceneRevision,
         aiView: _currentAiView,
       ),

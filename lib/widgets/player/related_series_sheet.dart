@@ -27,7 +27,7 @@ class RelatedSeriesBlock extends StatefulWidget {
     required this.seriesId,
     this.loader,
     this.onSelected,
-    this.title = '同系列剧',
+    this.title = 'Phim cùng loạt',
     this.dark = false,
     this.cardExtent,
   });
@@ -156,7 +156,7 @@ class _RelatedSeriesBlockState extends State<RelatedSeriesBlock> {
         padding: const EdgeInsets.symmetric(vertical: 24),
         child: Center(
           child: Text(
-            '暂无可切换的同系列剧',
+            'Chưa có phim cùng series để chuyển',
             style: TextStyle(color: _mutedColor(palette)),
           ),
         ),
@@ -252,10 +252,10 @@ class _RelatedSeriesBlockState extends State<RelatedSeriesBlock> {
             ),
             Text(
               item.unavailable
-                  ? '暂不可播放'
+                  ? 'Tạm thời không phát được'
                   : item.episodeCount > 0
                   ? '共 ${item.episodeCount} 集'
-                  : '查看剧集',
+                  : 'Xem tập phim',
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: _mutedColor(palette)),
@@ -285,7 +285,7 @@ class RelatedSeriesSheet extends StatelessWidget {
   static Future<RelatedSeries?> show(BuildContext context, String seriesId) =>
       showHomeSheet<RelatedSeries>(
         context: context,
-        title: '同系列剧',
+        title: 'Phim cùng loạt',
         children: [RelatedSeriesBlock(seriesId: seriesId, title: '')],
       );
 
@@ -302,7 +302,7 @@ class RelatedSeriesSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => HomeSheetFrame(
-    title: '同系列剧',
+    title: 'Phim cùng loạt',
     children: [
       RelatedSeriesBlock(seriesId: seriesId, loader: loader, title: ''),
     ],
@@ -327,7 +327,7 @@ class _RelatedSeriesPanel extends StatelessWidget {
       children: [
         // 与选集抽屉/视频设置/弹幕设置同一标题行。
         PlayerSidePanelHeader(
-          title: '同系列剧',
+          title: 'Phim cùng loạt',
           onClose: () => Navigator.pop(context),
         ),
         Expanded(

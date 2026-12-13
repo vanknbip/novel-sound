@@ -203,9 +203,9 @@ class _ReaderFloatingRailState extends State<ReaderFloatingRail> {
       children: [
         Row(
           children: [
-            const Expanded(child: Text('亮度')),
+            const Expanded(child: Text('Độ sáng')),
             FilterChip(
-              label: const Text('自动'),
+              label: const Text('Tự động'),
               selected: widget.followSystemBrightness,
               onSelected: (_) => widget.onFollowSystemBrightness(),
             ),
@@ -218,8 +218,8 @@ class _ReaderFloatingRailState extends State<ReaderFloatingRail> {
       ],
     ),
     ReaderFloatingTool.theme => _choices(
-      '阅读主题',
-      const {'follow': '跟随系统', 'day': '日间', 'night': '夜间'},
+      'Chủ đề giao diện đọc',
+      const {'follow': 'Theo hệ thống', 'day': 'Ban ngày', 'night': '夜间'},
       widget.settings.text('readThemeMode.v1'),
       widget.onThemeSelected,
     ),
@@ -228,9 +228,9 @@ class _ReaderFloatingRailState extends State<ReaderFloatingRail> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final entry in const {
-          'ai_purify': '本章 AI 校对',
-          'ai_characters': '人物卡',
-          'ai_settings': 'AI 功能设置',
+          'ai_purify': 'Hiệu đính AI chương này',
+          'ai_characters': 'Thẻ nhân vật',
+          'ai_settings': 'Cài đặt chức năng AI',
         }.entries)
           TextButton(
             onPressed: () {
@@ -242,23 +242,23 @@ class _ReaderFloatingRailState extends State<ReaderFloatingRail> {
       ],
     ),
     ReaderFloatingTool.pageAnim => _choices(
-      '翻页动画',
+      'Hiệu ứng lật trang',
       const {
-        0: '覆盖',
-        1: '平移',
-        2: '仿真',
-        3: '滚动',
-        4: '无动画',
-        5: '水墨消散',
-        6: '柔边扫过',
-        7: '云雾消散',
+        0: 'Ghi đè',
+        1: 'Di chuyển',
+        2: 'Mô phỏng',
+        3: 'Cuộn',
+        4: 'Không hiệu ứng động',
+        5: 'Tan biến thủy mặc',
+        6: 'Lướt cạnh mềm',
+        7: 'Sương mây tan biến',
       },
       widget.pageAnim,
       widget.onPageAnimSelected,
     ),
     ReaderFloatingTool.chinese => _choices(
-      '简繁转换',
-      const {0: '原文', 1: '简体', 2: '繁体'},
+      'Chuyển đổi giản thể/phồn thể',
+      const {0: 'Văn bản gốc', 1: 'Giản thể', 2: 'Phồn thể'},
       widget.chineseMode,
       widget.onChineseModeSelected,
     ),
@@ -362,7 +362,7 @@ class _ReaderFloatingRailState extends State<ReaderFloatingRail> {
                   ),
                 IconButton(
                   key: const ValueKey('reader-floating-side'),
-                  tooltip: '切换工具栏位置',
+                  tooltip: 'Chuyển vị trí thanh công cụ',
                   constraints: const BoxConstraints.tightFor(
                     width: itemExtent,
                     height: itemExtent,

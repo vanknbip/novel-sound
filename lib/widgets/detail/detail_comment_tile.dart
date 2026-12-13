@@ -170,7 +170,7 @@ class _DetailCommentTileState extends State<DetailCommentTile> {
                 _bodyExpanded = !_bodyExpanded;
                 if (!_bodyExpanded) _resetReplies();
               }),
-              child: Text(bodyVisible ? '收起评论' : '展开折叠评论'),
+              child: Text(bodyVisible ? 'Thu gọn bình luận' : 'Mở rộng bình luận đã thu gọn'),
             ),
           if (bodyVisible && readLabel.isNotEmpty) ...[
             const SizedBox(height: 6),
@@ -224,7 +224,7 @@ class _DetailCommentTileState extends State<DetailCommentTile> {
           if (bodyVisible && _failed) ...[
             const SizedBox(height: 8),
             Text(
-              '回复加载失败',
+              'Tải trả lời thất bại',
               key: ValueKey('detail_reply_error_${comment.id}'),
               style: TextStyle(color: palette.muted, fontSize: 11.5),
             ),
@@ -278,7 +278,7 @@ class _DetailCommentTileState extends State<DetailCommentTile> {
         Icon(LucideIcons.message_circle, size: 13, color: palette.muted),
         const SizedBox(width: 4),
         Text(
-          canOpen ? '回复 $label' : '$label',
+          canOpen ? 'Trả lời $label' : '$label',
           style: TextStyle(color: palette.muted, fontSize: 11.5),
         ),
         if (canOpen) ...[
@@ -294,7 +294,7 @@ class _DetailCommentTileState extends State<DetailCommentTile> {
     if (!canOpen) return row;
     return HomePressable(
       key: ValueKey('detail_reply_toggle_${comment.id}'),
-      semanticLabel: open ? '收起回复' : '查看 $label 条回复',
+      semanticLabel: open ? 'Thu gọn trả lời' : 'Xem $label phản hồi',
       onTap: () => unawaited(_toggle()),
       borderRadius: BorderRadius.circular(6),
       child: Padding(
@@ -333,7 +333,7 @@ class _ReplyList extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.only(top: 8),
         child: Text(
-          '暂无回复',
+          'Chưa có phản hồi',
           style: TextStyle(color: palette.muted, fontSize: 11.5),
         ),
       );
@@ -363,7 +363,7 @@ class _ReplyList extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                '仅显示部分回复',
+                'Chỉ hiển thị một phần trả lời',
                 style: TextStyle(color: palette.muted, fontSize: 11),
               ),
             ),

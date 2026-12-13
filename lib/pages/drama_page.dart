@@ -147,14 +147,14 @@ final dramaChannels = <DramaChannel>[
     serverType: kChannelDynamicComic,
   ),
   const DramaChannel(
-    label: '最近',
+    label: 'Gần đây',
     tabIndex: 0,
     kind: 'video',
     source: DramaChannelSource.history,
     serverType: kChannelRecent,
   ),
   const DramaChannel(
-    label: '收藏',
+    label: 'Yêu thích',
     tabIndex: 0,
     kind: 'video',
     source: DramaChannelSource.shelf,
@@ -203,7 +203,7 @@ DramaChannel? serverChannelOf(ChannelTab tab) {
       );
     case kChannelRecent:
       return DramaChannel(
-        label: label('最近'),
+        label: label('Gần đây'),
         tabIndex: 0,
         kind: 'video',
         source: DramaChannelSource.history,
@@ -211,7 +211,7 @@ DramaChannel? serverChannelOf(ChannelTab tab) {
       );
     case kChannelFollow:
       return DramaChannel(
-        label: label('收藏'),
+        label: label('Yêu thích'),
         tabIndex: 0,
         kind: 'video',
         source: DramaChannelSource.shelf,
@@ -1362,7 +1362,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
   /// 清晰度切换（官方 `bgw`）：Toast 立即出，不等换流完成。
   void _switchFeedQuality(EpisodeVariant variant) {
     if (!mounted) return;
-    PlayerToast.show(context, '清晰度已成功切换至${variant.name}');
+    PlayerToast.show(context, 'Đã chuyển độ phân giải thành công sang ${variant.name}');
     unawaited(_inline.switchVariant(variant));
   }
 
@@ -1405,7 +1405,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
               setState(() => _feedDanmakuSettings = settings);
               unawaited(DanmakuSettings.save(settings));
             },
-            onReset: () => PlayerToast.show(context, '设置成功'),
+            onReset: () => PlayerToast.show(context, 'Cài đặt thành công'),
           );
           if (!landscape) return panel;
           return Container(
@@ -1857,8 +1857,8 @@ class _DramaPageState extends ConsumerState<DramaPage>
                     onSearch: _openSearch,
                     // 占位文案跟着频道语境走：漫剧频道搜漫剧，其余搜短剧。
                     hint: _current.kind == 'manju'
-                        ? '请输入漫剧名或主演名'
-                        : '请输入短剧名或主演名',
+                        ? 'Hãy nhập tên truyện tranh động hoặc tên diễn viên chính'
+                        : 'Hãy nhập tên phim ngắn hoặc tên diễn viên chính',
                     // 官方浅色页（看剧/漫剧）的顶栏换浅肤：深色字 + 浅灰搜索框。
                     light: lightPage,
                     // The strip lives outside the swipe area, so it cannot see
@@ -1881,7 +1881,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
                     _syncInline();
                   },
                   icon: const Icon(Icons.blur_circular, size: 18),
-                  label: const Text('双星首页'),
+                  label: const Text('Trang chủ Hai Sao'),
                 ),
               ),
             // 「上滑查看更多视频」：官方挂在全屏容器上、`gravity=bottom|center`
@@ -1987,16 +1987,16 @@ class _DramaPageState extends ConsumerState<DramaPage>
     if (state.error != null) {
       return _FeedMessage(
         key: const Key('drama_error'),
-        message: '网络异常，请稍后再试',
-        actionLabel: '点击重试',
+        message: 'Mạng bất thường, vui lòng thử lại sau',
+        actionLabel: 'Nhấn để thử lại',
         onAction: _refresh,
       );
     }
     if (items.isEmpty) {
       if (state.isLoading || state.hasMore) {
-        return const _GridMessage(message: '正在刷新内容', showSpinner: true);
+        return const _GridMessage(message: 'Đang làm mới nội dung', showSpinner: true);
       }
-      return _GridMessage(key: Key('$gridKey.empty'), message: '暂无内容');
+      return _GridMessage(key: Key('$gridKey.empty'), message: 'Chưa có nội dung');
     }
     final wide =
         isWindowsDesktop ||
@@ -2127,20 +2127,20 @@ class _DramaPageState extends ConsumerState<DramaPage>
     if (state.error != null) {
       return _FeedMessage(
         key: const Key('drama_error'),
-        message: '网络异常，请稍后再试',
-        actionLabel: '点击重试',
+        message: 'Mạng bất thường, vui lòng thử lại sau',
+        actionLabel: 'Nhấn để thử lại',
         onAction: _refresh,
       );
     }
     if (items.isEmpty) {
       if (state.isLoading || state.hasMore) {
-        return const _FeedMessage(message: '正在刷新内容', showSpinner: true);
+        return const _FeedMessage(message: 'Đang làm mới nội dung', showSpinner: true);
       }
       // Official single-column feed logs + hides loading on an empty list
       // (`SeriesBookMallTabFragment`); it has no dedicated empty card. The
       // copy `@string/d0n` still exists as a shared empty string, so the
       // page shows that and nothing else.
-      return const _FeedMessage(key: Key('drama_empty'), message: '暂无符合条件的短剧');
+      return const _FeedMessage(key: Key('drama_empty'), message: 'Chưa có phim ngắn phù hợp điều kiện');
     }
 
     return NotificationListener<ScrollNotification>(
@@ -2345,7 +2345,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
                   shortSeries: true,
                   onSelectEpisode: (index) =>
                       _inline.activate(item, startEpisodeIndex: index),
-                  onError: (_) => _inline.error.value = '播放失败，请重试',
+                  onError: (_) => _inline.error.value = 'Phát thất bại, vui lòng thử lại',
                   series: PlayerSeriesChromeMeta(
                     seriesTitle: item.title,
                     synopsis: item.intro,
@@ -2418,7 +2418,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
                             ? () => _desktopNextDrama(items, -1)
                             : null,
                         icon: const Icon(Icons.keyboard_arrow_up),
-                        label: const Text('上一条（Page Up）'),
+                        label: const Text('Mục trước (Page Up)'),
                       ),
                       const SizedBox(width: 20),
                       Container(
@@ -2448,7 +2448,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
                             ? () => _desktopNextDrama(items, 1)
                             : null,
                         icon: const Icon(Icons.keyboard_arrow_down),
-                        label: const Text('下一条（Page Down）'),
+                        label: const Text('Mục tiếp theo (Page Down)'),
                       ),
                     ],
                   ),
@@ -2507,7 +2507,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
             title: item.title,
             loader: loader == null ? null : () => loader(contentId, tab),
           );
-      if (eps.isEmpty) throw const ApiException('剧集列表暂时无法加载');
+      if (eps.isEmpty) throw const ApiException('Danh sách tập phim tạm thời không thể tải');
       final saved = await PlayerHistory(
         widget.historyStore ?? LibraryStore.instance,
       ).load(contentId);
@@ -2984,7 +2984,7 @@ class _TopBarState extends State<_TopBar> {
                 if (isWindowsDesktop) ...[
                   IconButton(
                     key: const Key('drama_strip_search_button'),
-                    tooltip: '搜索短剧',
+                    tooltip: 'Tìm kiếm phim ngắn',
                     onPressed: widget.onSearch,
                     iconSize: 20,
                     color: widget.light
@@ -3046,7 +3046,7 @@ class _TopBarState extends State<_TopBar> {
         : const Color(0x99FFFFFF);
     return Semantics(
       button: true,
-      label: '搜索短剧',
+      label: 'Tìm kiếm phim ngắn',
       child: GestureDetector(
         key: const Key('drama_search_button'),
         onTap: widget.onSearch,
@@ -3407,7 +3407,7 @@ class _DramaFeedCard extends StatelessWidget {
                     ),
                     SizedBox(height: 14),
                     Text(
-                      '视频加载中，请稍后',
+                      'Video đang tải, vui lòng chờ',
                       style: TextStyle(fontSize: 13, color: Colors.white70),
                     ),
                   ],
@@ -3714,12 +3714,12 @@ class _MuteHintState extends State<_MuteHint> {
         if (!widget.playback.muted.value) return const SizedBox.shrink();
         return Semantics(
           button: true,
-          label: '取消静音',
+          label: 'Bật tiếng',
           child: GestureDetector(
             key: const Key('drama_mute_hint'),
             onTap: () {
               unawaited(widget.playback.toggleMute());
-              PlayerToast.show(context, '已开启声音');
+              PlayerToast.show(context, 'Đã bật âm thanh');
             },
             behavior: HitTestBehavior.opaque,
             child: AnimatedContainer(
@@ -3744,7 +3744,7 @@ class _MuteHintState extends State<_MuteHint> {
                   if (_expanded) const SizedBox(width: 6),
                   if (_expanded)
                     const Text(
-                      '取消静音',
+                      'Bật tiếng',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -3802,7 +3802,7 @@ class _RateHint extends StatelessWidget {
               Icon(LucideIcons.fast_forward, size: 18, color: Colors.white),
               SizedBox(width: 8),
               Text(
-                '2倍速快进中',
+                'Đang tua nhanh tốc độ 2x',
                 maxLines: 1,
                 style: TextStyle(
                   fontSize: 15,
@@ -4204,7 +4204,7 @@ class _InfoPanelState extends State<_InfoPanel> {
               children: [
                 Flexible(
                   child: Text(
-                    '第1集丨${item.intro}',
+                    'Tập 1 | ${item.intro}',
                     maxLines: _expanded ? 20 : 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -4217,7 +4217,7 @@ class _InfoPanelState extends State<_InfoPanel> {
                 if (!_expanded) ...[
                   const SizedBox(width: 8),
                   const Text(
-                    '展开',
+                    'Mở rộng',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -4238,7 +4238,7 @@ class _InfoPanelState extends State<_InfoPanel> {
               SizedBox(width: 4),
               Flexible(
                 child: Text(
-                  '作者声明：内容由AI生成',
+                  'Tuyên bố của tác giả: nội dung do AI tạo',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12, color: Color(0x99FFFFFF)),
@@ -4264,7 +4264,7 @@ class _EpisodePill extends StatelessWidget {
     final count = int.tryParse(item.ep) ?? 0;
     // `nk3.c.d()`：episodeCnt > 1 → `@string/e7v`=「观看全集·%s集」，
     // 否则 `@string/e7w`=「观看全片」。
-    final label = count > 1 ? '观看全集·$count集' : '观看全片';
+    final label = count > 1 ? 'Xem toàn bộ · $count tập' : 'Xem toàn bộ phim';
     return GestureDetector(
       key: const Key('drama_episode_pill'),
       onTap: onTap,
@@ -4339,7 +4339,7 @@ class _QuickCatalogButton extends StatelessWidget {
             Icon(LucideIcons.layout_grid, size: 12, color: Colors.white),
             SizedBox(width: 4),
             Text(
-              '选集',
+              'Chọn tập',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
@@ -4516,7 +4516,7 @@ class _SwipeUpHint extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               const Text(
-                '上滑查看更多视频',
+                'Vuốt lên để xem thêm video',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 14, color: Colors.white),
               ),
@@ -4696,7 +4696,7 @@ class _InlineVideoError extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: const Text(
-                        '点击重试',
+                        'Nhấn để thử lại',
                         style: TextStyle(fontSize: 12, color: Colors.white),
                       ),
                     ),
@@ -5087,7 +5087,7 @@ class _HistoryEmpty extends StatelessWidget {
     super.key,
     required this.message,
     this.onFind,
-    this.buttonLabel = '找视频',
+    this.buttonLabel = 'Tìm video',
   });
 
   @override
@@ -5160,7 +5160,7 @@ class _ListEndFooter extends StatelessWidget {
     child: Padding(
       padding: const EdgeInsets.only(top: 16, bottom: 24),
       child: Text(
-        '已显示全部内容',
+        'Đã hiển thị toàn bộ nội dung',
         style: TextStyle(fontSize: 12, color: HomePalette.of(context).muted),
       ),
     ),
@@ -5229,7 +5229,7 @@ class _LocalListState extends State<_LocalList> {
   /// 官方 `Ee()`（编辑头标题）在 DynamicComicContentTypeCompatConfig（线上开）
   /// 下的取值：全部→视频、短剧、漫剧、其他视频。
   String get _filterTitle => switch (_filter) {
-    'other' => '其他视频',
+    'other' => 'Video khác',
     'manju' => '漫剧',
     'video' => '短剧',
     _ => '视频',
@@ -5272,9 +5272,9 @@ class _LocalListState extends State<_LocalList> {
           final empty = _HistoryEmpty(
             key: Key('drama_${widget.channel.label}_empty'),
             // 官方空态：最近「暂无浏览历史」；收藏 = 「暂无」+f()+「内容」。
-            message: fromShelf ? '暂无收藏内容' : '暂无浏览历史',
+            message: fromShelf ? 'Chưa có nội dung yêu thích' : 'Chưa có lịch sử duyệt',
             onFind: widget.onFind,
-            buttonLabel: fromShelf ? '找视频' : '找短剧',
+            buttonLabel: fromShelf ? 'Tìm video' : 'Tìm phim ngắn',
           );
           // 桌面端跟看剧/漫剧同口径铺列（[dramaDesktopColumns]，行距也放到
           // 16）；手机保持官方的双列 8dp。原先这里恒写 2 列，桌面上两列会被
@@ -5411,7 +5411,7 @@ class _LocalListState extends State<_LocalList> {
                   const SizedBox(width: 6),
                   _filterChip('manju', '漫剧'),
                   const SizedBox(width: 6),
-                  _filterChip('other', '其他视频'),
+                  _filterChip('other', 'Video khác'),
                 ],
               ),
             ),
@@ -5423,7 +5423,7 @@ class _LocalListState extends State<_LocalList> {
               behavior: HitTestBehavior.opaque,
               onTap: () => _setEditing(true),
               child: Text(
-                '编辑',
+                'Chỉnh sửa',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -5467,7 +5467,7 @@ class _LocalListState extends State<_LocalList> {
                     }
                   }),
                   child: Text(
-                    allSelected ? '取消全选' : '全选',
+                    allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả',
                     style: TextStyle(fontSize: 16, color: palette.ink),
                   ),
                 ),
@@ -5476,7 +5476,7 @@ class _LocalListState extends State<_LocalList> {
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _setEditing(false),
                   child: Text(
-                    '完成',
+                    'Hoàn thành',
                     style: TextStyle(fontSize: 16, color: palette.ink),
                   ),
                 ),
@@ -5499,7 +5499,7 @@ class _LocalListState extends State<_LocalList> {
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
                       child: Text(
-                        '已选择 ${_selected.length} 个$_selectionSuffix',
+                        'Đã chọn ${_selected.length} $_selectionSuffix',
                         style: TextStyle(fontSize: 12, color: palette.muted),
                       ),
                     ),
@@ -5556,7 +5556,7 @@ class _LocalListState extends State<_LocalList> {
                 key: Key(
                   fromShelfEdit ? 'drama_shelf_delete' : 'drama_recent_delete',
                 ),
-                label: '删除',
+                label: 'Xóa',
                 // 官方删除红；墨水屏退化为纯黑。
                 color: palette.eink ? palette.ink : const Color(0xFFF43207),
                 enabled: enabled,
@@ -5605,7 +5605,7 @@ class _LocalListState extends State<_LocalList> {
     if (targets.isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('视频已加入追剧')));
+      ).showSnackBar(const SnackBar(content: Text('Đã thêm video vào danh sách theo dõi phim')));
       return;
     }
     for (final item in targets) {
@@ -5635,16 +5635,16 @@ class _LocalListState extends State<_LocalList> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('确定删除浏览历史吗？'),
+          title: const Text('Xác nhận xóa lịch sử duyệt?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('取消'),
+              child: const Text('Hủy'),
             ),
             TextButton(
               key: const Key('drama_recent_delete_confirm'),
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('确认'),
+              child: const Text('Xác nhận'),
             ),
           ],
         ),
@@ -5676,7 +5676,7 @@ class _LocalListState extends State<_LocalList> {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(removed > 0 ? '删除成功' : '删除失败')));
+    ).showSnackBar(SnackBar(content: Text(removed > 0 ? 'Xóa thành công' : 'Xóa thất bại')));
     // 官方删除两条路径都在 500ms 后退编辑（`ThreadUtils.postInForeground(500)`）。
     Timer(const Duration(milliseconds: 500), () {
       if (mounted) _setEditing(false);
@@ -5731,7 +5731,7 @@ class _LocalListState extends State<_LocalList> {
     for (final entry in entries)
       MediaItem(
         id: historyContentId(entry),
-        title: entry['title']?.toString() ?? '未知作品',
+        title: entry['title']?.toString() ?? 'Tác phẩm không xác định',
         cover: entry['cover']?.toString() ?? '',
         author: entry['author']?.toString() ?? '',
         badge: '',
@@ -5753,7 +5753,7 @@ class _LocalListState extends State<_LocalList> {
     for (final entry in _historyEntries()) {
       if (historyContentId(entry) != item.id) continue;
       final index = entry['episode'];
-      if (index is num) return '已看到第${index.toInt() + 1}集';
+      if (index is num) return 'Đã xem đến tập ${index.toInt() + 1}';
       return null;
     }
     return null;
@@ -5780,6 +5780,6 @@ class _LocalListState extends State<_LocalList> {
     }
     if (total == null && !hasSeen) return null;
     if (total == null) return '$seen集';
-    return '$seen集/$total集';
+    return '$seen tập/$total tập';
   }
 }

@@ -31,7 +31,7 @@ class SeriesDetailBookSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SeriesSectionHeader(title: '原著小说'),
+          const SeriesSectionHeader(title: 'Tiểu thuyết nguyên tác'),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onOpen,
@@ -92,7 +92,7 @@ class SeriesDetailBookSection extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      '立即阅读',
+                      'Đọc ngay',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: cardMode ? FontWeight.w500 : null,

@@ -93,7 +93,7 @@ class RankEntry {
   String get statusLabel => switch (creationStatus) {
     0 => '完结',
     1 => '连载中',
-    4 => '停更',
+    4 => 'Ngừng cập nhật',
     _ => '',
   };
 

@@ -204,7 +204,7 @@ extension _ReaderPageNavigation on _ReaderPageState {
     if (current == null ||
         !identical(replacement, _replacement) ||
         sceneRevision != _layoutSceneRevision) {
-      _showMessage('正文已更新，请重新查找');
+      _showMessage('Nội dung đã cập nhật, vui lòng tìm lại');
       return;
     }
     await _landAtOffset(match.start, end: match.end);
@@ -252,7 +252,7 @@ extension _ReaderPageNavigation on _ReaderPageState {
       final mark = await _addBookmark();
       if (mounted) _showMessage(mark == null ? '正文尚未就绪，请稍后添加书签' : '已添加书签');
     } catch (_) {
-      if (mounted) _showMessage('书签保存失败，请重试');
+      if (mounted) _showMessage('Lưu dấu trang thất bại, vui lòng thử lại');
     }
   }
 
@@ -264,7 +264,7 @@ extension _ReaderPageNavigation on _ReaderPageState {
           '${widget.title}\nhttps://fanqienovel.com/page/${Uri.encodeComponent(widget.bookId)}',
     );
     if (mounted && outcome == ShareLaunchOutcome.unavailable) {
-      _showMessage('暂时无法打开系统分享面板');
+      _showMessage('Tạm thời không thể mở bảng chia sẻ hệ thống');
     }
   }
 
@@ -362,7 +362,7 @@ extension _ReaderPageNavigation on _ReaderPageState {
       await task;
     } catch (_) {
       if (mounted && generation == _readerNavigationGeneration) {
-        _showMessage('书签暂时无法打开，请重试');
+        _showMessage('Dấu trang tạm không mở được, vui lòng thử lại');
       }
     } finally {
       if (identical(task, _bookmarkNavigationTask)) {
@@ -374,7 +374,7 @@ extension _ReaderPageNavigation on _ReaderPageState {
   Future<void> _navigateBookmark(ReaderBookmark mark, int generation) async {
     final target = _chapters.indexWhere((c) => c.itemId == mark.chapterId);
     if (target < 0) {
-      _showMessage('目录中已找不到这条书签的章节');
+      _showMessage('Không còn tìm thấy chương của dấu trang này trong mục lục');
       return;
     }
     _takeOverListening();
@@ -398,7 +398,7 @@ extension _ReaderPageNavigation on _ReaderPageState {
     }
     final layout = _chapterLayout;
     if (layout == null || !_progressReady) {
-      _showMessage('正文尚未就绪，请稍后打开书签');
+      _showMessage('Nội dung chưa sẵn sàng, vui lòng mở dấu trang sau');
       return;
     }
     final offset = layout.displayOffsetForSource(mark.sourceOffset);

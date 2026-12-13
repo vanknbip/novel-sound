@@ -295,7 +295,7 @@ class _ReaderDirectoryFastScrollState extends State<ReaderDirectoryFastScroll>
         child: ExcludeSemantics(
           excluding: _opacity.isDismissed,
           child: Semantics(
-            label: '快速滚动章节',
+            label: 'Cuộn nhanh chương',
             value: _chapterLabel(fraction),
             increasedValue: fraction < 1
                 ? _chapterLabel(fraction + pageFraction)

@@ -181,7 +181,7 @@ class ShelfCoverFallback extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Text(
-              title.isEmpty ? '未命名作品' : title,
+              title.isEmpty ? 'Tác phẩm chưa đặt tên' : title,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               textScaler: TextScaler.noScaling,

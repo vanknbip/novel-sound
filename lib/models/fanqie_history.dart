@@ -27,19 +27,19 @@ class FanqieHistoryPage {
 
   factory FanqieHistoryPage.parse(Map<String, dynamic> envelope) {
     if (envelope['code'] != 0 && envelope['code'] != '0') {
-      throw const FormatException('番茄未返回成功结果，请重新登录后重试');
+      throw const FormatException('Fanqie không trả về kết quả thành công, vui lòng đăng nhập lại rồi thử lại');
     }
     final data = envelope['data'];
     if (data is! Map ||
         data['data_list'] is! List ||
         data['has_more'] is! bool) {
-      throw const FormatException('番茄历史响应格式不兼容');
+      throw const FormatException('Định dạng phản hồi lịch sử Fanqie không tương thích');
     }
     final items = data['data_list'] as List;
-    if (items.length > 10000) throw const FormatException('历史记录超过上限');
+    if (items.length > 10000) throw const FormatException('Lịch sử vượt quá giới hạn');
     final offset = _integer(data['next_offset']);
     if (offset == null || offset < 0) {
-      throw const FormatException('历史分页游标无效');
+      throw const FormatException('Con trỏ phân trang lịch sử không hợp lệ');
     }
     final records = <Map<String, dynamic>>[];
     var oldest = 0;
@@ -147,20 +147,20 @@ class FanqieHistoryPreview {
 
   factory FanqieHistoryPreview.fromBytes(Uint8List bytes) {
     if (bytes.length > LibraryBackup.maxBytes) {
-      throw const FormatException('历史文件超过 16 MB');
+      throw const FormatException('Tệp lịch sử vượt quá 16 MB');
     }
     dynamic raw;
     try {
       raw = jsonDecode(utf8.decode(bytes).replaceFirst(RegExp(r'^\uFEFF'), ''));
     } on FormatException {
-      throw const FormatException('文件不是有效的 UTF-8 JSON');
+      throw const FormatException('Tệp không phải JSON UTF-8 hợp lệ');
     }
     if (raw is! Map<String, dynamic>) {
-      throw const FormatException('请选择官方 read_history 接口 JSON 响应');
+      throw const FormatException('Hãy chọn phản hồi JSON của API read_history chính thức');
     }
     final page = FanqieHistoryPage.parse(raw);
     if (page.hasMore) {
-      throw const FormatException('该响应还有下一页，请先获取完整历史，避免误以为已导入全部');
+      throw const FormatException('Phản hồi này còn trang tiếp theo, vui lòng lấy lịch sử đầy đủ trước để tránh tưởng rằng đã nhập tất cả');
     }
     return FanqieHistoryPreview.fromRecords(
       page.records,

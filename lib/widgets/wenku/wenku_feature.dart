@@ -33,7 +33,7 @@ class ArchiveFeaturePage extends StatelessWidget {
     header: ArchiveHeaderBar(
       leading: GlassIconButton(
         icon: CupertinoIcons.back,
-        label: '返回',
+        label: 'Quay lại',
         onPressed: canPop ? () => Navigator.pop(context) : null,
       ),
       title: ArchiveRouteTitle(title: title, code: code),

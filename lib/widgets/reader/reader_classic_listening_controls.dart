@@ -41,23 +41,23 @@ class _ReaderClassicListeningControlsState
                 _button(
                   'previous-sentence',
                   LucideIcons.skip_back,
-                  '上一句',
+                  'Câu trước',
                   playback.onPreviousSentence,
                 ),
                 _button(
                   'toggle',
                   playback.playing ? LucideIcons.pause : LucideIcons.play,
-                  playback.playing ? '暂停朗读' : '继续朗读',
+                  playback.playing ? 'Tạm dừng đọc thành tiếng' : 'Tiếp tục đọc thành tiếng',
                   playback.onToggle,
                 ),
-                _button('stop', LucideIcons.square, '停止朗读', playback.onStop),
+                _button('stop', LucideIcons.square, 'Dừng đọc thành tiếng', playback.onStop),
                 _button(
                   'next-sentence',
                   LucideIcons.skip_forward,
-                  '下一句',
+                  'Câu tiếp theo',
                   playback.onNextSentence,
                 ),
-                _button('more', LucideIcons.ellipsis, '朗读选项', playback.onMore),
+                _button('more', LucideIcons.ellipsis, 'Tùy chọn đọc thành tiếng', playback.onMore),
               ],
             ),
             Row(
@@ -65,7 +65,7 @@ class _ReaderClassicListeningControlsState
                 _button(
                   'listen-previous-chapter',
                   LucideIcons.chevron_first,
-                  '上一章',
+                  'Chương trước',
                   playback.onPreviousChapter,
                 ),
                 Expanded(
@@ -75,7 +75,7 @@ class _ReaderClassicListeningControlsState
                       key: const ValueKey('reader-classic-listen-seek'),
                       value: (_seek ?? playback.progress).clamp(0, 1),
                       semanticFormatterCallback: (value) =>
-                          '朗读进度 ${(value * 100).round()}%',
+                          'Tiến độ đọc thành tiếng ${(value * 100).round()}%',
                       onChanged: playback.onSeek == null
                           ? null
                           : (value) => setState(() => _seek = value),
@@ -91,7 +91,7 @@ class _ReaderClassicListeningControlsState
                 _button(
                   'listen-next-chapter',
                   LucideIcons.chevron_last,
-                  '下一章',
+                  'Chương tiếp theo',
                   playback.onNextChapter,
                 ),
               ],
@@ -106,7 +106,7 @@ class _ReaderClassicListeningControlsState
                 _button(
                   'rate-minus',
                   LucideIcons.minus,
-                  '降低语速',
+                  'Giảm tốc độ nói',
                   playback.onRate != null && rate > .5
                       ? () => playback.onRate!(_stepRate(rate, -1))
                       : null,
@@ -121,7 +121,7 @@ class _ReaderClassicListeningControlsState
                       divisions: 25,
                       value: rate,
                       semanticFormatterCallback: (value) =>
-                          '语速 ${value.toStringAsFixed(1)} 倍',
+                          'Tốc độ nói ${value.toStringAsFixed(1)} lần',
                       onChanged: playback.onRate,
                     ),
                   ),
@@ -129,7 +129,7 @@ class _ReaderClassicListeningControlsState
                 _button(
                   'rate-plus',
                   LucideIcons.plus,
-                  '提高语速',
+                  'Tăng tốc độ đọc',
                   playback.onRate != null && rate < 3
                       ? () => playback.onRate!(_stepRate(rate, 1))
                       : null,
@@ -137,7 +137,7 @@ class _ReaderClassicListeningControlsState
               ],
             ),
             Text(
-              '语速 ${rate.toStringAsFixed(1)}×',
+              'Tốc độ nói ${rate.toStringAsFixed(1)}×',
               key: const ValueKey('reader-classic-rate-value'),
               style: TextStyle(
                 color: widget.preset.paletteOf(context).textColor,
@@ -170,10 +170,10 @@ class _ReaderClassicListeningControlsState
                   ),
                   Text(
                     playback.sleepAtChapterEnd
-                        ? '听完本章'
+                        ? 'Nghe hết chương này'
                         : playback.sleepMinutes == 0
-                        ? '定时关闭'
-                        : '${playback.sleepMinutes} 分钟',
+                        ? 'Hẹn giờ tắt'
+                        : '${playback.sleepMinutes} phút',
                     style: TextStyle(
                       color: widget.preset.paletteOf(context).textColor,
                       fontSize: 12,

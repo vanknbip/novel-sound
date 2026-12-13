@@ -106,7 +106,7 @@ class _PinBadge extends StatelessWidget {
       child: const Padding(
         padding: EdgeInsets.symmetric(horizontal: 4, vertical: 1),
         child: Text(
-          '置顶',
+          'Ghim lên đầu',
           maxLines: 1,
           style: TextStyle(
             color: Colors.white,
@@ -407,7 +407,7 @@ class _DefaultCoverPainter extends CustomPainter {
       final authorText = author.length > 8 ? author.substring(0, 8) : author;
       authorPainter = TextPainter(
         text: TextSpan(
-          text: '$authorText 著',
+          text: '$authorText (tác giả)',
           style: TextStyle(
             color: authorColor.withValues(alpha: 0.85),
             fontSize: authorFontSize,
@@ -514,7 +514,7 @@ class _DefaultCoverPainter extends CustomPainter {
     );
     final stampText = TextPainter(
       text: TextSpan(
-        text: '精品',
+        text: 'Chọn lọc',
         style: TextStyle(
           color: accentColor.withValues(alpha: 0.65),
           fontSize: 6.5,

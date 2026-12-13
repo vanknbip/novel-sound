@@ -229,7 +229,7 @@ class ReaderFontLimitException implements Exception {
   const ReaderFontLimitException();
 
   @override
-  String toString() => '已导入字体数量达到上限';
+  String toString() => 'Số phông chữ đã nhập đạt giới hạn tối đa';
 }
 
 /// Each imported file has a content-addressed path, so loaded families can be
@@ -304,7 +304,7 @@ class ReaderFonts {
     final file = File(path);
     final length = await file.length();
     if (length < 12 || length > 32 * 1024 * 1024) {
-      throw const FormatException('字体文件大小不受支持');
+      throw const FormatException('Kích thước tệp phông chữ không được hỗ trợ');
     }
     final bytes = await file.readAsBytes();
     final loader = FontLoader(family)

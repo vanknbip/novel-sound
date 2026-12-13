@@ -57,7 +57,7 @@ class AiSandboxRequestPage extends StatelessWidget {
       ).convert(AiChatCompletionsClient.responseFormat(request.mode)),
     ];
     return AppFeaturePage(
-      title: '请求预览',
+      title: 'Xem trước yêu cầu',
       code: 'AI / REQUEST',
       child: DefaultTabController(
         length: 3,
@@ -70,7 +70,7 @@ class AiSandboxRequestPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AiSandboxTabs(labels: ['System', 'User', '输出格式']),
+              const AiSandboxTabs(labels: ['System', 'User', 'Định dạng đầu ra']),
               Expanded(
                 child: TabBarView(
                   children: [
@@ -81,7 +81,7 @@ class AiSandboxRequestPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              ['系统提示词', 'User 正文', 'response_format'][index],
+                              ['Prompt hệ thống', 'Nội dung User', 'response_format'][index],
                               style: TextStyle(
                                 fontSize: 13,
                                 color: style.palette.muted,

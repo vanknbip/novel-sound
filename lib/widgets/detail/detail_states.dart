@@ -98,7 +98,7 @@ class DetailShelfPill extends StatelessWidget {
       ignoring: !enabled,
       child: HomePressable(
         key: Key(keyName),
-        semanticLabel: inShelf ? '已在书架' : '加入书架',
+        semanticLabel: inShelf ? 'Đã có trong kệ sách' : 'Thêm vào kệ sách',
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Container(
@@ -112,7 +112,7 @@ class DetailShelfPill extends StatelessWidget {
             ),
           ),
           child: Text(
-            inShelf ? '✓ 已在书架' : '＋ 书架',
+            inShelf ? '✓ Đã có trong kệ sách' : '＋ Kệ sách',
             style: TextStyle(
               color: color,
               fontSize: 12.5,

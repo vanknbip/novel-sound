@@ -22,7 +22,7 @@ export 'home_stream_footer.dart';
 
 /// 「完整榜单」入口。
 class HomeBlockMore extends StatelessWidget {
-  const HomeBlockMore({super.key, required this.onTap, this.label = '完整榜单'});
+  const HomeBlockMore({super.key, required this.onTap, this.label = 'Bảng xếp hạng đầy đủ'});
 
   final VoidCallback onTap;
   final String label;
@@ -176,7 +176,7 @@ class _HomeRankCellState extends State<HomeRankCell> {
     final loading = _loading && selected >= 0;
     void selectVisible(int index) => _select(visibleBoards[index]);
     final palette = HomePalette.of(context);
-    final title = cell.name.isEmpty ? '排行榜' : cell.name;
+    final title = cell.name.isEmpty ? 'Bảng xếp hạng' : cell.name;
     if (AppStyleTokens.of(context).isClassic) {
       return ClassicHomeRankRail(
         title: title,

@@ -18,7 +18,7 @@ Future<int?> showComicDirectorySheet({
   required int currentIndex,
 }) => showHomeSheet<int>(
   context: context,
-  title: '目录 · 共 ${chapters.length} 章',
+  title: 'Mục lục · Tổng ${chapters.length} chương',
   contentPadding: const EdgeInsets.fromLTRB(8, 4, 8, 16),
   children: [
     SizedBox(

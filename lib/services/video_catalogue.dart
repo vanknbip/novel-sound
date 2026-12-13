@@ -60,7 +60,7 @@ Future<List<Chapter>> loadVideoCatalogue({
         Chapter(
           itemId: episodeId,
           title: title,
-          volumeName: '剧集',
+          volumeName: 'Tập phim',
           hasKnownIndex: false,
         ),
     ];
@@ -69,7 +69,7 @@ Future<List<Chapter>> loadVideoCatalogue({
   if (loader == null && await videoNetworkIsOffline()) {
     final local = await fallback();
     if (local.isNotEmpty) return local;
-    throw const ApiException('当前离线，且没有可用的剧集目录');
+    throw const ApiException('Hiện đang offline và không có mục lục tập khả dụng');
   }
   try {
     final volumes =

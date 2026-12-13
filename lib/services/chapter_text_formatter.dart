@@ -355,11 +355,11 @@ class ChapterContent {
         data['blocks'] is! List ||
         data['legacyText'] is! String ||
         data['illustrationsChecked'] is! bool) {
-      throw const FormatException('章节缓存格式无效');
+      throw const FormatException('Định dạng cache chương không hợp lệ');
     }
     final blocks = <ChapterBlock>[];
     for (final raw in data['blocks'] as List) {
-      if (raw is! Map) throw const FormatException('章节缓存内容无效');
+      if (raw is! Map) throw const FormatException('Nội dung cache chương không hợp lệ');
       if (raw['type'] == 'text' && raw['text'] is String) {
         // Never infer upstream ids or start times from display order: titles
         // and pictures can shift it. Older caches are refreshed from source.
@@ -408,7 +408,7 @@ class ChapterContent {
             ) ||
             headers is! List ||
             headers.any((h) => h is! int || h < 0 || h >= rows.length)) {
-          throw const FormatException('章节表格缓存无效');
+          throw const FormatException('Cache bảng chương không hợp lệ');
         }
         blocks.add(
           ChapterTableBlock([
@@ -416,7 +416,7 @@ class ChapterContent {
           ], headerRows: headers.cast<int>().toSet()),
         );
       } else {
-        throw const FormatException('章节缓存内容无效');
+        throw const FormatException('Nội dung cache chương không hợp lệ');
       }
     }
     return ChapterContent(

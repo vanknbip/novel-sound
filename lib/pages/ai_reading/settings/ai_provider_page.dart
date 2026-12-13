@@ -39,11 +39,11 @@ class _AiProviderPageState extends State<AiProviderPage> {
       builder: (context, _) {
         final providers = _settings.providers;
         return SettingsScaffold(
-          title: '提供商',
+          title: 'Nhà cung cấp',
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
-              const SettingsSectionHeader(title: '已配置'),
+              const SettingsSectionHeader(title: 'Đã cấu hình'),
               const SizedBox(height: 8),
               SettingsGroupCard(
                 children: [
@@ -51,7 +51,7 @@ class _AiProviderPageState extends State<AiProviderPage> {
                     Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        '还没有提供商，先添加一个。',
+                        'Chưa có nhà cung cấp, hãy thêm một nhà cung cấp trước.',
                         style: TextStyle(
                           fontSize: 13,
                           height: 1.4,
@@ -66,14 +66,14 @@ class _AiProviderPageState extends State<AiProviderPage> {
                       title: profile.label,
                       subtitle:
                           '${profile.host}，'
-                          '${profile.models.isEmpty ? '未配置模型' : profile.models.join('、')}',
+                          '${profile.models.isEmpty ? 'Chưa cấu hình mô hình' : profile.models.join('、')}',
                       onTap: () => _edit(profile),
                     ),
                   SettingsRow(
                     icon: Icons.add,
                     iconTile: true,
-                    title: '新增提供商',
-                    subtitle: '自定义 Base URL、模型与输出模式。',
+                    title: 'Thêm nhà cung cấp',
+                    subtitle: 'Tùy chỉnh Base URL, mô hình và chế độ đầu ra.',
                     onTap: () => _edit(null),
                   ),
                 ],
@@ -230,18 +230,18 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
     final current = _normalizeEffort(_reasoningEffort);
     final choice = await showAiChoiceDialog(
       context,
-      title: '思考等级',
+      title: 'Mức suy nghĩ',
       message: _isDeepSeekEndpoint
-          ? 'DeepSeek 支持低、高、最高，对应 low、high、max。'
-                '开启思考时温度不生效；需要温度生效时选「关闭」。'
-          : '自动不发送参数，沿用服务商默认。'
-                '开启思考时温度不一定生效；需要温度生效时选「关闭」。',
+          ? 'DeepSeek hỗ trợ thấp, cao, cao nhất, tương ứng low, high, max.'
+                'Khi bật suy luận nhiệt độ không có hiệu lực; khi cần nhiệt độ có hiệu lực chọn 「Tắt」.'
+          : 'Tự động không gửi tham số, dùng mặc định của nhà cung cấp.'
+                'Khi bật suy luận nhiệt độ không nhất thiết có hiệu lực; khi cần nhiệt độ có hiệu lực chọn 「Tắt」.',
       options: [
         for (final effort in _effortOptions)
           (
             key: effort.name,
             label: effort == AiReasoningEffort.auto
-                ? '自动（服务商默认）'
+                ? 'Tự động (mặc định của nhà cung cấp)'
                 : effort.label,
             selected: current == effort,
           ),
@@ -297,25 +297,25 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       if (error.code != 'BUDGET_CONFIRM' || !mounted) rethrow;
       final confirmed = await showAiBudgetDialog(context, error.message);
       if (!confirmed) {
-        throw const AiNetworkException('BUDGET_CANCELLED', '已取消本次连接测试');
+        throw const AiNetworkException('BUDGET_CANCELLED', 'Đã hủy kiểm tra kết nối lần này');
       }
       return _probe(profile, apiKey, model, confirmedOverBudget: true);
     }
   }
 
   String? _validateInput({required bool requireKey}) {
-    if (_label.text.trim().isEmpty) return '请填写提供商名称';
+    if (_label.text.trim().isEmpty) return 'Hãy nhập tên nhà cung cấp';
     final baseUrl = _baseUrl.text.trim();
     try {
       AiChatCompletionsClient.validateBaseUrl(baseUrl);
     } on AiNetworkException catch (error) {
       return error.message;
     } catch (error) {
-      return 'Base URL 无效：$error';
+      return 'Base URL không hợp lệ: $error';
     }
-    if (_parsedModels().isEmpty) return '请至少填写一个模型';
+    if (_parsedModels().isEmpty) return 'Hãy nhập ít nhất một mô hình';
     if (requireKey && _key.text.trim().isEmpty && !_keySaved) {
-      return '请填写 API Key';
+      return 'Hãy nhập API Key';
     }
     return null;
   }
@@ -331,7 +331,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
     final apiKey = await _resolveKey(profile);
     if (apiKey == null) {
       if (!mounted) return;
-      setState(() => _formError = '还没有保存 API Key');
+      setState(() => _formError = 'Chưa lưu API Key');
       return;
     }
     setState(() {
@@ -350,11 +350,11 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       setState(() => _testResult = capability);
       aiShowSnack(
         context,
-        capability.ok ? '连接通过，已记录能力' : '连接失败：${capability.detail ?? '未知原因'}',
+        capability.ok ? '连接通过，已记录能力' : 'Kết nối thất bại: ${capability.detail ?? 'Nguyên nhân không rõ'}',
       );
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '测试连接失败：$error');
+      aiShowSnack(context, 'Kiểm tra kết nối thất bại: $error');
     } finally {
       if (mounted) setState(() => _testing = false);
     }
@@ -377,7 +377,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       if (_outputMode == AiOutputMode.jsonSchema) {
         final apiKey = await _resolveKey(profile);
         if (apiKey == null) {
-          setState(() => _formError = 'json_schema 需要先填写 API Key 并测试通过');
+          setState(() => _formError = 'json_schema yêu cầu nhập API Key trước và kiểm tra đạt');
           return;
         }
         final capability = await _probeWithConfirmation(
@@ -390,8 +390,8 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
           if (!mounted) return;
           setState(() {
             _formError =
-                'json_schema 未通过，未保存：${capability.detail ?? '未知原因'}。'
-                '不会自动降级，请改用 json_object 或换端点。';
+                'json_schema không đạt, chưa lưu: ${capability.detail ?? 'Nguyên nhân không rõ'}.'
+                'Sẽ không tự động hạ cấp, vui lòng dùng json_object hoặc đổi điểm cuối.';
             _testResult = capability;
           });
           return;
@@ -407,7 +407,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       Navigator.pop(context, true);
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '保存提供商失败：$error');
+      aiShowSnack(context, 'Lưu nhà cung cấp thất bại: $error');
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -418,11 +418,11 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
     if (profile == null) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '删除提供商？',
+      title: 'Xóa nhà cung cấp?',
       message:
-          '若已有书引用此提供商，这些书会显示配置失效，需要重新选择。'
-          'API Key 会从系统安全存储删除。',
-      confirmLabel: '删除',
+          'Nếu đã có sách tham chiếu nhà cung cấp này, những sách đó sẽ hiển thị cấu hình hết hiệu lực và cần chọn lại.'
+          'API Key sẽ bị xóa khỏi lưu trữ an toàn của hệ thống.',
+      confirmLabel: 'Xóa',
       destructive: true,
     );
     if (!confirmed) return;
@@ -433,7 +433,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
       Navigator.pop(context, true);
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '删除失败：$error');
+      aiShowSnack(context, 'Xóa thất bại: $error');
     }
   }
 
@@ -442,7 +442,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
     final palette = HomePalette.of(context);
     final testResult = _testResult;
     return SettingsScaffold(
-      title: _isNew ? '新增提供商' : '编辑提供商',
+      title: _isNew ? 'Thêm nhà cung cấp' : 'Chỉnh sửa nhà cung cấp',
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
@@ -453,8 +453,8 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
                 child: TextField(
                   controller: _label,
                   decoration: const InputDecoration(
-                    labelText: '名称',
-                    hintText: '例如 DeepSeek',
+                    labelText: 'Tên',
+                    hintText: 'Ví dụ DeepSeek',
                   ),
                 ),
               ),
@@ -474,7 +474,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
                 child: TextField(
                   controller: _models,
                   decoration: const InputDecoration(
-                    labelText: '模型',
+                    labelText: 'Mô hình',
                     hintText: 'deepseek-flash, deepseek-v4-pro',
                   ),
                 ),
@@ -488,7 +488,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
                   enableSuggestions: false,
                   decoration: InputDecoration(
                     labelText: 'API Key',
-                    hintText: _keySaved ? '已保存，留空保持不变' : '粘贴 API Key',
+                    hintText: _keySaved ? 'Đã lưu, để trống giữ nguyên' : 'Dán API Key',
                   ),
                 ),
               ),
@@ -498,7 +498,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '输出模式',
+                      'Chế độ đầu ra',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -532,16 +532,16 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
             children: [
               SettingsRow(
                 icon: Icons.psychology_outlined,
-                title: '思考等级',
+                title: 'Mức suy nghĩ',
                 value:
                     _normalizeEffort(_reasoningEffort) == AiReasoningEffort.auto
-                    ? '自动'
+                    ? 'Tự động'
                     : _normalizeEffort(_reasoningEffort).label,
                 onTap: _saving ? null : _editReasoning,
               ),
               SettingsRow(
                 icon: Icons.thermostat_outlined,
-                title: '温度',
+                title: 'Nhiệt độ',
                 value: _temperature.toStringAsFixed(1),
                 onTap: _saving ? null : _editTemperature,
               ),
@@ -550,7 +550,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
           if (_formError case final error?) ...[
             const SizedBox(height: 12),
             AiInfoCard(
-              title: '还不能保存',
+              title: 'Chưa thể lưu',
               body: error,
               tone: AiStatusTone.error,
               icon: Icons.error_outline,
@@ -559,10 +559,10 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
           if (testResult != null) ...[
             const SizedBox(height: 12),
             AiInfoCard(
-              title: testResult.ok ? '连接测试通过' : '连接测试失败',
+              title: testResult.ok ? 'Kiểm tra kết nối đạt' : 'Kiểm tra kết nối thất bại',
               body: testResult.ok
                   ? '已记录 ${testResult.modelId} 的 ${testResult.outputMode.wire} 能力。'
-                  : testResult.detail ?? '未知原因',
+                  : testResult.detail ?? 'Nguyên nhân không xác định',
               tone: testResult.ok ? AiStatusTone.ok : AiStatusTone.error,
               icon: testResult.ok
                   ? Icons.check_circle_outline
@@ -575,7 +575,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(46),
             ),
-            child: Text(_saving ? '保存中' : '保存提供商'),
+            child: Text(_saving ? 'Đang lưu' : 'Lưu nhà cung cấp'),
           ),
           const SizedBox(height: 8),
           OutlinedButton(
@@ -585,7 +585,7 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
               side: BorderSide(color: palette.line),
               minimumSize: const Size.fromHeight(46),
             ),
-            child: Text(_testing ? '测试中' : '测试连接'),
+            child: Text(_testing ? 'Đang kiểm tra' : 'Kiểm tra kết nối'),
           ),
           if (!_isNew) ...[
             const SizedBox(height: 20),
@@ -593,8 +593,8 @@ class _ProviderEditPageState extends State<_ProviderEditPage> {
               children: [
                 SettingsRow(
                   icon: Icons.delete_outline,
-                  title: '删除提供商',
-                  subtitle: '同时删除 API Key',
+                  title: 'Xóa nhà cung cấp',
+                  subtitle: 'Đồng thời xóa API Key',
                   onTap: _delete,
                 ),
               ],

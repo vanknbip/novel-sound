@@ -140,7 +140,7 @@ class HotSearch {
   /// `183.8万热搜值` -> `183.8万`; anything else stays empty rather than
   /// leaking an editorial sentence into the number column.
   static String _hotValue(String attached) {
-    const suffix = '热搜值';
+    const suffix = 'Mức tìm kiếm thịnh hành';
     if (!attached.endsWith(suffix)) return '';
     return attached.substring(0, attached.length - suffix.length).trim();
   }

@@ -292,30 +292,30 @@ class ReaderParagraphMenu extends StatelessWidget {
   (String, IconData, String) _presentation(
     ReaderParagraphAction action,
   ) => switch (action) {
-    ReaderParagraphAction.copy => ('复制', LucideIcons.copy, 'copy'),
-    ReaderParagraphAction.listen => ('从本段听', LucideIcons.headphones, 'listen'),
+    ReaderParagraphAction.copy => ('Sao chép', LucideIcons.copy, 'copy'),
+    ReaderParagraphAction.listen => ('Nghe từ đoạn này', LucideIcons.headphones, 'listen'),
     ReaderParagraphAction.underline => (
-      '划线',
+      'Gạch chân',
       LucideIcons.highlighter,
       'underline',
     ),
     ReaderParagraphAction.removeUnderline => (
-      paragraphScoped ? '取消划线' : '删除划线',
+      paragraphScoped ? 'Bỏ gạch chân' : 'Xóa gạch chân',
       LucideIcons.eraser,
       'underline',
     ),
     ReaderParagraphAction.bookmark => (
-      '书签',
+      'Dấu trang',
       LucideIcons.bookmark_plus,
       'bookmark',
     ),
     ReaderParagraphAction.missedChange => (
-      '漏改了',
+      'Sót chưa sửa',
       LucideIcons.sparkles,
       'missed',
     ),
-    ReaderParagraphAction.ideas => ('段评', LucideIcons.message_square, 'ideas'),
-    ReaderParagraphAction.replace => ('替换', LucideIcons.replace, 'replace'),
+    ReaderParagraphAction.ideas => ('Bình luận đoạn', LucideIcons.message_square, 'ideas'),
+    ReaderParagraphAction.replace => ('Thay thế', LucideIcons.replace, 'replace'),
     ReaderParagraphAction.search => ('搜索', LucideIcons.search, 'search'),
     ReaderParagraphAction.aiPurify => (
       'AI 校对',
@@ -323,18 +323,18 @@ class ReaderParagraphMenu extends StatelessWidget {
       'ai-purify',
     ),
     ReaderParagraphAction.sceneIllustration => (
-      '场景插图',
+      'Hình minh họa cảnh',
       LucideIcons.image,
       'scene-illustration',
     ),
     ReaderParagraphAction.characterCard => (
-      '人物卡',
+      'Thẻ nhân vật',
       LucideIcons.user,
       'character-card',
     ),
-    ReaderParagraphAction.browser => ('浏览器', LucideIcons.globe, 'browser'),
-    ReaderParagraphAction.share => ('分享', LucideIcons.share, 'share'),
-    ReaderParagraphAction.edit => ('编辑', LucideIcons.pencil, 'edit'),
+    ReaderParagraphAction.browser => ('Trình duyệt', LucideIcons.globe, 'browser'),
+    ReaderParagraphAction.share => ('Chia sẻ', LucideIcons.share, 'share'),
+    ReaderParagraphAction.edit => ('Chỉnh sửa', LucideIcons.pencil, 'edit'),
   };
 
   Color _background(BuildContext context) {

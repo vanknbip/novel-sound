@@ -42,7 +42,7 @@ class MinimalMinePage extends StatelessWidget {
       appBar: inDesktopFrame
           ? null
           : AppBar(
-              title: const Text('我的'),
+              title: const Text('Của tôi'),
               centerTitle: false,
               backgroundColor: palette.canvas,
               surfaceTintColor: Colors.transparent,
@@ -50,7 +50,7 @@ class MinimalMinePage extends StatelessWidget {
               actions: [
                 IconButton(
                   key: const ValueKey('classic-mine-settings'),
-                  tooltip: '应用设置',
+                  tooltip: 'Cài đặt ứng dụng',
                   icon: Icon(
                     LucideIcons.settings,
                     size: 20,
@@ -71,7 +71,7 @@ class MinimalMinePage extends StatelessWidget {
                     child: Row(
                       children: [
                         Text(
-                          '我的',
+                          'Của tôi',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
@@ -81,7 +81,7 @@ class MinimalMinePage extends StatelessWidget {
                         const Spacer(),
                         IconButton(
                           key: const ValueKey('classic-mine-settings'),
-                          tooltip: '应用设置',
+                          tooltip: 'Cài đặt ứng dụng',
                           icon: Icon(
                             LucideIcons.settings,
                             size: 20,
@@ -111,17 +111,17 @@ class MinimalMinePage extends StatelessWidget {
               children: [
                 _MinimalMineRow(
                   icon: LucideIcons.chart_bar,
-                  title: '阅读统计',
+                  title: 'Thống kê đọc',
                   onTap: () => _push(context, const ReadingStatisticsPage()),
                 ),
                 _MinimalMineRow(
                   icon: LucideIcons.hard_drive_download,
-                  title: '离线缓存',
+                  title: 'Cache offline',
                   onTap: () => _showCacheChoices(context),
                 ),
                 _MinimalMineRow(
                   icon: LucideIcons.archive_restore,
-                  title: '备份与导入',
+                  title: 'Sao lưu và nhập',
                   onTap: () => _push(context, const LibraryBackupPage()),
                 ),
               ],
@@ -131,12 +131,12 @@ class MinimalMinePage extends StatelessWidget {
               children: [
                 _MinimalMineRow(
                   icon: LucideIcons.settings,
-                  title: '应用设置',
+                  title: 'Cài đặt ứng dụng',
                   onTap: () => _push(context, const SettingsPage()),
                 ),
                 _MinimalMineRow(
                   icon: LucideIcons.info,
-                  title: '关于',
+                  title: 'Giới thiệu',
                   onTap: () => _push(context, const AboutPage()),
                 ),
               ],
@@ -267,7 +267,7 @@ class MinimalReadingOverviewCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                '今日阅读',
+                'Đọc hôm nay',
                 style: TextStyle(fontSize: 12.5, color: palette.muted),
               ),
               if (showStatsLink) ...[
@@ -279,7 +279,7 @@ class MinimalReadingOverviewCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '统计详情',
+                        'Chi tiết thống kê',
                         style: TextStyle(fontSize: 12.5, color: palette.muted),
                       ),
                       const SizedBox(width: 2),
@@ -296,7 +296,7 @@ class MinimalReadingOverviewCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            todayMinutes > 0 ? formatReadingDuration(todayMinutes) : '还没开始',
+            todayMinutes > 0 ? formatReadingDuration(todayMinutes) : 'Chưa bắt đầu',
             key: const ValueKey('mine-today-minutes'),
             style: TextStyle(
               fontSize: 28,
@@ -314,22 +314,22 @@ class MinimalReadingOverviewCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _MetricCell(
-                  label: '本周',
-                  value: week > 0 ? formatReadingDuration(week) : '0 分钟',
+                  label: 'Tuần này',
+                  value: week > 0 ? formatReadingDuration(week) : '0 phút',
                 ),
               ),
               Container(width: 0.6, height: 26, color: palette.line),
               Expanded(
                 child: _MetricCell(
-                  label: '累计',
+                  label: 'Tổng cộng',
                   value: stats.totalMinutes > 0
                       ? formatReadingDuration(stats.totalMinutes)
-                      : '0 分钟',
+                      : '0 phút',
                 ),
               ),
               Container(width: 0.6, height: 26, color: palette.line),
               Expanded(
-                child: _MetricCell(label: '连续', value: '$streak 天'),
+                child: _MetricCell(label: 'Liên tục', value: '$streak ngày'),
               ),
             ],
           ),
@@ -387,7 +387,7 @@ class MinimalHeatmapCard extends StatefulWidget {
 class _MinimalHeatmapCardState extends State<MinimalHeatmapCard> {
   DateTime? _picked;
   static const _gap = 3.0;
-  static const _weekdayLabels = ['一', '', '三', '', '五', '', ''];
+  static const _weekdayLabels = ['Một', '', 'Ba', '', 'Năm', '', ''];
 
   @override
   void didUpdateWidget(MinimalHeatmapCard oldWidget) {
@@ -411,7 +411,7 @@ class _MinimalHeatmapCardState extends State<MinimalHeatmapCard> {
     final dates = readingHeatmapDates(today);
     final shown = _picked ?? today;
     final minutes = widget.stats.minutesOn(shown);
-    final duration = minutes > 0 ? formatReadingDuration(minutes) : '未阅读';
+    final duration = minutes > 0 ? formatReadingDuration(minutes) : 'Chưa đọc';
     final labelStyle = TextStyle(
       fontSize: 10,
       height: 1.2,
@@ -430,7 +430,7 @@ class _MinimalHeatmapCardState extends State<MinimalHeatmapCard> {
           Row(
             children: [
               Text(
-                '阅读热力图',
+                'Bản đồ nhiệt đọc',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -444,7 +444,7 @@ class _MinimalHeatmapCardState extends State<MinimalHeatmapCard> {
                 dates.last,
               ].indexed) ...[
                 if (i > 0) const SizedBox(width: 10),
-                Text('${date.month}月', style: labelStyle),
+                Text('Tháng ${date.month}', style: labelStyle),
               ],
             ],
           ),
@@ -517,7 +517,7 @@ class _MinimalHeatmapCardState extends State<MinimalHeatmapCard> {
           Row(
             children: [
               IconButton(
-                tooltip: '前一天',
+                tooltip: 'Ngày hôm trước',
                 visualDensity: VisualDensity.compact,
                 onPressed: canGoPrevious
                     ? () => setState(() => _picked = previous)
@@ -536,7 +536,7 @@ class _MinimalHeatmapCardState extends State<MinimalHeatmapCard> {
                 ),
               ),
               IconButton(
-                tooltip: '后一天',
+                tooltip: 'Ngày hôm sau',
                 visualDensity: VisualDensity.compact,
                 onPressed: canGoNext
                     ? () => setState(() => _picked = next)
@@ -599,7 +599,7 @@ class _MinimalHeatmapCardState extends State<MinimalHeatmapCard> {
 String _minimalDayLabel(DateTime day, DateTime today) {
   if (day == today) return '今天';
   if (day == DateTime(today.year, today.month, today.day - 1)) return '昨天';
-  return '${day.month}月${day.day}日';
+  return 'Tháng ${day.month}, ngày ${day.day}';
 }
 
 class MinimalTopBooksCard extends StatelessWidget {
@@ -630,7 +630,7 @@ class MinimalTopBooksCard extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  '读得最多',
+                  'Đọc nhiều nhất',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -731,12 +731,12 @@ Future<void> _showCacheChoices(BuildContext context) async {
   }
   await showHomeSheet<void>(
     context: context,
-    title: '离线缓存',
+    title: 'Cache offline',
     contentPadding: EdgeInsets.zero,
     children: [
       ClassicMineEntryRow(
         icon: LucideIcons.book_open,
-        label: '小说离线缓存',
+        label: 'Bộ nhớ đệm offline truyện',
         onTap: () {
           Navigator.pop(context);
           _push(context, const CachedBooksPage());
@@ -744,7 +744,7 @@ Future<void> _showCacheChoices(BuildContext context) async {
       ),
       ClassicMineEntryRow(
         icon: LucideIcons.clapperboard,
-        label: '短剧离线缓存',
+        label: 'Cache offline phim ngắn',
         onTap: () {
           Navigator.pop(context);
           _push(context, const CachedDramasPage());

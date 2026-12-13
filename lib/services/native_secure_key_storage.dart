@@ -39,7 +39,7 @@ class NativeSecureKeyStorage implements SecureKeyStorage {
 
   SecureKeyStorage get _backend =>
       _backends[defaultTargetPlatform] ??
-      (throw UnsupportedError('本机密钥库不支持 ${defaultTargetPlatform.name}'));
+      (throw UnsupportedError('Kho khóa trên máy này không hỗ trợ ${defaultTargetPlatform.name}'));
 
   @override
   Future<String?> read(String key) => _backend.read(key);

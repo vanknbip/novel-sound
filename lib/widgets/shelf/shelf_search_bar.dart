@@ -54,7 +54,7 @@ class ShelfSearchBar extends StatelessWidget {
                   isDense: true,
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(vertical: 9),
-                  hintText: '搜书名、作者、分组、标签或备注',
+                  hintText: 'Tìm tên sách, tác giả, nhóm, nhãn hoặc ghi chú',
                   hintStyle: TextStyle(fontSize: 13, color: palette.muted),
                 ),
               ),
@@ -62,7 +62,7 @@ class ShelfSearchBar extends StatelessWidget {
             if (controller.text.isNotEmpty)
               IconButton(
                 key: const Key('shelf-search-clear'),
-                tooltip: '清空搜索',
+                tooltip: 'Xóa sạch tìm kiếm',
                 visualDensity: VisualDensity.compact,
                 constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                 padding: EdgeInsets.zero,
@@ -78,7 +78,7 @@ class ShelfSearchBar extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              child: const Text('收起', style: TextStyle(fontSize: 12.5)),
+              child: const Text('Thu gọn', style: TextStyle(fontSize: 12.5)),
             ),
           ],
         ),

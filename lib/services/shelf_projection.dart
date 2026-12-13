@@ -143,7 +143,7 @@ abstract final class ShelfProjection {
     if (tokens.isEmpty) return true;
     final local = ShelfIdentity.isLocalContentKey(row.contentKey);
     final sourceLabel = local
-        ? '本地'
+        ? 'Cục bộ'
         : row.source == 'shuqi'
         ? '书旗'
         : '番茄';

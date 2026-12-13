@@ -113,7 +113,7 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
   /// 服务端标签接在其后（`gx1/n0.java:871-902`）。
   static const _fixedFilters = <_FilterOption>[
     _FilterOption(label: '全部', sort: UgcSort.smartHot),
-    _FilterOption(label: '最新', sort: UgcSort.timeDesc),
+    _FilterOption(label: 'Mới nhất', sort: UgcSort.timeDesc),
   ];
 
   int _sort = UgcSort.smartHot;
@@ -407,7 +407,7 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('评论加载失败', style: TextStyle(color: palette.muted)),
+            Text('Tải bình luận thất bại', style: TextStyle(color: palette.muted)),
             const SizedBox(height: 8),
             OutlinedButton(
               key: const ValueKey('playlet-comment-retry'),

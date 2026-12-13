@@ -35,25 +35,25 @@ class ComicReaderToolbar extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         ComicChromeButton(
-          tooltip: '阅读模式',
+          tooltip: 'Chế độ đọc',
           icon: pagedMode
               ? LucideIcons.book_open
               : LucideIcons.gallery_vertical,
           onPressed: enabled ? onReadingMode : null,
         ),
         ComicChromeButton(
-          tooltip: '刷新章节',
+          tooltip: 'Làm mới chương',
           icon: LucideIcons.refresh_cw,
           onPressed: enabled ? onReload : null,
         ),
         shelfAction,
         ComicChromeButton(
-          tooltip: '目录',
+          tooltip: 'Mục lục',
           icon: LucideIcons.list,
           onPressed: onDirectory,
         ),
         ComicChromeButton(
-          tooltip: '阅读设置',
+          tooltip: 'Cài đặt đọc',
           icon: LucideIcons.settings,
           onPressed: enabled ? onSettings : null,
         ),

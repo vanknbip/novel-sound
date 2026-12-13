@@ -91,7 +91,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
         child: Row(
           children: [
             IconButton(
-              tooltip: '返回',
+              tooltip: 'Quay lại',
               onPressed: _back,
               icon: const Icon(
                 Icons.arrow_back_ios_new,
@@ -118,7 +118,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             if (widget.showPictureInPictureButton) ...[
               IconButton(
                 key: const ValueKey('player-pip-button'),
-                tooltip: '小窗',
+                tooltip: 'Cửa sổ nhỏ',
                 constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                 visualDensity: VisualDensity.standard,
                 onPressed: widget.onEnterPictureInPicture,
@@ -131,7 +131,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             ],
             IconButton(
               key: const ValueKey('player-more-button'),
-              tooltip: '更多',
+              tooltip: 'Thêm',
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               visualDensity: VisualDensity.standard,
               onPressed: _showSettingsPanel,
@@ -149,7 +149,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
     final total = widget.episodes.length;
     final status = widget.seriesStatus;
     final meta = [
-      if (_completeCatalogue && total > 1) '全$total集',
+      if (_completeCatalogue && total > 1) 'Toàn bộ $total tập',
       if (status != null && status.isNotEmpty) status,
     ].join(' · ');
     return Column(
@@ -292,7 +292,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             if (_clearScreenAvailable)
               _screenTextButton(
                 'player-clear-screen',
-                _clearScreen ? '恢复' : '清屏',
+                _clearScreen ? 'Khôi phục' : 'Ẩn giao diện',
                 () => _setClearScreen(!_clearScreen),
               ),
             // 清屏态压掉了顶栏 ⋮，「倍速」文字又只管换档：底栏补一个
@@ -300,7 +300,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             if (_clearScreen)
               _screenTextButton(
                 'player-settings-text',
-                '设置',
+                'Cài đặt',
                 _showSettingsPanel,
               ),
           ],
@@ -342,7 +342,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
         if (_clearScreenAvailable)
           _legacyAction(
             'player-clear-screen',
-            _clearScreen ? '还原' : '清屏',
+            _clearScreen ? 'Khôi phục' : 'Ẩn giao diện',
             _clearScreen
                 ? Image.asset(
                     'assets/images/drama/legacy_restore.webp',
@@ -356,7 +356,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
         if (_clearScreen)
           _legacyAction(
             'player-settings-text',
-            '设置',
+            'Cài đặt',
             const Icon(Icons.more_vert, size: 20, color: Colors.white),
             _showSettingsPanel,
           ),
@@ -490,7 +490,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                 SizedBox(width: 4),
                 Flexible(
                   child: Text(
-                    '作者声明：内容由AI生成',
+                    'Tuyên bố của tác giả: nội dung do AI tạo',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, color: Color(0x99FFFFFF)),
@@ -545,7 +545,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    '原著《${book.title}》',
+                    'Nguyên tác 《${book.title}》',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -593,7 +593,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             child: Row(
               children: [
                 const Text(
-                  '选集',
+                  'Chọn tập',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -603,10 +603,10 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                 Expanded(
                   child: Text(
                     !_completeCatalogue
-                        ? ' · 完整目录暂不可用'
+                        ? ' · Mục lục đầy đủ tạm thời không khả dụng'
                         : widget.seriesStatus == null
                         ? ' · 全${widget.episodes.length}集'
-                        : ' · ${widget.seriesStatus} · 全${widget.episodes.length}集',
+                        : ' · ${widget.seriesStatus} · Tổng ${widget.episodes.length} tập',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -659,29 +659,29 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _transportButton(
-            '上一集',
+            'Tập trước',
             Icons.skip_previous_rounded,
             widget.currentIndex > 0
                 ? () => _selectEpisode(widget.currentIndex - 1)
                 : null,
           ),
           _transportButton(
-            '快退10秒',
+            'Tua lại 10 giây',
             Icons.replay_10,
             widget.duration > Duration.zero ? () => _seekBy(-10) : null,
           ),
           _transportButton(
-            _playbackRequested ? '暂停' : '播放',
+            _playbackRequested ? 'Tạm dừng' : 'Phát',
             _playbackRequested ? Icons.pause_rounded : Icons.play_arrow_rounded,
             _togglePlayback,
           ),
           _transportButton(
-            '快进10秒',
+            'Tua nhanh 10 giây',
             Icons.forward_10,
             widget.duration > Duration.zero ? () => _seekBy(10) : null,
           ),
           _transportButton(
-            '下一集',
+            'Tập tiếp theo',
             Icons.skip_next_rounded,
             widget.currentIndex < widget.episodes.length - 1
                 ? () => _selectEpisode(widget.currentIndex + 1)
@@ -697,11 +697,11 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             ),
             TextButton(
               onPressed: _openPanel,
-              child: const Text('选集', style: TextStyle(color: Colors.white)),
+              child: const Text('Chọn tập', style: TextStyle(color: Colors.white)),
             ),
           ],
           _transportButton(
-            _fullScreen ? '退出全屏' : '全屏',
+            _fullScreen ? 'Thoát toàn màn hình' : 'Toàn màn hình',
             _fullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
             _toggleFullScreen,
           ),
@@ -733,7 +733,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
     for (final variant in widget.qualityVariants) {
       if (variant.url == widget.currentQualityUrl) return variant.name;
     }
-    return '清晰度';
+    return 'Độ phân giải';
   }
 
   /// 横屏底条（按 B站横屏播放器重排，落位取真机实测 dp）：
@@ -835,7 +835,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                   _playbackRequested
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
-                  _playbackRequested ? '暂停' : '播放',
+                  _playbackRequested ? 'Tạm dừng' : 'Phát',
                   _togglePlayback,
                   minSize: 40,
                 ),
@@ -844,7 +844,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                   _landIconButton(
                     'landscape-next',
                     Icons.skip_next_rounded,
-                    '下一集',
+                    'Tập tiếp theo',
                     _nextEpisodeOrToast,
                     minSize: 40,
                   ),
@@ -855,7 +855,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                 // 清晰度。倍速/清晰度各自开自己的档位面板：这两项已经写在
                 // 底条上显示当前档，点它就是要换档，不该再绕进视频设置。
                 if (widget.episodes.length > 1) ...[
-                  _landText('landscape-episodes', '选集', _openPanel),
+                  _landText('landscape-episodes', 'Chọn tập', _openPanel),
                   const SizedBox(width: 20),
                 ],
                 _landText(
@@ -960,7 +960,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
       child: Semantics(
         button: true,
         // 读屏要把「第N集」念出来：卡片上真正的信息是集数，不是「下一集」。
-        label: '下一集，第${next + 1}集',
+        label: 'Tập tiếp theo, tập ${next + 1}',
         // `excludeSemantics` 会丢掉子树的全部语义（含 GestureDetector 的
         // tap action），所以激活动作必须挂在 Semantics 自己身上，否则读屏
         // 能聚焦却点不动。
@@ -1007,7 +1007,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        '下一集',
+                        'Tập tiếp theo',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -1023,7 +1023,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          '第${next + 1}集',
+                          'Tập ${next + 1}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -1068,7 +1068,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
         ignoring: !_lockVisible,
         child: Semantics(
           button: true,
-          label: _locked ? '解锁屏幕' : '锁定屏幕',
+          label: _locked ? 'Mở khóa màn hình' : 'Khóa màn hình',
           child: GestureDetector(
             key: const ValueKey('landscape-lock'),
             behavior: HitTestBehavior.opaque,
@@ -1170,7 +1170,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
       _selectEpisode(widget.currentIndex + 1);
       return;
     }
-    PlayerToast.show(context, '当前已在最后一集');
+    PlayerToast.show(context, 'Đã ở tập cuối');
   }
 }
 

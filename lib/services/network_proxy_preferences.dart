@@ -22,15 +22,15 @@ class NetworkProxyConfig {
         uri.port < 1 ||
         uri.port > 65535 ||
         RegExp(r'\s').hasMatch(input)) {
-      return '请输入带协议和端口的代理地址，如 http://127.0.0.1:7890';
+      return 'Hãy nhập địa chỉ proxy kèm giao thức và cổng, ví dụ http://127.0.0.1:7890';
     }
     if (uri.userInfo.isNotEmpty || uri.authority.contains('@')) {
-      return '请选择无需账号密码的代理端口';
+      return 'Hãy chọn cổng proxy không cần tài khoản và mật khẩu';
     }
     if ((uri.path.isNotEmpty && uri.path != '/') ||
         uri.hasQuery ||
         uri.hasFragment) {
-      return '代理地址只填写协议、主机和端口';
+      return 'Địa chỉ proxy chỉ điền giao thức, máy chủ và cổng';
     }
     return null;
   }
@@ -48,7 +48,7 @@ class NetworkProxyPreferences {
     if (raw == null) return const NetworkProxyConfig();
     final json = jsonDecode(raw);
     if (json is! Map || json['enabled'] is! bool || json['url'] is! String) {
-      throw const FormatException('核心网络代理配置损坏，请重新保存');
+      throw const FormatException('Cấu hình proxy mạng lõi bị hỏng, vui lòng lưu lại');
     }
     final config = NetworkProxyConfig(
       enabled: json['enabled'] as bool,
@@ -62,7 +62,7 @@ class NetworkProxyPreferences {
     _validate(config);
     final sp = await SharedPreferences.getInstance();
     if (!await sp.setString(key, jsonEncode(config.toJson()))) {
-      throw StateError('代理配置保存失败，请重试');
+      throw StateError('Lưu cấu hình proxy thất bại, vui lòng thử lại');
     }
   }
 

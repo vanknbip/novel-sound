@@ -20,7 +20,7 @@ class AppSearchField extends StatefulWidget {
     this.showLeading = true,
     this.trailing,
     this.autofocus = false,
-    this.clearTooltip = '清空搜索',
+    this.clearTooltip = 'Xóa sạch tìm kiếm',
   });
 
   final Key? inputKey;

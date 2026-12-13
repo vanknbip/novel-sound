@@ -600,7 +600,7 @@ class _HomeRankShelfState extends State<HomeRankShelf> {
                 return Center(
                   child: HomePressable(
                     onTap: () => _open(i),
-                    semanticLabel: '打开 ${book.title}',
+                    semanticLabel: 'Mở ${book.title}',
                     borderRadius: BorderRadius.circular(coverRadius),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -759,7 +759,7 @@ class _InfoRow extends StatelessWidget {
     final status = switch (book.creationStatus) {
       0 => '完结',
       1 => '连载中',
-      4 => '停更',
+      4 => 'Ngừng cập nhật',
       _ => '',
     };
     final meta = [
@@ -770,7 +770,7 @@ class _InfoRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: HomePressable(
         onTap: onOpen,
-        semanticLabel: '打开 ${book.title}',
+        semanticLabel: 'Mở ${book.title}',
         borderRadius: BorderRadius.circular(
           AppStyleTokens.of(context).panelRadius,
         ),
@@ -865,12 +865,12 @@ class _Pager extends StatelessWidget {
             _button(
               key: const Key('home_rank_previous'),
               icon: LucideIcons.chevron_left,
-              label: '上一本',
+              label: 'Cuốn trước',
               onTap: index > 0 ? onPrevious : null,
               palette: palette,
             ),
             Semantics(
-              label: '第 ${index + 1} 本，共 $count 本',
+              label: 'Cuốn ${index + 1}, tổng $count cuốn',
               excludeSemantics: true,
               child: HomeCode(
                 '${_pad(index + 1)} / ${_pad(count)}',
@@ -881,7 +881,7 @@ class _Pager extends StatelessWidget {
             _button(
               key: const Key('home_rank_next'),
               icon: LucideIcons.chevron_right,
-              label: '下一本',
+              label: 'Cuốn tiếp theo',
               onTap: index < count - 1 ? onNext : null,
               palette: palette,
             ),

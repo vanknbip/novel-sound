@@ -93,7 +93,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
       await action();
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '保存失败：$error');
+      aiShowSnack(context, 'Lưu thất bại: $error');
     }
   }
 
@@ -102,22 +102,22 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
     final global = _settings.global;
     final choice = await showAiChoiceDialog(
       context,
-      title: '主开关',
-      message: '继承则跟随全局开关；本书覆写只影响这本书。',
+      title: 'Công tắc chính',
+      message: 'Nếu kế thừa sẽ theo công tắc toàn cục; ghi đè cho cuốn này chỉ ảnh hưởng cuốn này.',
       options: [
         (
           key: 'inherit',
-          label: '继承全局（当前${global.enabled ? '开' : '关'}）',
+          label: 'Kế thừa toàn cục (hiện tại ${global.enabled ? 'Bật' : 'Tắt'})',
           selected: effective.sources['enabled'] != 'book',
         ),
         (
           key: 'on',
-          label: '本书强制开启',
+          label: 'Buộc bật cho cuốn này',
           selected: effective.sources['enabled'] == 'book' && effective.enabled,
         ),
         (
           key: 'off',
-          label: '本书关闭',
+          label: 'Tắt cho cuốn này',
           selected:
               effective.sources['enabled'] == 'book' && !effective.enabled,
         ),
@@ -128,7 +128,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
       final profile = _settings.provider(_settings.global.providerId);
       final agreed = await showAiConsentDialog(
         context,
-        host: profile?.host ?? '尚未配置的提供商',
+        host: profile?.host ?? 'Nhà cung cấp chưa cấu hình',
         model: _settings.global.modelId,
       );
       if (!agreed || !mounted) return;
@@ -151,11 +151,11 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
     final effective = _settings.resolve(widget.bookId);
     final choice = await showAiChoiceDialog(
       context,
-      title: '显示模式',
+      title: 'Chế độ hiển thị',
       options: [
         (
           key: 'inherit',
-          label: '继承全局',
+          label: 'Kế thừa toàn cục',
           selected: effective.sources['displayMode'] != 'book',
         ),
         for (final mode in AiDisplayMode.values)
@@ -185,12 +185,12 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
     final globalProvider = settings.provider(settings.global.providerId);
     final choice = await showAiChoiceDialog(
       context,
-      title: '提供商',
-      message: '选择本书使用的提供商；模型在下一行选择。',
+      title: 'Nhà cung cấp',
+      message: 'Chọn nhà cung cấp dùng cho sách này; mô hình chọn ở dòng tiếp theo.',
       options: [
         (
           key: '__inherit__',
-          label: '继承全局（${globalProvider?.label ?? '未配置'}）',
+          label: 'Kế thừa toàn cục (${globalProvider?.label ?? 'Chưa cấu hình'})',
           selected: effective.sources['providerId'] != 'book',
         ),
         for (final profile in providers)
@@ -214,12 +214,12 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
     final profile = settings.provider(choice);
     if (profile == null) {
       if (!mounted) return;
-      aiShowSnack(context, '提供商已不存在，请重新选择');
+      aiShowSnack(context, 'Nhà cung cấp không còn tồn tại, hãy chọn lại');
       return;
     }
     if (profile.models.isEmpty) {
       if (!mounted) return;
-      aiShowSnack(context, '该提供商还没有配置模型');
+      aiShowSnack(context, 'Nhà cung cấp này chưa cấu hình mô hình');
       return;
     }
     final currentModel = effective.sources['modelId'] == 'book'
@@ -240,20 +240,20 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
     final effective = settings.resolve(widget.bookId);
     final profile = settings.provider(effective.providerId);
     if (profile == null) {
-      aiShowSnack(context, '提供商已不存在，请重新选择');
+      aiShowSnack(context, 'Nhà cung cấp không còn tồn tại, hãy chọn lại');
       return;
     }
     final global = settings.global;
     final canInherit = effective.sources['providerId'] != 'book';
     final choice = await showAiChoiceDialog(
       context,
-      title: '模型',
+      title: 'Mô hình',
       message: profile.label,
       options: [
         if (canInherit)
           (
             key: '__inherit__',
-            label: '继承全局（${global.modelId ?? '未选择'}）',
+            label: 'Kế thừa toàn cục (${global.modelId ?? 'Chưa chọn'})',
             selected: effective.sources['modelId'] != 'book',
           ),
         for (final id in profile.models)
@@ -280,12 +280,12 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
     final resolved = _settings.resolvedPrompt(widget.bookId);
     final choice = await showAiChoiceDialog(
       context,
-      title: '本书提示词',
-      message: '当前来源：${aiSourceLabel(resolved.source)}。',
+      title: 'Prompt của cuốn này',
+      message: 'Nguồn hiện tại: ${aiSourceLabel(resolved.source)}.',
       options: [
-        (key: 'edit', label: '编辑本书提示词', selected: false),
-        (key: 'inherit', label: '恢复继承全局', selected: false),
-        (key: 'factory', label: '恢复出厂提示词（写入本书）', selected: false),
+        (key: 'edit', label: 'Chỉnh sửa prompt của cuốn này', selected: false),
+        (key: 'inherit', label: 'Khôi phục kế thừa toàn cục', selected: false),
+        (key: 'factory', label: 'Khôi phục prompt gốc (ghi vào cuốn này)', selected: false),
       ],
     );
     if (choice == null) return;
@@ -295,8 +295,8 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
         final text = await Navigator.of(context).push<String>(
           MaterialPageRoute(
             builder: (_) => AiPromptEditorPage(
-              title: '编辑本书提示词',
-              hint: '写入本书覆写，不影响其他书',
+              title: 'Chỉnh sửa prompt của cuốn này',
+              hint: 'Ghi ghi đè cho cuốn này, không ảnh hưởng sách khác',
               initial: resolved.text,
             ),
           ),
@@ -352,7 +352,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                         children: [
                           Expanded(
                             child: Text(
-                              '预校对',
+                              'Hiệu đính trước',
                               style: TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w600,
@@ -370,10 +370,10 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                       SettingsGroupCard(
                         children: [
                           SettingsRow(
-                            title: '开启预校对',
+                            title: 'Bật hiệu đính trước',
                             trailing: SettingsSwitch(
                               value: effective.prefetchEnabled,
-                              semanticLabel: '开启预校对',
+                              semanticLabel: 'Bật hiệu đính trước',
                               onChanged: (value) async {
                                 await _run(
                                   () => _settings.setBookOverride(
@@ -387,9 +387,9 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                             ),
                           ),
                           SettingsRow(
-                            title: '范围',
+                            title: 'Phạm vi',
                             value:
-                                '${effective.maxPrefetchChapters.clamp(1, 3)} 章',
+                                '${effective.maxPrefetchChapters.clamp(1, 3)} chương',
                             onTap: () => _pickPrefetchRange(
                               context,
                               effective.maxPrefetchChapters.clamp(1, 3),
@@ -397,7 +397,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                             ),
                           ),
                           SettingsRow(
-                            title: '触发点',
+                            title: 'Điểm kích hoạt',
                             value:
                                 '${(effective.prefetchTriggerRatio * 100).round().clamp(0, 90)}%',
                             onTap: () => _pickPrefetchTrigger(
@@ -428,7 +428,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                           });
                           setSheet(() {});
                         },
-                        child: const Text('恢复继承全局'),
+                        child: const Text('Khôi phục kế thừa toàn cục'),
                       ),
                     ],
                   ),
@@ -454,7 +454,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
   ) async {
     final choice = await showAiChoiceDialog(
       context,
-      title: '范围',
+      title: 'Phạm vi',
       options: [
         for (final count in const [1, 2, 3])
           (key: '$count', label: '$count 章', selected: count == current),
@@ -481,7 +481,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
   ) async {
     final choice = await showAiChoiceDialog(
       context,
-      title: '触发点',
+      title: 'Điểm kích hoạt',
       options: [
         for (final percent in const [0, 25, 50, 75, 90])
           (key: '$percent', label: '$percent%', selected: percent == current),
@@ -510,14 +510,14 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
         final sources = effective.sources;
         final resolvedPrompt = _settings.resolvedPrompt(widget.bookId);
         final prefetch = effective.prefetchEnabled
-            ? '${effective.maxPrefetchChapters} 章 / '
+            ? '${effective.maxPrefetchChapters} chương / '
                   '${aiFormatPercent(effective.prefetchTriggerRatio)}'
-            : '已关闭';
+            : 'Đã tắt';
         return SettingsScaffold(
-          title: '本书 AI 阅读优化',
+          title: 'Tối ưu đọc bằng AI cho cuốn này',
           actions: [
             IconButton(
-              tooltip: '全局 AI 阅读优化',
+              tooltip: 'Tối ưu đọc bằng AI toàn cục',
               icon: const Icon(Icons.tune_outlined),
               onPressed: () => Navigator.of(context).push<void>(
                 MaterialPageRoute(builder: (_) => const AiSettingsPage()),
@@ -562,7 +562,7 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            '${effective.enabled ? '开启' : '关闭'}，'
+                            '${effective.enabled ? 'Bật' : 'Đóng'},'
                             '${_modeLabel(effective.displayMode)}',
                             style: TextStyle(
                               fontSize: 12.5,
@@ -576,52 +576,52 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                 ),
               ),
               const SizedBox(height: 16),
-              const SettingsSectionHeader(title: '本书设置'),
+              const SettingsSectionHeader(title: 'Cài đặt cuốn này'),
               const SizedBox(height: 8),
               SettingsGroupCard(
                 children: [
                   SettingsRow(
                     icon: Icons.power_settings_new,
-                    title: '主开关',
-                    subtitle: effective.enabled ? '开' : '关',
+                    title: 'Công tắc chính',
+                    subtitle: effective.enabled ? 'Bật' : 'Tắt',
                     trailing: aiSourceTrailing(context, sources['enabled']),
                     onTap: _pickEnabled,
                   ),
                   SettingsRow(
                     icon: Icons.visibility_outlined,
-                    title: '显示模式',
+                    title: 'Chế độ hiển thị',
                     subtitle: _modeLabel(effective.displayMode),
                     trailing: aiSourceTrailing(context, sources['displayMode']),
                     onTap: _pickDisplayMode,
                   ),
                   SettingsRow(
                     icon: Icons.dns_outlined,
-                    title: '提供商',
+                    title: 'Nhà cung cấp',
                     subtitle:
                         _settings.provider(effective.providerId)?.label ??
-                        '未配置',
+                        'Chưa cấu hình',
                     trailing: aiSourceTrailing(context, sources['providerId']),
                     onTap: _pickProvider,
                   ),
                   SettingsRow(
                     icon: Icons.memory,
-                    title: '模型',
-                    subtitle: effective.modelId ?? '未选择',
+                    title: 'Mô hình',
+                    subtitle: effective.modelId ?? 'Chưa chọn',
                     trailing: aiSourceTrailing(context, sources['modelId']),
                     onTap: _pickModel,
                   ),
                   SettingsRow(
                     icon: Icons.article_outlined,
-                    title: '提示词',
+                    title: 'Prompt',
                     subtitle: resolvedPrompt.source == 'builtin'
                         ? '默认（保守校对）'
-                        : '本书自定义',
+                        : 'Tùy chỉnh cho cuốn này',
                     trailing: aiSourceTrailing(context, resolvedPrompt.source),
                     onTap: _promptActions,
                   ),
                   SettingsRow(
                     icon: Icons.download_for_offline_outlined,
-                    title: '预校对',
+                    title: 'Hiệu đính trước',
                     subtitle: prefetch,
                     trailing: aiSourceTrailing(
                       context,
@@ -633,8 +633,8 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                   SettingsRow(
                     key: const ValueKey('ai_book_proofread_entry'),
                     icon: Icons.fact_check_outlined,
-                    title: '全本校对',
-                    subtitle: '从第一章逐章校对整本，可随时停止',
+                    title: 'Hiệu đính toàn bộ sách',
+                    subtitle: 'Hiệu đính cả cuốn từng chương từ chương đầu tiên, có thể dừng bất cứ lúc nào',
                     onTap: () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
                         builder: (_) => AiBookProofreadPage(
@@ -648,10 +648,10 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                   ),
                   SettingsRow(
                     icon: Icons.toll_outlined,
-                    title: '预算',
+                    title: 'Ngân sách',
                     value:
                         '${aiFormatTokens(_settings.global.bookTokenLimit)} tokens / '
-                        '${_settings.global.bookRequestLimit} 次',
+                        '${_settings.global.bookRequestLimit} lần',
                     onTap: () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
                         builder: (_) => AiUsagePage(
@@ -665,16 +665,16 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                 ],
               ),
               const SizedBox(height: 16),
-              const SettingsSectionHeader(title: '本书反馈'),
+              const SettingsSectionHeader(title: 'Phản hồi về cuốn này'),
               const SizedBox(height: 8),
               SettingsGroupCard(
                 children: [
                   SettingsRow(
                     icon: Icons.record_voice_over_outlined,
-                    title: '校对反馈',
+                    title: 'Phản hồi hiệu đính',
                     value: _statsLoading
-                        ? '统计中'
-                        : '$_activeCases 条，$_activeProtections 条保护',
+                        ? 'Đang thống kê'
+                        : '$_activeCases mục, $_activeProtections mục bảo vệ',
                     onTap: () async {
                       await Navigator.of(context).push<void>(
                         MaterialPageRoute(
@@ -690,8 +690,8 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                   ),
                   SettingsRow(
                     icon: Icons.science_outlined,
-                    title: '提示词候选',
-                    value: '查看',
+                    title: 'Prompt ứng viên',
+                    value: 'Xem',
                     onTap: () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
                         builder: (_) => AiPromptCandidatePage(
@@ -703,8 +703,8 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
                   ),
                   SettingsRow(
                     icon: Icons.fact_check_outlined,
-                    title: '试验结果',
-                    value: '查看',
+                    title: 'Kết quả thử nghiệm',
+                    value: 'Xem',
                     onTap: () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
                         builder: (_) => AiTrialPage(
@@ -718,14 +718,14 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
               ),
               if (widget.bookId.startsWith('local_')) ...[
                 const SizedBox(height: 16),
-                const SettingsSectionHeader(title: '本地书'),
+                const SettingsSectionHeader(title: 'Sách cục bộ'),
                 const SizedBox(height: 8),
                 SettingsGroupCard(
                   children: [
                     SettingsRow(
                       icon: Icons.link_outlined,
-                      title: '本地书待绑定',
-                      value: _statsLoading ? '检查中' : '$_pendingBindings 条',
+                      title: 'Sách cục bộ chờ liên kết',
+                      value: _statsLoading ? 'Đang kiểm tra' : '$_pendingBindings mục',
                       onTap: () => Navigator.of(context).push<void>(
                         MaterialPageRoute(
                           builder: (_) => AiLocalRebindPage(
@@ -746,8 +746,8 @@ class _AiBookSettingsPageState extends State<AiBookSettingsPage> {
   }
 
   static String _modeLabel(AiDisplayMode mode) => switch (mode) {
-    AiDisplayMode.original => '原文',
+    AiDisplayMode.original => 'Văn bản gốc',
     AiDisplayMode.customOnly => '仅自定义替换',
-    AiDisplayMode.aiOptimized => 'AI 优化',
+    AiDisplayMode.aiOptimized => 'Tối ưu AI',
   };
 }

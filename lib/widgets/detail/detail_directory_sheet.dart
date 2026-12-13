@@ -151,7 +151,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                       children: [
                         Expanded(
                           child: Text(
-                            '目录',
+                            'Mục lục',
                             style: TextStyle(
                               color: palette.ink,
                               fontSize: 25,
@@ -161,7 +161,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                         ),
                         IconButton(
                           key: const Key('detail_directory_close'),
-                          tooltip: '关闭目录',
+                          tooltip: 'Đóng mục lục',
                           onPressed: () => Navigator.pop(context),
                           style: IconButton.styleFrom(
                             backgroundColor: palette.soft,
@@ -175,7 +175,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                     Text(
                       hasCompleteEpisodeCatalogue(widget.chapters)
                           ? '共 ${widget.chapters.length} ${widget.chapterUnit}'
-                          : '完整目录暂不可用',
+                          : 'Mục lục đầy đủ tạm thời không khả dụng',
                       style: TextStyle(color: palette.muted, fontSize: 12),
                     ),
                     const SizedBox(height: 20),
@@ -208,7 +208,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                         suffixIcon: _search.text.isEmpty
                             ? null
                             : IconButton(
-                                tooltip: '清空搜索',
+                                tooltip: 'Xóa sạch tìm kiếm',
                                 onPressed: _clearSearch,
                                 icon: Icon(
                                   LucideIcons.x,
@@ -268,8 +268,8 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                         Expanded(
                           child: Text(
                             _search.text.trim().isEmpty
-                                ? '全部章节'
-                                : '找到 ${_visible.length} ${widget.chapterUnit}',
+                                ? 'Tất cả chương'
+                                : 'Tìm thấy ${_visible.length} ${widget.chapterUnit}',
                             style: TextStyle(
                               color: palette.muted,
                               fontSize: 12,
@@ -293,7 +293,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                             size: 16,
                           ),
                           label: Text(
-                            _reversed ? '倒序' : '正序',
+                            _reversed ? 'Thứ tự ngược' : 'Thứ tự tăng dần',
                             style: const TextStyle(fontSize: 12),
                           ),
                         ),
@@ -315,13 +315,13 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                       Icon(LucideIcons.search, color: palette.muted, size: 30),
                       const SizedBox(height: 14),
                       Text(
-                        '没有找到匹配章节',
+                        'Không tìm thấy chương khớp',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: palette.ink, fontSize: 16),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '换个名称，或输入章节序号',
+                        'Đổi tên, hoặc nhập số thứ tự chương',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: palette.muted, fontSize: 12),
                       ),
@@ -330,7 +330,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                         style: TextButton.styleFrom(
                           foregroundColor: palette.accentText,
                         ),
-                        child: const Text('清空搜索'),
+                        child: const Text('Xóa sạch tìm kiếm'),
                       ),
                     ],
                   ),

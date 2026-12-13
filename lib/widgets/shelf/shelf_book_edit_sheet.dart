@@ -53,22 +53,22 @@ Future<ShelfQuickAction?> showShelfBookQuickActions(
             ListTile(
               key: const Key('shelf-quick-pin'),
               leading: Icon(pinned ? LucideIcons.pin_off : LucideIcons.pin),
-              title: Text(pinned ? '取消置顶' : '置顶到书架顶部'),
+              title: Text(pinned ? 'Bỏ ghim' : 'Ghim lên đầu kệ sách'),
               onTap: () =>
                   Navigator.pop(sheetContext, ShelfQuickAction.pinToggle),
             ),
             ListTile(
               key: const Key('shelf-quick-edit'),
               leading: const Icon(LucideIcons.pencil),
-              title: const Text('编辑书籍信息'),
-              subtitle: const Text('修改书名、作者、封面、标签、分组与备注'),
+              title: const Text('Chỉnh sửa thông tin sách'),
+              subtitle: const Text('Chỉnh sửa tên sách, tác giả, bìa, thẻ, nhóm và ghi chú'),
               onTap: () =>
                   Navigator.pop(sheetContext, ShelfQuickAction.editInfo),
             ),
             ListTile(
               key: const Key('shelf-quick-category'),
               leading: const Icon(LucideIcons.folder),
-              title: const Text('移至分类'),
+              title: const Text('Chuyển đến thể loại'),
               onTap: () =>
                   Navigator.pop(sheetContext, ShelfQuickAction.moveCategory),
             ),
@@ -79,7 +79,7 @@ Future<ShelfQuickAction?> showShelfBookQuickActions(
                 color: ShelfTokens.deleteRed,
               ),
               title: const Text(
-                '移出书架',
+                'Gỡ khỏi kệ sách',
                 style: TextStyle(color: ShelfTokens.deleteRed),
               ),
               onTap: () => Navigator.pop(sheetContext, ShelfQuickAction.remove),
@@ -241,12 +241,12 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
         _pickedCoverBytes = picked.bytes;
         _pickedCoverExtension = picked.extension;
         _coverCleared = false;
-        _cover.text = '本地图片（已选择）';
+        _cover.text = 'Ảnh cục bộ (đã chọn)';
       });
     } catch (error) {
       if (mounted) {
         setState(() {
-          _error = error is FormatException ? error.message : '选取封面失败，请重试';
+          _error = error is FormatException ? error.message : 'Chọn bìa thất bại, hãy thử lại';
         });
       }
     } finally {
@@ -266,7 +266,7 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
   void _save() {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      setState(() => _error = '书名不能为空');
+      setState(() => _error = 'Tên sách không được để trống');
       return;
     }
     final author = _author.text.trim();
@@ -365,7 +365,7 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                   children: [
                     const Expanded(
                       child: Text(
-                        '编辑书籍信息',
+                        'Chỉnh sửa thông tin sách',
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
@@ -374,13 +374,13 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                     ),
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('取消'),
+                      child: const Text('Hủy'),
                     ),
                     const SizedBox(width: 4),
                     FilledButton(
                       key: const Key('book-edit-save'),
                       onPressed: _save,
-                      child: const Text('保存'),
+                      child: const Text('Lưu'),
                     ),
                   ],
                 ),
@@ -429,12 +429,12 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                                 key: const Key('book-edit-pick-cover'),
                                 onPressed: _pickingCover ? null : _pickCover,
                                 icon: const Icon(LucideIcons.image, size: 15),
-                                label: Text(_pickingCover ? '选取中…' : '本地封面'),
+                                label: Text(_pickingCover ? 'Đang chọn…' : 'Bìa cục bộ'),
                               ),
                               TextButton(
                                 key: const Key('book-edit-clear-cover'),
                                 onPressed: _clearCover,
-                                child: const Text('恢复默认'),
+                                child: const Text('Khôi phục mặc định'),
                               ),
                             ],
                           ),
@@ -455,7 +455,7 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                             },
                             decoration: const InputDecoration(
                               isDense: true,
-                              labelText: '封面链接或路径',
+                              labelText: 'Liên kết hoặc đường dẫn bìa',
                               border: OutlineInputBorder(),
                             ),
                           ),
@@ -470,7 +470,7 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                   controller: _title,
                   decoration: const InputDecoration(
                     isDense: true,
-                    labelText: '书名',
+                    labelText: 'Tên sách',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -480,7 +480,7 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                   controller: _author,
                   decoration: const InputDecoration(
                     isDense: true,
-                    labelText: '作者',
+                    labelText: 'Tác giả',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -490,7 +490,7 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                   controller: _tags,
                   decoration: const InputDecoration(
                     isDense: true,
-                    labelText: '标签（用顿号或逗号分隔）',
+                    labelText: 'Nhãn (phân tách bằng dấu 、 hoặc dấu phẩy)',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -502,7 +502,7 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                   maxLines: 4,
                   decoration: const InputDecoration(
                     isDense: true,
-                    labelText: '简介',
+                    labelText: 'Giới thiệu',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -514,14 +514,14 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                   maxLines: 3,
                   decoration: const InputDecoration(
                     isDense: true,
-                    labelText: '书架备注（可用于架内搜索）',
+                    labelText: 'Ghi chú kệ sách (có thể dùng để tìm kiếm trong kệ)',
                     border: OutlineInputBorder(),
                   ),
                 ),
                 if (groupStore.isReady) ...[
                   const SizedBox(height: 12),
                   Text(
-                    '所属分组',
+                    'Nhóm thuộc về',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -555,8 +555,8 @@ class _ShelfBookEditSheetState extends State<_ShelfBookEditSheet> {
                 SwitchListTile(
                   key: const Key('book-edit-pin-switch'),
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('置顶到书架顶部'),
-                  subtitle: const Text('始终排在未置顶书籍之前，不受排序方式影响'),
+                  title: const Text('Ghim lên đầu kệ sách'),
+                  subtitle: const Text('Luôn xếp trước sách chưa ghim, không bị ảnh hưởng bởi cách sắp xếp'),
                   value: _pinned,
                   onChanged: (value) => setState(() => _pinned = value),
                 ),

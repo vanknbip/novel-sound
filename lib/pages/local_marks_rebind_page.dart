@@ -84,7 +84,7 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
 
   Future<void> _pickAndBind(PendingLocalBookMarks pending) async {
     if (_localBooks.isEmpty) {
-      _snack('请先在书架导入对应的本地 TXT / EPUB 书籍');
+      _snack('Hãy nhập sách TXT / EPUB cục bộ tương ứng vào kệ sách trước');
       return;
     }
     final sorted = [..._localBooks]
@@ -110,7 +110,7 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                   child: Text(
-                    '选择目标本地书',
+                    'Chọn sách cục bộ đích',
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
@@ -121,8 +121,8 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
                   child: Text(
-                    '待绑定：${pending.displayTitle}'
-                    '${pending.chapterCount > 0 ? '（${pending.chapterCount} 章）' : ''}',
+                    'Chờ liên kết: ${pending.displayTitle}'
+                    '${pending.chapterCount > 0 ? '(${pending.chapterCount} chương)' : ''}',
                     style: TextStyle(fontSize: 12.5, color: palette.muted),
                   ),
                 ),
@@ -137,7 +137,7 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                       );
                       final detail = [
                         if (book.format.isNotEmpty) book.format.toUpperCase(),
-                        '${book.chapters.length} 章',
+                        '${book.chapters.length} chương',
                         if (book.author.isNotEmpty) book.author,
                       ].join(' · ');
                       return ListTile(
@@ -190,12 +190,12 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
     if (picked == null || !mounted) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '绑定到「${picked.title}」？',
+      title: 'Gắn với “${picked.title}”?',
       message:
-          '将把 ${pending.bookmarks.length} 个书签、'
-          '${pending.underlineCount} 条划线绑定到本机已导入的「${picked.title}」。'
-          '已存在的同位置记录会保留。',
-      confirmLabel: '确认绑定',
+          'Sẽ đưa ${pending.bookmarks.length} dấu trang,'
+          '${pending.underlineCount} gạch chân liên kết với「${picked.title}」đã nhập trên máy này.'
+          'Bản ghi cùng vị trí đã tồn tại sẽ được giữ lại.',
+      confirmLabel: 'Xác nhận liên kết',
     );
     if (!confirmed || !mounted) return;
     setState(() => _busyBookId = pending.sourceBookId);
@@ -211,12 +211,12 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
           ? '（跳过 ${result.skipped} 条章节不匹配记录）'
           : '';
       _snack(
-        '已绑定：新增 ${result.bookmarks} 个书签、${result.underlines} 条划线$skippedNote',
+        'Đã liên kết: thêm ${result.bookmarks} dấu trang, ${result.underlines} gạch chân$skippedNote',
       );
       await _load();
     } catch (error) {
       if (!mounted) return;
-      _snack('绑定失败：$error');
+      _snack('Gắn kết thất bại: $error');
     } finally {
       if (mounted) setState(() => _busyBookId = null);
     }
@@ -225,22 +225,22 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
   Future<void> _delete(PendingLocalBookMarks pending) async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '删除这条待绑定记录？',
+      title: 'Xóa bản ghi chờ liên kết này?',
       message:
-          '「${pending.displayTitle}」的 ${pending.bookmarks.length} 个书签与 '
-          '${pending.underlineCount} 条划线将被删除，不可恢复。',
-      confirmLabel: '删除',
+          '「${pending.displayTitle}」 có ${pending.bookmarks.length} dấu trang và '
+          '${pending.underlineCount} gạch chân sẽ bị xóa, không thể khôi phục.',
+      confirmLabel: 'Xóa',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
     try {
       await _pendingStore.delete(pending.sourceBookId);
       if (!mounted) return;
-      _snack('已删除待绑定记录');
+      _snack('Đã xóa bản ghi chờ liên kết');
       await _load();
     } catch (error) {
       if (!mounted) return;
-      _snack('删除失败：$error');
+      _snack('Xóa thất bại: $error');
     }
   }
 
@@ -248,28 +248,28 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
     if (_pending.isEmpty) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '清空全部待绑定记录？',
-      message: '共 ${_pending.length} 本本地书的待绑定标记，删除后不可恢复。',
-      confirmLabel: '全部删除',
+      title: 'Xóa sạch toàn bộ bản ghi chờ liên kết?',
+      message: 'Tổng cộng dấu liên kết chờ xử lý của ${_pending.length} cuốn sách trên máy, sau khi xóa không thể khôi phục.',
+      confirmLabel: 'Xóa tất cả',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
     try {
       await _pendingStore.clear();
       if (!mounted) return;
-      _snack('已清空待绑定记录');
+      _snack('Đã xóa sạch bản ghi chờ liên kết');
       await _load();
     } catch (error) {
       if (!mounted) return;
-      _snack('删除失败：$error');
+      _snack('Xóa thất bại: $error');
     }
   }
 
   String _subtitle(PendingLocalBookMarks item) {
     final parts = <String>[
-      '${item.bookmarks.length} 个书签 · ${item.underlineCount} 条划线',
+      '${item.bookmarks.length} dấu trang · ${item.underlineCount} gạch chân',
       if (item.format.isNotEmpty) item.format.toUpperCase(),
-      if (item.chapterCount > 0) '${item.chapterCount} 章',
+      if (item.chapterCount > 0) '${item.chapterCount} chương',
     ];
     return parts.join(' · ');
   }
@@ -278,7 +278,7 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     return SettingsScaffold(
-      title: '本地书待绑定标记',
+      title: 'Dấu sách cục bộ chờ liên kết',
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
@@ -289,7 +289,7 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      '待绑定记录读取失败',
+                      'Đọc bản ghi chờ liên kết thất bại',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -318,8 +318,8 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                       children: [
                         SettingsRow(
                           icon: LucideIcons.circle_check,
-                          title: '没有待绑定的本地书标记',
-                          subtitle: '恢复包含本地电子书的备份后，未匹配的书签和划线会出现在这里。',
+                          title: 'Không có dấu hiệu sách cục bộ nào chờ liên kết',
+                          subtitle: 'Sau khi khôi phục bản sao lưu chứa sách điện tử local, dấu trang và gạch chân chưa khớp sẽ xuất hiện tại đây.',
                         ),
                       ],
                     ),
@@ -330,14 +330,14 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                       children: [
                         SettingsRow(
                           icon: LucideIcons.info,
-                          title: '本机尚未导入本地电子书',
-                          subtitle: '请先在书架导入对应的 TXT / EPUB 文件，再回到这里绑定。',
+                          title: 'Máy này chưa nhập sách điện tử cục bộ',
+                          subtitle: 'Hãy nhập tệp TXT / EPUB tương ứng vào kệ sách trước, rồi quay lại đây để liên kết.',
                         ),
                       ],
                     ),
                     const SizedBox(height: 16),
                   ],
-                  const SettingsSectionHeader(title: '待绑定本地书'),
+                  const SettingsSectionHeader(title: 'Sách local chờ liên kết'),
                   const SizedBox(height: 8),
                   SettingsGroupCard(
                     children: [
@@ -367,10 +367,10 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                                       onPressed: _localBooks.isEmpty
                                           ? null
                                           : () => _pickAndBind(item),
-                                      child: const Text('绑定'),
+                                      child: const Text('Gắn kết'),
                                     ),
                                     IconButton(
-                                      tooltip: '删除待绑定记录',
+                                      tooltip: 'Xóa bản ghi chờ liên kết',
                                       icon: Icon(
                                         LucideIcons.trash,
                                         size: 18,
@@ -386,7 +386,7 @@ class _LocalMarksRebindPageState extends State<LocalMarksRebindPage> {
                   const SizedBox(height: 12),
                   TextButton(
                     onPressed: _deleteAll,
-                    child: const Text('清空全部待绑定记录'),
+                    child: const Text('Xóa sạch toàn bộ bản ghi chờ liên kết'),
                   ),
                 ],
               ],

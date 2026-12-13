@@ -37,35 +37,35 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
         context: context,
         barrierDismissible: false,
         builder: (context) => AlertDialog(
-          title: const Text('核心库已验证'),
-          content: const Text('请选择导入核心何时生效。当前运行中的核心不会被替换。'),
+          title: const Text('Thư viện lõi đã được xác minh'),
+          content: const Text('Hãy chọn thời điểm lõi nhập có hiệu lực. Lõi đang chạy sẽ không bị thay thế.'),
           actions: [
             TextButton(
               onPressed: () =>
                   Navigator.pop(context, _CoreActivationChoice.nextLaunch),
-              child: const Text('下次打开时生效'),
+              child: const Text('Có hiệu lực khi mở lần sau'),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.pop(context, _CoreActivationChoice.restart),
-              child: const Text('立即重启生效'),
+              child: const Text('Khởi động lại ngay để áp dụng'),
             ),
           ],
         ),
       );
       if (!mounted || choice == null) return;
       if (choice == _CoreActivationChoice.nextLaunch) {
-        _showMessage('已保存导入核心，下次打开 App 时生效');
+        _showMessage('Đã lưu lõi được nhập, có hiệu lực khi mở App lần sau');
         return;
       }
       final restarted = await _manager.restartNow();
       if (!restarted && mounted) {
-        _showMessage('当前平台无法安全自动重启，导入核心将在下次打开时生效');
+        _showMessage('Nền tảng hiện tại không thể tự khởi động lại an toàn, lõi đã nhập sẽ có hiệu lực khi mở lần sau');
       }
     } on CoreLibraryImportException catch (error) {
       if (mounted) _showMessage(error.message);
     } catch (_) {
-      if (mounted) _showMessage('导入核心库失败，请选择正确的平台文件');
+      if (mounted) _showMessage('Nhập thư viện lõi thất bại, vui lòng chọn đúng tệp nền tảng');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -76,9 +76,9 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
     setState(() => _busy = true);
     try {
       await _manager.restoreBundledCore();
-      if (mounted) _showMessage('已恢复内置核心，下次打开 App 时生效');
+      if (mounted) _showMessage('Đã khôi phục lõi tích hợp sẵn, có hiệu lực khi mở App lần sau');
     } catch (_) {
-      if (mounted) _showMessage('恢复内置核心失败，请稍后重试');
+      if (mounted) _showMessage('Khôi phục lõi tích hợp thất bại, vui lòng thử lại sau');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -96,7 +96,7 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
       valueListenable: _manager.state,
       builder: (context, state, _) {
         final page = SettingsScaffold(
-          title: '核心库',
+          title: 'Thư viện lõi',
           showBack: Navigator.of(context).canPop(),
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
@@ -106,34 +106,34 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
                   SettingsRow(
                     icon: CupertinoIcons.square_stack_3d_up,
                     iconTile: true,
-                    title: '当前核心',
+                    title: 'Lõi hiện tại',
                     subtitle: state.version == null
                         ? state.activeSourceLabel
                         : '${state.activeSourceLabel} · ${state.version}',
-                    trailing: state.pendingRestart ? const Text('待重启') : null,
+                    trailing: state.pendingRestart ? const Text('Chờ khởi động lại') : null,
                   ),
                   if (state.pendingRestart)
                     SettingsRow(
                       icon: LucideIcons.info,
                       iconTile: true,
-                      title: '已验证导入核心',
-                      subtitle: '选择“立即重启生效”或下次打开时生效后才会启用',
+                      title: 'Đã xác thực lõi được nhập',
+                      subtitle: 'Chỉ bật sau khi chọn “Khởi động lại ngay để có hiệu lực” hoặc có hiệu lực khi mở lần sau',
                       showChevron: false,
                     ),
                   if (!isIOSPlatform)
                     SettingsRow(
                       icon: CupertinoIcons.folder_badge_plus,
                       iconTile: true,
-                      title: _busy ? '正在校验…' : '导入核心库',
-                      subtitle: '按本机平台、架构、接口和加载能力校验',
+                      title: _busy ? 'Đang kiểm tra…' : 'Thư viện lõi được nhập',
+                      subtitle: 'Kiểm tra theo nền tảng, kiến trúc, giao diện và khả năng tải của máy này',
                       onTap: _busy ? null : _import,
                     ),
                   if (state.source == CoreLibrarySource.imported)
                     SettingsRow(
                       icon: CupertinoIcons.arrow_counterclockwise,
                       iconTile: true,
-                      title: '恢复内置核心',
-                      subtitle: '停用并删除已导入核心文件',
+                      title: 'Khôi phục lõi tích hợp',
+                      subtitle: 'Tắt và xóa tệp lõi đã nhập',
                       onTap: _busy ? null : _restore,
                     ),
                 ],
@@ -141,8 +141,8 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
               SizedBox(height: isWindowsDesktop ? 14 : 16),
               Text(
                 isIOSPlatform
-                    ? 'iOS 核心随 App 静态链接，不支持导入或运行时更换。更新核心需安装新版 App。'
-                    : '导入核心只保存在 App 私有目录。macOS 若被系统签名策略拒绝，系统会保留内置核心。',
+                    ? 'Lõi iOS được liên kết tĩnh với App, không hỗ trợ nhập hoặc thay đổi khi chạy. Để cập nhật lõi, cần cài bản App mới.'
+                    : 'Lõi được nhập chỉ lưu trong thư mục riêng của App. Nếu macOS bị chính sách chữ ký hệ thống từ chối, hệ thống sẽ giữ lõi tích hợp sẵn.',
                 style: TextStyle(
                   color: HomePalette.of(context).muted,
                   fontSize: 12,

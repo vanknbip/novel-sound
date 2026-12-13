@@ -40,7 +40,7 @@ class DramaPullRefreshHint extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  value >= trigger ? '正在刷新内容' : '下拉刷新内容',
+                  value >= trigger ? 'Đang làm mới nội dung' : 'Kéo xuống để làm mới nội dung',
                   style: TextStyle(fontSize: 16, color: color),
                 ),
                 const SizedBox(width: 8),

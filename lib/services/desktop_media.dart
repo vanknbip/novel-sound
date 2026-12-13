@@ -92,7 +92,7 @@ Map<String, Object> desktopOpenFailure(int playerId, Object error) {
         'error=${error.runtimeType}: $error',
   );
   return {
-    'message': '媒体加载失败，请检查网络或重试',
+    'message': 'Tải phương tiện thất bại, vui lòng kiểm tra mạng hoặc thử lại',
     'errorCode': ?failure?.errorCode,
     'httpStatusCode': ?failure?.httpStatus,
   };

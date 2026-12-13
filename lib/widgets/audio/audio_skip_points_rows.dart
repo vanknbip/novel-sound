@@ -33,7 +33,7 @@ class AudioSkipPointsRows extends StatelessWidget {
           palette: palette,
           key: const Key('audio_skip_intro'),
           icon: LucideIcons.skip_forward,
-          title: '跳过片头',
+          title: 'Bỏ qua đoạn mở đầu',
           seconds: points.introSeconds,
           onPicked: (value) => onChanged(
             AudioSkipPoints(
@@ -47,7 +47,7 @@ class AudioSkipPointsRows extends StatelessWidget {
           palette: palette,
           key: const Key('audio_skip_outro'),
           icon: LucideIcons.skip_back,
-          title: '跳过片尾',
+          title: 'Bỏ qua đoạn kết thúc',
           seconds: points.outroSeconds,
           onPicked: (value) => onChanged(
             AudioSkipPoints(
@@ -135,7 +135,7 @@ class AudioSkipPointsRows extends StatelessWidget {
                   onTap: () => Navigator.pop(context, value),
                 ),
               ListTile(
-                title: const Text('自定义秒数'),
+                title: const Text('Số giây tùy chỉnh'),
                 subtitle: options.contains(current) ? null : Text('$current 秒'),
                 trailing: options.contains(current)
                     ? null
@@ -172,7 +172,7 @@ class AudioSkipPointsRows extends StatelessWidget {
         }
 
         return AlertDialog(
-          title: Text('$title（秒）'),
+          title: Text('$title (giây)'),
           scrollable: true,
           content: Form(
             key: formKey,
@@ -182,15 +182,15 @@ class AudioSkipPointsRows extends StatelessWidget {
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.done,
               decoration: const InputDecoration(
-                labelText: '秒数',
-                helperText: '0–$_maxSeconds 秒，0 表示不跳过',
-                suffixText: '秒',
+                labelText: 'Số giây',
+                helperText: '0–$_maxSeconds giây, 0 nghĩa là không bỏ qua',
+                suffixText: 'Giây',
               ),
               onChanged: (value) => input = value,
               validator: (value) {
                 final seconds = int.tryParse(value?.trim() ?? '');
                 if (seconds == null || seconds < 0 || seconds > _maxSeconds) {
-                  return '请输入 0–$_maxSeconds 的整数';
+                  return 'Hãy nhập số nguyên từ 0–$_maxSeconds';
                 }
                 return null;
               },
@@ -200,9 +200,9 @@ class AudioSkipPointsRows extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('取消'),
+              child: const Text('Hủy'),
             ),
-            TextButton(onPressed: submit, child: const Text('确定')),
+            TextButton(onPressed: submit, child: const Text('Xác nhận')),
           ],
         );
       },

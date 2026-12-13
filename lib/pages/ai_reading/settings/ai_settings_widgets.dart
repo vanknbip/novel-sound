@@ -11,11 +11,11 @@ import '../../../widgets/home/home_design.dart';
 
 String aiFormatTokens(int value) {
   if (value >= 100000000) {
-    return '${(value / 100000000).toStringAsFixed(2)} 亿';
+    return '${(value / 100000000).toStringAsFixed(2)} trăm triệu';
   }
   if (value >= 10000) {
     final text = value / 10000;
-    return '${text.toStringAsFixed(text >= 100 ? 0 : 1)} 万';
+    return '${text.toStringAsFixed(text >= 100 ? 0 : 1)} vạn';
   }
   return '$value';
 }
@@ -49,10 +49,10 @@ String aiFormatDate(DateTime time) =>
     '${time.year}-${_two(time.month)}-${_two(time.day)}';
 
 String aiSourceLabel(String? source) => switch (source) {
-  'book' => '本书',
+  'book' => 'Cuốn sách này',
   'global' => '全局',
-  'builtin' => '内置',
-  _ => '未知',
+  'builtin' => 'Tích hợp sẵn',
+  _ => 'Không xác định',
 };
 
 Widget aiSourcePill(String? source) => AiStatusPill(
@@ -115,11 +115,11 @@ Future<int?> showAiIntDialog(
           void submit() {
             final parsed = int.tryParse(controller.text.trim());
             if (parsed == null) {
-              setState(() => error = '请输入整数');
+              setState(() => error = 'Hãy nhập số nguyên');
               return;
             }
             if (parsed < min || parsed > max) {
-              setState(() => error = '请输入 $min 到 $max 之间的数字');
+              setState(() => error = 'Hãy nhập số từ $min đến $max');
               return;
             }
             Navigator.pop(dialogContext, parsed);
@@ -143,9 +143,9 @@ Future<int?> showAiIntDialog(
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('取消'),
+                child: const Text('Hủy'),
               ),
-              FilledButton(onPressed: submit, child: const Text('保存')),
+              FilledButton(onPressed: submit, child: const Text('Lưu')),
             ],
           );
         },
@@ -163,8 +163,8 @@ Future<({int tokens, int requests})?> showAiLimitDialog(
   required String title,
   required int tokenInitial,
   required int requestInitial,
-  String tokenLabel = 'Token 上限',
-  String requestLabel = '请求次数上限',
+  String tokenLabel = 'Giới hạn trên Token',
+  String requestLabel = 'Giới hạn số yêu cầu',
   String? helper,
   int tokenMin = 1,
   int tokenMax = 1000000000,
@@ -196,14 +196,14 @@ Future<({int tokens, int requests})?> showAiLimitDialog(
             final requests = int.tryParse(request.text.trim());
             setState(() {
               tokenError = tokens == null
-                  ? '请输入整数'
+                  ? 'Hãy nhập số nguyên'
                   : tokens < tokenMin || tokens > tokenMax
-                  ? '请输入 $tokenMin 到 $tokenMax 之间的数字'
+                  ? 'Hãy nhập số từ $tokenMin đến $tokenMax'
                   : null;
               requestError = requests == null
-                  ? '请输入整数'
+                  ? 'Hãy nhập số nguyên'
                   : requests < requestMin || requests > requestMax
-                  ? '请输入 $requestMin 到 $requestMax 之间的数字'
+                  ? 'Hãy nhập số từ $requestMin đến $requestMax'
                   : null;
             });
             if (tokenError != null || requestError != null) return;
@@ -246,9 +246,9 @@ Future<({int tokens, int requests})?> showAiLimitDialog(
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('取消'),
+                child: const Text('Hủy'),
               ),
-              FilledButton(onPressed: submit, child: const Text('保存')),
+              FilledButton(onPressed: submit, child: const Text('Lưu')),
             ],
           );
         },
@@ -296,7 +296,7 @@ Future<({bool saved, double? value})> showAiCostDialog(
             }
             final parsed = double.tryParse(text);
             if (parsed == null || !parsed.isFinite || parsed < 0) {
-              setState(() => error = '请输入不小于 0 的数字，留空表示不限额');
+              setState(() => error = 'Hãy nhập số không nhỏ hơn 0, để trống nghĩa là không giới hạn');
               return;
             }
             Navigator.pop(dialogContext, (saved: true, value: parsed));
@@ -314,7 +314,7 @@ Future<({bool saved, double? value})> showAiCostDialog(
               decoration: InputDecoration(
                 labelText: label,
                 prefixText: '$currency ',
-                helperText: helper ?? '留空表示不设置费用上限',
+                helperText: helper ?? 'Để trống nghĩa là không đặt giới hạn chi phí',
                 errorText: error,
               ),
               onSubmitted: (_) => submit(),
@@ -323,9 +323,9 @@ Future<({bool saved, double? value})> showAiCostDialog(
               TextButton(
                 onPressed: () =>
                     Navigator.pop(dialogContext, (saved: false, value: null)),
-                child: const Text('取消'),
+                child: const Text('Hủy'),
               ),
-              FilledButton(onPressed: submit, child: const Text('保存')),
+              FilledButton(onPressed: submit, child: const Text('Lưu')),
             ],
           );
         },
@@ -372,12 +372,12 @@ Future<String?> showAiSecretDialog(
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('取消'),
+              child: const Text('Hủy'),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.pop(dialogContext, controller.text.trim()),
-              child: const Text('保存'),
+              child: const Text('Lưu'),
             ),
           ],
         );
@@ -445,7 +445,7 @@ Future<({bool inherit, double value})?> showAiTemperatureDialog(
       return StatefulBuilder(
         builder: (dialogContext, setState) => AlertDialog(
           backgroundColor: palette.surface,
-          title: const Text('温度'),
+          title: const Text('Nhiệt độ'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -467,8 +467,8 @@ Future<({bool inherit, double value})?> showAiTemperatureDialog(
                 onChanged: (next) => setState(() => value = next),
               ),
               Text(
-                '越低越稳定，越高越发散。思考模式开启时，'
-                '部分服务商会忽略温度。',
+                'Càng thấp càng ổn định, càng cao càng phân tán. Khi bật chế độ suy nghĩ,'
+                'Một số nhà cung cấp sẽ bỏ qua nhiệt độ.',
                 style: TextStyle(
                   fontSize: 12.5,
                   height: 1.4,
@@ -484,16 +484,16 @@ Future<({bool inherit, double value})?> showAiTemperatureDialog(
                   inherit: true,
                   value: initial,
                 )),
-                child: const Text('跟随全局'),
+                child: const Text('Theo cài đặt chung'),
               ),
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('取消'),
+              child: const Text('Hủy'),
             ),
             FilledButton(
               onPressed: () =>
                   Navigator.pop(dialogContext, (inherit: false, value: value)),
-              child: const Text('保存'),
+              child: const Text('Lưu'),
             ),
           ],
         ),

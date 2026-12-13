@@ -38,7 +38,7 @@ class LegadoSourceIo {
     final bytes = await file.readAsBytes();
     final parsed = parseBytes(bytes);
     if (parsed.isEmpty) {
-      throw const FormatException('文件中未解析到有效的 Legado 书源 JSON');
+      throw const FormatException('Không phân tích được JSON nguồn truyện Legado hợp lệ trong tệp');
     }
     return parsed;
   }
@@ -53,7 +53,7 @@ class LegadoSourceIo {
     if (uri == null ||
         !(uri.scheme == 'http' || uri.scheme == 'https') ||
         uri.host.isEmpty) {
-      throw const FormatException('请输入有效的 http/https 书源订阅链接');
+      throw const FormatException('Hãy nhập liên kết đăng ký nguồn truyện http/https hợp lệ');
     }
     final ownsClient = client == null;
     final c = client ?? http.Client();
@@ -69,11 +69,11 @@ class LegadoSourceIo {
           )
           .timeout(const Duration(seconds: 20));
       if (resp.statusCode < 200 || resp.statusCode >= 300) {
-        throw HttpException('拉取书源失败（HTTP ${resp.statusCode}）', uri: uri);
+        throw HttpException('Lấy nguồn truyện thất bại (HTTP ${resp.statusCode})', uri: uri);
       }
       final parsed = parseBytes(resp.bodyBytes);
       if (parsed.isEmpty) {
-        throw const FormatException('链接内容中未找到有效的 Legado 书源 JSON');
+        throw const FormatException('Không tìm thấy JSON nguồn truyện Legado hợp lệ trong nội dung liên kết');
       }
       return parsed;
     } finally {
@@ -89,14 +89,14 @@ class LegadoSourceIo {
   }) async {
     final trimmed = rawText.trim();
     if (trimmed.isEmpty) {
-      throw const FormatException('内容为空');
+      throw const FormatException('Nội dung trống');
     }
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
       return importFromUrl(trimmed, client: client);
     }
     final parsed = LegadoBookSource.parseJsonText(trimmed);
     if (parsed.isEmpty) {
-      throw const FormatException('未解析到有效的 Legado 书源 JSON');
+      throw const FormatException('Chưa phân tích được JSON nguồn truyện Legado hợp lệ');
     }
     return parsed;
   }
@@ -106,7 +106,7 @@ class LegadoSourceIo {
   static String decodeQrImageBytes(Uint8List imageBytes) {
     final decoded = img.decodeImage(imageBytes);
     if (decoded == null) {
-      throw const FormatException('无法解析图片文件');
+      throw const FormatException('Không thể phân tích tệp ảnh');
     }
     final pixels = Int32List(decoded.width * decoded.height);
     var idx = 0;
@@ -155,7 +155,7 @@ class LegadoSourceIo {
     final compact = jsonEncode(source.toJson());
     if (utf8.encode(compact).length > maxQrPayloadBytes) {
       throw ArgumentError(
-        '该书源 JSON 体积（${utf8.encode(compact).length} B）超出二维码单码容量上限，请改用文件或剪贴板导出。',
+        'Dung lượng JSON của nguồn truyện này (${utf8.encode(compact).length} B) vượt quá giới hạn dung lượng một mã QR, vui lòng xuất bằng tệp hoặc clipboard thay thế.',
       );
     }
     return compact;

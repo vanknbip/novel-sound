@@ -24,7 +24,7 @@ class SyncFailure implements Exception {
 }
 
 void checkSlotName(String name) {
-  if (!syncSlotPattern.hasMatch(name)) throw const SyncFailure('同步文件名无效');
+  if (!syncSlotPattern.hasMatch(name)) throw const SyncFailure('Tên tệp đồng bộ không hợp lệ');
 }
 
 class WebDavSyncTransport implements SyncTransport {
@@ -41,7 +41,7 @@ class WebDavSyncTransport implements SyncTransport {
         root.userInfo.isNotEmpty ||
         root.hasQuery ||
         root.hasFragment) {
-      throw const SyncFailure('请输入完整的 WebDAV 文件夹地址');
+      throw const SyncFailure('Hãy nhập địa chỉ thư mục WebDAV đầy đủ');
     }
     client = createWebDavHttpClient(root, allowInsecureTls: allowInsecureTls);
   }
@@ -71,17 +71,17 @@ class WebDavSyncTransport implements SyncTransport {
       final data = BytesBuilder(copy: false);
       await for (final chunk in response.timeout(const Duration(seconds: 45))) {
         data.add(chunk);
-        if (data.length > syncMaxBytes) throw const SyncFailure('远程文件超过同步大小限制');
+        if (data.length > syncMaxBytes) throw const SyncFailure('Tệp từ xa vượt giới hạn kích thước đồng bộ');
       }
       return (status: response.statusCode, bytes: data.takeBytes());
     } on SyncFailure {
       rethrow;
     } on TlsException {
       throw const SyncFailure(
-        'WebDAV HTTPS 证书验证失败；如使用内网自签证书，可在同步设置中开启“跳过 HTTPS 证书验证”',
+        'Xác minh chứng chỉ HTTPS WebDAV thất bại; nếu dùng chứng chỉ tự ký mạng nội bộ, có thể bật “Bỏ qua xác minh chứng chỉ HTTPS” trong cài đặt đồng bộ',
       );
     } catch (_) {
-      throw const SyncFailure('WebDAV 连接失败，请检查地址、网络和证书');
+      throw const SyncFailure('Kết nối WebDAV thất bại, vui lòng kiểm tra địa chỉ, mạng và chứng chỉ');
     }
   }
 
@@ -91,7 +91,7 @@ class WebDavSyncTransport implements SyncTransport {
     // arbitrary missing parent paths or touch files outside that folder.
     final r = await request('MKCOL', root);
     if (![200, 201, 204, 405].contains(r.status)) {
-      throw SyncFailure('WebDAV 文件夹不可用（HTTP ${r.status}）');
+      throw SyncFailure('Thư mục WebDAV không khả dụng (HTTP ${r.status})');
     }
   }
 
@@ -125,7 +125,7 @@ class WebDavSyncTransport implements SyncTransport {
       }
       return names.toList();
     } catch (_) {
-      throw const SyncFailure('WebDAV 返回了无效的文件列表');
+      throw const SyncFailure('WebDAV trả về danh sách tệp không hợp lệ');
     }
   }
 
@@ -148,7 +148,7 @@ class WebDavSyncTransport implements SyncTransport {
       headers: {'Content-Type': 'application/json; charset=utf-8'},
     );
     if (![200, 201, 204].contains(r.status)) {
-      throw SyncFailure('WebDAV 写入失败（HTTP ${r.status}）');
+      throw SyncFailure('Ghi WebDAV thất bại (HTTP ${r.status})');
     }
   }
 
@@ -162,7 +162,7 @@ class NativeSyncTransport implements SyncTransport {
   static const channel = AppMethodChannel('fqapp/sync_storage');
   Future<T?> _call<T>(String action, [String? name, Uint8List? bytes]) async {
     if (!Platform.isAndroid) {
-      throw const SyncFailure('FTP、FTPS 和 SMB 当前在 Android 端提供');
+      throw const SyncFailure('FTP, FTPS và SMB hiện được cung cấp trên Android');
     }
     try {
       return await channel.invokeMethod<T>(action, {
@@ -171,7 +171,7 @@ class NativeSyncTransport implements SyncTransport {
         'bytes': ?bytes,
       });
     } catch (_) {
-      throw const SyncFailure('存储连接失败，请检查地址、账号、目录和权限');
+      throw const SyncFailure('Kết nối lưu trữ thất bại, vui lòng kiểm tra địa chỉ, tài khoản, thư mục và quyền');
     }
   }
 
@@ -210,7 +210,7 @@ class SyncExchange {
     final names = (await transport.list())
         .where(syncSlotPattern.hasMatch)
         .toSet();
-    if (names.length > 128) throw const SyncFailure('同步目录超过 64 台设备，请更换目录');
+    if (names.length > 128) throw const SyncFailure('Thư mục đồng bộ vượt quá 64 thiết bị, vui lòng đổi thư mục');
     final slots = <String, SyncSlot>{};
     final failed = <String>{};
     for (final name in names) {
@@ -228,7 +228,7 @@ class SyncExchange {
       }
     }
     if (failed.any((actor) => !slots.containsKey(actor))) {
-      throw const SyncFailure('有设备的两个快照均不可读，已保留本地数据，请稍后重试');
+      throw const SyncFailure('Hai ảnh chụp của thiết bị có sẵn đều không đọc được, đã giữ dữ liệu cục bộ, vui lòng thử lại sau');
     }
     return slots;
   }
@@ -252,6 +252,6 @@ class SyncExchange {
         await Future<void>.delayed(const Duration(milliseconds: 500));
       }
     }
-    throw const SyncFailure('写入后校验失败，保留待同步状态');
+    throw const SyncFailure('Kiểm tra sau khi ghi thất bại, giữ trạng thái chờ đồng bộ');
   }
 }

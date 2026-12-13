@@ -143,9 +143,9 @@ class HotSearchBoard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const ArchiveSection(
-          title: '热搜榜',
+          title: 'Bảng tìm kiếm thịnh hành',
           code: '02 / TRENDING INDEX',
-          subtitle: '按当前热度排列',
+          subtitle: 'Sắp xếp theo độ nóng hiện tại',
         ),
         const SizedBox(height: 10),
         Column(
@@ -300,7 +300,7 @@ class SearchDiscoveryView extends StatelessWidget {
           HotSearchBoard(hot: hot, onSelect: onSearch)
         else if (!historyLoading && visible.isEmpty)
           AppText(
-            filter.isEmpty ? '搜索名称或作品 ID，开始寻找故事。' : '没有匹配的搜索记录',
+            filter.isEmpty ? 'Tìm kiếm tên hoặc ID tác phẩm, bắt đầu tìm câu chuyện.' : 'Không có lịch sử tìm kiếm nào khớp',
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -335,13 +335,13 @@ class _RecentSearches extends StatelessWidget {
           children: [
             const Expanded(
               child: AppText(
-                '最近搜索',
+                'Tìm kiếm gần đây',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
             GlassIconButton(
               icon: CupertinoIcons.trash,
-              label: '清空最近搜索',
+              label: 'Xóa sạch tìm kiếm gần đây',
               onPressed: onClear,
             ),
           ],
@@ -352,7 +352,7 @@ class _RecentSearches extends StatelessWidget {
           children: [
             for (final query in queries)
               Semantics(
-                onLongPressHint: '删除这条记录',
+                onLongPressHint: 'Xóa bản ghi này',
                 child: GestureDetector(
                   onLongPress: () {
                     AppHaptics.play(context, HapticCue.action);

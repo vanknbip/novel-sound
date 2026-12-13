@@ -116,7 +116,7 @@ extension _ComicReaderSession on _ComicReaderPageState {
           widget.chapterLoader?.call(chapter) ??
           api.comicImages(chapter.itemId, bookId: widget.bookId),
     );
-    if (images.isEmpty) throw const ApiException('本章暂无可阅读图片');
+    if (images.isEmpty) throw const ApiException('Chương này hiện không có ảnh để đọc');
     return images;
   }
 
@@ -416,7 +416,7 @@ extension _ComicReaderSession on _ComicReaderPageState {
     if (mounted) {
       ScaffoldMessenger.maybeOf(
         context,
-      )?.showSnackBar(const SnackBar(content: Text('阅读模式保存失败')));
+      )?.showSnackBar(const SnackBar(content: Text('Lưu chế độ đọc thất bại')));
     }
   }
 

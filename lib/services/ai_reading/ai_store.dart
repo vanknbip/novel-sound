@@ -88,7 +88,7 @@ class AiStore {
       _status = null;
     } catch (error) {
       _available = false;
-      _status = 'AI 数据箱不可用：$error';
+      _status = 'Hộp dữ liệu AI không khả dụng: $error';
     }
   }
 
@@ -140,7 +140,7 @@ class AiStore {
   /// request cannot overwrite a newer refresh. Equal-generation writes from a
   /// different run are also rejected; the stored result wins.
   Future<bool> putFormal(AiFormalCacheEntry entry) async {
-    if (!_available) throw StateError(_status ?? 'AI 数据箱不可用');
+    if (!_available) throw StateError(_status ?? 'Hộp dữ liệu AI không khả dụng');
     final key = formalKey(entry.bookId, entry.canonicalHash);
     final queueKey = 'formal:$key';
     final previous = _queues[queueKey] ?? Future<void>.value();
@@ -290,7 +290,7 @@ class AiStore {
                 ...run.errorCodes,
                 if (!run.errorCodes.contains('INTERRUPTED')) 'INTERRUPTED',
               ],
-              detail: '应用异常退出，已恢复未完成运行',
+              detail: 'Ứng dụng thoát bất thường, đã khôi phục lần chạy chưa hoàn thành',
             )
             .toJson(),
       );
@@ -416,7 +416,7 @@ class AiStore {
     )
     mutate,
   }) async {
-    if (!_available) throw StateError(_status ?? 'AI 数据箱不可用');
+    if (!_available) throw StateError(_status ?? 'Hộp dữ liệu AI không khả dụng');
     final key = jsonEncode([
       bookId,
       chapterId,
@@ -461,7 +461,7 @@ class AiStore {
     final ids = <String>{};
     for (final feedback in aggregate.cases) {
       if (!ids.add(feedback.feedbackId)) {
-        throw StateError('反馈 ID 重复');
+        throw StateError('ID phản hồi bị trùng');
       }
     }
     final active = aggregate.activeProtections;
@@ -470,7 +470,7 @@ class AiStore {
         final a = active[i];
         final b = active[j];
         if (a.sourceStart < b.sourceEnd && b.sourceStart < a.sourceEnd) {
-          throw StateError('生效保护区间相交');
+          throw StateError('Khoảng bảo vệ đang hiệu lực giao nhau');
         }
       }
     }
@@ -565,7 +565,7 @@ class AiStore {
   Future<void> putProjection(AiBudgetProjection projection) async {
     final box = _usage;
     if (!_available || box == null) {
-      throw StateError(_status ?? 'AI 用量存储不可用');
+      throw StateError(_status ?? 'Lưu trữ lượng dùng AI không khả dụng');
     }
     await box.put(projection.key, projection.toJson());
   }

@@ -62,12 +62,12 @@ enum AiReasoningEffort {
   }
 
   String get label => switch (this) {
-    AiReasoningEffort.auto => '自动',
+    AiReasoningEffort.auto => 'Tự động',
     AiReasoningEffort.off => '关闭',
-    AiReasoningEffort.low => '低',
-    AiReasoningEffort.medium => '中',
-    AiReasoningEffort.high => '高',
-    AiReasoningEffort.max => '最高',
+    AiReasoningEffort.low => 'Thấp',
+    AiReasoningEffort.medium => 'Giữa',
+    AiReasoningEffort.high => 'Cao',
+    AiReasoningEffort.max => 'Cao nhất',
   };
 
   String get wire => switch (this) {
@@ -179,10 +179,10 @@ enum AiFeedbackKind {
   };
 
   String get label => switch (this) {
-    AiFeedbackKind.good => '改得好',
-    AiFeedbackKind.shouldNotChange => '不该改',
-    AiFeedbackKind.wrongChange => '改错了',
-    AiFeedbackKind.missedChange => '漏改了',
+    AiFeedbackKind.good => 'Sửa hay',
+    AiFeedbackKind.shouldNotChange => 'Không nên sửa',
+    AiFeedbackKind.wrongChange => 'Sửa sai rồi',
+    AiFeedbackKind.missedChange => 'Sót chưa sửa',
   };
 }
 
@@ -237,11 +237,11 @@ enum AiTrialVerdict {
   );
 
   String get label => switch (this) {
-    AiTrialVerdict.passed => '符合',
-    AiTrialVerdict.failed => '未符合',
-    AiTrialVerdict.needsReview => '待人工确认',
-    AiTrialVerdict.cannotJudge => '无法判断',
-    AiTrialVerdict.runFailed => '运行失败',
+    AiTrialVerdict.passed => 'Phù hợp',
+    AiTrialVerdict.failed => 'Chưa đạt',
+    AiTrialVerdict.needsReview => 'Chờ xác nhận thủ công',
+    AiTrialVerdict.cannotJudge => 'Không thể xác định',
+    AiTrialVerdict.runFailed => 'Chạy thất bại',
   };
 }
 
@@ -552,7 +552,7 @@ class AiProviderProfile {
     }
     return AiProviderProfile(
       id: id,
-      label: map['label'] is String ? map['label'] as String : '自定义提供商',
+      label: map['label'] is String ? map['label'] as String : 'Nhà cung cấp tùy chỉnh',
       baseUrl: baseUrl,
       credentialRef: credentialRef,
       outputMode: AiOutputMode.parse(map['outputMode']),
@@ -1681,7 +1681,7 @@ AiRawEdit? _rawEditFromJson(Object? raw) {
   return AiRawEdit(
     original: original,
     replacement: replacement,
-    category: map['category'] is String ? map['category'] as String : '其他',
+    category: map['category'] is String ? map['category'] as String : 'Khác',
     reason: map['reason'] is String ? map['reason'] as String : '',
   );
 }

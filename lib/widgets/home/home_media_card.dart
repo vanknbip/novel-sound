@@ -31,7 +31,7 @@ IconData homeKindIcon(String kind) => switch (kind) {
 /// 评分文案：整数不带小数位（`9.3分` / `9分`）。
 String homeScoreText(double score) => score == score.roundToDouble()
     ? '${score.toStringAsFixed(0)}分'
-    : '${score.toStringAsFixed(1)}分';
+    : '${score.toStringAsFixed(1)} điểm';
 
 class StoryCover extends StatelessWidget {
   final MediaItem item;

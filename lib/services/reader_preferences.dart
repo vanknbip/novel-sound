@@ -44,13 +44,13 @@ enum ReaderPageTurnStyle {
   static const shaderStyles = [ink, softWipe, cloud];
   bool get usesPageShader => shaderStyles.contains(this);
   String get label => switch (this) {
-    cover => '覆盖',
-    slide => '平移',
-    curl => '仿真',
-    none => '无动画',
-    ink => '水墨消散',
-    softWipe => '柔边扫过',
-    cloud => '云雾消散',
+    cover => 'Ghi đè',
+    slide => 'Di chuyển',
+    curl => 'Mô phỏng',
+    none => 'Không hiệu ứng động',
+    ink => 'Tan biến thủy mặc',
+    softWipe => 'Lướt cạnh mềm',
+    cloud => 'Sương mây tan biến',
   };
   String get shaderAsset => switch (this) {
     ink => 'assets/shaders/reader_ink_dissolve.frag',

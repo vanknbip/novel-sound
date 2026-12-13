@@ -76,7 +76,7 @@ class _DesktopSettingsBodyState extends State<DesktopSettingsBody> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(24, 18, 16, 0),
                       child: Text(
-                        '应用设置',
+                        'Cài đặt ứng dụng',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,

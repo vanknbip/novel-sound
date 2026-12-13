@@ -70,7 +70,7 @@ class ReaderStatusBar extends StatelessWidget {
             if (paged && !compact) ...[
               _progressText(
                 Text(
-                  '第 ${chapterIndex + 1} / $chapterCount 章 · '
+                  'Chương ${chapterIndex + 1} / $chapterCount · '
                   '本章 ${pageIndex == null ? '—' : pageIndex! + 1} / ${pageCount ?? '—'} 页',
                   key: const ValueKey('reader-page-number'),
                   textAlign: TextAlign.center,
@@ -109,13 +109,13 @@ class ReaderStatusBar extends StatelessWidget {
           else if (!compact && !paged)
             Flexible(
               child: _progressText(
-                Text('${chapterIndex + 1} / $chapterCount 章', style: textStyle),
+                Text('${chapterIndex + 1} / $chapterCount chương', style: textStyle),
               ),
             ),
           Expanded(
             child: _progressText(
               Text(
-                '全书 ${(progress.clamp(0, 1) * 100).toStringAsFixed(1)}%',
+                'Toàn bộ sách ${(progress.clamp(0, 1) * 100).toStringAsFixed(1)}%',
                 key: const ValueKey('reader-progress'),
                 textAlign: TextAlign.end,
                 style: textStyle,

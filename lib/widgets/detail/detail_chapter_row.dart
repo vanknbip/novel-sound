@@ -30,12 +30,12 @@ class DetailChapterRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
-    final label = current ? '读到这里' : (read ? '已读' : null);
+    final label = current ? 'Đọc đến đây' : (read ? 'Đã đọc' : null);
     if (cardStyle) {
       return Semantics(
         selected: current,
         button: true,
-        label: '${chapter.title}${current ? '，上次阅读' : ''}',
+        label: '${chapter.title}${current ? '，lần đọc trước' : ''}',
         child: Material(
           color: Colors.transparent,
           child: InkWell(
@@ -143,7 +143,7 @@ class DetailChapterRow extends StatelessWidget {
     return Semantics(
       selected: current,
       child: HomePressable(
-        semanticLabel: '${chapter.title}${current ? '，上次阅读' : ''}',
+        semanticLabel: '${chapter.title}${current ? '，lần đọc trước' : ''}',
         onTap: onTap,
         borderRadius: BorderRadius.circular(4),
         child: ExcludeSemantics(

@@ -62,12 +62,12 @@ extension ReaderThemeColors on ReaderThemePreset {
   bool get isOled => isDark && oledActive();
 
   String get label => switch (this) {
-    ReaderThemePreset.light => '米白',
-    ReaderThemePreset.eyeCare => '青绿',
-    ReaderThemePreset.parchment => '纸张',
+    ReaderThemePreset.light => 'Trắng gạo',
+    ReaderThemePreset.eyeCare => 'Xanh ngọc',
+    ReaderThemePreset.parchment => 'Giấy',
     ReaderThemePreset.dark => '夜间',
-    ReaderThemePreset.eink => '墨水屏',
-    ReaderThemePreset.mistBlue => '雾蓝',
+    ReaderThemePreset.eink => 'Màn hình mực điện tử',
+    ReaderThemePreset.mistBlue => 'Xanh sương',
   };
 
   Color get backgroundColor => switch (this) {
@@ -390,32 +390,32 @@ class ReaderTextColorSwatch {
 }
 
 const List<ReaderTextColorSwatch> kReaderDayTextColorSwatches = [
-  ReaderTextColorSwatch(id: 'charcoal', label: '墨炭', color: Color(0xFF292724)),
-  ReaderTextColorSwatch(id: 'inkBlack', label: '纯黑', color: Color(0xFF141414)),
-  ReaderTextColorSwatch(id: 'warmBrown', label: '暖棕', color: Color(0xFF493D2B)),
-  ReaderTextColorSwatch(id: 'pineGreen', label: '松绿', color: Color(0xFF1E3A2F)),
-  ReaderTextColorSwatch(id: 'slateBlue', label: '靛青', color: Color(0xFF1F3552)),
-  ReaderTextColorSwatch(id: 'burgundy', label: '绛褐', color: Color(0xFF5A2A27)),
-  ReaderTextColorSwatch(id: 'graphite', label: '烟灰', color: Color(0xFF4A4A4A)),
+  ReaderTextColorSwatch(id: 'charcoal', label: 'Mực than', color: Color(0xFF292724)),
+  ReaderTextColorSwatch(id: 'inkBlack', label: 'Đen tuyền', color: Color(0xFF141414)),
+  ReaderTextColorSwatch(id: 'warmBrown', label: 'Nâu ấm', color: Color(0xFF493D2B)),
+  ReaderTextColorSwatch(id: 'pineGreen', label: 'Xanh thông', color: Color(0xFF1E3A2F)),
+  ReaderTextColorSwatch(id: 'slateBlue', label: 'Xanh chàm', color: Color(0xFF1F3552)),
+  ReaderTextColorSwatch(id: 'burgundy', label: 'Nâu đỏ sẫm', color: Color(0xFF5A2A27)),
+  ReaderTextColorSwatch(id: 'graphite', label: 'Xám khói', color: Color(0xFF4A4A4A)),
 ];
 
 const List<ReaderTextColorSwatch> kReaderNightTextColorSwatches = [
-  ReaderTextColorSwatch(id: 'softWhite', label: '柔白', color: Color(0xFFD2D2D2)),
-  ReaderTextColorSwatch(id: 'pureWhite', label: '纯白', color: Color(0xFFF2F2F2)),
-  ReaderTextColorSwatch(id: 'warmCream', label: '暖米', color: Color(0xFFD8CCB8)),
-  ReaderTextColorSwatch(id: 'softMint', label: '护眼青', color: Color(0xFFB7D3BE)),
-  ReaderTextColorSwatch(id: 'nightBlue', label: '雾蓝', color: Color(0xFFB8CCE0)),
-  ReaderTextColorSwatch(id: 'warmAmber', label: '琥珀', color: Color(0xFFE2C290)),
-  ReaderTextColorSwatch(id: 'mutedGray', label: '暗灰', color: Color(0xFF9A9A9A)),
+  ReaderTextColorSwatch(id: 'softWhite', label: 'Trắng mềm', color: Color(0xFFD2D2D2)),
+  ReaderTextColorSwatch(id: 'pureWhite', label: 'Trắng tinh', color: Color(0xFFF2F2F2)),
+  ReaderTextColorSwatch(id: 'warmCream', label: 'Be ấm', color: Color(0xFFD8CCB8)),
+  ReaderTextColorSwatch(id: 'softMint', label: 'Xanh ngọc bảo vệ mắt', color: Color(0xFFB7D3BE)),
+  ReaderTextColorSwatch(id: 'nightBlue', label: 'Xanh sương', color: Color(0xFFB8CCE0)),
+  ReaderTextColorSwatch(id: 'warmAmber', label: 'Hổ phách', color: Color(0xFFE2C290)),
+  ReaderTextColorSwatch(id: 'mutedGray', label: 'Xám tối', color: Color(0xFF9A9A9A)),
 ];
 
 const List<ReaderTextColorSwatch> kReaderEinkTextColorSwatches = [
-  ReaderTextColorSwatch(id: 'einkBlack', label: '纯黑', color: Color(0xFF000000)),
-  ReaderTextColorSwatch(id: 'einkDeep', label: '浓炭', color: Color(0xFF1A1A1A)),
-  ReaderTextColorSwatch(id: 'einkDark', label: '深灰', color: Color(0xFF333333)),
-  ReaderTextColorSwatch(id: 'einkMid', label: '中灰', color: Color(0xFF555555)),
-  ReaderTextColorSwatch(id: 'einkWarm', label: '暖墨', color: Color(0xFF2B2118)),
-  ReaderTextColorSwatch(id: 'einkSlate', label: '青墨', color: Color(0xFF1B2D3E)),
+  ReaderTextColorSwatch(id: 'einkBlack', label: 'Đen tuyền', color: Color(0xFF000000)),
+  ReaderTextColorSwatch(id: 'einkDeep', label: 'Than đậm', color: Color(0xFF1A1A1A)),
+  ReaderTextColorSwatch(id: 'einkDark', label: 'Xám đậm', color: Color(0xFF333333)),
+  ReaderTextColorSwatch(id: 'einkMid', label: 'Xám trung bình', color: Color(0xFF555555)),
+  ReaderTextColorSwatch(id: 'einkWarm', label: 'Mực ấm', color: Color(0xFF2B2118)),
+  ReaderTextColorSwatch(id: 'einkSlate', label: 'Xanh mực', color: Color(0xFF1B2D3E)),
 ];
 
 List<ReaderTextColorSwatch> readerTextColorSwatchesForMode(String suffix) {

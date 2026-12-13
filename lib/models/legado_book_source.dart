@@ -104,10 +104,10 @@ class LegadoBookSource {
           false);
 
   String get typeLabel => switch (bookSourceType) {
-    1 => '音频',
+    1 => 'Âm thanh',
     2 => '漫画',
-    3 => '文件',
-    _ => '文本',
+    3 => 'Tệp',
+    _ => 'Văn bản',
   };
 
   LegadoBookSource copyWith({

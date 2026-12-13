@@ -90,7 +90,7 @@ class ReaderIllustration extends StatefulWidget {
     this.maxDecodeWidth,
     this.maxDecodeHeight,
     this.allowSave = false,
-    this.viewerTitle = '插图',
+    this.viewerTitle = 'Minh họa',
     this.imageSaver,
   });
 
@@ -238,10 +238,10 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
       message = CommentImageSaver.feedbackMessage(saved);
     } on ImageSaveException catch (error) {
       if (!error.cancelled) {
-        message = '保存失败：${error.message}';
+        message = 'Lưu thất bại: ${error.message}';
       }
     } on Object {
-      message = '保存图片失败，请重试';
+      message = 'Lưu hình ảnh thất bại, vui lòng thử lại';
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -269,13 +269,13 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
             ListTile(
               key: const ValueKey('comment-image-save-action'),
               leading: const Icon(LucideIcons.download),
-              title: const Text('保存图片'),
+              title: const Text('Lưu hình ảnh'),
               onTap: () => Navigator.of(sheetContext).pop(true),
             ),
             const Divider(height: 1),
             ListTile(
               key: const ValueKey('comment-image-save-cancel'),
-              title: const Text('取消', textAlign: TextAlign.center),
+              title: const Text('Hủy', textAlign: TextAlign.center),
               onTap: () => Navigator.of(sheetContext).pop(false),
             ),
           ],
@@ -473,7 +473,7 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
     final usesBridge = _usesHeifBridge;
     final usesOrdinaryCache = _usesOrdinaryCache;
     setState(() => _copying = true);
-    var message = '已复制诊断';
+    var message = 'Đã sao chép chẩn đoán';
     try {
       final report = await illustrationDiagnostics(
         url: widget.image.url,
@@ -491,7 +491,7 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
       if (!mounted) return;
       await Clipboard.setData(ClipboardData(text: report));
     } on Object {
-      message = '复制失败，请重试';
+      message = 'Sao chép thất bại, vui lòng thử lại';
     } finally {
       if (mounted) setState(() => _copying = false);
     }
@@ -525,7 +525,7 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
   Widget build(BuildContext context) => Semantics(
     image: true,
     button: widget.allowFullscreen,
-    label: widget.image.alt.isEmpty ? '小说插图' : widget.image.alt,
+    label: widget.image.alt.isEmpty ? 'Hình minh họa truyện' : widget.image.alt,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: widget.allowFullscreen ? _open : null,
@@ -586,10 +586,10 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
               const SizedBox(height: 8),
               Text(
                 timeout
-                    ? '插图加载超时'
+                    ? 'Tải minh họa hết thời gian chờ'
                     : failed
-                    ? '插图加载失败'
-                    : '正在加载插图',
+                    ? 'Tải minh họa thất bại'
+                    : 'Đang tải ảnh minh họa',
               ),
               if (failed && _permanentFailure != null)
                 Padding(
@@ -604,7 +604,7 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
                 TextButton.icon(
                   onPressed: _retrying || _copying ? null : _retry,
                   icon: const Icon(LucideIcons.rotate_ccw, size: 16),
-                  label: Text(_retrying ? '正在重试' : '重试插图'),
+                  label: Text(_retrying ? 'Đang thử lại' : 'Thử hình minh họa lại'),
                 ),
               if (failed)
                 TextButton.icon(
@@ -612,7 +612,7 @@ class _ReaderIllustrationState extends State<ReaderIllustration> {
                       ? null
                       : () => _copyDiagnostics(timedOut: timeout, error: error),
                   icon: const Icon(LucideIcons.copy, size: 16),
-                  label: const Text('复制诊断'),
+                  label: const Text('Sao chép chẩn đoán'),
                 ),
             ],
           ),
@@ -677,10 +677,10 @@ class _IllustrationFullscreenPageState
       message = CommentImageSaver.feedbackMessage(saved);
     } on ImageSaveException catch (error) {
       if (!error.cancelled) {
-        message = '保存失败：${error.message}';
+        message = 'Lưu thất bại: ${error.message}';
       }
     } on Object {
-      message = '保存图片失败，请重试';
+      message = 'Lưu hình ảnh thất bại, vui lòng thử lại';
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -712,7 +712,7 @@ class _IllustrationFullscreenPageState
         foregroundColor: onChrome,
         title: Text(widget.viewerTitle, style: TextStyle(color: onChrome)),
         leading: IconButton(
-          tooltip: '关闭插图',
+          tooltip: 'Đóng hình minh họa',
           onPressed: () => Navigator.of(context).pop(),
           icon: Icon(LucideIcons.x, color: onChrome),
         ),
@@ -720,7 +720,7 @@ class _IllustrationFullscreenPageState
           if (widget.allowSave)
             IconButton(
               key: const ValueKey('illustration-fullscreen-save'),
-              tooltip: '保存图片',
+              tooltip: 'Lưu hình ảnh',
               onPressed: _saving ? null : _save,
               icon: _saving
                   ? SizedBox(
@@ -792,7 +792,7 @@ class _EpubResourceImageProvider
   ) async {
     final id = key.bookId;
     if (id == null) {
-      throw const ReaderImageFailure('缺少EPUB书籍资源上下文', retryable: false);
+      throw const ReaderImageFailure('Thiếu ngữ cảnh tài nguyên sách EPUB', retryable: false);
     }
     final file = await ImportedBookStore.instance.epubResourceFile(id, key.url);
     return decode(

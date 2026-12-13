@@ -283,13 +283,13 @@ enum AudioRateEngine {
   /// 番茄 7.0.9.32 的听书倍速走的就是这条路：native 层
   /// `avfilter_get_by_name("atempo")`、参数 `tempo=%1.2f`。窗口
   /// `sample_rate/24`、Hann 窗重叠相加、FFT 互相关对齐，听感与官方一致。
-  wsola('对齐官方'),
+  wsola('Đồng bộ với bản chính thức'),
 
   /// 系统混音器变速（AudioTrack/APM）。不依赖我们的 native 库。
-  platform('系统'),
+  platform('Hệ thống'),
 
   /// Media3 内建 Sonic 变速。默认项（1.0.121 及更早的行为）。
-  builtIn('兼容');
+  builtIn('Tương thích');
 
   const AudioRateEngine(this.label);
 

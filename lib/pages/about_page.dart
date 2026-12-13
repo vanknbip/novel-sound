@@ -64,8 +64,8 @@ class AboutPage extends StatelessWidget {
         const _AboutHeading(),
         const SizedBox(height: 16),
         Text(
-          '什锦铺把小说、短剧、漫剧、漫画和听书聚到一起。'
-          '所有签名与解密都在你的手机本地完成，不依赖第三方服务。',
+          'Thập Cẩm Phô gom truyện, phim ngắn, truyện tranh động, truyện tranh và nghe sách vào một nơi.'
+          'Tất cả ký và giải mã đều hoàn thành local trên điện thoại của bạn, không phụ thuộc dịch vụ bên thứ ba.',
           style: theme.textTheme.bodyMedium?.copyWith(
             color: mobile ? palette.muted : scheme.onSurfaceVariant,
             height: 1.7,
@@ -76,7 +76,7 @@ class AboutPage extends StatelessWidget {
         // grouped card straight under the intro paragraph.
         if (!mobile && !classic) ...[
           const SizedBox(height: 12),
-          const SettingsSection(title: '应用信息', code: 'FQAPP / ABOUT'),
+          const SettingsSection(title: 'Thông tin ứng dụng', code: 'FQAPP / ABOUT'),
           const SizedBox(height: 14),
         ],
         const _AboutInfoCard(),
@@ -85,7 +85,7 @@ class AboutPage extends StatelessWidget {
         const SizedBox(height: 24),
         Center(
           child: Text(
-            '仅限个人学习研究使用\n请遵守相关法律法规',
+            'Chỉ dùng cho học tập nghiên cứu cá nhân\nVui lòng tuân thủ pháp luật liên quan',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12, color: palette.muted, height: 1.5),
           ),
@@ -96,7 +96,7 @@ class AboutPage extends StatelessWidget {
     if (mobile) {
       final page = SettingsPresentation(
         child: SettingsScaffold(
-          title: '关于',
+          title: 'Giới thiệu',
           showBack: Navigator.of(context).canPop(),
           body: content,
         ),
@@ -104,7 +104,7 @@ class AboutPage extends StatelessWidget {
       return classic ? page : WenkuScope(entrance: false, child: page);
     }
     return SettingsArchivePage(
-      title: '关于',
+      title: 'Giới thiệu',
       code: 'SYSTEM / ABOUT',
       child: content,
     );
@@ -115,7 +115,7 @@ class AboutPage extends StatelessWidget {
     unawaited(Clipboard.setData(ClipboardData(text: AppBuildInfo.label)));
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('已复制版本号')));
+    ).showSnackBar(const SnackBar(content: Text('Đã sao chép số phiên bản')));
   }
 
   /// 微信赞赏码弹窗：大图 + 一句扫码提示，点遮罩或「关闭」退出。
@@ -141,7 +141,7 @@ class AboutPage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                '微信扫一扫，赞赏作者',
+                'Quét WeChat để ủng hộ tác giả',
                 style: TextStyle(fontSize: 14, color: palette.muted),
               ),
               Align(
@@ -202,7 +202,7 @@ class _AboutInfoCard extends StatelessWidget {
             : (classic ? _classicChrome : _archiveChrome);
         final needed =
             chrome +
-            _textWidth(context, '当前版本', titleStyle) +
+            _textWidth(context, 'Phiên bản hiện tại', titleStyle) +
             _textWidth(context, AppBuildInfo.label, versionStyle);
         final inline = constraints.maxWidth >= needed;
         final copyIcon = Icon(
@@ -213,7 +213,7 @@ class _AboutInfoCard extends StatelessWidget {
         final rows = <Widget>[
           _InfoRow(
             icon: LucideIcons.badge_check,
-            title: '当前版本',
+            title: 'Phiên bản hiện tại',
             subtitle: inline ? null : AppBuildInfo.label,
             trailing: inline
                 ? Row(
@@ -232,8 +232,8 @@ class _AboutInfoCard extends StatelessWidget {
           ),
           _InfoRow(
             icon: LucideIcons.square_arrow_out_up_right,
-            title: '检查更新',
-            subtitle: '前往 GitHub 发布页查看新版本',
+            title: 'Kiểm tra cập nhật',
+            subtitle: 'Đến trang phát hành GitHub để xem phiên bản mới',
             onTap: () => _launchExternalUrl(
               context,
               'https://github.com/ch6vip/novel-sound/releases',
@@ -241,20 +241,20 @@ class _AboutInfoCard extends StatelessWidget {
           ),
           _InfoRow(
             icon: LucideIcons.scale,
-            title: '开源许可',
-            subtitle: 'GPL-3.0 与第三方组件许可',
+            title: 'Giấy phép mã nguồn mở',
+            subtitle: 'GPL-3.0 và giấy phép thành phần bên thứ ba',
             onTap: () => showLicensePage(
               context: context,
-              applicationName: '什锦铺',
+              applicationName: 'Thập Cẩm Phô',
               applicationVersion: AboutPage.versionText,
               applicationLegalese:
-                  '什锦铺基于 GPL-3.0 协议开源，第三方组件遵循其各自的许可协议。'
-                  'Wenku8 Flutter 界面来源与许可文本见 assets/licenses/wenku8。',
+                  'Thập Cẩm Phô mã nguồn mở theo giấy phép GPL-3.0, các thành phần bên thứ ba tuân theo giấy phép riêng của chúng.'
+                  'Nguồn giao diện Wenku8 Flutter và văn bản giấy phép xem tại assets/licenses/wenku8.',
             ),
           ),
           _InfoRow(
             icon: LucideIcons.code_xml,
-            title: '源代码',
+            title: 'Mã nguồn',
             subtitle: 'github.com/ch6vip/novel-sound',
             onTap: () => _launchExternalUrl(
               context,
@@ -263,8 +263,8 @@ class _AboutInfoCard extends StatelessWidget {
           ),
           _InfoRow(
             icon: LucideIcons.message_square,
-            title: '问题反馈',
-            subtitle: '前往 GitHub Issues 提交',
+            title: 'Phản hồi vấn đề',
+            subtitle: 'Đến GitHub Issues để gửi',
             onTap: () => _launchExternalUrl(
               context,
               'https://github.com/ch6vip/novel-sound/issues',
@@ -432,7 +432,7 @@ class _AboutHeading extends StatelessWidget {
     return Column(
       children: [
         AppText(
-          '什锦铺',
+          'Thập Cẩm Phô',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 22,
@@ -445,7 +445,7 @@ class _AboutHeading extends StatelessWidget {
         if (isWindowsDesktop) ...[
           const SizedBox(height: 6),
           AppText(
-            '小说 / 短剧 / 漫剧 / 漫画 / 听书聚合客户端',
+            'Ứng dụng tổng hợp truyện / phim ngắn / truyện tranh động / truyện tranh / nghe sách',
             textAlign: TextAlign.center,
             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
           ),
@@ -468,7 +468,7 @@ Future<void> _launchExternalUrl(BuildContext context, String url) async {
   if (!launched && context.mounted) {
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('无法打开链接')));
+    ).showSnackBar(const SnackBar(content: Text('Không thể mở liên kết')));
   }
 }
 
@@ -519,7 +519,7 @@ class _SupportCard extends StatelessWidget {
               child: FilledButton.icon(
                 onPressed: () => _launchExternalUrl(context, _sponsorUrl),
                 icon: Icon(LucideIcons.heart, size: mobile ? 20 : 18),
-                label: const Text('前往爱发电'),
+                label: const Text('Đến Afdian'),
                 style: FilledButton.styleFrom(
                   backgroundColor: brand,
                   foregroundColor: onBrand,
@@ -537,7 +537,7 @@ class _SupportCard extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: () => AboutPage._showWechatReward(context),
                 icon: Icon(LucideIcons.qr_code, size: mobile ? 20 : 18),
-                label: const Text('微信赞赏'),
+                label: const Text('Ủng hộ qua WeChat'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: brand,
                   minimumSize: mobile ? const Size(0, 48) : null,
@@ -589,7 +589,7 @@ class _SupportHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '支持作者',
+                'Ủng hộ tác giả',
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 15,
@@ -599,7 +599,7 @@ class _SupportHeader extends StatelessWidget {
               if (!mobile) ...[
                 const SizedBox(height: 2),
                 Text(
-                  '如果这个项目对你有帮助，欢迎在爱发电支持我',
+                  'Nếu dự án này hữu ích với bạn, hoan nghênh ủng hộ tôi trên Afdian',
                   style: TextStyle(
                     fontSize: 12.5,
                     color: scheme.onSurfaceVariant,

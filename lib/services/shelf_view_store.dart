@@ -182,7 +182,7 @@ class ShelfViewStore extends ChangeNotifier {
           // A failed migration keeps the in-memory result and must not take
           // the page down; the next launch retries from the untouched legacy
           // key.
-          AppLog.w('shelf_view', '旧书架版式迁移写入失败', error: error, stack: stack);
+          AppLog.w('shelf_view', 'Ghi chuyển đổi bố cục kệ sách cũ thất bại', error: error, stack: stack);
         }
       }
     } catch (error, stack) {
@@ -190,7 +190,7 @@ class ShelfViewStore extends ChangeNotifier {
       // later loads keep the current in-memory state (D-M3).
       _isLoaded = true;
       if (!wasLoaded) notifyListeners();
-      AppLog.w('shelf_view', '读取书架视图偏好失败，保留当前值', error: error, stack: stack);
+      AppLog.w('shelf_view', 'Đọc tùy chọn hiển thị kệ sách thất bại, giữ giá trị hiện tại', error: error, stack: stack);
     }
   }
 
@@ -283,7 +283,7 @@ class ShelfViewStore extends ChangeNotifier {
   /// memory only.
   Future<void> setCategoryOf(ShelfTabScope scope, String value) async {
     if (!isShelfCategoryWellFormed(value)) {
-      throw const FormatException('分类无效');
+      throw const FormatException('Thể loại không hợp lệ');
     }
     _touch('category:${scope.name}');
     if (scope == ShelfTabScope.shelf) {
@@ -301,13 +301,13 @@ class ShelfViewStore extends ChangeNotifier {
   Future<void> _writeString(String key, String value) => _enqueue(() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = await prefs.setString(key, value);
-    if (!saved) throw const FormatException('书架视图偏好保存失败');
+    if (!saved) throw const FormatException('Lưu tùy chọn hiển thị kệ sách thất bại');
   });
 
   Future<void> _writeBool(String key, bool value) => _enqueue(() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = await prefs.setBool(key, value);
-    if (!saved) throw const FormatException('书架视图偏好保存失败');
+    if (!saved) throw const FormatException('Lưu tùy chọn hiển thị kệ sách thất bại');
   });
 
   /// Serializes writes; a failed write must not poison the queue behind it.

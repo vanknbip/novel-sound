@@ -160,9 +160,9 @@ class _ManualTurnPreviewState extends State<_ManualTurnPreview>
   @override
   Widget build(BuildContext context) {
     final description = switch (widget.value.pageTurnStyle) {
-      ReaderPageTurnStyle.ink => '细碎墨边随翻页方向消散，文字从纸面逐渐显现。',
-      ReaderPageTurnStyle.softWipe => '柔和直边扫过静止纸页，新一页文字清晰显现。',
-      ReaderPageTurnStyle.cloud => '圆弧雾边随翻页方向散开，文字逐渐显现。',
+      ReaderPageTurnStyle.ink => 'Viền mực vụn tan theo hướng lật trang, chữ dần hiện lên từ mặt giấy.',
+      ReaderPageTurnStyle.softWipe => 'Cạnh thẳng mềm mại lướt qua trang giấy tĩnh, văn bản trang mới hiện rõ.',
+      ReaderPageTurnStyle.cloud => 'Viền mờ hình cung tản ra theo hướng lật trang, chữ dần hiện rõ.',
       _ => null,
     };
     final foreground = Theme.of(context).colorScheme.onSurfaceVariant;
@@ -197,7 +197,7 @@ class _ManualTurnPreviewState extends State<_ManualTurnPreview>
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                '当前已关闭翻页动效',
+                'Đã tắt hiệu ứng lật trang',
                 key: const ValueKey('reader-turn-preview-disabled'),
                 style: TextStyle(fontSize: 12, color: foreground),
               ),
@@ -213,14 +213,14 @@ class _ManualTurnPreviewState extends State<_ManualTurnPreview>
                       ? 'reader-turn-preview-replay'
                       : 'reader-turn-preview-open',
                 ),
-                label: _expanded ? '重播' : '预览翻页',
+                label: _expanded ? 'Phát lại' : 'Xem trước lật trang',
                 selected: false,
                 onTap: _playing ? null : _play,
               ),
               if (_expanded)
                 ReaderSettingsChip(
                   key: const ValueKey('reader-turn-preview-close'),
-                  label: '关闭预览',
+                  label: 'Đóng xem trước',
                   selected: false,
                   onTap: _close,
                 ),
@@ -230,7 +230,7 @@ class _ManualTurnPreviewState extends State<_ManualTurnPreview>
             const SizedBox(height: 10),
             Semantics(
               container: true,
-              label: '翻页效果样例，第 ${_secondPage ? 2 : 1} 页，共 2 页',
+              label: 'Mẫu hiệu ứng lật trang, trang ${_secondPage ? 2 : 1}, tổng 2 trang',
               child: ExcludeSemantics(
                 child: LayoutBuilder(
                   builder: (context, constraints) => ClipRRect(
@@ -255,7 +255,7 @@ class _ManualTurnPreviewState extends State<_ManualTurnPreview>
             ),
             const SizedBox(height: 6),
             Text(
-              '仅为两页样例，不影响书籍和阅读进度',
+              'Chỉ là mẫu hai trang, không ảnh hưởng sách và tiến độ đọc',
               style: TextStyle(fontSize: 11, color: foreground),
             ),
           ],
@@ -396,14 +396,14 @@ class _TurnSamplePage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    second ? '第二页 · 风从纸页间来' : '第一页 · 风从纸页间来',
+                    second ? 'Trang hai · Gió đến từ giữa trang giấy' : 'Trang đầu · Gió đến từ giữa trang giấy',
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 10),
                   Text(
                     second
-                        ? '窗外的风轻轻吹过，下一页的故事已在眼前。沿着清晰的文字，继续走向远方。'
-                        : '午后的光落在书页上，字里行间藏着山川与远方。轻轻翻过这一页，让故事继续。',
+                        ? 'Gió ngoài cửa sổ thổi nhẹ, câu chuyện trang sau đã ở trước mắt. Theo dòng chữ rõ ràng, tiếp tục đi về phương xa.'
+                        : 'Ánh sáng buổi chiều rơi trên trang sách, giữa những dòng chữ ẩn chứa núi sông và phương xa. Nhẹ nhàng lật qua trang này, để câu chuyện tiếp tục.',
                   ),
                 ],
               ),

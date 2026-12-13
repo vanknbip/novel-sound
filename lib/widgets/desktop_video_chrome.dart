@@ -427,7 +427,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                 ),
                                 if (docked)
                                   IconButton(
-                                    tooltip: '收起面板',
+                                    tooltip: 'Thu gọn bảng',
                                     visualDensity: VisualDensity.compact,
                                     onPressed: () =>
                                         setState(() => _dockCollapsed = true),
@@ -438,8 +438,8 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                             const SizedBox(height: 8),
                             Text(
                               hasCompleteEpisodeCatalogue(c.episodes)
-                                  ? '共 ${c.episodes.length} 集 · ${c.episodeLabel}'
-                                  : '完整目录暂不可用',
+                                  ? 'Tổng cộng ${c.episodes.length} tập · ${c.episodeLabel}'
+                                  : 'Mục lục đầy đủ tạm thời không khả dụng',
                               style: const TextStyle(color: Colors.white60),
                             ),
                             if (c.synopsis.isNotEmpty) ...[
@@ -465,7 +465,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                           if (c.onOpenSeriesDetail != null)
                             TextButton(
                               onPressed: c.onOpenSeriesDetail,
-                              child: const Text('作品详情'),
+                              child: const Text('Chi tiết tác phẩm'),
                             ),
                           if (c.onComments != null)
                             TextButton(
@@ -480,12 +480,12 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                           if (c.onOpenListenMode != null)
                             TextButton(
                               onPressed: c.onOpenListenMode,
-                              child: const Text('听剧'),
+                              child: const Text('Nghe phim'),
                             ),
                           if (c.onOpenRelatedSeries != null)
                             TextButton(
                               onPressed: c.onOpenRelatedSeries,
-                              child: const Text('同系列'),
+                              child: const Text('Cùng loạt'),
                             ),
                         ],
                       ),
@@ -495,7 +495,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                           vertical: 8,
                         ),
                         child: Text(
-                          '选集',
+                          'Chọn tập',
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
@@ -513,7 +513,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                             children: [
                               ActionChip(
                                 avatar: const Icon(Icons.my_location, size: 14),
-                                label: const Text('当前集'),
+                                label: const Text('Tập hiện tại'),
                                 labelStyle: const TextStyle(fontSize: 12),
                                 visualDensity: VisualDensity.compact,
                                 materialTapTargetSize:
@@ -580,7 +580,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                     ),
                     onPressed: () => c.onSelectEpisode(index),
                     child: Text(
-                      c.episodes[index].hasKnownIndex ? '${index + 1}' : '当前',
+                      c.episodes[index].hasKnownIndex ? '${index + 1}' : 'Hiện tại',
                     ),
                   ),
                 ),
@@ -671,7 +671,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                         child: Row(
                           children: [
                             IconButton(
-                              tooltip: '播放 / 暂停（空格）',
+                              tooltip: 'Phát / Tạm dừng (phím cách)',
                               visualDensity: VisualDensity.compact,
                               constraints: const BoxConstraints.tightFor(
                                 width: 36,
@@ -684,7 +684,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                               ),
                             ),
                             IconButton(
-                              tooltip: '上一集',
+                              tooltip: 'Tập trước',
                               visualDensity: VisualDensity.compact,
                               constraints: const BoxConstraints.tightFor(
                                 width: 34,
@@ -697,7 +697,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                               icon: const Icon(Icons.chevron_left),
                             ),
                             IconButton(
-                              tooltip: '下一集',
+                              tooltip: 'Tập tiếp theo',
                               visualDensity: VisualDensity.compact,
                               constraints: const BoxConstraints.tightFor(
                                 width: 34,
@@ -720,7 +720,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                             ),
                             if (c.onToggleDanmaku != null)
                               IconButton(
-                                tooltip: '弹幕开关',
+                                tooltip: 'Bật/tắt bình luận chạy',
                                 visualDensity: VisualDensity.compact,
                                 constraints: const BoxConstraints.tightFor(
                                   width: 34,
@@ -762,7 +762,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                             if (c.qualityVariants.isNotEmpty &&
                                 c.onQualitySelected != null)
                               _DesktopPlayerMenu(
-                                label: '清晰度',
+                                label: 'Độ phân giải',
                                 items: [
                                   for (final variant in c.qualityVariants)
                                     MenuItemButton(
@@ -777,13 +777,13 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                     vertical: 8,
                                   ),
                                   child: Text(
-                                    '清晰度',
+                                    'Độ phân giải',
                                     style: TextStyle(fontSize: 12.5),
                                   ),
                                 ),
                               ),
                             IconButton(
-                              tooltip: '静音',
+                              tooltip: 'Tắt tiếng',
                               visualDensity: VisualDensity.compact,
                               constraints: const BoxConstraints.tightFor(
                                 width: 34,
@@ -808,7 +808,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                               ),
                             ),
                             _DesktopPlayerMenu(
-                              label: '更多播放控制',
+                              label: 'Thêm điều khiển phát',
                               items: [
                                 MenuItemButton(
                                   onPressed: _ready
@@ -817,7 +817,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                               const Duration(seconds: 10),
                                         )
                                       : null,
-                                  child: const Text('快退 10 秒'),
+                                  child: const Text('Tua lại 10 giây'),
                                 ),
                                 MenuItemButton(
                                   onPressed: _ready
@@ -826,7 +826,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                               const Duration(seconds: 10),
                                         )
                                       : null,
-                                  child: const Text('快进 10 秒'),
+                                  child: const Text('Tua nhanh 10 giây'),
                                 ),
                                 SizedBox(
                                   width: 180,
@@ -852,7 +852,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                             ),
                             IconButton(
                               key: const ValueKey('desktop-player-statistics'),
-                              tooltip: '详细统计信息',
+                              tooltip: 'Thông tin thống kê chi tiết',
                               visualDensity: VisualDensity.compact,
                               constraints: const BoxConstraints.tightFor(
                                 width: 34,
@@ -870,7 +870,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                     ),
                     IconButton(
                       key: const ValueKey('desktop-player-clear-screen'),
-                      tooltip: _clearScreen ? '退出清屏 (C / Esc)' : '清屏观看 (C)',
+                      tooltip: _clearScreen ? 'Thoát xóa màn hình (C / Esc)' : 'Xem ẩn giao diện (C)',
                       visualDensity: VisualDensity.compact,
                       constraints: const BoxConstraints.tightFor(
                         width: 34,
@@ -886,7 +886,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                     ),
                     IconButton(
                       key: const ValueKey('desktop-player-mini-window'),
-                      tooltip: '迷你窗 (M)',
+                      tooltip: 'Cửa sổ mini (M)',
                       visualDensity: VisualDensity.compact,
                       constraints: const BoxConstraints.tightFor(
                         width: 34,
@@ -900,7 +900,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                       ),
                     ),
                     IconButton(
-                      tooltip: '全屏（F / Esc）',
+                      tooltip: 'Toàn màn hình (F / Esc)',
                       visualDensity: VisualDensity.compact,
                       constraints: const BoxConstraints.tightFor(
                         width: 34,
@@ -929,7 +929,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       onPressed: () => _openDrawer(0, canDock),
-                      child: const Text('选集'),
+                      child: const Text('Chọn tập'),
                     ),
                     TextButton(
                       style: TextButton.styleFrom(
@@ -938,7 +938,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       onPressed: () => _openDrawer(2, canDock),
-                      child: const Text('弹幕'),
+                      child: const Text('Bình luận chạy'),
                     ),
                     const SizedBox(width: 4),
                   ],
@@ -997,7 +997,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                       SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          '搜索短剧、漫剧、演员…',
+                          'Tìm kiếm phim ngắn, truyện tranh động, diễn viên…',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(color: Colors.white54, fontSize: 12),
@@ -1029,7 +1029,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
           ),
         if (canDock && !docked)
           IconButton(
-            tooltip: '展开面板',
+            tooltip: 'Mở rộng bảng',
             onPressed: () {
               setState(() => _dockCollapsed = false);
               _scrollCatalogTo(c.currentIndex, animate: false);
@@ -1038,7 +1038,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
           ),
         if (!canDock)
           IconButton(
-            tooltip: '选集与作品信息',
+            tooltip: 'Chọn tập và thông tin tác phẩm',
             onPressed: _showCatalog,
             icon: const Icon(Icons.view_list),
           ),
@@ -1069,7 +1069,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                 Icon(LucideIcons.eye, size: 15, color: Colors.white),
                 SizedBox(width: 6),
                 Text(
-                  '退出清屏',
+                  'Thoát xóa màn hình',
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w500,
@@ -1167,7 +1167,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                             valueListenable: DesktopPlatform.alwaysOnTop,
                             builder: (context, pinned, _) => _MiniIconButton(
                               key: const ValueKey('desktop-player-mini-pin'),
-                              tooltip: pinned ? '取消置顶' : '窗口置顶',
+                              tooltip: pinned ? 'Bỏ ghim' : 'Ghim cửa sổ lên trên',
                               icon: pinned
                                   ? LucideIcons.pin
                                   : LucideIcons.pin_off,
@@ -1181,7 +1181,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                           ),
                           _MiniIconButton(
                             key: const ValueKey('desktop-player-mini-restore'),
-                            tooltip: '还原窗口 (M / Esc)',
+                            tooltip: 'Khôi phục cửa sổ (M / Esc)',
                             icon: LucideIcons.maximize_2,
                             color: Colors.white,
                             onTap: _toggleMiniWindow,
@@ -1278,7 +1278,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                       key: const ValueKey(
                                         'desktop-player-mini-play-pause',
                                       ),
-                                      tooltip: '播放 / 暂停（空格）',
+                                      tooltip: 'Phát / Tạm dừng (phím cách)',
                                       icon: c.playing
                                           ? Icons.pause
                                           : Icons.play_arrow,
@@ -1287,7 +1287,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                       onTap: _ready ? _toggle : null,
                                     ),
                                     _MiniIconButton(
-                                      tooltip: '上一集',
+                                      tooltip: 'Tập trước',
                                       icon: Icons.chevron_left,
                                       iconSize: 18,
                                       color: c.currentIndex > 0
@@ -1300,7 +1300,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                           : null,
                                     ),
                                     _MiniIconButton(
-                                      tooltip: '下一集',
+                                      tooltip: 'Tập tiếp theo',
                                       icon: Icons.chevron_right,
                                       iconSize: 18,
                                       color:
@@ -1330,7 +1330,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                     ] else
                                       const Spacer(),
                                     _MiniIconButton(
-                                      tooltip: '静音',
+                                      tooltip: 'Tắt tiếng',
                                       icon: _volume == 0
                                           ? Icons.volume_off
                                           : Icons.volume_up,
@@ -1351,7 +1351,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                     if (c.onToggleDanmaku != null &&
                                         constraints.maxWidth >= 245)
                                       _MiniIconButton(
-                                        tooltip: '弹幕开关',
+                                        tooltip: 'Bật/tắt bình luận chạy',
                                         icon: c.danmakuEnabled
                                             ? Icons.subtitles
                                             : Icons.subtitles_off,
@@ -1549,7 +1549,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                   Row(
                                     children: [
                                       IconButton(
-                                        tooltip: '上一集',
+                                        tooltip: 'Tập trước',
                                         onPressed: c.currentIndex > 0
                                             ? () => c.onSelectEpisode(
                                                 c.currentIndex - 1,
@@ -1558,7 +1558,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         icon: const Icon(Icons.skip_previous),
                                       ),
                                       IconButton(
-                                        tooltip: '快退 10 秒',
+                                        tooltip: 'Tua lại 10 giây',
                                         onPressed: _ready
                                             ? () => _seek(
                                                 position -
@@ -1568,7 +1568,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         icon: const Icon(Icons.replay_10),
                                       ),
                                       IconButton(
-                                        tooltip: '播放 / 暂停（空格）',
+                                        tooltip: 'Phát / Tạm dừng (phím cách)',
                                         onPressed: _ready ? _toggle : null,
                                         icon: Icon(
                                           c.playing
@@ -1577,7 +1577,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         ),
                                       ),
                                       IconButton(
-                                        tooltip: '快进 10 秒',
+                                        tooltip: 'Tua nhanh 10 giây',
                                         onPressed: _ready
                                             ? () => _seek(
                                                 position +
@@ -1587,7 +1587,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         icon: const Icon(Icons.forward_10),
                                       ),
                                       IconButton(
-                                        tooltip: '下一集',
+                                        tooltip: 'Tập tiếp theo',
                                         onPressed:
                                             c.currentIndex + 1 <
                                                 c.episodes.length
@@ -1600,7 +1600,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                       const Spacer(),
                                       if (c.onToggleDanmaku != null)
                                         IconButton(
-                                          tooltip: '弹幕',
+                                          tooltip: 'Bình luận chạy',
                                           onPressed: c.onToggleDanmaku,
                                           icon: Icon(
                                             c.danmakuEnabled
@@ -1610,7 +1610,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         ),
                                       if (c.onDanmakuSettingsChanged != null)
                                         IconButton(
-                                          tooltip: '弹幕设置',
+                                          tooltip: 'Cài đặt bình luận chạy',
                                           onPressed: () => showDialog<void>(
                                             context: context,
                                             builder: (_) => Dialog(
@@ -1631,7 +1631,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         key: const ValueKey(
                                           'desktop-player-statistics',
                                         ),
-                                        tooltip: '详细统计信息',
+                                        tooltip: 'Thông tin thống kê chi tiết',
                                         onPressed: () => setState(
                                           () => _statisticsVisible =
                                               !_statisticsVisible,
@@ -1672,7 +1672,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                       if (c.qualityVariants.isNotEmpty &&
                                           c.onQualitySelected != null)
                                         _DesktopPlayerMenu(
-                                          label: '清晰度',
+                                          label: 'Độ phân giải',
                                           items: [
                                             for (final variant
                                                 in c.qualityVariants)
@@ -1686,11 +1686,11 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                           ],
                                           child: const Padding(
                                             padding: EdgeInsets.all(8),
-                                            child: Text('清晰度'),
+                                            child: Text('Độ phân giải'),
                                           ),
                                         ),
                                       IconButton(
-                                        tooltip: '静音',
+                                        tooltip: 'Tắt tiếng',
                                         onPressed: () {
                                           // 解除静音回到记住的档位，不跳到系统满音量。
                                           setState(
@@ -1724,7 +1724,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                           ),
                                         ),
                                       IconButton(
-                                        tooltip: '选集',
+                                        tooltip: 'Chọn tập',
                                         onPressed: _showCatalog,
                                         icon: const Icon(Icons.playlist_play),
                                       ),
@@ -1733,8 +1733,8 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                           'desktop-player-clear-screen',
                                         ),
                                         tooltip: _clearScreen
-                                            ? '退出清屏 (C / Esc)'
-                                            : '清屏观看 (C)',
+                                            ? 'Thoát xóa màn hình (C / Esc)'
+                                            : 'Xem ẩn giao diện (C)',
                                         onPressed: _toggleClearScreen,
                                         icon: PlayletClearScreenIcon(
                                           color: _clearScreen
@@ -1746,7 +1746,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         key: const ValueKey(
                                           'desktop-player-mini-window',
                                         ),
-                                        tooltip: '迷你窗 (M)',
+                                        tooltip: 'Cửa sổ mini (M)',
                                         onPressed: _toggleMiniWindow,
                                         icon: const Icon(
                                           LucideIcons.picture_in_picture_2,
@@ -1754,7 +1754,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                                         ),
                                       ),
                                       IconButton(
-                                        tooltip: '全屏（F / Esc）',
+                                        tooltip: 'Toàn màn hình (F / Esc)',
                                         onPressed: _full,
                                         icon: Icon(
                                           full

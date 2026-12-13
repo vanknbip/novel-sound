@@ -88,7 +88,7 @@ class _ReaderClassicPlaybackHostState extends State<ReaderClassicPlaybackHost> {
           if (!mounted) return;
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(const SnackBar(content: Text('语速设置失败，请重试')));
+          ).showSnackBar(const SnackBar(content: Text('Cài đặt tốc độ nói thất bại, vui lòng thử lại')));
         });
   }
 

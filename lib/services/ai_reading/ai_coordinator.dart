@@ -151,7 +151,7 @@ class AiCoordinator {
         ok: false,
         runId: '',
         snapshot: snapshot,
-        error: '还没有选择可用的提供商和模型',
+        error: 'Chưa chọn nhà cung cấp và mô hình khả dụng',
         errorCodes: const ['PROVIDER_MISSING'],
       );
     }
@@ -162,7 +162,7 @@ class AiCoordinator {
         ok: false,
         runId: '',
         snapshot: snapshot,
-        error: '还没有填写 API Key',
+        error: 'Chưa nhập API Key',
         errorCodes: const ['MISSING_KEY'],
       );
     }
@@ -179,7 +179,7 @@ class AiCoordinator {
           ok: false,
           runId: '',
           snapshot: snapshot,
-          error: '当前端点/模型还没有通过 JSON Schema 能力测试，请先在提供商里测试连接',
+          error: 'Endpoint/model hiện tại chưa qua kiểm tra tính năng JSON Schema, hãy kiểm tra kết nối trong nhà cung cấp trước',
           errorCodes: const ['SCHEMA_UNVERIFIED'],
         );
       }
@@ -330,7 +330,7 @@ class AiCoordinator {
               attemptCount: requestCount,
               finishedAt: DateTime.now(),
               errorCodes: [blockedCode],
-              detail: reserved.reason ?? '预算已达上限',
+              detail: reserved.reason ?? 'Ngân sách đã đạt giới hạn',
             ),
           );
           onState?.call(blockedState);
@@ -338,7 +338,7 @@ class AiCoordinator {
             ok: false,
             runId: runId,
             snapshot: snapshot,
-            error: reserved.reason ?? '预算已达上限',
+            error: reserved.reason ?? 'Ngân sách đã đạt giới hạn',
             errorCodes: [blockedCode],
             needsBudgetConfirmation: reserved.needsConfirmation,
             budgetMessage: reserved.needsConfirmation ? reserved.reason : null,
@@ -364,10 +364,10 @@ class AiCoordinator {
         if (liveBlock != null) {
           await _budget.release(reservation);
           final message = switch (liveBlock) {
-            'DISABLED' => 'AI 阅读优化未开启',
-            'DEVICE_DISABLED' => '本机已停用 AI 请求',
-            'REQUEST_ABORTED' => '已停止本次校对',
-            _ => '还没有同意把章节正文发送给第三方',
+            'DISABLED' => 'Tối ưu đọc AI chưa bật',
+            'DEVICE_DISABLED' => 'Máy này đã tắt yêu cầu AI',
+            'REQUEST_ABORTED' => 'Đã dừng hiệu đính lần này',
+            _ => 'Chưa đồng ý gửi nội dung chương cho bên thứ ba',
           };
           await _store.putRun(
             run.copyWith(
@@ -453,7 +453,7 @@ class AiCoordinator {
                 attemptCount: requestCount,
                 finishedAt: DateTime.now(),
                 errorCodes: const ['REQUEST_ABORTED'],
-                detail: '用户停止了本次校对',
+                detail: 'Người dùng đã dừng lần hiệu đính này',
               ),
             );
             onState?.call(AiRunState.cancelled);
@@ -461,7 +461,7 @@ class AiCoordinator {
               ok: false,
               runId: runId,
               snapshot: snapshot,
-              error: '已停止本次校对',
+              error: 'Đã dừng hiệu đính lần này',
               errorCodes: const ['REQUEST_ABORTED'],
               requestCount: requestCount,
               rawResponse: lastRawResponse,
@@ -483,7 +483,7 @@ class AiCoordinator {
             requestProfile = provider.copyWith(
               reasoningEffort: AiReasoningEffort.off,
             );
-            onNotice?.call('本次思考用尽输出，已切换为关闭思考重试');
+            onNotice?.call('Lần suy luận này đã dùng hết đầu ra, đã chuyển sang tắt suy luận và thử lại');
             debugPrint(
               '[AI] thinking exhausted output; retrying with thinking disabled',
             );
@@ -502,7 +502,7 @@ class AiCoordinator {
                   attemptCount: requestCount,
                   finishedAt: DateTime.now(),
                   errorCodes: const ['REQUEST_ABORTED'],
-                  detail: '用户停止或前台服务已结束',
+                  detail: 'Người dùng đã dừng hoặc dịch vụ tiền cảnh đã kết thúc',
                 ),
               );
               onState?.call(AiRunState.cancelled);
@@ -510,7 +510,7 @@ class AiCoordinator {
                 ok: false,
                 runId: runId,
                 snapshot: snapshot,
-                error: '校对已停止',
+                error: 'Hiệu đính đã dừng',
                 errorCodes: const ['REQUEST_ABORTED'],
                 requestCount: requestCount,
                 rawResponse: lastRawResponse,
@@ -552,7 +552,7 @@ class AiCoordinator {
               attemptCount: requestCount,
               finishedAt: DateTime.now(),
               errorCodes: const ['RETRY_CONTEXT_EXCEEDED'],
-              detail: '模型响应过大',
+              detail: 'Phản hồi mô hình quá lớn',
             ),
           );
           onState?.call(AiRunState.failed);
@@ -560,7 +560,7 @@ class AiCoordinator {
             ok: false,
             runId: runId,
             snapshot: snapshot,
-            error: '模型响应过大，已停止纠错',
+            error: 'Phản hồi mô hình quá lớn, đã dừng sửa lỗi',
             errorCodes: const ['RETRY_CONTEXT_EXCEEDED'],
             requestCount: requestCount,
             rawResponse: lastRawResponse,
@@ -665,7 +665,7 @@ class AiCoordinator {
               ok: false,
               runId: runId,
               snapshot: snapshot,
-              error: '校对结果写入失败，已保留旧缓存',
+              error: 'Ghi kết quả hiệu đính thất bại, đã giữ lại cache cũ',
               errorCodes: const ['STORAGE_FAILED'],
               requestCount: requestCount,
               rawResponse: lastRawResponse,
@@ -707,7 +707,7 @@ class AiCoordinator {
               attemptCount: requestCount,
               finishedAt: DateTime.now(),
               errorCodes: codes,
-              detail: '内容纠错次数已用完',
+              detail: 'Số lần sửa lỗi nội dung đã dùng hết',
             ),
           );
           onState?.call(AiRunState.failed);
@@ -716,7 +716,7 @@ class AiCoordinator {
             runId: runId,
             snapshot: snapshot,
             validation: lastValidation,
-            error: '校对结果没有通过校验，已显示原文',
+            error: 'Kết quả hiệu đính không qua kiểm tra, đã hiển thị nguyên văn',
             errorCodes: codes,
             requestCount: requestCount,
             rawResponse: lastRawResponse,
@@ -740,7 +740,7 @@ class AiCoordinator {
             runId: runId,
             snapshot: snapshot,
             validation: lastValidation,
-            error: '纠错上下文过长，已停止',
+            error: 'Ngữ cảnh sửa lỗi quá dài, đã dừng',
             errorCodes: const ['RETRY_CONTEXT_EXCEEDED'],
             requestCount: requestCount,
             rawResponse: lastRawResponse,
@@ -786,25 +786,25 @@ class AiCoordinator {
     // Settings can change between retry attempts; always read the live view.
     final live = _settings.resolve(bookId);
     if (!live.enabled) {
-      return const _Gate('DISABLED', 'AI 阅读优化未开启');
+      return const _Gate('DISABLED', 'Tối ưu đọc AI chưa bật');
     }
     if (_settings.device.deviceDisabled) {
-      return const _Gate('DEVICE_DISABLED', '本机已停用 AI 请求');
+      return const _Gate('DEVICE_DISABLED', 'Máy này đã tắt yêu cầu AI');
     }
     if (!_settings.device.cloudConsent) {
-      return const _Gate('CONSENT_REQUIRED', '还没有同意把章节正文发送给第三方');
+      return const _Gate('CONSENT_REQUIRED', 'Chưa đồng ý gửi nội dung chương cho bên thứ ba');
     }
     final decision = await _budget.check(bookId: bookId, automatic: automatic);
     if (!decision.allowed) {
       return _Gate(
         decision.code ?? 'BUDGET_EXCEEDED',
-        decision.reason ?? '预算已达上限',
+        decision.reason ?? 'Ngân sách đã đạt giới hạn',
       );
     }
     if (decision.needsConfirmation && !confirmedOverBudget) {
       return _Gate(
         'BUDGET_CONFIRM',
-        decision.reason ?? '本次请求将超出预算',
+        decision.reason ?? 'Yêu cầu lần này sẽ vượt ngân sách',
         needsBudgetConfirmation: true,
       );
     }
@@ -817,10 +817,10 @@ class AiCoordinator {
       'errors': errors.map((e) => e.toJson()).toList(),
     });
     return '请重新生成完整 JSON 对象和完整 edits 数组，保留正确项并修复全部错误。\n'
-        '不要把错误项删掉后只返回剩余项；不要输出解释。\n'
+        'Không xóa mục sai rồi chỉ trả về các mục còn lại; không xuất giải thích.\n'
         '$payload\n'
         '重复 original 必须扩大包含未改上下文的片段；replacement 同时保留对应未改上下文；'
-        '所有项不得重叠，且 original 必须完整落在一个段落内。';
+        'Tất cả mục không được chồng lấn, và original phải nằm trọn trong một đoạn.';
   }
 
   AiFormalCacheEntry _formalEntry({

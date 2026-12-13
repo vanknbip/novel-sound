@@ -78,8 +78,8 @@ class _ReaderFontPickerSheetState extends State<_ReaderFontPickerSheet> {
       if (!mounted) return;
       setState(
         () => _error = error is PlatformException
-            ? error.message ?? '字体导入失败，请重新选择'
-            : '无法载入字体，请选择有效的 TTF、OTF 或 TTC 文件',
+            ? error.message ?? 'Nhập phông chữ thất bại, vui lòng chọn lại'
+            : 'Không thể tải phông chữ, vui lòng chọn tệp TTF, OTF hoặc TTC hợp lệ',
       );
     } finally {
       if (mounted) setState(() => _importing = false);
@@ -93,8 +93,8 @@ class _ReaderFontPickerSheetState extends State<_ReaderFontPickerSheet> {
     final builtinSelected = widget.currentBuiltinSerif && !hasCustom;
     return ReaderSettingsSheetFrame(
       preset: widget.preset,
-      title: '字体',
-      closeTooltip: '关闭字体设置',
+      title: 'Phông chữ',
+      closeTooltip: 'Đóng cài đặt phông chữ',
       scrollKey: const ValueKey('reader-font-scroll'),
       maxHeightFactor: 0.5,
       children: [
@@ -106,7 +106,7 @@ class _ReaderFontPickerSheetState extends State<_ReaderFontPickerSheet> {
             children: [
               ReaderSettingsChip(
                 key: const ValueKey('reader-font-system'),
-                label: '系统字体',
+                label: 'Phông chữ hệ thống',
                 selected: !hasCustom && !builtinSelected,
                 onTap: () => Navigator.pop(context, (
                   path: '',
@@ -116,17 +116,17 @@ class _ReaderFontPickerSheetState extends State<_ReaderFontPickerSheet> {
               ),
               ReaderSettingsChip(
                 key: const ValueKey('reader-font-serif'),
-                label: '宋体',
+                label: 'Songti',
                 selected: builtinSelected,
                 onTap: () => Navigator.pop(context, (
                   path: '',
-                  name: '宋体',
+                  name: 'Songti',
                   builtinSerif: true,
                 )),
               ),
               ReaderSettingsChip(
                 key: const ValueKey('reader-font-import'),
-                label: '导入字体',
+                label: 'Nhập phông chữ',
                 selected: hasCustom,
                 onTap: _importing ? null : _import,
               ),
@@ -137,7 +137,7 @@ class _ReaderFontPickerSheetState extends State<_ReaderFontPickerSheet> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: Text(
-              '当前字体：${widget.currentName}',
+              'Phông chữ hiện tại: ${widget.currentName}',
               style: TextStyle(
                 color: preset.paletteOf(context).mutedTextColor,
                 fontSize: 12,

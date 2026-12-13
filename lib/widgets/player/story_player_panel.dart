@@ -107,9 +107,9 @@ String episodeTileLabel({
   bool highlight = false,
   bool hasKnownIndex = true,
 }) {
-  if (trailer) return '预告';
-  if (highlight) return '高光';
-  if (!hasKnownIndex) return '当前';
+  if (trailer) return 'Đoạn giới thiệu';
+  if (highlight) return 'Vùng sáng';
+  if (!hasKnownIndex) return 'Hiện tại';
   return '${index + 1}';
 }
 
@@ -181,16 +181,16 @@ String seriesEpisodeLabel({
   bool unrealShortPlay = false,
   int durationSeconds = 0,
 }) {
-  if (unrealShortPlay) return '暂未上线';
+  if (unrealShortPlay) return 'Chưa ra mắt';
   if (durationSeconds > 0 && count <= 1) {
     final minutes = (durationSeconds / 60).ceil();
-    if (minutes > 0) return '电影 · 共$minutes分钟';
+    if (minutes > 0) return 'Phim · Tổng $minutes phút';
   }
   if (status == SeriesStatus.updating) {
-    if (motionComic) return '看到${currentIndex + 1}集/更新至$count集';
-    return '更新至$count集';
+    if (motionComic) return 'Đã xem đến tập ${currentIndex + 1}/cập nhật đến tập $count';
+    return 'Cập nhật đến tập $count';
   }
-  if (count > 0) return '已完结 共$count集';
+  if (count > 0) return 'Đã hoàn thành Tổng $count tập';
   return '';
 }
 
@@ -395,7 +395,7 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: const Text(
-                        '免费观看',
+                        'Xem miễn phí',
                         style: TextStyle(
                           fontSize: 10,
                           color: Color(0xFF00AE83),
@@ -515,7 +515,7 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
     if (index >= 0 &&
         index < widget.episodes.length &&
         widget.episodes[index].disabled) {
-      PlayerToast.show(context, '该选集暂时无法播放');
+      PlayerToast.show(context, 'Tập đã chọn này tạm thời không thể phát');
       return;
     }
     widget.onSelectEpisode(index);
@@ -614,7 +614,7 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
                           Padding(
                             padding: const EdgeInsets.only(left: 20),
                             child: Text(
-                              '选集',
+                              'Chọn tập',
                               style: TextStyle(
                                 fontSize: 14,
                                 height: 1.0,
@@ -636,7 +636,7 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
                               style: TextButton.styleFrom(
                                 foregroundColor: palette.accentText,
                               ),
-                              child: const Text('同系列'),
+                              child: const Text('Cùng loạt'),
                             ),
                         ],
                       ),
@@ -750,7 +750,7 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
     if (widget.episodes.isEmpty) {
       return Center(
         key: const ValueKey('story-episodes'),
-        child: Text('暂无剧集', style: TextStyle(color: palette.muted)),
+        child: Text('Chưa có tập phim', style: TextStyle(color: palette.muted)),
       );
     }
     return CustomScrollView(
@@ -797,8 +797,8 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
     );
     return Semantics(
       key: ValueKey('story-episode-$index'),
-      label: episode.hasKnownIndex ? '第 ${index + 1} 集' : '当前视频',
-      value: active ? (widget.playing ? '正在播放' : '当前剧集') : null,
+      label: episode.hasKnownIndex ? '第 ${index + 1} 集' : 'Video hiện tại',
+      value: active ? (widget.playing ? 'Đang phát' : 'Tập hiện tại') : null,
       button: true,
       selected: active,
       excludeSemantics: true,
@@ -862,7 +862,7 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: const Text(
-                      '新',
+                      'Mới',
                       style: TextStyle(fontSize: 10, color: _currentText),
                     ),
                   ),
@@ -975,7 +975,7 @@ class _StoryEpisodeDrawerState extends State<StoryEpisodeDrawer> {
                     const Align(
                       alignment: Alignment.center,
                       child: Text(
-                        '选集',
+                        'Chọn tập',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -992,7 +992,7 @@ class _StoryEpisodeDrawerState extends State<StoryEpisodeDrawer> {
                           style: TextButton.styleFrom(
                             foregroundColor: Colors.white,
                           ),
-                          child: const Text('同系列'),
+                          child: const Text('Cùng loạt'),
                         ),
                       ),
                   ],
@@ -1023,9 +1023,9 @@ class _StoryEpisodeDrawerState extends State<StoryEpisodeDrawer> {
                           key: ValueKey('story-episode-$index'),
                           label: episode.hasKnownIndex
                               ? '第 ${index + 1} 集'
-                              : '当前视频',
+                              : 'Video hiện tại',
                           value: active
-                              ? (widget.playing ? '正在播放' : '当前剧集')
+                              ? (widget.playing ? 'Đang phát' : 'Tập hiện tại')
                               : null,
                           button: true,
                           selected: active,
@@ -1049,7 +1049,7 @@ class _StoryEpisodeDrawerState extends State<StoryEpisodeDrawer> {
                                     child: Text(
                                       episode.hasKnownIndex
                                           ? '${index + 1}'
-                                          : '当前',
+                                          : 'Hiện tại',
                                       style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: active

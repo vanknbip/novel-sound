@@ -13,7 +13,7 @@ class ReadingRankItem {
 
   const ReadingRankItem({required this.entry, required this.minutes});
 
-  String get title => entry['title']?.toString() ?? '未知';
+  String get title => entry['title']?.toString() ?? 'Không xác định';
 }
 
 /// Aggregates the local reading history and the measured read-time map into
@@ -93,14 +93,14 @@ int readingHeatLevel(double minutes) {
 
 String formatReadingDuration(double minutes) {
   final totalMin = minutes.round();
-  if (totalMin <= 0) return '0分钟';
+  if (totalMin <= 0) return '0 phút';
   final days = totalMin ~/ (24 * 60);
   final hours = (totalMin % (24 * 60)) ~/ 60;
   final mins = totalMin % 60;
   return [
-    if (days > 0) '$days天',
-    if (hours > 0) '$hours小时',
-    if (mins > 0) '$mins分钟',
+    if (days > 0) '$days ngày',
+    if (hours > 0) '$hours giờ',
+    if (mins > 0) '$mins phút',
   ].join();
 }
 

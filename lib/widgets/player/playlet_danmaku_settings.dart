@@ -58,9 +58,9 @@ class DanmakuSettings {
   /// `DanmakuLineSpace`：SINGLE(1)/QUARTER(2)/HALF(3)/THREE_QUARTER(4)
   /// 对应屏高占比；SINGLE 官方直接取 1 行。
   static const lineSpaceFactors = [1.0, 0.25, 0.5, 0.75];
-  static const speedLabels = ['慢', '较慢', '适中', '较快', '快'];
-  static const sizeLabels = ['小', '较小', '适中', '较大', '大'];
-  static const lineSpaceLabels = ['单行', '1/4屏', '1/2屏', '3/4屏'];
+  static const speedLabels = ['Chậm', 'Chậm hơn', 'Vừa phải', 'Nhanh hơn', 'Nhanh'];
+  static const sizeLabels = ['Nhỏ', 'Nhỏ hơn', 'Vừa phải', 'Lớn hơn', 'Lớn'];
+  static const lineSpaceLabels = ['Một dòng', '1/4 màn hình', '1/2 màn hình', '3/4 màn hình'];
 
   double get speed => speedMultipliers[speedTier.clamp(1, 5) - 1];
   double get fontSize => textSizes[sizeTier.clamp(1, 5) - 1];
@@ -185,7 +185,7 @@ class _PlayletDanmakuSettingsPanelState
             )
           else
             PlayerSidePanelHeader(
-              title: '弹幕设置',
+              title: 'Cài đặt bình luận chạy',
               onClose: widget.onClose ?? () => Navigator.pop(context),
             ),
           // 横屏面板只有一块屏高（真机约 361dp），64dp 标题 + 六个设置项
@@ -202,7 +202,7 @@ class _PlayletDanmakuSettingsPanelState
                 children: [
                   _sliderRow(
                     key: 'danmaku-settings-opacity',
-                    label: '不透明度',
+                    label: 'Độ mờ đục',
                     value: opacityProgress.clamp(0, 80).toDouble(),
                     max: 80,
                     label2: '${_settings.alphaPercent}%',
@@ -214,7 +214,7 @@ class _PlayletDanmakuSettingsPanelState
                   ),
                   _sliderRow(
                     key: 'danmaku-settings-speed',
-                    label: '弹幕速度',
+                    label: 'Tốc độ bình luận chạy',
                     value: (_settings.speedTier - 1).toDouble(),
                     max: 4,
                     divisions: 4,
@@ -225,7 +225,7 @@ class _PlayletDanmakuSettingsPanelState
                   ),
                   _sliderRow(
                     key: 'danmaku-settings-region',
-                    label: '显示区域',
+                    label: 'Khu vực hiển thị',
                     value: _regionValue,
                     max: 3,
                     divisions: 3,
@@ -234,7 +234,7 @@ class _PlayletDanmakuSettingsPanelState
                   ),
                   _sliderRow(
                     key: 'danmaku-settings-size',
-                    label: '字号',
+                    label: 'Cỡ chữ',
                     value: (_settings.sizeTier - 1).toDouble(),
                     max: 4,
                     divisions: 4,
@@ -257,7 +257,7 @@ class _PlayletDanmakuSettingsPanelState
                         alignment: Alignment.center,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         width: double.infinity,
-                        child: const Text('恢复默认', style: _labelStyle),
+                        child: const Text('Khôi phục mặc định', style: _labelStyle),
                       ),
                     ),
                   ),
@@ -274,7 +274,7 @@ class _PlayletDanmakuSettingsPanelState
       (widget.landscape ? _settings.lineSpaceTier : _settings.lineCount) - 1.0;
   String get _regionLabel => widget.landscape
       ? DanmakuSettings.lineSpaceLabels[_settings.lineSpaceTier - 1]
-      : '${_settings.lineCount}行';
+      : '${_settings.lineCount} dòng';
 
   DanmakuSettings _withRegion(int tier) => _settings.copyWith(
     lineCount: widget.landscape ? null : tier,
@@ -295,7 +295,7 @@ class _PlayletDanmakuSettingsPanelState
       padding: const EdgeInsets.fromLTRB(16, 2, 10, 2),
       child: Row(
         children: [
-          const Expanded(child: Text('弹幕背景透明', style: _labelStyle)),
+          const Expanded(child: Text('Nền bình luận chạy trong suốt', style: _labelStyle)),
           Switch(
             key: const ValueKey('danmaku-settings-transparent'),
             value: _settings.transparentBackground,

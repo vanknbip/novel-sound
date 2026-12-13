@@ -56,7 +56,7 @@ class ReaderSyncPill extends StatelessWidget {
             _SyncAction(
               key: const ValueKey('reader_sync_return_original'),
               icon: Icons.replay,
-              label: '原进度',
+              label: 'Tiến độ gốc',
               showLabel: !narrow,
               // akc.xml: paddingStart 14dp, paddingEnd 11.5dp.
               padding: const EdgeInsetsDirectional.only(start: 14, end: 11.5),
@@ -68,7 +68,7 @@ class ReaderSyncPill extends StatelessWidget {
             _SyncAction(
               key: const ValueKey('reader_sync_listen_from_here'),
               icon: Icons.headphones,
-              label: '从本页听',
+              label: 'Nghe từ trang này',
               showLabel: true,
               // akc.xml: paddingStart 10dp, paddingEnd 16dp.
               padding: const EdgeInsetsDirectional.only(start: 10, end: 16),

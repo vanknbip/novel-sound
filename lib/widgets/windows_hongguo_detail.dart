@@ -51,7 +51,7 @@ class WindowsHongguoDetail extends StatelessWidget {
           child: Row(
             children: [
               IconButton(
-                tooltip: '返回',
+                tooltip: 'Quay lại',
                 onPressed: onBack,
                 icon: const Icon(Icons.chevron_left),
               ),
@@ -87,7 +87,7 @@ class WindowsHongguoDetail extends StatelessWidget {
                           SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              '搜索短剧、漫剧、演员…',
+                              'Tìm kiếm phim ngắn, truyện tranh động, diễn viên…',
                               style: TextStyle(color: Colors.white54),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -163,7 +163,7 @@ class WindowsHongguoDetail extends StatelessWidget {
                             runSpacing: 8,
                             children: [
                               if (detail.playCount > 0)
-                                _tag('${detail.playLabel}热度', accent: true),
+                                _tag('Độ hot ${detail.playLabel}', accent: true),
                               if (status.isNotEmpty) _tag(status),
                               for (final category in detail.categories)
                                 _tag(category),
@@ -177,7 +177,7 @@ class WindowsHongguoDetail extends StatelessWidget {
                               crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 const Text(
-                                  '主演',
+                                  'Diễn viên chính',
                                   style: TextStyle(
                                     color: Colors.white54,
                                     fontSize: 13,
@@ -225,7 +225,7 @@ class WindowsHongguoDetail extends StatelessWidget {
                                   ),
                                 ),
                                 icon: const Icon(Icons.play_arrow, size: 18),
-                                label: const Text('开始播放'),
+                                label: const Text('Bắt đầu phát'),
                               ),
                               OutlinedButton.icon(
                                 onPressed: shelfEnabled ? onToggleShelf : null,
@@ -235,7 +235,7 @@ class WindowsHongguoDetail extends StatelessWidget {
                                       : Icons.favorite_border,
                                   size: 18,
                                 ),
-                                label: Text(saved ? '已追剧' : '追剧'),
+                                label: Text(saved ? 'Đã theo dõi phim' : '追剧'),
                               ),
                             ],
                           ),

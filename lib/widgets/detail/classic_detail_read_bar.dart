@@ -130,7 +130,7 @@ class ClassicDetailReadBar extends StatelessWidget {
                                 widthFactor: 1,
                                 heightFactor: 1,
                                 child: Text(
-                                  opening ? '正在打开' : label,
+                                  opening ? 'Đang mở' : label,
                                   textAlign: TextAlign.center,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,

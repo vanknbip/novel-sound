@@ -39,7 +39,7 @@ final _volumeLinePattern = RegExp(
 /// leading inline flags `(?i)/(?m)/(?s)/(?u)` and Java horizontal-space `\h`.
 RegExp compileTxtTocPattern(String raw) {
   var source = raw.trim();
-  if (source.isEmpty) throw const FormatException('目录正则不能为空');
+  if (source.isEmpty) throw const FormatException('Biểu thức chính quy mục lục không được trống');
   var caseSensitive = true;
   var multiLine = false;
   var dotAll = false;
@@ -53,7 +53,7 @@ RegExp compileTxtTocPattern(String raw) {
   }
   // Translate Java `\h` horizontal whitespace to Dart character class.
   source = source.replaceAll(r'\h', r'[ \t\u00A0\u3000]');
-  if (source.isEmpty) throw const FormatException('目录正则不能为空');
+  if (source.isEmpty) throw const FormatException('Biểu thức chính quy mục lục không được trống');
   return RegExp(
     source,
     unicode: true,
@@ -80,7 +80,7 @@ TxtSplitOutcome splitTxtChaptersSync(
   int maxChapters = 20000,
 }) {
   final normalized = normalizeTxtSource(source);
-  if (normalized.isEmpty) throw const FormatException('TXT 正文为空');
+  if (normalized.isEmpty) throw const FormatException('Nội dung TXT trống');
   final lines = normalized.split('\n');
 
   if (customPattern != null && customPattern.trim().isNotEmpty) {
@@ -94,7 +94,7 @@ TxtSplitOutcome splitTxtChaptersSync(
     return TxtSplitOutcome(
       chapters: chapters,
       ruleId: 'custom',
-      ruleName: '自定义正则',
+      ruleName: 'Regex tùy chỉnh',
       rulePattern: customPattern.trim(),
     );
   }
@@ -167,7 +167,7 @@ TxtSplitOutcome splitTxtChaptersSync(
   return TxtSplitOutcome(
     chapters: [SplitTxtChapter(title: '正文', text: normalized)],
     ruleId: TxtTocRule.autoRuleId,
-    ruleName: '单章正文',
+    ruleName: 'Nội dung một chương',
   );
 }
 
@@ -187,7 +187,7 @@ List<SplitTxtChapter> _splitWithPattern(
       headings.add(index);
     }
     if (headings.length > maxChapters) {
-      throw const FormatException('章节数量超过支持上限');
+      throw const FormatException('Số lượng chương vượt giới hạn hỗ trợ');
     }
   }
 
@@ -291,13 +291,13 @@ class TxtTocSplitter {
     final sub = port.listen((message) {
       if (completer.isCompleted) return;
       if (message is Map && message['ready'] == true) {
-        timer = Timer(timeout, () => fail(const FormatException('目录规则执行超时')));
+        timer = Timer(timeout, () => fail(const FormatException('Quy tắc mục lục chạy quá thời gian')));
       } else if (message is Map && message['error'] is String) {
         fail(FormatException(message['error'] as String));
       } else if (message is Map && message.containsKey('result')) {
         completer.complete(message['result']);
       } else {
-        fail(const FormatException('目录切分任务异常退出'));
+        fail(const FormatException('Tác vụ chia mục lục thoát bất thường'));
       }
     });
     try {
@@ -336,7 +336,7 @@ void _workerMain(
     if (req.mode == 'validate') {
       final regex = compileTxtTocPattern(req.customPattern ?? '');
       // Probe against a short sample to catch runtime regex errors early.
-      regex.hasMatch('第一章 测试标题');
+      regex.hasMatch('Chương một Tiêu đề thử nghiệm');
       port.send({'result': null});
       return;
     }
@@ -349,7 +349,7 @@ void _workerMain(
     port.send({'result': outcome});
   } catch (error) {
     port.send({
-      'error': error is FormatException ? error.message : '目录正则无效：$error',
+      'error': error is FormatException ? error.message : 'Biểu thức chính quy mục lục không hợp lệ: $error',
     });
   }
 }

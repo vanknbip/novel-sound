@@ -528,7 +528,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                       const Spacer(),
                       if (widget.entries.length > 1) ...[
                         ArchiveIconButton(
-                          tooltip: '上一份档案',
+                          tooltip: 'Hồ sơ trước',
                           haptic: null,
                           onPressed: widget.repeatFill || index > 0
                               ? () => _step(-1)
@@ -541,14 +541,14 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                         ),
                         Semantics(
                           label:
-                              '第 ${index % widget.entries.length + 1} 本，共 ${widget.entries.length} 本${widget.repeatFill ? '，循环浏览' : ''}',
+                              'Cuốn ${index % widget.entries.length + 1}, tổng ${widget.entries.length} cuốn${widget.repeatFill ? '，duyệt vòng lặp' : ''}',
                           child: ArchiveCode(
                             '${(index % widget.entries.length + 1).toString().padLeft(2, '0')} / ${widget.entries.length.toString().padLeft(2, '0')}',
                             decorative: false,
                           ),
                         ),
                         ArchiveIconButton(
-                          tooltip: '下一份档案',
+                          tooltip: 'Hồ sơ tiếp theo',
                           haptic: null,
                           onPressed:
                               widget.repeatFill ||
@@ -724,7 +724,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                 icon: direct
                     ? CupertinoIcons.play_fill
                     : CupertinoIcons.arrow_up_right,
-                label: direct ? (read ? '继续阅读' : '开始阅读') : '查看详情',
+                label: direct ? (read ? '继续阅读' : '开始阅读') : 'Xem chi tiết',
                 onPressed: () => _open(_pose.focus.round()),
               ),
             ),
@@ -878,7 +878,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                                 top: 4,
                                 left: 4,
                                 child: BookSourceBadge(
-                                  '置顶',
+                                  'Ghim lên đầu',
                                   key: Key('shelf-pin-badge'),
                                 ),
                               ),
@@ -887,7 +887,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                                 top: 4,
                                 right: 4,
                                 child: BookSourceBadge(
-                                  entry.updated ? '更新' : '缓存',
+                                  entry.updated ? 'Cập nhật' : 'Cache',
                                 ),
                               ),
                           ],
@@ -1113,7 +1113,7 @@ class _FlatArchiveCarouselState extends State<_FlatArchiveCarousel> {
                                           top: 6,
                                           left: 6,
                                           child: BookSourceBadge(
-                                            '置顶',
+                                            'Ghim lên đầu',
                                             key: Key('shelf-pin-badge'),
                                           ),
                                         ),
@@ -2085,7 +2085,7 @@ class ArchiveBoxDepthRender extends RenderBox
     config.label = _label;
     config.textDirection = _direction;
     config.onTap = _onTap;
-    config.hint = debugSelected ? '中心档案，点按打开书籍' : '点按滚动到中心';
+    config.hint = debugSelected ? 'Hồ sơ ở giữa, chạm để mở sách' : 'Chạm để cuộn đến giữa';
   }
 
   @override

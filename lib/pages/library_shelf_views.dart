@@ -124,7 +124,7 @@ mixin _LibraryShelfViews on _LibraryShelfChrome {
         );
       }
       return ShelfFilteredEmptyState(
-        text: '没有符合筛选的书籍',
+        text: 'Không có sách nào khớp bộ lọc',
         onClearFilters: _clearFilters,
       );
     }
@@ -137,23 +137,23 @@ mixin _LibraryShelfViews on _LibraryShelfChrome {
       if (_collection.isEmpty || onlyTypeFilter) {
         return ShelfCollectionEmptyState(
           text: switch (_collectionFilter) {
-            'video' => '暂无短剧',
-            'manju' => '暂无漫剧',
-            _ => '暂无收藏内容',
+            'video' => 'Chưa có phim ngắn',
+            'manju' => 'Chưa có truyện tranh động',
+            _ => 'Chưa có nội dung yêu thích',
           },
           onFindDrama: widget.onFindDrama,
         );
       }
       return ShelfFilteredEmptyState(
-        text: '没有符合筛选的收藏',
+        text: 'Không có mục yêu thích nào khớp bộ lọc',
         onClearFilters: _clearFilters,
       );
     }
     if (_browseHistory.isEmpty) {
-      return const ShelfEmptyHint(text: '未找到相关内容');
+      return const ShelfEmptyHint(text: 'Không tìm thấy nội dung liên quan');
     }
     return ShelfFilteredEmptyState(
-      text: '没有符合筛选的记录',
+      text: 'Không có bản ghi nào khớp bộ lọc',
       onClearFilters: _clearFilters,
     );
   }

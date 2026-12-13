@@ -37,7 +37,7 @@ class BookSourceSwitcherChip extends StatelessWidget {
             ? activeLegado.bookSourceName
             : (isPlugin
                   ? activePlugin.name
-                  : (isUnavailable ? '书源未就绪' : '默认书源'));
+                  : (isUnavailable ? 'Nguồn truyện chưa sẵn sàng' : 'Nguồn truyện mặc định'));
 
         final bgColor = isUnavailable
             ? cs.errorContainer
@@ -158,7 +158,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                         runSpacing: 4,
                         children: [
                           Text(
-                            '切换书源',
+                            'Chuyển nguồn truyện',
                             style: Theme.of(ctx).textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),
@@ -177,7 +177,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                                   );
                                 },
                                 icon: const Icon(Icons.code, size: 17),
-                                label: const Text('Legado 书源'),
+                                label: const Text('Nguồn truyện Legado'),
                               ),
                               TextButton.icon(
                                 onPressed: () {
@@ -190,7 +190,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                                   );
                                 },
                                 icon: const Icon(Icons.tune, size: 17),
-                                label: const Text('插件管理'),
+                                label: const Text('Quản lý plugin'),
                               ),
                             ],
                           ),
@@ -207,8 +207,8 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                               ? cs.primaryContainer.withValues(alpha: 0.45)
                               : null,
                           leading: const Icon(Icons.menu_book_outlined),
-                          title: const Text('内置默认（番茄）'),
-                          subtitle: const Text('首页 / 搜索 / 分类 / 榜单 / 详情 / 评论'),
+                          title: const Text('Mặc định tích hợp sẵn (Fanqie)'),
+                          subtitle: const Text('Trang chủ / Tìm kiếm / Thể loại / Bảng xếp hạng / Chi tiết / Bình luận'),
                           trailing: activePlugin == null && activeLegado == null
                               ? Icon(Icons.check_circle, color: cs.primary)
                               : null,
@@ -232,13 +232,13 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                           ),
                           title: Text(
                             defaultStatus == DefaultPluginStatus.disabled
-                                ? '官方全媒体书源（已禁用）'
+                                ? 'Nguồn truyện đa phương tiện chính thức (đã tắt)'
                                 : (defaultStatus ==
                                           DefaultPluginStatus.corrupted
-                                      ? '官方全媒体书源（已损坏）'
-                                      : '官方全媒体书源（未安装）'),
+                                      ? 'Nguồn truyện đa phương tiện chính thức (đã hỏng)'
+                                      : 'Nguồn truyện đa phương tiện chính thức (chưa cài đặt)'),
                           ),
-                          subtitle: const Text('点击一键启用或恢复默认官方插件'),
+                          subtitle: const Text('Nhấn để bật một chạm hoặc khôi phục plugin chính thức mặc định'),
                           trailing: FilledButton.tonal(
                             onPressed: () async {
                               await LegadoSourceStore.instance.setActiveSource(
@@ -250,15 +250,15 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                             },
                             child: Text(
                               defaultStatus == DefaultPluginStatus.disabled
-                                  ? '启用'
-                                  : '恢复默认',
+                                  ? 'Bật'
+                                  : 'Khôi phục mặc định',
                             ),
                           ),
                         ),
                       const Padding(
                         padding: EdgeInsets.fromLTRB(4, 12, 4, 4),
                         child: Text(
-                          'WASM 书源插件（并列切换）',
+                          'Plugin nguồn truyện WASM (chuyển đổi song song)',
                           style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                       ),
@@ -279,10 +279,10 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                                   : Icons.extension_outlined,
                             ),
                             title: Text(
-                              '${plugin.name} (${plugin.id == PluginManager.defaultOfficialPluginId ? '默认官方' : (plugin.isOfficial ? '官方签名' : '第三方')})',
+                              '${plugin.name} (${plugin.id == PluginManager.defaultOfficialPluginId ? 'Mặc định chính thức' : (plugin.isOfficial ? 'Chữ ký chính thức' : 'Bên thứ ba')})',
                             ),
                             subtitle: Text(
-                              'v${plugin.version} · ${plugin.capabilityLabels.isEmpty ? '未声明能力' : plugin.capabilityLabels.join(' / ')}',
+                              'v${plugin.version} · ${plugin.capabilityLabels.isEmpty ? 'Khả năng chưa khai báo' : plugin.capabilityLabels.join(' / ')}',
                             ),
                             trailing:
                                 activeLegado == null &&
@@ -303,7 +303,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Text(
-                            '暂无已启用的 WASM 书源插件，可前往「插件管理」恢复默认官方插件或手动导入 ZIP。',
+                            'Chưa có plugin nguồn truyện WASM đã bật, có thể đến 「Quản lý plugin」 khôi phục plugin chính thức mặc định hoặc nhập ZIP thủ công.',
                             style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
                               color: cs.onSurfaceVariant,
                             ),
@@ -313,7 +313,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                       const Padding(
                         padding: EdgeInsets.fromLTRB(4, 12, 4, 4),
                         child: Text(
-                          'Legado JSON 书源（社区规则）',
+                          'Nguồn truyện Legado JSON (quy tắc cộng đồng)',
                           style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                       ),
@@ -321,8 +321,8 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                         ListTile(
                           dense: true,
                           leading: const Icon(Icons.add_circle_outline),
-                          title: const Text('导入社区 Legado JSON 书源'),
-                          subtitle: const Text('支持文件 / 剪贴板 / URL / 二维码图片'),
+                          title: const Text('Nhập nguồn truyện Legado JSON cộng đồng'),
+                          subtitle: const Text('Hỗ trợ tệp / bảng tạm / URL / hình ảnh mã QR'),
                           onTap: () {
                             Navigator.pop(sheetCtx);
                             Navigator.push(
@@ -349,7 +349,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                               [
                                 'Legado',
                                 if (src.supportsSearch) '搜索',
-                                if (src.supportsExplore) '发现',
+                                if (src.supportsExplore) 'Khám phá',
                                 if (src.bookSourceGroup.isNotEmpty)
                                   src.bookSourceGroup,
                               ].join(' · '),
@@ -383,7 +383,7 @@ Future<void> showBookSourceSwitcherSheet(BuildContext context) async {
                               );
                             },
                             icon: const Icon(Icons.manage_search, size: 18),
-                            label: const Text('Legado 全源聚合搜索'),
+                            label: const Text('Tìm kiếm tổng hợp toàn nguồn Legado'),
                           ),
                         ),
                       ],

@@ -153,7 +153,7 @@ class _CategoryPageState extends State<CategoryPage> {
       setState(() {
         _tabValue = target;
         _front = front;
-        _error = front.isEmpty ? '分类暂时没有内容，稍后再试' : null;
+        _error = front.isEmpty ? 'Thể loại tạm thời chưa có nội dung, thử lại sau' : null;
         _sections = front.isEmpty || visibleChannel == null
             ? const <_Section>[]
             : _sectionsFor(front);
@@ -179,7 +179,7 @@ class _CategoryPageState extends State<CategoryPage> {
   /// 官方该组是跨 dim 精选，数据不可得，用全量保内容），其余 dim 各一组，
   /// 空组跳过。游离 dim 的瓦片只出现在首组。
   static List<_Section> _sectionsFor(CategoryFront front) {
-    final out = <_Section>[_Section('热门标签', front.tiles)];
+    final out = <_Section>[_Section('Thẻ phổ biến', front.tiles)];
     for (final dim in front.dims) {
       if (dim.value == '0') continue;
       final tiles = front.tiles.where((t) => t.dim == dim.value).toList();
@@ -568,7 +568,7 @@ class _SectionHeader extends StatelessWidget {
                 child: Row(
                   children: [
                     Text(
-                      expanded ? '收起' : '展开',
+                      expanded ? 'Thu gọn' : 'Mở rộng',
                       style: TextStyle(fontSize: 12, color: gray),
                     ),
                     const SizedBox(width: 2),
@@ -647,7 +647,7 @@ class _CategoryChip extends StatelessWidget {
       child: HomePressable(
         onTap: onTap,
         borderRadius: BorderRadius.circular(chipRadius),
-        semanticLabel: '搜索${tile.name}分类',
+        semanticLabel: 'Tìm kiếm thể loại ${tile.name}',
         child: Container(
           key: ValueKey('category_tile_${tile.id}_${tile.name}'),
           height: 30,

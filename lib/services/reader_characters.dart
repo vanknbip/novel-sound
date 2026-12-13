@@ -253,7 +253,7 @@ class ReaderCharacterStore extends ChangeNotifier {
 
   Future<void> upsertProfile(ReaderCharacterProfile value) async {
     await load();
-    if (value.workKey.isEmpty) throw const FormatException('作品标识不能为空');
+    if (value.workKey.isEmpty) throw const FormatException('Mã định danh tác phẩm không được để trống');
     await _profiles!.put(
       value.workKey,
       value.copyWith({
@@ -273,14 +273,14 @@ class ReaderCharacterStore extends ChangeNotifier {
   Future<ReaderCharacter> putCharacter(ReaderCharacter value) async {
     await load();
     if (profile(value.workKey) == null) {
-      throw const FormatException('请先创建作品人物档案');
+      throw const FormatException('Hãy tạo hồ sơ nhân vật của tác phẩm trước');
     }
     final name = value.name.trim();
-    if (name.isEmpty) throw const FormatException('人物姓名不能为空');
+    if (name.isEmpty) throw const FormatException('Tên nhân vật không được để trống');
     if (characters(
       value.workKey,
     ).any((old) => old.id != value.id && old.name == name)) {
-      throw const FormatException('该作品已有同名人物');
+      throw const FormatException('Tác phẩm này đã có nhân vật trùng tên');
     }
     final now = DateTime.now().millisecondsSinceEpoch;
     var id = value.id;

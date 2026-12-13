@@ -15,7 +15,7 @@ Future<void> showReaderMoreConfigSheet({
 }) => showReaderMenuSheet(
   context: context,
   preset: preset,
-  title: '更多设置',
+  title: 'Thêm cài đặt',
   builder: (context) => _ReaderMoreConfigEditor(
     preset: preset,
     settings: settings,
@@ -34,7 +34,7 @@ Future<void> showReaderPageTurningSettingsSheet({
 }) => showReaderMenuSheet(
   context: context,
   preset: preset,
-  title: '翻页设置',
+  title: 'Cài đặt lật trang',
   builder: (context) => _ReaderMoreConfigEditor(
     preset: preset,
     settings: settings,
@@ -114,13 +114,13 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
       keyboardType: TextInputType.number,
       decoration: InputDecoration(
         labelText: label,
-        helperText: '0 使用系统默认，范围 0–$max 像素',
+        helperText: '0 dùng mặc định hệ thống, phạm vi 0–$max pixel',
       ),
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: (text) {
         final value = int.tryParse(text ?? '');
         return value == null || value < 0 || value > max
-            ? '请输入 0–$max 的整数'
+            ? 'Hãy nhập số nguyên từ 0–$max'
             : null;
       },
       onChanged: (text) {
@@ -137,7 +137,7 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
       keyboardType: TextInputType.text,
       decoration: InputDecoration(
         labelText: label,
-        helperText: '键码以逗号分隔，留空使用默认按键',
+        helperText: 'Mã phím cách nhau bằng dấu phẩy, để trống dùng phím mặc định',
       ),
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: (text) =>
@@ -148,7 +148,7 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
                   .where((value) => value.isNotEmpty)
                   .every((value) => int.tryParse(value) != null)
           ? null
-          : '请输入用逗号分隔的数字键码',
+          : 'Hãy nhập mã phím số cách nhau bằng dấu phẩy',
       onChanged: (text) {
         final keys = text
             .split(RegExp(r'[,，\s]+'))
@@ -164,20 +164,20 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
 
   List<Widget> _pageSettings() => [
     if (widget.pageSettings != null) widget.pageSettings!,
-    const ReaderSettingsSectionHeader(title: '页面布局'),
-    _choice('横屏与平板分栏', 'doubleHorizontalPage', const {
-      '0': '始终单页',
-      '1': '始终双页',
-      '2': '横屏双页',
-      '3': '平板或横屏双页',
+    const ReaderSettingsSectionHeader(title: 'Bố cục trang'),
+    _choice('Ngang màn hình và chia cột máy tính bảng', 'doubleHorizontalPage', const {
+      '0': 'Luôn một trang',
+      '1': 'Luôn hai trang',
+      '2': 'Hai trang ngang màn hình',
+      '3': 'Máy tính bảng hoặc màn hình ngang hai trang',
     }),
-    const ReaderSettingsSectionHeader(title: '按键翻页'),
-    _flag('长按按键连续翻页', 'keyPageOnLongPress'),
-    _keys('上一页键码', 'prevKeyCodes'),
-    _keys('下一页键码', 'nextKeyCodes'),
-    const ReaderSettingsSectionHeader(title: '触摸翻页'),
-    _number('滑动触发距离', 'pageTouchSlop', 9999),
-    _number('点击触发距离', 'pageTouchClick', 399),
+    const ReaderSettingsSectionHeader(title: 'Nhấn phím lật trang'),
+    _flag('Nhấn giữ phím để lật trang liên tục', 'keyPageOnLongPress'),
+    _keys('Mã phím trang trước', 'prevKeyCodes'),
+    _keys('Mã phím trang tiếp theo', 'nextKeyCodes'),
+    const ReaderSettingsSectionHeader(title: 'Lật trang bằng chạm'),
+    _number('Khoảng cách kích hoạt khi vuốt', 'pageTouchSlop', 9999),
+    _number('Khoảng cách kích hoạt khi nhấn', 'pageTouchClick', 399),
   ];
 
   @override
@@ -187,8 +187,8 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
         : [
             ListTile(
               contentPadding: ReaderPanelStyle.rowPadding,
-              title: const Text('底部工具栏'),
-              subtitle: Text('已显示 ${_settings.bottomTools.length}/8 个工具'),
+              title: const Text('Thanh công cụ dưới'),
+              subtitle: Text('Đã hiển thị ${_settings.bottomTools.length}/8 công cụ'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
                 await showReaderMenuSettingsSheet(
@@ -200,7 +200,7 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
               },
             ),
             if (_settings.hiddenShortcuts.isNotEmpty) ...[
-              const ReaderSettingsSectionHeader(title: '工具快捷方式'),
+              const ReaderSettingsSectionHeader(title: 'Lối tắt công cụ'),
               for (final tool in _settings.hiddenShortcuts)
                 ListTile(
                   contentPadding: ReaderPanelStyle.rowPadding,
@@ -210,32 +210,32 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
                 ),
             ],
             const ReaderSettingsDivider(),
-            const ReaderSettingsSectionHeader(title: '界面'),
-            _choice('屏幕方向', 'screenOrientation', const {
-              '0': '跟随系统',
-              '1': '竖屏',
-              '2': '横屏',
-              '3': '跟随传感器',
-              '4': '反向竖屏',
-              '5': '反向横屏',
+            const ReaderSettingsSectionHeader(title: 'Giao diện'),
+            _choice('Hướng màn hình', 'screenOrientation', const {
+              '0': 'Theo hệ thống',
+              '1': 'Màn hình dọc',
+              '2': 'Ngang màn hình',
+              '3': 'Theo cảm biến',
+              '4': 'Dọc ngược',
+              '5': 'Ngang ngược',
             }),
-            _choice('屏幕常亮', 'keep_light', const {
-              '0': '跟随系统',
-              '60': '1 分钟',
-              '300': '5 分钟',
-              '600': '10 分钟',
-              '-1': '始终常亮',
+            _choice('Luôn sáng màn hình', 'keep_light', const {
+              '0': 'Theo hệ thống',
+              '60': '1 phút',
+              '300': '5 phút',
+              '600': '10 phút',
+              '-1': 'Luôn sáng màn hình',
             }),
-            _choice('阅读主题', 'readThemeMode.v1', const {
-              'follow': '跟随系统',
-              'day': '日间',
+            _choice('Chủ đề giao diện đọc', 'readThemeMode.v1', const {
+              'follow': 'Theo hệ thống',
+              'day': 'Ban ngày',
               'night': '夜间',
             }),
-            _flag('正文延伸到状态栏', 'readBodyToLh'),
-            _flag('避开刘海与挖孔', 'paddingDisplayCutouts'),
+            _flag('Nội dung kéo dài đến thanh trạng thái', 'readBodyToLh'),
+            _flag('Tránh tai thỏ và lỗ camera', 'paddingDisplayCutouts'),
             ListTile(
               contentPadding: ReaderPanelStyle.rowPadding,
-              title: const Text('翻页与点击区域'),
+              title: const Text('Lật trang và vùng chạm'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
                 Navigator.pop(context);
@@ -244,13 +244,13 @@ class _ReaderMoreConfigEditorState extends State<_ReaderMoreConfigEditor> {
             ),
             ..._pageSettings(),
             const ReaderSettingsDivider(),
-            const ReaderSettingsSectionHeader(title: '所有书籍'),
-            _choice('点击图片', 'clickImgWay', const {
-              '0': '默认行为',
-              '1': '预览图片',
-              '2': '兼容旧版',
-              '3': '关闭点击',
-              '4': '双击生效',
+            const ReaderSettingsSectionHeader(title: 'Tất cả sách'),
+            _choice('Nhấn vào ảnh', 'clickImgWay', const {
+              '0': 'Hành vi mặc định',
+              '1': 'Xem trước ảnh',
+              '2': 'Tương thích phiên bản cũ',
+              '3': 'Tắt thao tác nhấn',
+              '4': 'Nhấn đúp để có hiệu lực',
             }),
           ],
   );

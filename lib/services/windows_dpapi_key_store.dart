@@ -102,11 +102,11 @@ class WindowsDpapiKeyStore implements SecureKeyStorage {
     final plain = _unprotect(file.readAsBytesSync());
     final decoded = jsonDecode(utf8.decode(plain));
     if (decoded is! Map) {
-      throw const FormatException('密钥文件不是 JSON 对象');
+      throw const FormatException('Tệp khóa không phải đối tượng JSON');
     }
     final items = decoded['items'];
     if (items is! Map) {
-      throw const FormatException('密钥文件缺少 items');
+      throw const FormatException('Tệp khóa thiếu items');
     }
     return {
       for (final entry in items.entries)

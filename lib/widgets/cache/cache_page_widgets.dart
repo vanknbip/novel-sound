@@ -117,7 +117,7 @@ class CacheErrorState extends StatelessWidget {
   Widget build(BuildContext context) => HomeStateView(
     icon: LucideIcons.cloud_off,
     title: message,
-    message: '请稍后重试',
+    message: 'Vui lòng thử lại sau',
     actionLabel: '重试',
     actionIcon: LucideIcons.rotate_ccw,
     onAction: onRetry,

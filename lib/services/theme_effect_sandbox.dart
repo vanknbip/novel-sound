@@ -56,31 +56,31 @@ class ThemeEffectSandboxValidator {
         r'\b(https?|wss?)://|\b(fetch|XMLHttpRequest|HttpClient|WebSocket|Socket)\b',
         caseSensitive: false,
       ),
-      '禁止网络访问相关接口或地址',
+      'Cấm các giao diện hoặc địa chỉ liên quan đến truy cập mạng',
     ),
     (
       RegExp(
         r'\b(dart:io|File|Directory|Platform|SharedPreferences|openFile|readAsBytes|readAsString|writeAs)\b',
         caseSensitive: false,
       ),
-      '禁止本地文件与存储访问',
+      'Cấm truy cập file cục bộ và bộ nhớ',
     ),
     (
       RegExp(
         r'\b(MethodChannel|EventChannel|BasicMessageChannel|Process|Isolate|eval|Function\s*\(|require\s*\(|import\s*\()',
         caseSensitive: false,
       ),
-      '禁止平台通道与动态代码执行',
+      'Cấm kênh nền tảng và thực thi mã động',
     ),
   ];
 
   static ThemeEffectValidationResult validate(ThemeEffectDescriptor effect) {
     if (!allowedKinds.contains(effect.kind)) {
-      return ThemeEffectValidationResult.rejected('不支持的特效类型：${effect.kind}');
+      return ThemeEffectValidationResult.rejected('Loại hiệu ứng đặc biệt không được hỗ trợ: ${effect.kind}');
     }
     final byteLen = utf8.encode(effect.source).length;
     if (byteLen == 0 || byteLen > maxPayloadBytes) {
-      return const ThemeEffectValidationResult.rejected('特效内容为空或超过 64 KB 安全上限');
+      return const ThemeEffectValidationResult.rejected('Nội dung hiệu ứng trống hoặc vượt giới hạn an toàn 64 KB');
     }
     for (final (pattern, reason) in _forbiddenPatterns) {
       if (pattern.hasMatch(effect.source)) {
@@ -135,13 +135,13 @@ class ThemeEffectCircuitBreaker {
   void recordFrameDuration(Duration elapsed) {
     if (_tripped) return;
     if (elapsed > hardFrameTimeout) {
-      _trip('单帧渲染超时 (${elapsed.inMilliseconds} ms)');
+      _trip('Hết thời gian kết xuất một khung hình (${elapsed.inMilliseconds} ms)');
       return;
     }
     if (elapsed > softFrameBudget) {
       _consecutiveFrameOverruns++;
       if (_consecutiveFrameOverruns >= maxConsecutiveViolations) {
-        _trip('连续 $maxConsecutiveViolations 帧超出渲染预算');
+        _trip('Liên tục $maxConsecutiveViolations khung vượt ngân sách kết xuất');
       }
     } else {
       _consecutiveFrameOverruns = 0;
@@ -155,7 +155,7 @@ class ThemeEffectCircuitBreaker {
     if (!fps.isFinite || fps < minFps) {
       _consecutiveLowFps++;
       if (_consecutiveLowFps >= maxConsecutiveViolations) {
-        _trip('帧率持续低于 ${minFps.toStringAsFixed(0)} fps');
+        _trip('Tốc độ khung hình liên tục thấp hơn ${minFps.toStringAsFixed(0)} fps');
       }
     } else {
       _consecutiveLowFps = 0;
@@ -174,7 +174,7 @@ class ThemeEffectCircuitBreaker {
       return !_tripped;
     } catch (error) {
       sw.stop();
-      _trip('特效执行异常：$error');
+      _trip('Hiệu ứng chạy bất thường: $error');
       return false;
     }
   }

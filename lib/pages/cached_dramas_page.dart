@@ -132,7 +132,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
       if (mounted && generation == _generation) {
         setState(() {
           _loading = false;
-          _error = '无法读取缓存';
+          _error = 'Không thể đọc cache';
         });
       }
     }
@@ -143,14 +143,14 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
         context: context,
         title: title,
         message: content,
-        confirmLabel: '删除',
+        confirmLabel: 'Xóa',
         destructive: true,
       );
 
   Future<void> _deleteDrama(CachedDramaSummary summary) async {
     if (!await _confirm(
-      '删除《${summary.drama.title}》的缓存',
-      '已下载的 ${summary.episodes.length} 集会从设备删除，联网后可重新缓存。',
+      'Xóa cache của 《${summary.drama.title}》',
+      '${summary.episodes.length} tập đã tải sẽ bị xóa khỏi thiết bị, có mạng có thể lưu đệm lại.',
     )) {
       return;
     }
@@ -158,12 +158,12 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
   }
 
   Future<void> _deleteEpisode(CachedEpisode episode) async {
-    if (!await _confirm('删除这一集', '联网后可重新缓存。')) return;
+    if (!await _confirm('Xóa tập này', 'Sau khi kết nối mạng có thể cache lại.')) return;
     await _store.removeEpisode(episode.itemId);
   }
 
   Future<void> _clearAll() async {
-    if (!await _confirm('清空全部离线缓存', '所有已下载的剧集会从设备删除，联网后可重新缓存。')) {
+    if (!await _confirm('Xóa sạch toàn bộ cache offline', 'Tất cả tập đã tải sẽ bị xóa khỏi thiết bị, khi có mạng có thể cache lại.')) {
       return;
     }
     for (final summary in _dramas) {
@@ -185,7 +185,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
               GlassMenuItem(
                 key: const ValueKey('dramas-pause-all'),
                 icon: CupertinoIcons.pause_circle,
-                label: '暂停全部下载',
+                label: 'Tạm dừng tất cả tải xuống',
                 enabled: tasks.any(
                   (task) =>
                       task.status == DramaDownloadStatus.downloading ||
@@ -196,7 +196,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
               GlassMenuItem(
                 key: const ValueKey('dramas-resume-all'),
                 icon: CupertinoIcons.play_circle,
-                label: '继续全部下载',
+                label: 'Tiếp tục tải xuống tất cả',
                 order: 1,
                 enabled: tasks.any(
                   (task) => task.status == DramaDownloadStatus.paused,
@@ -206,7 +206,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
               GlassMenuItem(
                 key: const ValueKey('dramas-clear-all'),
                 icon: CupertinoIcons.trash,
-                label: '清空全部缓存',
+                label: 'Xóa sạch toàn bộ cache',
                 order: 2,
                 enabled: _dramas.isNotEmpty,
                 onPressed: () => Navigator.pop(menu, _CacheAction.clear),
@@ -299,8 +299,8 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
     if (_loading) return const Center(child: CircularProgressIndicator());
     final supportsPlayback = supportsVideoPlayback;
     final emptyMessage = supportsPlayback
-        ? '播放页「更多 → 离线缓存」选择想下载的集；下载的内容不会被自动清理。'
-        : '当前平台暂不支持视频播放，可在此查看和删除已有缓存；缓存不会被自动清理。';
+        ? 'Trang phát «Thêm → Cache offline» chọn tập muốn tải xuống; nội dung đã tải sẽ không bị tự động dọn dẹp.'
+        : 'Nền tảng hiện tại tạm thời không hỗ trợ phát video, bạn có thể xem và xóa cache hiện có tại đây; cache sẽ không bị tự động dọn dẹp.';
     if (classic) {
       if (_error case final error?) {
         return CacheErrorState(message: error, onRetry: _reload);
@@ -308,7 +308,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
       if (_dramas.isEmpty && tasks.isEmpty) {
         return CacheEmptyState(
           icon: LucideIcons.clapperboard,
-          title: '暂无离线缓存',
+          title: 'Chưa có cache offline',
           message: emptyMessage,
         );
       }
@@ -324,10 +324,10 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
         children: [
           CacheSummaryCard(
             icon: LucideIcons.clapperboard,
-            title: '已缓存 ${_dramas.length} 部 · 共 $episodeCount 集',
+            title: 'Đã lưu đệm ${_dramas.length} bộ · Tổng $episodeCount tập',
             subtitle:
-                '占用空间：${formatCacheBytes(bytes)}'
-                '${supportsPlayback ? ' · 加密离线播放' : ''}',
+                'Dung lượng đã dùng: ${formatCacheBytes(bytes)}'
+                '${supportsPlayback ? ' · phát offline mã hoá' : ''}',
           ),
           const SizedBox(height: 12),
           for (final task in _looseTasks(tasks))
@@ -374,25 +374,25 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
     );
     final bytes = _dramas.fold(0, (sum, item) => sum + item.bytes);
     final playbackDescription = supportsPlayback
-        ? '已下载的短剧可加密离线播放。'
-        : '已有缓存可在此查看和删除。';
+        ? 'Phim ngắn đã tải có thể phát offline mã hóa.'
+        : 'Bộ nhớ đệm hiện có có thể xem và xóa tại đây.';
     return ListView(
       key: const ValueKey('cached-dramas-scroll'),
       controller: _anchor.scroll,
       padding: _listPadding(context),
       children: [
         ArchiveSection(
-          title: '本地存储',
+          title: 'Lưu trữ cục bộ',
           code: 'ARCHIVE / LOCAL STORAGE',
           subtitle: _dramas.isEmpty
               ? ''
-              : '已缓存 ${_dramas.length} 部 · 共 $episodeCount 集 · '
+              : 'Đã lưu đệm ${_dramas.length} bộ · Tổng $episodeCount tập · '
                     '${formatCacheBytes(bytes)}',
         ),
         const SizedBox(height: 14),
         AppText(
-          '$playbackDescription「全部暂停/继续」只影响在途下载，'
-          '清理缓存不会删除书架里的剧集。',
+          '$playbackDescription「Tạm dừng/tiếp tục tất cả」chỉ ảnh hưởng các lượt tải xuống đang thực hiện,'
+          'Dọn cache sẽ không xóa các tập phim trong kệ sách.',
           style: TextStyle(
             fontSize: 13,
             height: 1.7,
@@ -404,7 +404,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
           const Padding(
             padding: EdgeInsets.only(top: 8),
             child: AppText(
-              '暂无离线缓存',
+              'Chưa có cache offline',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
           )
@@ -487,25 +487,25 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
       );
       return ClassicFeaturePage(
         key: const ValueKey('dramas-page'),
-        title: '短剧离线缓存',
+        title: 'Cache offline phim ngắn',
         actions: [
           _actionButton(
             key: const ValueKey('dramas-pause-all'),
-            tooltip: '暂停全部下载',
+            tooltip: 'Tạm dừng tất cả tải xuống',
             icon: LucideIcons.circle_pause,
             onPressed: hasActiveTasks ? _downloader.pauseAll : null,
             palette: palette,
           ),
           _actionButton(
             key: const ValueKey('dramas-resume-all'),
-            tooltip: '继续全部下载',
+            tooltip: 'Tiếp tục tải xuống tất cả',
             icon: LucideIcons.circle_play,
             onPressed: hasPausedTasks ? _downloader.resumeAll : null,
             palette: palette,
           ),
           _actionButton(
             key: const ValueKey('dramas-clear-all'),
-            tooltip: '清空全部缓存',
+            tooltip: 'Xóa sạch toàn bộ cache',
             icon: LucideIcons.trash,
             onPressed: _dramas.isEmpty ? null : _clearAll,
             palette: palette,
@@ -516,7 +516,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
     }
     return ArchiveFeaturePage(
       key: const ValueKey('dramas-page'),
-      title: '短剧离线缓存',
+      title: 'Cache offline phim ngắn',
       code: 'ARCHIVE / LOCAL STORAGE',
       actions: [
         GlassMenuAnchor(
@@ -524,7 +524,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
             builder: (anchor) => GlassIconButton(
               key: const ValueKey('dramas-more-actions'),
               icon: CupertinoIcons.ellipsis,
-              label: '更多缓存操作',
+              label: 'Thêm thao tác cache',
               onPressed: () => _openActions(anchor),
             ),
           ),

@@ -19,7 +19,7 @@ class WebDavSyncDocument {
 
   Uint8List encode() {
     if (removedShelf.length > 10000) {
-      throw const FormatException('移除记录超过 10000 条');
+      throw const FormatException('Bản ghi gỡ bỏ vượt quá 10000 mục');
     }
     return Uint8List.fromList(
       utf8.encode(
@@ -35,7 +35,7 @@ class WebDavSyncDocument {
 
   factory WebDavSyncDocument.decode(Uint8List bytes) {
     if (bytes.length > 20 * 1024 * 1024) {
-      throw const FormatException('同步文件超过 20 MB（DAV_SIZE）');
+      throw const FormatException('Tệp đồng bộ vượt quá 20 MB (DAV_SIZE)');
     }
     dynamic decoded;
     try {
@@ -43,10 +43,10 @@ class WebDavSyncDocument {
       if (text.startsWith('\uFEFF')) text = text.substring(1);
       decoded = jsonDecode(text);
     } on FormatException {
-      throw const FormatException('同步文件不是完整的 UTF-8 JSON（DAV_JSON）');
+      throw const FormatException('Tệp đồng bộ không phải JSON UTF-8 hoàn chỉnh (DAV_JSON)');
     }
     if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('同步文件根节点必须是 JSON 对象（DAV_ROOT）');
+      throw const FormatException('Nút gốc của tệp đồng bộ phải là đối tượng JSON (DAV_ROOT)');
     }
     final raw = decoded;
     // A portable backup placed at the sync path is a known, validated legacy
@@ -56,17 +56,17 @@ class WebDavSyncDocument {
     }
     try {
       if (raw['format'] != 'fqapp.webdav-sync' || raw['version'] != 1) {
-        throw const FormatException('不是兼容的 FQApp 同步文件（DAV_FORMAT）');
+        throw const FormatException('Không phải tệp đồng bộ FQApp tương thích (DAV_FORMAT)');
       }
       if (raw['backup'] is! Map<String, dynamic>) {
-        throw const FormatException('同步文件缺少书架备份对象（DAV_BACKUP）');
+        throw const FormatException('Tệp đồng bộ thiếu đối tượng sao lưu kệ sách (DAV_BACKUP)');
       }
       final rawRemoved = raw['removedShelf'];
       if (rawRemoved != null && rawRemoved is! Map<String, dynamic>) {
-        throw const FormatException('书架移除记录必须是对象（DAV_REMOVED）');
+        throw const FormatException('Bản ghi loại bỏ khỏi kệ sách phải là đối tượng (DAV_REMOVED)');
       }
       final removed = rawRemoved as Map<String, dynamic>? ?? const {};
-      if (removed.length > 10000) throw const FormatException('移除记录过多');
+      if (removed.length > 10000) throw const FormatException('Quá nhiều bản ghi gỡ bỏ');
       final tombstones = <String, int>{};
       for (final entry in removed.entries) {
         if (!entry.key.startsWith(ShelfIdentity.storagePrefix) ||
@@ -77,7 +77,7 @@ class WebDavSyncDocument {
             entry.value is! int ||
             entry.value < 0 ||
             entry.value > 8640000000000000) {
-          throw const FormatException('无效的书架移除记录');
+          throw const FormatException('Bản ghi xóa khỏi kệ sách không hợp lệ');
         }
         tombstones[entry.key] = entry.value as int;
       }
@@ -90,7 +90,7 @@ class WebDavSyncDocument {
     } on FormatException {
       rethrow;
     } catch (_) {
-      throw const FormatException('WebDAV 同步文件格式无效');
+      throw const FormatException('Định dạng tệp đồng bộ WebDAV không hợp lệ');
     }
   }
 

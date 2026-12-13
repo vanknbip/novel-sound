@@ -40,8 +40,8 @@ class ReaderBookNotes extends StatefulWidget {
 
 enum _NotesFilter {
   all('全部'),
-  bookmarks('书签'),
-  underlines('划线');
+  bookmarks('Dấu trang'),
+  underlines('Gạch chân');
 
   const _NotesFilter(this.label);
   final String label;
@@ -77,9 +77,9 @@ class _Note {
   };
   bool get isBookmark => record is ReaderBookmark;
   String get type => switch (record) {
-    ReaderBookmark() => '书签',
-    ReaderUnderline() => '段落划线',
-    _ => '选文划线',
+    ReaderBookmark() => 'Dấu trang',
+    ReaderUnderline() => 'Gạch chân đoạn văn',
+    _ => 'Gạch chân văn bản đã chọn',
   };
   String get identity => '${isBookmark ? 'bookmark' : 'underline'}:$key';
 }
@@ -160,7 +160,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
     } catch (_) {
       if (!mounted || generation != _generation) return;
       setState(() {
-        _readError = '阅读记录读取失败，请重试';
+        _readError = 'Đọc lịch sử đọc thất bại, vui lòng thử lại';
         _loading = false;
       });
     }
@@ -260,7 +260,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
         final chapter = chapters[note.chapterId];
         rows.add((
           note.chapterId,
-          chapter?.title ?? '目录外章节',
+          chapter?.title ?? 'Chương ngoài mục lục',
           chapter == null ? '章节编号：${note.chapterId}' : chapter.volumeName,
         ));
         previous = note.chapterId;
@@ -315,7 +315,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
               child: _feedback(
                 context,
                 _readError!,
-                '重新读取',
+                'Đọc lại',
                 _loading ? null : () => unawaited(_load()),
                 'reader-book-notes-reload',
               ),
@@ -324,8 +324,8 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
             SliverToBoxAdapter(
               child: _feedback(
                 context,
-                '${failed.type}删除失败，记录仍保留',
-                '重试删除',
+                'Xóa ${failed.type} thất bại, bản ghi vẫn được giữ lại',
+                'Thử xóa lại',
                 _deleting ? null : () => unawaited(_delete(failed)),
                 'reader-book-notes-retry-delete',
               ),
@@ -338,9 +338,9 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                   switch (widget.underlinesOnly
                       ? _NotesFilter.underlines
                       : _filter) {
-                    _NotesFilter.all => '本书还没有书签或划线',
-                    _NotesFilter.bookmarks => '本书还没有书签',
-                    _NotesFilter.underlines => '本书还没有划线',
+                    _NotesFilter.all => 'Cuốn này chưa có dấu trang hoặc gạch chân',
+                    _NotesFilter.bookmarks => 'Cuốn này chưa có dấu trang',
+                    _NotesFilter.underlines => 'Cuốn này chưa có gạch chân',
                   },
                   textAlign: TextAlign.center,
                   style: TextStyle(color: preset.paletteOf(context).textColor),
@@ -469,7 +469,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            note.text.trim().isEmpty ? '已保存的阅读位置' : note.text,
+                            note.text.trim().isEmpty ? 'Vị trí đọc đã lưu' : note.text,
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -485,7 +485,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                 ),
                 IconButton(
                   key: ValueKey('reader-book-notes-delete-${note.identity}'),
-                  tooltip: '删除${note.type}',
+                  tooltip: 'Xóa${note.type}',
                   constraints: const BoxConstraints(
                     minWidth: 48,
                     minHeight: 48,
@@ -508,7 +508,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '删除这条${note.type}？此操作不可撤销。',
+                      'Xóa ${note.type} này? Thao tác này không thể hoàn tác.',
                       style: TextStyle(
                         color: preset.paletteOf(context).textColor,
                       ),
@@ -523,7 +523,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                           onPressed: _deleting
                               ? null
                               : () => setState(() => _confirmDelete = null),
-                          child: const Text('取消'),
+                          child: const Text('Hủy'),
                         ),
                         TextButton(
                           key: const ValueKey(
@@ -532,7 +532,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                           onPressed: _deleting
                               ? null
                               : () => unawaited(_delete(note)),
-                          child: Text(_deleting ? '正在删除…' : '确认删除'),
+                          child: Text(_deleting ? 'Đang xóa…' : 'Xác nhận xóa'),
                         ),
                       ],
                     ),
@@ -546,13 +546,13 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
   }
 
   String _dateLabel(int milliseconds) {
-    if (milliseconds <= 0) return '时间未记录';
+    if (milliseconds <= 0) return 'Thời gian chưa ghi lại';
     try {
       final date = DateTime.fromMillisecondsSinceEpoch(milliseconds).toLocal();
       String two(int value) => value.toString().padLeft(2, '0');
       return '${date.year}/${two(date.month)}/${two(date.day)} ${two(date.hour)}:${two(date.minute)}';
     } on ArgumentError {
-      return '时间未记录';
+      return 'Thời gian chưa ghi lại';
     }
   }
 }

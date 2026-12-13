@@ -37,11 +37,11 @@ class AiFeedbackManagePage extends StatefulWidget {
 
 enum _StatusFilter {
   all('全部'),
-  active('生效中'),
-  archived('已归档'),
-  relocated('待重新定位'),
-  superseded('已被替代'),
-  deleted('已删除');
+  active('Đang có hiệu lực'),
+  archived('Đã lưu trữ'),
+  relocated('Chờ định vị lại'),
+  superseded('Đã bị thay thế'),
+  deleted('Đã xóa');
 
   const _StatusFilter(this.label);
 
@@ -98,7 +98,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
       final controller = AiReadingController.instance;
       await controller.init();
       if (!controller.store.isAvailable) {
-        throw StateError(controller.store.status ?? 'AI 数据暂不可用');
+        throw StateError(controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng');
       }
       final aggregates = await AiFeedbackService.instance.aggregatesForBook(
         widget.bookId,
@@ -116,9 +116,9 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        if (!quiet) _error = '读取反馈失败：$error';
+        if (!quiet) _error = 'Đọc phản hồi thất bại: $error';
       });
-      if (quiet) _snack('刷新失败：$error');
+      if (quiet) _snack('Làm mới thất bại: $error');
     }
   }
 
@@ -224,7 +224,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
     if (title != null && title.isNotEmpty) return title;
     final index = _chapterOrder[chapterId];
     if (index != null) return '第${index + 1}章';
-    return _loadingChapters ? '正在读取章节…' : '章节 $chapterId';
+    return _loadingChapters ? 'Đang đọc chương…' : 'Chương $chapterId';
   }
 
   /// 打开详情前再试一次读缓存：章节可能在进入本页之后才被重新缓存。
@@ -259,7 +259,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
         _snapshots[feedback.chapterId] ?? await _snapshotFor(feedback);
     if (!mounted) return;
     if (snapshot == null) {
-      _snack('本章正文没有缓存，无法打开详情；可用右侧菜单归档或删除。');
+      _snack('Nội dung chương này chưa có cache, không thể mở chi tiết; có thể dùng menu bên phải để lưu trữ hoặc xóa.');
       return;
     }
     await showAiFeedbackDetailSheet(
@@ -298,11 +298,11 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
           _selected.clear();
           _selecting = false;
         });
-        _snack('已处理 $done 条');
+        _snack('Đã xử lý $done mục');
       }
       await _load(quiet: true);
     } catch (error) {
-      _snack('批量操作在 $done 条后失败：$error');
+      _snack('Thao tác hàng loạt thất bại sau $done mục: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -312,9 +312,9 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
     if (_busy || _selected.isEmpty) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '删除选中的 ${_selected.length} 条反馈？',
-      message: '删除后不再参与试验，可以从「已删除」筛选里恢复。',
-      confirmLabel: '删除',
+      title: 'Xóa ${_selected.length} phản hồi đã chọn?',
+      message: 'Sau khi xóa sẽ không còn tham gia thử nghiệm nữa, có thể khôi phục từ bộ lọc 「Đã xóa」.',
+      confirmLabel: 'Xóa',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -333,11 +333,11 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
           _selected.clear();
           _selecting = false;
         });
-        _snack('已删除 $done 条，可恢复');
+        _snack('Đã xóa $done mục, có thể khôi phục');
       }
       await _load(quiet: true);
     } catch (error) {
-      _snack('批量删除在 $done 条后失败：$error');
+      _snack('Xóa hàng loạt thất bại sau $done mục: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -356,28 +356,28 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
             feedback: feedback,
             status: AiFeedbackStatus.archived,
           );
-          _snack('已归档');
+          _snack('Đã lưu trữ');
         case _CardAction.restore:
           await AiFeedbackService.instance.setStatus(
             feedback: feedback,
             status: AiFeedbackStatus.active,
           );
-          _snack('已恢复');
+          _snack('Đã khôi phục');
         case _CardAction.delete:
           final confirmed = await showSettingsConfirmDialog(
             context: context,
-            title: '删除这条反馈？',
-            message: '删除后不再参与试验，可以从「已删除」筛选里恢复。',
-            confirmLabel: '删除',
+            title: 'Xóa phản hồi này?',
+            message: 'Sau khi xóa sẽ không còn tham gia thử nghiệm nữa, có thể khôi phục từ bộ lọc 「Đã xóa」.',
+            confirmLabel: 'Xóa',
             destructive: true,
           );
           if (!confirmed || !mounted) return;
           await AiFeedbackService.instance.deleteCase(feedback);
-          _snack('已删除，可恢复');
+          _snack('Đã xóa, có thể khôi phục');
       }
       await _load(quiet: true);
     } catch (error) {
-      _snack('操作失败：$error');
+      _snack('Thao tác thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -387,7 +387,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     return SettingsScaffold(
-      title: _selecting ? '已选 ${_selected.length} 条' : '校对反馈',
+      title: _selecting ? '已选 ${_selected.length} 条' : 'Phản hồi hiệu đính',
       actions: [
         TextButton(
           onPressed: _busy
@@ -396,7 +396,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
                   _selecting = !_selecting;
                   if (!_selecting) _selected.clear();
                 }),
-          child: Text(_selecting ? '取消' : '批量'),
+          child: Text(_selecting ? 'Hủy' : 'Hàng loạt'),
         ),
       ],
       bottom: _selecting
@@ -411,20 +411,20 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
                       onPressed: _selected.isEmpty || _busy
                           ? null
                           : () => _bulk(AiFeedbackStatus.archived),
-                      child: const Text('归档'),
+                      child: const Text('Lưu trữ'),
                     ),
                     TextButton(
                       onPressed: _selected.isEmpty || _busy
                           ? null
                           : () => _bulk(AiFeedbackStatus.active),
-                      child: const Text('恢复'),
+                      child: const Text('Khôi phục'),
                     ),
                     const Spacer(),
                     TextButton(
                       onPressed: _selected.isEmpty || _busy
                           ? null
                           : _bulkDelete,
-                      child: const Text('删除'),
+                      child: const Text('Xóa'),
                     ),
                   ],
                 ),
@@ -436,7 +436,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
           : _error != null
           ? HomeStateView(
               icon: LucideIcons.triangle_alert,
-              title: '读取失败',
+              title: 'Đọc thất bại',
               message: _error,
               actionLabel: '重试',
               onAction: () => unawaited(_load()),
@@ -467,7 +467,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
           const SizedBox(height: 2),
           _chipRow([
             HomeChip(
-              label: '全部类型',
+              label: 'Tất cả loại',
               selected: _kind == null,
               onTap: () => setState(() => _kind = null),
             ),
@@ -513,8 +513,8 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
               icon: emptyBook
                   ? LucideIcons.message_square
                   : LucideIcons.search_x,
-              title: emptyBook ? '还没有校对反馈' : '没有符合条件的反馈',
-              message: emptyBook ? '阅读时给 AI 修改或选区添加反馈。' : '换个筛选条件试试。',
+              title: emptyBook ? 'Chưa có phản hồi rà soát' : 'Không có phản hồi nào đáp ứng điều kiện',
+              message: emptyBook ? 'Khi đọc, thêm phản hồi cho sửa đổi của AI hoặc vùng chọn.' : 'Thử điều kiện lọc khác.',
             ),
           ],
         ),
@@ -577,7 +577,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
         ),
         const SizedBox(width: 8),
         Text(
-          '${group.cases.length} 条',
+          '${group.cases.length} mục',
           style: TextStyle(fontSize: 12, color: palette.muted),
         ),
       ],
@@ -631,7 +631,7 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
                     ),
                     if (!_selecting)
                       PopupMenuButton<_CardAction>(
-                        tooltip: '更多操作',
+                        tooltip: 'Thêm thao tác',
                         icon: Icon(
                           LucideIcons.ellipsis_vertical,
                           size: 18,
@@ -646,18 +646,18 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
                               feedback.status == AiFeedbackStatus.superseded)
                             const PopupMenuItem(
                               value: _CardAction.archive,
-                              child: Text('归档'),
+                              child: Text('Lưu trữ'),
                             ),
                           if (feedback.status == AiFeedbackStatus.archived ||
                               feedback.status == AiFeedbackStatus.deleted)
                             const PopupMenuItem(
                               value: _CardAction.restore,
-                              child: Text('恢复'),
+                              child: Text('Khôi phục'),
                             ),
                           if (feedback.status != AiFeedbackStatus.deleted)
                             const PopupMenuItem(
                               value: _CardAction.delete,
-                              child: Text('删除'),
+                              child: Text('Xóa'),
                             ),
                         ],
                       ),
@@ -739,15 +739,15 @@ class _AiFeedbackManagePageState extends State<AiFeedbackManagePage> {
       AiFeedbackKind.good =>
         replacement is String && replacement.isNotEmpty
             ? '改法：${_compactChange(feedback.anchor.sourceText, replacement)}'
-            : '已认可 AI 改法',
+            : 'Đã chấp nhận cách sửa của AI',
       AiFeedbackKind.shouldNotChange =>
         replacement is String && replacement.isNotEmpty
-            ? '原文保留；AI 曾改为 $replacement'
-            : '原文保留',
+            ? 'Giữ nguyên văn; AI từng sửa thành $replacement'
+            : 'Giữ nguyên văn',
       AiFeedbackKind.wrongChange =>
-        expected.isNotEmpty ? '期望：$expected' : '标记为改错',
+        expected.isNotEmpty ? 'Kỳ vọng: $expected' : 'Đánh dấu là sửa sai',
       AiFeedbackKind.missedChange =>
-        expected.isNotEmpty ? '期望：$expected' : '标记为漏改',
+        expected.isNotEmpty ? 'Kỳ vọng: $expected' : 'Đánh dấu là bỏ sót sửa',
     };
   }
 }

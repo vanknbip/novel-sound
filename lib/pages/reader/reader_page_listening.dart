@@ -265,7 +265,7 @@ extension _ReaderPageListening on _ReaderPageState {
     if (layout == null) return false;
     final session = ListeningSession.instance;
     if (!session.matchesBook(widget.bookId)) {
-      if (!quiet) _showMessage('没在听这本书');
+      if (!quiet) _showMessage('Không đang nghe cuốn này');
       return false;
     }
     // 正在听别的章：先把本页切到那一章再说，切章后轮询会接手。
@@ -277,7 +277,7 @@ extension _ReaderPageListening on _ReaderPageState {
       if (next >= 0) {
         unawaited(_jumpToChapter(next, followListening: true));
       } else {
-        _showMessage('正在播放别的章节');
+        _showMessage('Đang phát chương khác');
       }
       return true;
     }
@@ -297,7 +297,7 @@ extension _ReaderPageListening on _ReaderPageState {
         span?.spokenOffset(positionMs) ??
         (_cueIndex.isEmpty ? _narrationRange?.$1 : null);
     if (offset == null) {
-      if (!quiet) _showMessage('找不到当前朗读句');
+      if (!quiet) _showMessage('Không tìm thấy câu đọc thành tiếng hiện tại');
       return false;
     }
     if (_nativeEpub) {
@@ -398,11 +398,11 @@ extension _ReaderPageListening on _ReaderPageState {
     if (layout == null) return;
     final session = ListeningSession.instance;
     if (session.bookId == null) {
-      _showMessage('先开始听书，再双击跳读');
+      _showMessage('Hãy bắt đầu nghe sách trước, rồi chạm đúp để nhảy đọc');
       return;
     }
     if (!session.matchesBook(widget.bookId)) {
-      _showMessage('正在听别的书');
+      _showMessage('Đang nghe sách khác');
       return;
     }
     final offset =
@@ -417,7 +417,7 @@ extension _ReaderPageListening on _ReaderPageState {
         ? null
         : _blockByTextId(tappedTextId);
     if (tappedBlock == null) {
-      _showMessage('这一点没有对应音频，稍后再试');
+      _showMessage('Điểm này không có âm thanh tương ứng, hãy thử lại sau');
       return;
     }
     final anchor = tappedTextId == null ? null : _paragraphAnchor(tappedTextId);
@@ -468,7 +468,7 @@ extension _ReaderPageListening on _ReaderPageState {
       _confirmTappedSeek(tappedBlock, target);
       return;
     }
-    _showMessage('这一点没有对应音频，稍后再试');
+    _showMessage('Điểm này không có âm thanh tương ứng, hãy thử lại sau');
   }
 
   /// 跳转后要立刻点亮的区间：本段首个字幕子片 → 段首字符处的子片 → 段落起播

@@ -31,7 +31,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
           child: Center(
             child: IconButton(
               key: const Key('shuqi-detail-back'),
-              tooltip: '返回',
+              tooltip: 'Quay lại',
               onPressed: () => Navigator.maybePop(context),
               style: IconButton.styleFrom(
                 foregroundColor: palette.ink,
@@ -147,7 +147,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
     if (book == null) {
       return Center(
         child: Text(
-          '没有取到书籍数据',
+          'Không lấy được dữ liệu sách',
           style: TextStyle(color: palette.muted, fontSize: 13),
         ),
       );
@@ -214,11 +214,11 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
     final chapters = toc?.chapters ?? const <ShuqiChapter>[];
     final metrics = <({String value, String label})>[
       if (book.wordCount.isNotEmpty)
-        (value: book.wordCount, label: book.status.isEmpty ? '字数' : book.status)
+        (value: book.wordCount, label: book.status.isEmpty ? 'Số chữ' : book.status)
       else if (book.status.isNotEmpty)
         (value: book.status, label: '状态'),
       if (book.kind.isNotEmpty) (value: book.kind, label: '分类'),
-      (value: '书旗', label: '来源'),
+      (value: '书旗', label: 'Nguồn'),
     ];
     final borderWidth = palette.eink ? 1.0 : 0.6;
     return Padding(
@@ -325,7 +325,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '简介',
+                    'Giới thiệu',
                     style: TextStyle(
                       color: palette.ink,
                       fontSize: 15,
@@ -378,7 +378,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                   child: Row(
                     children: [
                       Text(
-                        '目录',
+                        'Mục lục',
                         style: TextStyle(
                           color: palette.ink,
                           fontSize: 15,
@@ -403,7 +403,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                       if (toc != null && !toc.hasRealTitles) ...[
                         const SizedBox(width: 6),
                         Text(
-                          '（章名为占位）',
+                          '(tên chương tạm)',
                           style: TextStyle(
                             color: palette.muted,
                             fontSize: 11.5,

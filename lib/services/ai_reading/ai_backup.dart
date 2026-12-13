@@ -68,28 +68,28 @@ class AiBackupPayload {
   };
 
   static AiBackupPayload fromJson(Object? raw) {
-    if (raw is! Map) throw const FormatException('AI 备份分段结构无效');
+    if (raw is! Map) throw const FormatException('Cấu trúc phân đoạn sao lưu AI không hợp lệ');
     final map = raw.map((key, value) => MapEntry('$key', value));
     if (map['format'] != 'fqapp.ai-backup' || map['version'] != 1) {
-      throw const FormatException('不是受支持的 AI 备份分段');
+      throw const FormatException('Không phải phân đoạn sao lưu AI được hỗ trợ');
     }
     // Feedback, prompt history and candidates are user assets. A truncated
     // file must be rejected before any box is touched.
     for (final required in ['feedback', 'prompts', 'candidates']) {
       if (map[required] is! List) {
-        throw FormatException('AI 备份缺少必需分段：$required');
+        throw FormatException('Sao lưu AI thiếu phân đoạn bắt buộc: $required');
       }
     }
     List<Map<String, dynamic>> maps(String key) {
       final value = map[key];
       if (value == null) return const [];
-      if (value is! List) throw FormatException('AI 备份字段 $key 无效');
+      if (value is! List) throw FormatException('Trường sao lưu AI $key không hợp lệ');
       return [
         for (final entry in value)
           if (entry is Map)
             entry.map((k, v) => MapEntry('$k', v))
           else
-            throw FormatException('AI 备份字段 $key 含无效项'),
+            throw FormatException('Trường sao lưu AI $key chứa mục không hợp lệ'),
       ];
     }
 
@@ -112,28 +112,28 @@ class AiBackupPayload {
           if (AiFeedbackAggregate.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('AI 备份含损坏的反馈'),
+            throw const FormatException('Sao lưu AI chứa phản hồi bị hỏng'),
       ],
       prompts: [
         for (final entry in maps('prompts'))
           if (AiPromptRecord.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('AI 备份含损坏的提示词'),
+            throw const FormatException('Sao lưu AI chứa prompt bị hỏng'),
       ],
       candidates: [
         for (final entry in maps('candidates'))
           if (AiPromptCandidate.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('AI 备份含损坏的提示词候选'),
+            throw const FormatException('Sao lưu AI chứa ứng viên prompt bị hỏng'),
       ],
       trials: [
         for (final entry in maps('trials'))
           if (AiTrialRecord.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('AI 备份含损坏的试验'),
+            throw const FormatException('Sao lưu AI chứa thử nghiệm bị hỏng'),
       ],
       trialResults: [
         for (final entry in maps('trialResults'))
@@ -150,21 +150,21 @@ class AiBackupPayload {
               createdAt: parsed.createdAt,
             )
           else
-            throw const FormatException('AI 备份含损坏的试验判定'),
+            throw const FormatException('Sao lưu AI chứa phán định thử nghiệm bị hỏng'),
       ],
       usage: [
         for (final entry in maps('usage'))
           if (AiBudgetProjection.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('AI 备份含损坏的用量聚合'),
+            throw const FormatException('Sao lưu AI chứa tổng hợp lượng dùng bị hỏng'),
       ],
       pending: [
         for (final entry in maps('pending'))
           if (AiPendingBinding.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('AI 备份含损坏的待绑定资产'),
+            throw const FormatException('Sao lưu AI chứa tài sản chờ liên kết bị hỏng'),
       ],
       createdAt: DateTime.fromMillisecondsSinceEpoch(
         map['createdAt'] is int
@@ -180,7 +180,7 @@ class AiBackupPayload {
           if (AiRateProfile.fromJson(entry) case final parsed?)
             parsed
           else
-            throw const FormatException('AI 备份含损坏的费率配置'),
+            throw const FormatException('Sao lưu AI chứa cấu hình biểu phí bị hỏng'),
       ],
     );
   }
@@ -197,7 +197,7 @@ class AiBackupService {
 
   Future<Set<String>> bookIdsWithAssets() async {
     if (!_store.isAvailable) {
-      throw StateError(_store.status ?? 'AI 数据箱尚未就绪');
+      throw StateError(_store.status ?? 'Hộp dữ liệu AI chưa sẵn sàng');
     }
     final ids = <String>{};
     for (final aggregate in await _store.allAggregates()) {
@@ -229,7 +229,7 @@ class AiBackupService {
     // Unavailable stores return empty lists for browsing. Export must not
     // mistake that fallback for a successfully read, empty asset collection.
     if (!_store.isAvailable) {
-      throw StateError(_store.status ?? 'AI 数据箱尚未就绪');
+      throw StateError(_store.status ?? 'Hộp dữ liệu AI chưa sẵn sàng');
     }
     final allFeedback = await _store.allAggregates();
     final allPrompts = await _store.prompts();
@@ -372,7 +372,7 @@ class AiBackupService {
           id: '${entry.key}:behaviorPrompt',
           sourceBookId: entry.key,
           sourceChapterId: '',
-          title: '本书提示词',
+          title: 'Prompt của cuốn này',
           canonicalHash: '',
           canonicalVersion: 1,
           behaviorPrompt: entry.value,
@@ -537,21 +537,21 @@ class AiBackupService {
   /// newly imported local book on the rebind page before this is called.
   Future<void> bindBookPrompt(AiPendingBinding binding, String bookId) async {
     if (!_store.isAvailable) {
-      throw StateError(_store.status ?? 'AI 数据箱尚未就绪');
+      throw StateError(_store.status ?? 'Hộp dữ liệu AI chưa sẵn sàng');
     }
     if (!_settings.isAvailable) {
-      throw StateError(_settings.status ?? 'AI 设置存储不可用');
+      throw StateError(_settings.status ?? 'Lưu trữ cài đặt AI không khả dụng');
     }
     final prompt = binding.behaviorPrompt;
     if (!bookId.startsWith('local_') ||
         binding.aggregate != null ||
         prompt == null ||
         prompt.trim().isEmpty) {
-      throw StateError('请选择本地书的待绑定提示词');
+      throw StateError('Hãy chọn prompt chờ liên kết của sách cục bộ');
     }
     final current = _settings.bookOverrides(bookId)['behaviorPrompt'];
     if (current is String && current.trim().isNotEmpty && current != prompt) {
-      throw StateError('本书已有提示词，请先在提示词设置中处理');
+      throw StateError('Cuốn này đã có prompt, vui lòng xử lý trước trong cài đặt prompt');
     }
     await _settings.setBehaviorPrompt(bookId, prompt);
     await _store.deletePending(binding.id);
@@ -706,8 +706,8 @@ class AiBackupRestoreResult {
   final int conflicts;
 
   String get summary =>
-      '已恢复 $feedback 章反馈、$prompts 条提示词、$candidates 个候选、'
-      '$trials 次试验、$trialResults 条试验判定、$usage 个用量聚合'
-      '${pending > 0 ? '；$pending 条本地书资产待绑定' : ''}'
-      '${conflicts > 0 ? '；$conflicts 条恢复冲突待处理' : ''}';
+      'Đã khôi phục $feedback chương phản hồi, $prompts prompt, $candidates ứng viên,'
+      '$trials lần thử nghiệm, $trialResults phán định thử nghiệm, $usage tổng hợp lượng dùng'
+      '${pending > 0 ? '；$pending tài nguyên sách local chờ liên kết' : ''}'
+      '${conflicts > 0 ? '；$conflicts xung đột khôi phục chờ xử lý' : ''}';
 }

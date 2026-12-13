@@ -118,7 +118,7 @@ class _ExitRecord {
       final kb = values[key]! as int;
       return kb > 0
           ? '$kb KiB (${(kb / 1024).toStringAsFixed(1)} MiB)'
-          : '$kb KiB（系统未提供）';
+          : '$kb KiB (hệ thống không cung cấp)';
     }
 
     return LogEntry(
@@ -126,49 +126,49 @@ class _ExitRecord {
       level: LogLevel.info,
       tag: ApplicationExitDiagnostics.tag,
       message:
-          '退出原因：${_reason(reason, values['status']! as int)}（reason=$reason）；'
-          '退出时间：${time.toIso8601String()}（timestamp=$timestamp）\n'
+          'Lý do thoát: ${_reason(reason, values['status']! as int)} (reason=$reason);'
+          'Thời gian thoát: ${time.toIso8601String()} (timestamp=$timestamp)\n'
           'PSS=${memory('pssKb')}；RSS=${memory('rssKb')}；'
-          '内存为系统退出前最近采样，非退出瞬间值\n'
-          '进程重要性：${_importance(importance)}（importance=$importance）；'
+          'Bộ nhớ là mẫu gần nhất trước khi hệ thống thoát, không phải giá trị tại thời điểm thoát\n'
+          'Mức quan trọng của tiến trình: ${_importance(importance)} (importance=$importance);'
           'status=${values['status']}；pid=${values['pid']}；'
-          '进程：${values['processName'] ?? '未知'}\n'
-          '系统说明：${values['description'] ?? '无'}',
+          '进程：${values['processName'] ?? 'Không rõ'}\n'
+          '系统说明：${values['description'] ?? 'Không có'}',
     );
   }
 
   static String _reason(int code, int status) => switch (code) {
-    0 => '未知原因',
+    0 => 'Nguyên nhân không xác định',
     1 => status == 0 ? '进程自行退出（正常退出）' : '进程自行退出（非零退出状态）',
-    2 => '进程被信号终止（具体信号见 status）',
-    3 => '系统因低内存杀死进程',
-    4 => 'Java/Kotlin 未处理异常崩溃',
-    5 => '原生代码崩溃',
-    6 => '应用无响应（ANR）',
-    7 => '进程初始化失败',
-    8 => '权限变更导致退出',
-    9 => '系统因资源占用过高终止进程',
-    10 => '用户请求终止（强行停止或移除任务等）',
-    11 => '用户停止运行（用户或配置空间被停止）',
-    12 => '依赖进程退出',
-    13 => '系统其他原因终止进程',
-    14 => '系统冻结进程时终止',
-    15 => '应用软件包状态变更',
-    16 => '应用更新导致退出',
-    _ => '未知原因（新系统原因码）',
+    2 => 'Tiến trình bị tín hiệu kết thúc (tín hiệu cụ thể xem status)',
+    3 => 'Hệ thống đã tắt tiến trình do bộ nhớ thấp',
+    4 => 'Sập do ngoại lệ Java/Kotlin chưa xử lý',
+    5 => 'Mã gốc bị sập',
+    6 => 'Ứng dụng không phản hồi (ANR)',
+    7 => 'Khởi tạo tiến trình thất bại',
+    8 => 'Thoát do thay đổi quyền',
+    9 => 'Hệ thống chấm dứt tiến trình do dùng quá nhiều tài nguyên',
+    10 => 'Người dùng yêu cầu chấm dứt (buộc dừng hoặc gỡ tác vụ, v.v.)',
+    11 => 'Người dùng dừng chạy (người dùng hoặc không gian cấu hình bị dừng)',
+    12 => 'Tiến trình phụ thuộc đã thoát',
+    13 => 'Tiến trình bị hệ thống chấm dứt vì lý do khác',
+    14 => 'Bị chấm dứt khi hệ thống đóng băng tiến trình',
+    15 => 'Thay đổi trạng thái gói phần mềm ứng dụng',
+    16 => 'Cập nhật ứng dụng dẫn đến thoát',
+    _ => 'Nguyên nhân không xác định (mã nguyên nhân hệ thống mới)',
   };
 
   static String _importance(int code) => switch (code) {
-    100 => '前台',
-    125 => '前台服务',
-    200 => '用户可见',
-    225 => '可察觉（中等）',
-    230 => '可察觉',
-    300 => '后台服务',
-    325 => '顶层休眠',
-    350 => '不能保存状态',
-    400 => '后台缓存',
-    1000 => '进程已不存在',
-    _ => '其他或未知重要性',
+    100 => 'Tiền cảnh',
+    125 => 'Dịch vụ tiền cảnh',
+    200 => 'Người dùng nhìn thấy',
+    225 => 'Có thể nhận thấy (trung bình)',
+    230 => 'Có thể nhận thấy',
+    300 => 'Dịch vụ nền',
+    325 => 'Chế độ ngủ cấp cao nhất',
+    350 => 'Không thể lưu trạng thái',
+    400 => 'Cache nền',
+    1000 => 'Tiến trình không còn tồn tại',
+    _ => 'Mức quan trọng khác hoặc không xác định',
   };
 }

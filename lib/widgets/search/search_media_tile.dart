@@ -27,9 +27,9 @@ String searchMediaMeta(MediaItem item) => joinMetaSegments([
   kindLabels[item.kind] ?? item.kind,
   mediaLengthLabel(item),
   if (item.score != null)
-    '${item.score!.toStringAsFixed(1)}分'
+    '${item.score!.toStringAsFixed(1)} điểm'
   else if (!isShuqiItem(item))
-    '暂无评分',
+    'Chưa có điểm đánh giá',
 ]);
 
 /// MediaItem adapter for the upstream `NovelRow` result grammar.

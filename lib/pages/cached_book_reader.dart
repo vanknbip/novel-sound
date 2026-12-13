@@ -244,7 +244,7 @@ class _RecentBookReaderState extends State<_RecentBookReader>
                     return res.paragraphs.join('\n');
                   }
                 : (_) => Future<String>.error(
-                    StateError('此章节未缓存，且官方书源插件未启用，请先启用或恢复默认官方插件'),
+                    StateError('Chương này chưa có cache và plugin nguồn truyện chính thức chưa được bật, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước'),
                   ))
           : null,
     );
@@ -274,7 +274,7 @@ Future<bool> openCachedBook(
   final store = cache ?? ChapterCacheStore.instance;
   final shuqiId = shuqiBookIdFromReaderId(book.id);
   if (book.id.startsWith('shuqi:') && shuqiId == null) {
-    throw StateError('书旗缓存标识无效，请删除后重新缓存');
+    throw StateError('Mã định danh cache Shuqi không hợp lệ, vui lòng xóa rồi cache lại');
   }
   final historyStore = readerStore ?? LibraryStore.instance;
   final sourceItem = shuqiId == null
@@ -333,7 +333,7 @@ Future<bool> openCachedBook(
         // This is an offline entry. A missing chapter must never fall through
         // to the default Fanqie loader or silently become a network request.
         chapterLoader: shuqiId != null
-            ? (_) => Future<String>.error(StateError('此书旗章节未缓存，请联网后从书旗详情打开'))
+            ? (_) => Future<String>.error(StateError('Chương Shuqi này chưa có cache, vui lòng kết nối mạng rồi mở từ chi tiết Shuqi'))
             : separated
             ? (plugin != null && plugin.supportsContent
                   ? (chapter) async {
@@ -345,7 +345,7 @@ Future<bool> openCachedBook(
                       return res.paragraphs.join('\n');
                     }
                   : (_) => Future<String>.error(
-                      StateError('此章节未缓存，且官方书源插件未启用，请先启用或恢复默认官方插件'),
+                      StateError('Chương này chưa có cache và plugin nguồn truyện chính thức chưa được bật, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước'),
                     ))
             : null,
       ),

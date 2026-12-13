@@ -77,7 +77,7 @@ class LogToolbar extends StatelessWidget {
       onChanged: onQueryChanged,
       style: TextStyle(color: palette.ink, fontSize: 14),
       decoration: InputDecoration(
-        hintText: '搜索标签或内容',
+        hintText: 'Tìm kiếm nhãn hoặc nội dung',
         hintStyle: TextStyle(color: palette.searchBarText, fontSize: 14),
         filled: true,
         fillColor: palette.searchBar,
@@ -86,7 +86,7 @@ class LogToolbar extends StatelessWidget {
         suffixIcon: query.isEmpty
             ? null
             : IconButton(
-                tooltip: '清除搜索',
+                tooltip: 'Xóa tìm kiếm',
                 icon: Icon(LucideIcons.x, size: 18, color: palette.muted),
                 onPressed: () {
                   controller.clear();
@@ -102,7 +102,7 @@ class LogToolbar extends StatelessWidget {
 
   Widget _filterButton(HomePalette palette) {
     return IconButton(
-      tooltip: '筛选日志',
+      tooltip: 'Lọc nhật ký',
       onPressed: onPickFilters,
       style: IconButton.styleFrom(
         backgroundColor: palette.soft,
@@ -137,7 +137,7 @@ class LogToolbar extends StatelessWidget {
         const SizedBox(width: 8),
       ],
       HomeChip(
-        label: '播放诊断',
+        label: 'Chẩn đoán phát',
         selected: playerOnly,
         onTap: () => onTogglePlayerOnly(!playerOnly),
       ),
@@ -146,7 +146,7 @@ class LogToolbar extends StatelessWidget {
         HomeChip(
           label: level.label,
           selected: true,
-          semanticLabel: '清除级别筛选',
+          semanticLabel: 'Xóa bộ lọc cấp độ',
           onTap: onClearLevel,
         ),
       ],
@@ -155,7 +155,7 @@ class LogToolbar extends StatelessWidget {
         HomeChip(
           label: logTimeWindowLabel(window),
           selected: true,
-          semanticLabel: '清除时间筛选',
+          semanticLabel: 'Xóa bộ lọc thời gian',
           onTap: onClearTimeWindow,
         ),
       ],
@@ -191,7 +191,7 @@ class LogFollowBar extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              '$count 条${following ? '' : ' · 已暂停'}',
+              '$count mục${following ? '' : ' · đã tạm dừng'}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 12.5, color: palette.muted),
@@ -206,10 +206,10 @@ class LogFollowBar extends StatelessWidget {
             ),
             label: Text(
               following
-                  ? '实时跟随'
+                  ? 'Theo dõi thời gian thực'
                   : pendingCount == 0
-                  ? '回到最新'
-                  : '新增 $pendingCount 条',
+                  ? 'Quay về mới nhất'
+                  : 'Thêm mới $pendingCount mục',
             ),
           ),
         ],

@@ -24,7 +24,7 @@ class PluginCapabilityDegradedView extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final declared = plugin.capabilityLabels.isEmpty
-        ? '无'
+        ? 'Không'
         : plugin.capabilityLabels.join(' / ');
 
     if (compact) {
@@ -42,7 +42,7 @@ class PluginCapabilityDegradedView extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                '当前书源「${plugin.name}」未声明「$capabilityLabel」能力，已明确降级。',
+                'Nguồn truyện hiện tại «${plugin.name}» chưa khai báo tính năng «$capabilityLabel», đã hạ cấp rõ ràng.',
                 style: Theme.of(
                   context,
                 ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
@@ -68,14 +68,14 @@ class PluginCapabilityDegradedView extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                '当前书源不支持「$capabilityLabel」',
+                'Nguồn truyện hiện tại không hỗ trợ «$capabilityLabel»',
                 style: Theme.of(context).textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
-                '书源「${plugin.name}」（v${plugin.version}）未声明「$capabilityLabel」能力。\n'
-                '已声明能力：$declared',
+                'Nguồn truyện 「${plugin.name}」 (v${plugin.version}) chưa khai báo khả năng 「$capabilityLabel».\n'
+                'Khả năng đã khai báo: $declared',
                 style: Theme.of(
                   context,
                 ).textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
@@ -103,15 +103,15 @@ class PluginCapabilityDegradedView extends StatelessWidget {
                     icon: const Icon(Icons.restore),
                     label: Text(
                       PluginManager.instance.sourceSeparationEnabled
-                          ? '切回默认官方插件'
-                          : '切回内置默认',
+                          ? 'Chuyển về plugin chính thức mặc định'
+                          : 'Chuyển về mặc định tích hợp sẵn',
                     ),
                   ),
                   if (onSwitchSource != null)
                     OutlinedButton.icon(
                       onPressed: onSwitchSource,
                       icon: const Icon(Icons.swap_horiz),
-                      label: const Text('切换其他书源'),
+                      label: const Text('Chuyển sang nguồn truyện khác'),
                     ),
                 ],
               ),

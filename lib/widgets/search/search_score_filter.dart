@@ -29,7 +29,7 @@ class SearchScoreFilter extends StatelessWidget {
     final next = thresholds[(index + 1) % thresholds.length];
     return Semantics(
       container: true,
-      label: '评分筛选',
+      label: 'Lọc theo điểm đánh giá',
       value: labelFor(value),
       hint: enabled ? '切换为${labelFor(next)}' : null,
       child: GlassTextButton(

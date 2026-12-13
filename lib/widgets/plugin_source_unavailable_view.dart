@@ -12,7 +12,7 @@ import '../widgets/home/home_shelf.dart';
 class PluginSourceUnavailableView extends StatefulWidget {
   const PluginSourceUnavailableView({
     super.key,
-    this.featureLabel = '内容浏览',
+    this.featureLabel = 'Duyệt nội dung',
     this.onRecovered,
     this.reserveBottomDockClearance = false,
   });
@@ -84,27 +84,27 @@ class _PluginSourceUnavailableViewState
         ) = switch (status) {
           DefaultPluginStatus.disabled => (
             Icons.pause_circle_outline,
-            '默认官方书源插件已禁用',
-            '应用本体已完全与内容接口分离，不会静默回落直连。「${widget.featureLabel}」当前不可用，请重新启用官方书源插件，或切换至 Legado / 第三方插件书源。',
-            '一键启用官方书源插件',
+            'Plugin nguồn truyện chính thức mặc định đã bị tắt',
+            'Bản thân ứng dụng đã hoàn toàn tách khỏi giao diện nội dung, sẽ không âm thầm quay lại kết nối trực tiếp. 「${widget.featureLabel}」 hiện không khả dụng, vui lòng bật lại plugin nguồn truyện chính thức, hoặc chuyển sang Legado / nguồn truyện plugin bên thứ ba.',
+            'Bật plugin nguồn truyện chính thức bằng một chạm',
           ),
           DefaultPluginStatus.corrupted => (
             Icons.broken_image_outlined,
-            '默认官方书源插件已损坏',
-            '检测到默认官方插件文件缺失或校验异常，已阻止直连回落。点击下方按钮即可从应用内置包重新恢复默认官方插件（书架、历史与进度不受影响）。',
-            '修复并恢复默认官方插件',
+            'Plugin nguồn truyện chính thức mặc định đã hỏng',
+            'Phát hiện tệp plugin chính thức mặc định bị thiếu hoặc kiểm tra bất thường, đã chặn quay lại kết nối trực tiếp. Nhấn nút bên dưới để khôi phục plugin chính thức mặc định từ gói tích hợp sẵn của ứng dụng (kệ sách, lịch sử và tiến độ không bị ảnh hưởng).',
+            'Sửa chữa và khôi phục plugin chính thức mặc định',
           ),
           DefaultPluginStatus.missing => (
             Icons.extension_off_outlined,
-            '默认官方书源插件未安装',
-            '应用本体已不再直连番茄内容接口。「${widget.featureLabel}」需要已启用的书源插件或 Legado 书源，可一键恢复内置默认官方插件。',
-            '一键恢复默认官方插件',
+            'Plugin nguồn truyện chính thức mặc định chưa được cài đặt',
+            'Bản thân ứng dụng không còn kết nối trực tiếp giao diện nội dung Fanqie. 「${widget.featureLabel}」 cần plugin nguồn truyện đã bật hoặc nguồn truyện Legado, có thể khôi phục plugin chính thức mặc định tích hợp sẵn bằng một lần nhấn.',
+            'Khôi phục plugin chính thức mặc định bằng một chạm',
           ),
           DefaultPluginStatus.ready => (
             Icons.swap_horiz,
-            '当前未选中可用书源',
-            '请选择官方全媒体书源插件、其他第三方插件或 Legado 书源继续浏览「${widget.featureLabel}」。',
-            '使用默认官方书源插件',
+            'Chưa chọn nguồn truyện khả dụng',
+            'Hãy chọn plugin nguồn truyện đa phương tiện chính thức, plugin bên thứ ba khác hoặc nguồn truyện Legado để tiếp tục duyệt 「${widget.featureLabel}」.',
+            'Sử dụng plugin nguồn truyện chính thức mặc định',
           ),
         };
 
@@ -132,7 +132,7 @@ class _PluginSourceUnavailableViewState
             final switchButton = OutlinedButton.icon(
               onPressed: () => showBookSourceSwitcherSheet(context),
               icon: const Icon(Icons.swap_horiz, size: 18),
-              label: const Text('切换其他书源'),
+              label: const Text('Chuyển sang nguồn truyện khác'),
             );
             final manageButton = OutlinedButton.icon(
               onPressed: () {
@@ -144,7 +144,7 @@ class _PluginSourceUnavailableViewState
                 );
               },
               icon: const Icon(Icons.tune, size: 18),
-              label: const Text('插件管理'),
+              label: const Text('Quản lý plugin'),
             );
 
             return SingleChildScrollView(
@@ -191,7 +191,7 @@ class _PluginSourceUnavailableViewState
                         if (_error != null) ...[
                           const SizedBox(height: 8),
                           Text(
-                            '恢复失败：$_error',
+                            'Khôi phục thất bại: $_error',
                             style: TextStyle(color: cs.error, fontSize: 12),
                             textAlign: TextAlign.center,
                           ),

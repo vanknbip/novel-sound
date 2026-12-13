@@ -59,7 +59,7 @@ class ReaderAiNarration extends ChangeNotifier {
     final savedPath = value['path'] as String;
     if (!await File(savedPath).exists()) return;
     _path = savedPath;
-    _title = value['title'] is String ? value['title'] as String : 'AI 朗读';
+    _title = value['title'] is String ? value['title'] as String : 'Đọc thành tiếng AI';
     _bookId = value['bookId'] is String ? value['bookId'] as String : '';
     _chapterId = value['chapterId'] is String
         ? value['chapterId'] as String
@@ -81,7 +81,7 @@ class ReaderAiNarration extends ChangeNotifier {
     required String chapterId,
   }) => _enqueue(() async {
     await load();
-    if (!await File(path).exists()) throw StateError('已保存的语音文件不存在');
+    if (!await File(path).exists()) throw StateError('Tệp giọng nói đã lưu không tồn tại');
     _error = null;
     if (_path != path || _player == null) {
       final resume = _path == path ? _position : Duration.zero;
@@ -123,7 +123,7 @@ class ReaderAiNarration extends ChangeNotifier {
         }),
         player.errorStream.listen((error) {
           if (!identical(_player, player)) return;
-          _error = '音频播放失败：$error';
+          _error = 'Phát âm thanh thất bại: $error';
           notifyListeners();
         }),
       ]);
@@ -238,7 +238,7 @@ class ReaderAiNarration extends ChangeNotifier {
       NativePlayer.startListenForeground(
         owner: _mediaOwner,
         title: _title,
-        episode: 'AI 朗读',
+        episode: 'Đọc thành tiếng AI',
         chapterId: _chapterId,
         hasPrev: false,
         hasNext: false,
@@ -248,7 +248,7 @@ class ReaderAiNarration extends ChangeNotifier {
         linuxPlayerId: player.playerId,
         seeked: seeked,
       ).catchError((Object error) {
-        _error = '播放通知更新失败：$error';
+        _error = 'Cập nhật thông báo phát thất bại: $error';
         notifyListeners();
       }),
     );
@@ -279,10 +279,10 @@ class ReaderAiNarration extends ChangeNotifier {
           final ok = snapshot == null
               ? await sp.remove(_resumeKey)
               : await sp.setString(_resumeKey, snapshot);
-          if (!ok) throw StateError('AI 朗读进度保存失败');
+          if (!ok) throw StateError('Lưu tiến độ đọc thành tiếng AI thất bại');
         })
         .catchError((Object error) {
-          _error = '朗读进度保存失败：$error';
+          _error = 'Lưu tiến độ đọc thành tiếng thất bại: $error';
           notifyListeners();
         });
     _writes = next;
@@ -296,7 +296,7 @@ class ReaderAiNarration extends ChangeNotifier {
       try {
         await operation();
       } catch (error) {
-        _error = '音频操作失败：$error';
+        _error = 'Thao tác âm thanh thất bại: $error';
         rethrow;
       } finally {
         _busy = false;

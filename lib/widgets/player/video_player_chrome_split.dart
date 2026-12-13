@@ -62,15 +62,15 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
                 children: [
                   const _SplitHintLine(
                     icon: Icons.swap_vert_rounded,
-                    text: '左半屏上下滑调亮度 · 右半屏上下滑调音量',
+                    text: 'Nửa trái vuốt lên/xuống chỉnh độ sáng · Nửa phải vuốt lên/xuống chỉnh âm lượng',
                   ),
                   const SizedBox(height: 4),
                   // 面板 Tab 叫「简介 / 评论」，提示沿用同一套称呼。
                   _SplitHintLine(
                     icon: Icons.swipe_rounded,
                     text: sideBySide
-                        ? '右侧栏左右滑切换简介 / 评论 · 点分隔条收起'
-                        : '下方左右滑切换简介 / 评论 · 拖分隔条调比例',
+                        ? 'Vuốt trái/phải thanh bên phải để chuyển Giới thiệu / Bình luận · Chạm thanh phân cách để thu gọn'
+                        : 'Vuốt trái phải ở phía dưới để chuyển Giới thiệu / Bình luận · Kéo thanh phân cách để chỉnh tỉ lệ',
                   ),
                 ],
               ),
@@ -449,7 +449,7 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
               sideBySide: !vertical,
             ),
       child: Semantics(
-        label: vertical ? '上下拖动调整分屏比例，点击收起' : '左右拖动调整分屏比例，点击收起',
+        label: vertical ? 'Kéo lên xuống để chỉnh tỉ lệ chia màn hình, chạm để thu gọn' : 'Kéo trái/phải để chỉnh tỷ lệ chia màn hình, nhấn để thu gọn',
         child: MouseRegion(
           cursor: vertical
               ? SystemMouseCursors.resizeRow
@@ -483,7 +483,7 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
           children: [
             Icon(Icons.unfold_more_rounded, size: 15, color: Colors.white),
             SizedBox(width: 4),
-            Text('选集', style: TextStyle(fontSize: 11, color: Colors.white)),
+            Text('Chọn tập', style: TextStyle(fontSize: 11, color: Colors.white)),
           ],
         ),
       ),
@@ -524,8 +524,8 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
                   const SizedBox(width: 8),
                   Text(
                     unavailable
-                        ? (brightness ? '亮度不可用' : '音量不可用')
-                        : (brightness ? '亮度' : '音量'),
+                        ? (brightness ? 'Độ sáng không khả dụng' : 'Âm lượng không khả dụng')
+                        : (brightness ? 'Độ sáng' : 'Âm lượng'),
                     key: ValueKey(
                       unavailable
                           ? 'player-gesture-unavailable'
@@ -651,14 +651,14 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
                     _playbackRequested
                         ? Icons.pause_rounded
                         : Icons.play_arrow_rounded,
-                    _playbackRequested ? '暂停' : '播放',
+                    _playbackRequested ? 'Tạm dừng' : 'Phát',
                     _togglePlayback,
                   ),
                   if (widget.episodes.length > 1)
                     _landIconButton(
                       'compact-next',
                       Icons.skip_next_rounded,
-                      '下一集',
+                      'Tập tiếp theo',
                       _nextEpisodeOrToast,
                     ),
                   const Spacer(),
@@ -672,7 +672,7 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
                   _landIconButton(
                     'compact-fullscreen',
                     Icons.fullscreen_rounded,
-                    '全屏',
+                    'Toàn màn hình',
                     _toggleFullScreen,
                   ),
                 ],

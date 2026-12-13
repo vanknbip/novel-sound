@@ -153,7 +153,7 @@ class ReaderChapterOrder {
       final prefs = await SharedPreferences.getInstance();
       if (isReversed(bookId) != reversed &&
           !await prefs.setStringList(_key, next.toList()..sort())) {
-        throw StateError('目录顺序保存失败');
+        throw StateError('Lưu thứ tự mục lục thất bại');
       }
       _reversed
         ..clear()

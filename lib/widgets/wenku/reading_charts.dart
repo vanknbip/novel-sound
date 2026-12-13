@@ -82,7 +82,7 @@ class ReadingRhythmChart extends StatelessWidget {
     }
 
     return Semantics(
-      label: '阅读时长曲线',
+      label: 'Đường cong thời gian đọc',
       value: selectedValue,
       increasedValue: count > 0 && selected < count - 1
           ? _dateLabel(dates[selected + 1])
@@ -152,19 +152,19 @@ class ReadingRhythmChart extends StatelessWidget {
                       child: Row(
                         children: [
                           AppText(
-                            '分钟',
+                            'Phút',
                             style: labelStyle,
                             textScaler: TextScaler.noScaling,
                           ),
                           const Spacer(),
                           _TraceLegend(
-                            label: '每日',
+                            label: 'Hằng ngày',
                             color: scheme.onSurface,
                             style: labelStyle,
                           ),
                           const SizedBox(width: 14),
                           _TraceLegend(
-                            label: '7 日均值',
+                            label: 'Trung bình 7 ngày',
                             color: scheme.onSurfaceVariant,
                             style: labelStyle,
                             dashed: true,
@@ -643,7 +643,7 @@ void _withHorizontalReveal(
   canvas.restore();
 }
 
-String _dateLabel(DateTime date) => '${date.year}年${date.month}月${date.day}日';
+String _dateLabel(DateTime date) => '${date.year}-${date.month}-${date.day}';
 String _number(double value) => value == value.roundToDouble()
     ? '${value.toInt()}'
     : value.toStringAsFixed(1);
@@ -653,5 +653,5 @@ String _durationLabel(double? minutes) => minutes == null || !minutes.isFinite
 String _secondsLabel(int? seconds) {
   if (seconds == null) return '尚未记录';
   final value = math.max(0, seconds);
-  return value < 60 ? '$value秒' : '${value ~/ 60}分钟${value % 60}秒';
+  return value < 60 ? '$value秒' : '${value ~/ 60} phút ${value % 60} giây';
 }

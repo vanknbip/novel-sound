@@ -42,7 +42,7 @@ class _PlayletFontScaleSidePanelState extends State<PlayletFontScaleSidePanel> {
         key: const ValueKey('player-font-scale-panel'),
         children: [
           PlayerSidePanelHeader(
-            title: '字体大小',
+            title: 'Kích thước phông chữ',
             onClose:
                 widget.onBack ??
                 () => Navigator.pop(context, PlayerSidePanelRoute.more),
@@ -100,7 +100,7 @@ class _PlayletFontScaleSidePanelState extends State<PlayletFontScaleSidePanel> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                '播放页文字大小预览',
+                'Xem trước cỡ chữ trang phát',
                 key: const ValueKey('player-font-scale-preview'),
                 textScaler: TextScaler.linear(ShortSeriesFontScale.scale),
                 style: const TextStyle(fontSize: 14, color: Color(0xCCFFFFFF)),
@@ -151,7 +151,7 @@ Future<void> showPlayletFontScaleSheet(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '字体大小',
+                'Kích thước phông chữ',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -218,7 +218,7 @@ Future<void> showPlayletFontScaleSheet(
               const SizedBox(height: 14),
               // 预览行按选中档即时缩放（官方样张语义）。
               Text(
-                '播放页文字大小预览',
+                'Xem trước cỡ chữ trang phát',
                 key: const ValueKey('player-font-scale-preview'),
                 textScaler: TextScaler.linear(ShortSeriesFontScale.scale),
                 style: TextStyle(fontSize: 14, color: palette.ink),

@@ -63,7 +63,7 @@ class _StorySeekBarState extends State<StorySeekBar> {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '播放进度',
+    label: 'Tiến độ phát',
     value: '${(widget.value.clamp(0.0, 1.0) * 100).round()}%',
     increasedValue: '${((widget.value + .05).clamp(0.0, 1.0) * 100).round()}%',
     decreasedValue: '${((widget.value - .05).clamp(0.0, 1.0) * 100).round()}%',

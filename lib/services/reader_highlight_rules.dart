@@ -80,12 +80,12 @@ class ReaderHighlightRule {
   }
 
   String? get validationError {
-    if (pattern.isEmpty) return '请输入匹配正则表达式';
-    if (pattern.length > 8192) return '正则表达式过长';
+    if (pattern.isEmpty) return 'Hãy nhập biểu thức chính quy khớp';
+    if (pattern.length > 8192) return 'Biểu thức chính quy quá dài';
     try {
       expression;
     } on FormatException catch (error) {
-      return '正则表达式无效：${error.message}';
+      return 'Biểu thức chính quy không hợp lệ: ${error.message}';
     }
     return null;
   }
@@ -235,12 +235,12 @@ class ReaderHighlightRuleStore extends ChangeNotifier {
         : raw is Map
         ? raw['highlightRules']
         : null;
-    if (list is! List) throw const FormatException('需要高亮规则 JSON 数组');
-    if (list.length > 500) throw const FormatException('最多导入500条规则');
+    if (list is! List) throw const FormatException('Cần mảng JSON quy tắc tô sáng');
+    if (list.length > 500) throw const FormatException('Nhập tối đa 500 quy tắc');
     final result = <ReaderHighlightRule>[];
     final ids = <String>{};
     for (final value in list) {
-      if (value is! Map) throw const FormatException('规则必须是JSON对象');
+      if (value is! Map) throw const FormatException('Quy tắc phải là đối tượng JSON');
       var rule = ReaderHighlightRule(
         Map<String, dynamic>.from(value),
       ).normalized();
@@ -307,7 +307,7 @@ class ReaderHighlightRuleStore extends ChangeNotifier {
           _fonts[font] = family;
           _assetErrors.remove('font:$font');
         } catch (error) {
-          _assetErrors['font:$font'] = '字体 $font：$error';
+          _assetErrors['font:$font'] = 'Phông chữ $font: $error';
         } finally {
           _pendingAssets.remove('font:$font');
         }
@@ -324,7 +324,7 @@ class ReaderHighlightRuleStore extends ChangeNotifier {
           codec.dispose();
           _assetErrors.remove('image:$imagePath');
         } catch (error) {
-          _assetErrors['image:$imagePath'] = '背景图片 $imagePath：$error';
+          _assetErrors['image:$imagePath'] = 'Ảnh nền $imagePath: $error';
         } finally {
           _pendingAssets.remove('image:$imagePath');
         }
@@ -350,7 +350,7 @@ class ReaderHighlightRuleStore extends ChangeNotifier {
           _pictures[svgKey] = picture;
           _assetErrors.remove('svg:$svgKey');
         } catch (error) {
-          _assetErrors['svg:$svgKey'] = 'SVG路径 $path：$error';
+          _assetErrors['svg:$svgKey'] = 'Đường dẫn SVG $path: $error';
         } finally {
           _pendingAssets.remove('svg:$svgKey');
         }

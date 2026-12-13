@@ -118,7 +118,7 @@ class _CharacterSheetState extends State<_CharacterSheet> {
   Widget build(BuildContext context) => SizedBox(
     height: MediaQuery.sizeOf(context).height * .9,
     child: _error != null
-        ? Center(child: Text('读取人物档案失败：$_error'))
+        ? Center(child: Text('Đọc hồ sơ nhân vật thất bại: $_error'))
         : _workKey == null
         ? const Center(child: CircularProgressIndicator())
         : ListenableBuilder(
@@ -135,7 +135,7 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                         const SizedBox(width: 16),
                         Expanded(
                           child: Text(
-                            '人物 · ${profile?.bookName ?? widget.bookName}',
+                            'Nhân vật · ${profile?.bookName ?? widget.bookName}',
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
@@ -143,7 +143,7 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                           ),
                         ),
                         IconButton(
-                          tooltip: '新建人物',
+                          tooltip: 'Tạo nhân vật mới',
                           onPressed: () => _edit(),
                           icon: const Icon(Icons.person_add_outlined),
                         ),
@@ -151,9 +151,9 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                     ),
                     const TabBar(
                       tabs: [
-                        Tab(text: '人物'),
-                        Tab(text: '姓名标记'),
-                        Tab(text: '作品档案'),
+                        Tab(text: 'Nhân vật'),
+                        Tab(text: 'Đánh dấu họ tên'),
+                        Tab(text: 'Hồ sơ tác phẩm'),
                       ],
                     ),
                     Expanded(
@@ -165,15 +165,15 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text('共 ${characters.length} 位人物'),
+                                    child: Text('Tổng cộng ${characters.length} nhân vật'),
                                   ),
                                   TextButton(
                                     onPressed: _import,
-                                    child: const Text('导入'),
+                                    child: const Text('Nhập'),
                                   ),
                                   TextButton(
                                     onPressed: _export,
-                                    child: const Text('导出'),
+                                    child: const Text('Xuất'),
                                   ),
                                 ],
                               ),
@@ -181,7 +181,7 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                                 const Padding(
                                   padding: EdgeInsets.all(24),
                                   child: Text(
-                                    '添加姓名、别名和人物介绍。启用人物后，正文中的姓名可按标记设置高亮并打开画像。',
+                                    'Thêm tên, biệt danh và giới thiệu nhân vật. Sau khi bật nhân vật, tên trong nội dung có thể được tô sáng theo cài đặt đánh dấu và mở chân dung nhân vật.',
                                   ),
                                 ),
                               for (final character in characters)
@@ -220,8 +220,8 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                                           case 'delete':
                                             if (await _confirm(
                                               context,
-                                              '删除人物',
-                                              '删除“${character.name}”？',
+                                              'Xóa nhân vật',
+                                              'Xóa “${character.name}”?',
                                             )) {
                                               await _store.deleteCharacter(
                                                 character,
@@ -232,19 +232,19 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                                       itemBuilder: (_) => [
                                         const PopupMenuItem(
                                           value: 'edit',
-                                          child: Text('编辑人物'),
+                                          child: Text('Chỉnh sửa nhân vật'),
                                         ),
                                         PopupMenuItem(
                                           value: 'enabled',
                                           child: Text(
                                             character.enabled
-                                                ? '停用姓名标记'
-                                                : '启用姓名标记',
+                                                ? 'Tắt đánh dấu tên'
+                                                : 'Bật đánh dấu họ tên',
                                           ),
                                         ),
                                         const PopupMenuItem(
                                           value: 'delete',
-                                          child: Text('删除人物'),
+                                          child: Text('Xóa nhân vật'),
                                         ),
                                       ],
                                     ),
@@ -258,29 +258,29 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                             children: [
                               if (profile != null) ...[
                                 SwitchListTile(
-                                  title: const Text('启用该作品人物'),
+                                  title: const Text('Bật nhân vật của tác phẩm này'),
                                   value: profile.enabled,
                                   onChanged: (value) => _store.upsertProfile(
                                     profile.copyWith({'enabled': value}),
                                   ),
                                 ),
                                 ListTile(
-                                  title: const Text('书名'),
+                                  title: const Text('Tên sách'),
                                   subtitle: Text(profile.bookName),
                                 ),
                                 ListTile(
-                                  title: const Text('作者'),
+                                  title: const Text('Tác giả'),
                                   subtitle: Text(profile.bookAuthor),
                                 ),
                                 ListTile(
-                                  title: const Text('最近书籍地址'),
+                                  title: const Text('Địa chỉ sách gần đây'),
                                   subtitle: Text(
                                     profile.config.text('latestBookUrl'),
                                   ),
                                   onTap: () async {
                                     final value = await _input(
                                       context,
-                                      '最近书籍地址',
+                                      'Địa chỉ sách gần đây',
                                       profile.config.text('latestBookUrl'),
                                     );
                                     if (value != null) {
@@ -293,41 +293,41 @@ class _CharacterSheetState extends State<_CharacterSheet> {
                                   },
                                 ),
                                 ListTile(
-                                  title: const Text('作品标识'),
+                                  title: const Text('Mã định danh tác phẩm'),
                                   subtitle: SelectableText(profile.workKey),
                                 ),
                                 ListTile(
-                                  title: const Text('人物数量'),
+                                  title: const Text('Số lượng nhân vật'),
                                   subtitle: Text(
                                     '${profile.config.integer('characterCount')}',
                                   ),
                                 ),
                                 ListTile(
-                                  title: const Text('创建 / 更新'),
+                                  title: const Text('Tạo / Cập nhật'),
                                   subtitle: Text(
                                     '${_date(profile.config.integer('createdAt'))}\n${_date(profile.config.integer('updatedAt'))}',
                                   ),
                                 ),
                               ],
                               const Divider(),
-                              const Text('已保存的作品档案'),
+                              const Text('Hồ sơ tác phẩm đã lưu'),
                               for (final item in _store.profiles)
                                 ListTile(
                                   title: Text(item.bookName),
                                   subtitle: Text(
-                                    '${item.bookAuthor} · ${item.config.integer('characterCount')} 位人物',
+                                    '${item.bookAuthor} · ${item.config.integer('characterCount')} nhân vật',
                                   ),
                                   selected: item.workKey == _workKey,
                                   onTap: () =>
                                       setState(() => _workKey = item.workKey),
                                   trailing: IconButton(
-                                    tooltip: '删除该作品全部人物',
+                                    tooltip: 'Xóa tất cả nhân vật của tác phẩm này',
                                     icon: const Icon(Icons.delete_outline),
                                     onPressed: () async {
                                       if (!await _confirm(
                                         context,
-                                        '删除作品档案',
-                                        '删除《${item.bookName}》及其全部人物？',
+                                        'Xóa hồ sơ tác phẩm',
+                                        'Xóa 《${item.bookName}》 và tất cả nhân vật của nó?',
                                       )) {
                                         return;
                                       }
@@ -352,7 +352,7 @@ class _CharacterSheetState extends State<_CharacterSheet> {
   );
 
   Future<void> _import() async {
-    final value = await _input(context, '导入人物 JSON 数组', '', multiline: true);
+    final value = await _input(context, 'Nhập mảng JSON nhân vật', '', multiline: true);
     if (value == null) return;
     try {
       final raw = jsonDecode(value);
@@ -361,7 +361,7 @@ class _CharacterSheetState extends State<_CharacterSheet> {
           : raw is Map
           ? raw['characters']
           : null;
-      if (list is! List) throw const FormatException('需要人物数组');
+      if (list is! List) throw const FormatException('Cần mảng nhân vật');
       final count = await _store.importCharacters(
         _workKey!,
         list
@@ -370,9 +370,9 @@ class _CharacterSheetState extends State<_CharacterSheet> {
             .toList(),
         source: 'imported',
       );
-      _message('已导入 $count 位人物');
+      _message('Đã nhập $count nhân vật');
     } catch (error) {
-      _message('导入失败：$error');
+      _message('Nhập thất bại: $error');
     }
   }
 
@@ -385,7 +385,7 @@ class _CharacterSheetState extends State<_CharacterSheet> {
           .toList(),
     });
     await Clipboard.setData(ClipboardData(text: source));
-    _message('人物档案JSON已复制');
+    _message('Đã sao chép JSON hồ sơ nhân vật');
   }
 }
 
@@ -423,7 +423,7 @@ class _CharacterCard extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: '编辑人物',
+                  tooltip: 'Chỉnh sửa nhân vật',
                   icon: const Icon(Icons.edit_outlined),
                   onPressed: () async {
                     final edited = await showModalBottomSheet<ReaderCharacter>(
@@ -446,7 +446,7 @@ class _CharacterCard extends StatelessWidget {
             if (current.aliases.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text('别名：${current.aliases.join('、')}'),
+                child: Text('Bí danh: ${current.aliases.join('、')}'),
               ),
             Text(current.displayIntro, style: const TextStyle(height: 1.6)),
             if (portrait.isNotEmpty)
@@ -458,7 +458,7 @@ class _CharacterCard extends StatelessWidget {
                 ),
               ),
             if (current.portraits.isNotEmpty) ...[
-              const Text('画像相册', style: TextStyle(fontWeight: FontWeight.w600)),
+              const Text('Album chân dung', style: TextStyle(fontWeight: FontWeight.w600)),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -514,16 +514,16 @@ class _CharacterEditorState extends State<_CharacterEditor> {
         Row(
           children: [
             const SizedBox(width: 16),
-            const Expanded(child: Text('编辑人物', style: TextStyle(fontSize: 18))),
+            const Expanded(child: Text('Chỉnh sửa nhân vật', style: TextStyle(fontSize: 18))),
             TextButton(
               onPressed: () {
                 if (_character.name.trim().isEmpty) {
-                  setState(() => _error = '请输入姓名');
+                  setState(() => _error = 'Hãy nhập họ tên');
                   return;
                 }
                 Navigator.pop(context, _character);
               },
-              child: const Text('保存'),
+              child: const Text('Lưu'),
             ),
           ],
         ),
@@ -541,13 +541,13 @@ class _CharacterEditorState extends State<_CharacterEditor> {
                   _error!,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-              _field('姓名', 'name'),
+              _field('Họ tên', 'name'),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: TextFormField(
                   initialValue: _character.aliases.join('、'),
                   decoration: const InputDecoration(
-                    labelText: '别名（逗号或顿号分隔）',
+                    labelText: 'Bí danh (ngăn cách bằng dấu phẩy hoặc dấu liệt kê)',
                     border: OutlineInputBorder(),
                   ),
                   onChanged: (value) => _change(
@@ -563,50 +563,50 @@ class _CharacterEditorState extends State<_CharacterEditor> {
                   ),
                 ),
               ),
-              _select('性别', 'gender', const {
-                'unknown': '未知',
-                'male': '男',
-                'female': '女',
+              _select('Giới tính', 'gender', const {
+                'unknown': 'Không xác định',
+                'male': 'Nam',
+                'female': 'Nữ',
               }),
-              _select('角色定位', 'roleTag', const {
-                'unknown': '未分配',
-                'male_lead': '男主角',
-                'female_lead': '女主角',
-                'important_support': '重要配角',
-                'general_support': '普通配角',
+              _select('Định vị nhân vật', 'roleTag', const {
+                'unknown': 'Chưa phân bổ',
+                'male_lead': 'Nam chính',
+                'female_lead': 'Nữ chính',
+                'important_support': 'Nhân vật phụ quan trọng',
+                'general_support': 'Nhân vật phụ thường',
               }),
-              _field('身份', 'identity'),
-              _field('人物介绍', 'intro', multiline: true),
-              _field('简短介绍', 'shortIntro', multiline: true),
+              _field('Danh tính', 'identity'),
+              _field('Giới thiệu nhân vật', 'intro', multiline: true),
+              _field('Giới thiệu ngắn', 'shortIntro', multiline: true),
               SwitchListTile(
-                title: const Text('启用人物姓名标记'),
+                title: const Text('Bật đánh dấu tên nhân vật'),
                 value: _character.enabled,
                 onChanged: (value) => _change('enabled', value),
               ),
-              _select('来源', 'source', const {
-                'manual': '手动',
-                'ai': 'AI生成',
-                'imported': '导入',
+              _select('Nguồn', 'source', const {
+                'manual': 'Thủ công',
+                'ai': 'Do AI tạo',
+                'imported': 'Nhập',
               }),
-              _numeric('排序', 'sortOrder', min: 0, max: 100000, step: 1),
-              _numeric('置信度', 'confidence', min: 0, max: 1, step: .01),
+              _numeric('Sắp xếp', 'sortOrder', min: 0, max: 100000, step: 1),
+              _numeric('Độ tin cậy', 'confidence', min: 0, max: 1, step: .01),
               const Divider(),
-              _asset('头像', 'avatarUri'),
-              _asset('主画像', 'portraitUri'),
-              _field('初始画像标题', 'initialPortraitTitle'),
-              _field('初始画像描述', 'initialPortraitDescription', multiline: true),
-              _field('建议画像风格ID', 'suggestedPortraitStyleId'),
-              _field('画像提示词', 'imagePrompt', multiline: true),
+              _asset('Ảnh đại diện', 'avatarUri'),
+              _asset('Chân dung chính', 'portraitUri'),
+              _field('Tiêu đề chân dung ban đầu', 'initialPortraitTitle'),
+              _field('Mô tả chân dung ban đầu', 'initialPortraitDescription', multiline: true),
+              _field('ID phong cách chân dung đề xuất', 'suggestedPortraitStyleId'),
+              _field('Prompt chân dung', 'imagePrompt', multiline: true),
               Row(
                 children: [
                   const Expanded(
                     child: Text(
-                      '画像相册',
+                      'Album chân dung',
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                   ),
                   IconButton(
-                    tooltip: '添加画像',
+                    tooltip: 'Thêm chân dung',
                     icon: const Icon(Icons.add_photo_alternate_outlined),
                     onPressed: _addPortrait,
                   ),
@@ -616,7 +616,7 @@ class _CharacterEditorState extends State<_CharacterEditor> {
                 _albumTile(i),
               const Divider(),
               Text(
-                'ID：${_character.id}\n作品：${_character.workKey}\n创建：${_date(_character.config.integer('createdAt'))}\n更新：${_date(_character.config.integer('updatedAt'))}',
+                'ID: ${_character.id}\nTác phẩm: ${_character.workKey}\nTạo: ${_date(_character.config.integer('createdAt'))}\nCập nhật: ${_date(_character.config.integer('updatedAt'))}',
               ),
             ],
           ),
@@ -685,7 +685,7 @@ class _CharacterEditorState extends State<_CharacterEditor> {
                   !parsed.isFinite ||
                   parsed < min ||
                   parsed > max
-              ? '请输入 $min 至 $max 的数值'
+              ? 'Hãy nhập giá trị từ $min đến $max'
               : null;
         },
       );
@@ -705,7 +705,7 @@ class _CharacterEditorState extends State<_CharacterEditor> {
     trailing: Wrap(
       children: [
         IconButton(
-          tooltip: '选择$label',
+          tooltip: 'Chọn$label',
           icon: const Icon(Icons.image_outlined),
           onPressed: () async {
             try {
@@ -717,7 +717,7 @@ class _CharacterEditorState extends State<_CharacterEditor> {
           },
         ),
         IconButton(
-          tooltip: '移除$label',
+          tooltip: 'Gỡ $label',
           onPressed: () => _change(key, null),
           icon: const Icon(Icons.clear),
         ),
@@ -749,18 +749,18 @@ class _CharacterEditorState extends State<_CharacterEditor> {
     final image = _character.portraits[index];
     return ListTile(
       leading: _portrait(_imagePath(image), 48),
-      title: Text('${image['title'] ?? '画像 ${index + 1}'}'),
+      title: Text('${image['title'] ?? 'Chân dung ${index + 1}'}'),
       subtitle: Text(
         '${image['description'] ?? ''}',
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
       onTap: () async {
-        final title = await _input(context, '画像标题', '${image['title'] ?? ''}');
+        final title = await _input(context, 'Tiêu đề chân dung', '${image['title'] ?? ''}');
         if (title == null || !mounted) return;
         final description = await _input(
           context,
-          '画像描述',
+          'Mô tả chân dung',
           '${image['description'] ?? ''}',
           multiline: true,
         );
@@ -781,9 +781,9 @@ class _CharacterEditorState extends State<_CharacterEditor> {
           }
         },
         itemBuilder: (_) => const [
-          PopupMenuItem(value: 'main', child: Text('设为主画像')),
-          PopupMenuItem(value: 'avatar', child: Text('设为头像')),
-          PopupMenuItem(value: 'remove', child: Text('移除画像')),
+          PopupMenuItem(value: 'main', child: Text('Đặt làm hình đại diện chính')),
+          PopupMenuItem(value: 'avatar', child: Text('Đặt làm ảnh đại diện')),
+          PopupMenuItem(value: 'remove', child: Text('Gỡ chân dung')),
         ],
       ),
     );
@@ -820,12 +820,12 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
       padding: const EdgeInsets.all(16),
       children: [
         ListTile(
-          title: const Text('姓名标记模式'),
+          title: const Text('Chế độ đánh dấu họ tên'),
           trailing: DropdownButton<String>(
             value: marks.mode,
             items: const [
-              DropdownMenuItem(value: 'underline', child: Text('下划线')),
-              DropdownMenuItem(value: 'bold', child: Text('文字样式')),
+              DropdownMenuItem(value: 'underline', child: Text('Gạch chân')),
+              DropdownMenuItem(value: 'bold', child: Text('Kiểu chữ')),
               DropdownMenuItem(value: 'off', child: Text('关闭')),
             ],
             onChanged: (value) {
@@ -834,7 +834,7 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
           ),
         ),
         SwitchListTile(
-          title: const Text('点击姓名打开人物画像'),
+          title: const Text('Nhấn vào tên để mở chân dung nhân vật'),
           value: config.flag('tapToOpenPortrait', true),
           onChanged: marks.mode == 'off'
               ? null
@@ -842,40 +842,40 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
         ),
         if (marks.mode == 'underline') ...[
           ListTile(
-            title: const Text('线条样式'),
+            title: const Text('Kiểu nét'),
             trailing: DropdownButton<int>(
               value: config.integer('underlineMode', 1).clamp(1, 4),
               items: const [
-                DropdownMenuItem(value: 1, child: Text('实线')),
-                DropdownMenuItem(value: 2, child: Text('虚线')),
-                DropdownMenuItem(value: 3, child: Text('波浪线')),
-                DropdownMenuItem(value: 4, child: Text('双线')),
+                DropdownMenuItem(value: 1, child: Text('Nét liền')),
+                DropdownMenuItem(value: 2, child: Text('Nét đứt')),
+                DropdownMenuItem(value: 3, child: Text('Đường lượn sóng')),
+                DropdownMenuItem(value: 4, child: Text('Hai dòng')),
               ],
               onChanged: (value) {
                 if (value != null) _change({'underlineMode': value});
               },
             ),
           ),
-          _markSlider('下划线宽度', 'underlineWidth', .1, 10, .1, 2),
-          _markSlider('下划线偏移', 'underlineOffset', 0, 20, .1, 0),
+          _markSlider('Độ rộng gạch chân', 'underlineWidth', .1, 10, .1, 2),
+          _markSlider('Độ lệch gạch chân', 'underlineOffset', 0, 20, .1, 0),
         ],
         if (marks.mode == 'bold') ...[
-          _markSlider('字重', 'fontWeight', 100, 900, 100, 700),
+          _markSlider('Độ đậm chữ', 'fontWeight', 100, 900, 100, 700),
           SwitchListTile(
-            title: const Text('斜体'),
+            title: const Text('Chữ nghiêng'),
             value: config.flag('isItalic'),
             onChanged: (value) => _change({'isItalic': value}),
           ),
         ],
         if (marks.mode != 'off') ...[
           SwitchListTile(
-            title: const Text('编辑夜间配色'),
+            title: const Text('Chỉnh sửa màu ban đêm'),
             value: _night,
             onChanged: (value) => setState(() => _night = value),
           ),
           if (_night)
             SwitchListTile(
-              title: const Text('夜间跟随日间'),
+              title: const Text('Ban đêm theo ban ngày'),
               value: appearance.followsDayAtNight,
               onChanged: (value) {
                 final changes = <String, dynamic>{'nightFollowDay': value};
@@ -901,13 +901,13 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
                   : ['textColor', 'bgColor']) ...[
             if (_night && !appearance.followsDayAtNight)
               ListTile(
-                title: Text('${_colorLabel(key)}模式'),
+                title: Text('Chế độ ${_colorLabel(key)}'),
                 trailing: DropdownButton<int>(
                   value: appearance.nightColorMode(key),
                   items: const [
-                    DropdownMenuItem(value: 0, child: Text('跟随日间')),
+                    DropdownMenuItem(value: 0, child: Text('Theo chế độ ban ngày')),
                     DropdownMenuItem(value: 1, child: Text('自定义')),
-                    DropdownMenuItem(value: 2, child: Text('不设置')),
+                    DropdownMenuItem(value: 2, child: Text('Không cài đặt')),
                   ],
                   onChanged: (value) {
                     if (value != null) {
@@ -930,11 +930,11 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
                 title: Text(_colorLabel(key)),
                 subtitle: Text(
                   config.values[_night ? '${key}Night' : key] == null
-                      ? '跟随阅读器'
+                      ? 'Theo trình đọc'
                       : '#${config.integer(_night ? '${key}Night' : key).toRadixString(16).padLeft(8, '0')}',
                 ),
                 trailing: IconButton(
-                  tooltip: '跟随阅读器',
+                  tooltip: 'Theo trình đọc',
                   icon: const Icon(Icons.restart_alt),
                   onPressed: () => _change({
                     _night ? '${key}Night' : key: null,
@@ -951,7 +951,7 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
                           r'^#?(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$',
                         ).hasMatch(source.trim())
                         ? null
-                        : '请输入6或8位十六进制颜色',
+                        : 'Hãy nhập màu thập lục phân 6 hoặc 8 ký tự',
                   );
                   if (value != null) {
                     _change({
@@ -971,7 +971,7 @@ class _CharacterMarkSettingsState extends State<_CharacterMarkSettings> {
   }
 
   String _colorLabel(String key) =>
-      {'underlineColor': '下划线颜色', 'textColor': '文字颜色', 'bgColor': '背景颜色'}[key]!;
+      {'underlineColor': 'Màu gạch chân', 'textColor': 'Màu chữ', 'bgColor': 'Màu nền'}[key]!;
   Widget _markSlider(
     String label,
     String key,
@@ -1067,11 +1067,11 @@ Future<bool> _confirm(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('删除'),
+            child: const Text('Xóa'),
           ),
         ],
       ),
@@ -1106,7 +1106,7 @@ Future<String?> _input(
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('取消'),
+              child: const Text('Hủy'),
             ),
             TextButton(
               onPressed: () {
@@ -1117,7 +1117,7 @@ Future<String?> _input(
                   setState(() {});
                 }
               },
-              child: const Text('确定'),
+              child: const Text('Xác nhận'),
             ),
           ],
         ),

@@ -5,7 +5,7 @@ import 'desktop_platform.dart';
 
 bool get supportsSystemTts => !isWindowsDesktop;
 
-const windowsSystemTtsUnavailableMessage = 'Windows 版暂不支持系统朗读，请使用智能朗读';
+const windowsSystemTtsUnavailableMessage = 'Bản Windows tạm thời chưa hỗ trợ đọc thành tiếng hệ thống, vui lòng dùng đọc thành tiếng thông minh';
 
 void requireSystemTtsSupport() {
   if (!supportsSystemTts) {

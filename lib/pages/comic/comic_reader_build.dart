@@ -39,7 +39,7 @@ extension _ComicReaderBuild on _ComicReaderPageState {
                       final inShelfNow = inShelf(_shelfEntry);
                       return ComicChromeButton(
                         key: const Key('comic_reader_shelf_button'),
-                        tooltip: inShelfNow ? '已在书架' : '加入书架',
+                        tooltip: inShelfNow ? 'Đã có trong kệ sách' : 'Thêm vào kệ sách',
                         icon: inShelfNow
                             ? LucideIcons.bookmark_check
                             : LucideIcons.bookmark_plus,
@@ -77,7 +77,7 @@ extension _ComicReaderBuild on _ComicReaderPageState {
     final selected = asDefault ? _defaultMode : _comicMode;
     final picked = await showHomeSheet<ComicReadingMode>(
       context: context,
-      title: asDefault ? '默认阅读模式' : '本漫画阅读模式',
+      title: asDefault ? 'Chế độ đọc mặc định' : 'Chế độ đọc truyện tranh này',
       children: [
         for (final mode in ComicReadingMode.values)
           if (!asDefault || mode != ComicReadingMode.inherit)
@@ -85,7 +85,7 @@ extension _ComicReaderBuild on _ComicReaderPageState {
               builder: (context) => ListTile(
                 title: Text(mode.label),
                 subtitle: mode == ComicReadingMode.inherit
-                    ? Text('跟随全局设置：${_defaultMode.label}')
+                    ? Text('Theo cài đặt chung: ${_defaultMode.label}')
                     : null,
                 selected: mode == selected,
                 trailing: mode == selected
@@ -104,11 +104,11 @@ extension _ComicReaderBuild on _ComicReaderPageState {
   Future<void> _showReadingSettings() async {
     final pickDefault = await showHomeSheet<bool>(
       context: context,
-      title: '阅读设置',
+      title: 'Cài đặt đọc',
       children: [
         Builder(
           builder: (context) => ListTile(
-            title: const Text('默认阅读模式'),
+            title: const Text('Chế độ đọc mặc định'),
             subtitle: Text(_defaultMode.label),
             trailing: const Icon(LucideIcons.chevron_right),
             onTap: () => Navigator.of(context).pop(true),
@@ -159,15 +159,15 @@ extension _ComicReaderBuild on _ComicReaderPageState {
         primary: false,
         padding: const EdgeInsets.all(16),
         child: error == null
-            ? Text('正在加载下一章…', style: TextStyle(color: palette.muted))
+            ? Text('Đang tải chương tiếp theo…', style: TextStyle(color: palette.muted))
             : Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('下一章加载失败', style: TextStyle(color: palette.ink)),
+                  Text('Tải chương tiếp theo thất bại', style: TextStyle(color: palette.ink)),
                   Text(error, textAlign: TextAlign.center),
                   TextButton(
                     onPressed: () => unawaited(_joinNextChapter(retry: true)),
-                    child: const Text('重试下一章'),
+                    child: const Text('Thử lại chương tiếp theo'),
                   ),
                 ],
               ),
@@ -177,9 +177,9 @@ extension _ComicReaderBuild on _ComicReaderPageState {
 
   Widget _errorView({required bool canRetry}) => HomeStateView(
     icon: canRetry ? LucideIcons.circle_alert : LucideIcons.inbox,
-    title: canRetry ? '加载失败' : '暂无内容',
+    title: canRetry ? 'Tải thất bại' : 'Chưa có nội dung',
     message: _error,
-    actionLabel: canRetry ? '重新加载本章' : null,
+    actionLabel: canRetry ? 'Tải lại chương này' : null,
     actionIcon: canRetry ? LucideIcons.rotate_ccw : null,
     onAction: canRetry ? _reloadChapter : null,
     padding: const EdgeInsets.all(24),

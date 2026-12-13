@@ -68,8 +68,8 @@ class ClassicDetailDirectorySection extends StatelessWidget {
   /// to open.
   Widget _action(HomePalette palette) {
     final enabled = preview.isNotEmpty;
-    final labelText = catalogueComplete ? '全部目录' : '查看现有章节';
-    final semanticLabel = catalogueComplete ? '查看全部章节' : labelText;
+    final labelText = catalogueComplete ? 'Toàn bộ mục lục' : 'Xem chương hiện có';
+    final semanticLabel = catalogueComplete ? 'Xem tất cả chương' : labelText;
     final color = enabled
         ? palette.muted
         : palette.muted.withValues(alpha: 0.5);
@@ -119,8 +119,8 @@ class ClassicDetailDirectorySection extends StatelessWidget {
     final percent = (number / chapterCount * 100).round();
     final time = readTimeLabel;
     final label = time == null || time.isEmpty
-        ? '已读 $percent%'
-        : '已读 $percent% · $time';
+        ? 'Đã đọc $percent%'
+        : 'Đã đọc $percent% · $time';
     return (
       number: number,
       total: chapterCount,
@@ -139,7 +139,7 @@ class ClassicDetailDirectorySection extends StatelessWidget {
       textBaseline: TextBaseline.alphabetic,
       children: [
         Text(
-          '目录',
+          'Mục lục',
           style: TextStyle(
             fontSize: 15,
             height: 1.3,
@@ -170,7 +170,7 @@ class ClassicDetailDirectorySection extends StatelessWidget {
         ? Padding(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
             child: Text(
-              '暂无目录',
+              'Chưa có mục lục',
               style: TextStyle(color: palette.muted, fontSize: 13),
             ),
           )

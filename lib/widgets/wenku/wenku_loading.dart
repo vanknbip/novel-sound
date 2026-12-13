@@ -50,7 +50,7 @@ class LoadingSkeleton extends StatelessWidget {
     super.key,
     required this.layout,
     this.topInset = 0,
-    this.label = '正在加载',
+    this.label = 'Đang tải',
   });
   final SkeletonLayout layout;
   final double topInset;
@@ -390,7 +390,7 @@ class SearchSkeleton extends StatelessWidget {
   final String? status;
   @override
   Widget build(BuildContext context) => Semantics(
-    label: status ?? '正在找故事',
+    label: status ?? 'Đang tìm câu chuyện',
     liveRegion: true,
     child: ClipRect(
       child: OverflowBox(
@@ -429,7 +429,7 @@ class BookCollectionSkeleton extends StatelessWidget {
   const BookCollectionSkeleton({
     super.key,
     this.rows = 3,
-    this.label = '正在载入书籍',
+    this.label = 'Đang nạp sách',
     this.grid = false,
     this.gridDensity = const BookGridDensity.auto(),
   });
@@ -494,7 +494,7 @@ class InlineSkeleton extends StatelessWidget {
     super.key,
     this.width = double.infinity,
     this.height = 18,
-    this.label = '正在加载信息',
+    this.label = 'Đang tải thông tin',
   });
   final double width;
   final double height;
@@ -509,7 +509,7 @@ class InlineSkeleton extends StatelessWidget {
 }
 
 class BookRowSkeleton extends StatelessWidget {
-  const BookRowSkeleton({super.key, this.label = '正在载入书籍'});
+  const BookRowSkeleton({super.key, this.label = 'Đang nạp sách'});
   final String label;
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -520,7 +520,7 @@ class BookRowSkeleton extends StatelessWidget {
 }
 
 class BookGridSkeleton extends StatelessWidget {
-  const BookGridSkeleton({super.key, this.label = '正在载入书籍'});
+  const BookGridSkeleton({super.key, this.label = 'Đang nạp sách'});
   final String label;
 
   @override

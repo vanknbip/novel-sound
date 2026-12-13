@@ -327,7 +327,7 @@ class PluginHostFfi {
       return const {
         'stage': 'open',
         'ok': false,
-        'error': 'WASM 插件宿主库（fq_plugin_host）未加载',
+        'error': 'Thư viện máy chủ plugin WASM (fq_plugin_host) chưa tải',
       };
     }
     if (coreProxyBaseUrl != null && coreProxyBaseUrl.isNotEmpty) {
@@ -340,7 +340,7 @@ class PluginHostFfi {
         return {
           'stage': 'load',
           'ok': false,
-          'error': (loaded['error'] ?? '插件加载失败').toString(),
+          'error': (loaded['error'] ?? 'Tải plugin thất bại').toString(),
         };
       }
       loadedNow = true;
@@ -354,7 +354,7 @@ class PluginHostFfi {
         return {
           'stage': 'load',
           'ok': false,
-          'error': (loaded['error'] ?? '插件加载失败').toString(),
+          'error': (loaded['error'] ?? 'Tải plugin thất bại').toString(),
         };
       }
       loadedNow = true;

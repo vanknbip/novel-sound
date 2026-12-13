@@ -124,7 +124,7 @@ class _AudioRealExpandedTranscriptState
     if (_paragraphs.isEmpty) {
       return Center(
         child: Text(
-          '正文为空',
+          'Nội dung trống',
           key: const Key('audio_real_expanded_empty'),
           style: TextStyle(color: theme.muted, fontSize: 14),
         ),
@@ -322,7 +322,7 @@ class AudioRealFoldButton extends StatelessWidget {
     final theme = AudioPageThemeScope.of(context);
     return HomePressable(
       key: const Key('audio_real_fold'),
-      semanticLabel: '收起',
+      semanticLabel: 'Thu gọn',
       onTap: onTap ?? () {},
       borderRadius: BorderRadius.circular(radius),
       child: Container(
@@ -336,7 +336,7 @@ class AudioRealFoldButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              '收起',
+              'Thu gọn',
               style: TextStyle(color: theme.ink, fontSize: fontSize),
             ),
             const SizedBox(width: 4),

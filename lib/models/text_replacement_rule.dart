@@ -245,7 +245,7 @@ class TextReplacementRule {
   /// Parses either fqapp v1/v2 storage format or Legado `ReplaceRule` JSON.
   factory TextReplacementRule.fromJson(Object? value, {String? fallbackId}) {
     if (value is! Map) {
-      throw const FormatException('替换规则格式无效');
+      throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
     }
     final isLegadoShape =
         value.containsKey('isEnabled') ||
@@ -267,12 +267,12 @@ class TextReplacementRule {
     } else if (rawId == null && fallbackId != null && fallbackId.isNotEmpty) {
       id = fallbackId;
     } else {
-      throw const FormatException('替换规则格式无效');
+      throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
     }
 
     final rawPattern = value['pattern'];
     if (rawPattern is! String) {
-      throw const FormatException('替换规则格式无效');
+      throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
     }
 
     final rawReplacement = value['replacement'];
@@ -282,7 +282,7 @@ class TextReplacementRule {
     } else if (rawReplacement == null && isLegadoShape) {
       replacement = '';
     } else {
-      throw const FormatException('替换规则格式无效');
+      throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
     }
 
     final rawRegex = value['isRegex'];
@@ -292,7 +292,7 @@ class TextReplacementRule {
     } else if (rawRegex == null && isLegadoShape) {
       isRegex = true;
     } else {
-      throw const FormatException('替换规则格式无效');
+      throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
     }
 
     final rawEnabled = value.containsKey('isEnabled')
@@ -304,20 +304,20 @@ class TextReplacementRule {
     } else if (rawEnabled == null && isLegadoShape) {
       enabled = true;
     } else {
-      throw const FormatException('替换规则格式无效');
+      throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
     }
 
     String readOptionalString(String key) {
       final item = value[key];
       if (item == null) return '';
-      if (item is! String) throw const FormatException('替换规则格式无效');
+      if (item is! String) throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
       return item.trim();
     }
 
     bool readOptionalBool(String key, bool fallback) {
       final item = value[key];
       if (item == null) return fallback;
-      if (item is! bool) throw const FormatException('替换规则格式无效');
+      if (item is! bool) throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
       return item;
     }
 
@@ -330,7 +330,7 @@ class TextReplacementRule {
         final parsed = int.tryParse(item.trim());
         if (parsed != null) return parsed;
       }
-      throw const FormatException('替换规则格式无效');
+      throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
     }
 
     var scope = readOptionalString('scope');
@@ -373,20 +373,20 @@ class TextReplacementRule {
 
   void validateStructure() {
     if (id.isEmpty || pattern.isEmpty) {
-      throw const FormatException('匹配内容不能为空');
+      throw const FormatException('Nội dung khớp không được trống');
     }
     if (pattern.length > 2048 || replacement.length > 2048) {
-      throw const FormatException('匹配内容和替换内容各不能超过 2048 个字符');
+      throw const FormatException('Nội dung khớp và nội dung thay thế mỗi mục không được vượt quá 2048 ký tự');
     }
     if (name.length > 200 ||
         group.length > 200 ||
         scope.length > 4096 ||
         excludeScope.length > 4096) {
-      throw const FormatException('规则名称、分组或作用域超过长度限制');
+      throw const FormatException('Tên quy tắc, nhóm hoặc phạm vi vượt giới hạn độ dài');
     }
     if (!crossParagraph &&
         RegExp(r'[\r\n\u0085\u2028\u2029]').hasMatch(replacement)) {
-      throw const FormatException('替换内容不能包含换行');
+      throw const FormatException('Nội dung thay thế không thể chứa xuống dòng');
     }
   }
 }
@@ -403,16 +403,16 @@ class TextReplacementCodec {
         ? rawText.substring(1).trim()
         : rawText.trim();
     if (cleaned.isEmpty) {
-      throw const FormatException('导入内容为空');
+      throw const FormatException('Nội dung nhập trống');
     }
     if (utf8.encode(cleaned).length > maxImportBytes) {
-      throw const FormatException('导入文件超过 8 MB 限制');
+      throw const FormatException('Tệp nhập vượt quá giới hạn 8 MB');
     }
     final Object? decoded;
     try {
       decoded = jsonDecode(cleaned);
     } on FormatException {
-      throw const FormatException('不是有效的 JSON 替换规则格式');
+      throw const FormatException('Không phải định dạng quy tắc thay thế JSON hợp lệ');
     }
 
     List<Object?> rawItems;
@@ -431,10 +431,10 @@ class TextReplacementCodec {
         rawItems = [decoded];
         isLegadoBatch = true;
       } else {
-        throw const FormatException('未识别的替换规则 JSON 结构');
+        throw const FormatException('Cấu trúc JSON quy tắc thay thế không nhận diện được');
       }
     } else {
-      throw const FormatException('未识别的替换规则 JSON 结构');
+      throw const FormatException('Cấu trúc JSON quy tắc thay thế không nhận diện được');
     }
 
     final parsed = <TextReplacementRule>[];
@@ -458,7 +458,7 @@ class TextReplacementCodec {
       }
     }
     if (parsed.isEmpty) {
-      throw const FormatException('未找到有效的替换规则');
+      throw const FormatException('Không tìm thấy quy tắc thay thế hợp lệ');
     }
     if (isLegadoBatch && parsed.any((r) => r.order != 0)) {
       final indexed =

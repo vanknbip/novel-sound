@@ -25,9 +25,9 @@ class PlayerErrorFeedback extends StatelessWidget {
     try {
       final text = await failure.text();
       await Clipboard.setData(ClipboardData(text: text));
-      if (context.mounted) PlayerToast.show(context, '已复制诊断，请粘贴到问题反馈中');
+      if (context.mounted) PlayerToast.show(context, 'Đã sao chép chẩn đoán, vui lòng dán vào phản hồi sự cố');
     } on PlatformException {
-      if (context.mounted) PlayerToast.show(context, '复制失败，请重试');
+      if (context.mounted) PlayerToast.show(context, 'Sao chép thất bại, vui lòng thử lại');
     }
   }
 
@@ -45,7 +45,7 @@ class PlayerErrorFeedback extends StatelessWidget {
     onRetry: onRetry,
     detail: report == null
         ? null
-        : '诊断：${report!.summary}\n第 ${report!.episode} 集 · ${report!.version}',
+        : 'Chẩn đoán: ${report!.summary}\nTập ${report!.episode} · ${report!.version}',
     onCopy: report == null ? null : () => unawaited(_copy(context)),
   );
 }
@@ -111,7 +111,7 @@ class _PlayerLoadingFeedbackState extends State<PlayerLoadingFeedback>
     if (_slow) {
       return _FeedbackCard(
         title: widget.label == null ? '缓冲较慢' : '加载较慢',
-        message: '网络或视频响应较慢，可以继续等待，或检查网络后重试。',
+        message: 'Mạng hoặc video phản hồi chậm, bạn có thể tiếp tục chờ hoặc kiểm tra mạng rồi thử lại.',
         leading: progress,
         onRetry: widget.onRetry,
       );
@@ -176,7 +176,7 @@ class _FeedbackCard extends StatelessWidget {
           TextButton(
             style: TextButton.styleFrom(foregroundColor: Colors.white),
             onPressed: onCopy,
-            child: const Text('复制诊断'),
+            child: const Text('Sao chép chẩn đoán'),
           ),
       ];
       // An expanded description panel can leave only a narrow video strip.

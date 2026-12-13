@@ -44,9 +44,9 @@ class _AiRatePageState extends State<AiRatePage> {
   Future<void> _delete(AiRateProfile rate) async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '删除费率？',
-      message: '历史请求仍保留当时的费率快照，新请求不再使用这条费率。',
-      confirmLabel: '删除',
+      title: 'Xóa mức phí?',
+      message: 'Yêu cầu cũ vẫn giữ ảnh chụp biểu giá lúc đó, yêu cầu mới không còn dùng biểu giá này.',
+      confirmLabel: 'Xóa',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -59,7 +59,7 @@ class _AiRatePageState extends State<AiRatePage> {
     final palette = HomePalette.of(context);
     final rates = _settings.rates;
     return SettingsScaffold(
-      title: '费用费率',
+      title: 'Đơn giá chi phí',
       actions: [
         IconButton(
           tooltip: '新增费率',
@@ -73,14 +73,14 @@ class _AiRatePageState extends State<AiRatePage> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
                 AiInfoCard(
-                  title: '按百万 token 计价',
-                  body: '未配置费率的请求仍统计 Token 和请求次数，但费用保持未知，不计入费用上限。',
+                  title: 'Tính giá theo triệu token',
+                  body: 'Các yêu cầu chưa cấu hình mức phí vẫn thống kê Token và số lần yêu cầu, nhưng chi phí vẫn chưa xác định và không tính vào giới hạn chi phí.',
                   icon: Icons.info_outline,
                 ),
                 const SizedBox(height: 12),
                 if (rates.isEmpty)
                   Text(
-                    '还没有费率。点右上角 + 添加。',
+                    'Chưa có đơn giá. Nhấn + ở góc trên bên phải để thêm.',
                     style: TextStyle(color: palette.muted, fontSize: 13),
                   )
                 else
@@ -92,25 +92,25 @@ class _AiRatePageState extends State<AiRatePage> {
                           icon: Icons.payments_outlined,
                           title: rate.label,
                           subtitle:
-                              '${rate.providerId == null ? '全部提供商' : _providerLabel(rate.providerId!)} · '
-                              '${rate.modelId ?? '全部模型'} · ${rate.currency}',
+                              '${rate.providerId == null ? 'Tất cả nhà cung cấp' : _providerLabel(rate.providerId!)} · '
+                              '${rate.modelId ?? 'Tất cả mô hình'} · ${rate.currency}',
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                '输入 ${_money(rate.inputPerMillionMicros)} / 输出 ${_money(rate.outputPerMillionMicros)}',
+                                'Đầu vào ${_money(rate.inputPerMillionMicros)} / Đầu ra ${_money(rate.outputPerMillionMicros)}',
                                 style: TextStyle(
                                   fontSize: 11.5,
                                   color: palette.muted,
                                 ),
                               ),
                               IconButton(
-                                tooltip: '编辑',
+                                tooltip: 'Chỉnh sửa',
                                 onPressed: () => _edit(rate),
                                 icon: const Icon(LucideIcons.pencil, size: 17),
                               ),
                               IconButton(
-                                tooltip: '删除',
+                                tooltip: 'Xóa',
                                 onPressed: () => _delete(rate),
                                 icon: const Icon(LucideIcons.trash, size: 17),
                               ),
@@ -207,15 +207,15 @@ class _RateEditorState extends State<_RateEditor> {
     final cache = _parseRate(_cache);
     final reasoning = _parseRate(_reasoning);
     if (label.isEmpty) {
-      setState(() => _error = '请填写名称');
+      setState(() => _error = 'Hãy nhập tên');
       return;
     }
     if (currency.length != 3) {
-      setState(() => _error = '币种请填 3 位代码，例如 CNY');
+      setState(() => _error = 'Loại tiền tệ vui lòng điền mã 3 ký tự, ví dụ CNY');
       return;
     }
     if (input == null || output == null || cache == null || reasoning == null) {
-      setState(() => _error = '费率必须是不小于 0 的数字，可留空表示 0');
+      setState(() => _error = 'Đơn giá phải là số không nhỏ hơn 0, có thể để trống nghĩa là 0');
       return;
     }
     final now = DateTime.now();
@@ -253,14 +253,14 @@ class _RateEditorState extends State<_RateEditor> {
           children: [
             TextField(
               controller: _label,
-              decoration: const InputDecoration(labelText: '名称'),
+              decoration: const InputDecoration(labelText: 'Tên'),
             ),
             const SizedBox(height: 8),
             DropdownButtonFormField<String?>(
               initialValue: _providerId,
-              decoration: const InputDecoration(labelText: '提供商'),
+              decoration: const InputDecoration(labelText: 'Nhà cung cấp'),
               items: [
-                const DropdownMenuItem(value: null, child: Text('全部提供商')),
+                const DropdownMenuItem(value: null, child: Text('Tất cả nhà cung cấp')),
                 for (final item in providers)
                   DropdownMenuItem(value: item.id, child: Text(item.label)),
               ],
@@ -272,9 +272,9 @@ class _RateEditorState extends State<_RateEditor> {
             const SizedBox(height: 8),
             DropdownButtonFormField<String?>(
               initialValue: _modelId,
-              decoration: const InputDecoration(labelText: '模型'),
+              decoration: const InputDecoration(labelText: 'Mô hình'),
               items: [
-                const DropdownMenuItem(value: null, child: Text('全部模型')),
+                const DropdownMenuItem(value: null, child: Text('Tất cả mô hình')),
                 for (final item in models)
                   DropdownMenuItem(value: item, child: Text(item)),
               ],
@@ -284,13 +284,13 @@ class _RateEditorState extends State<_RateEditor> {
             TextField(
               controller: _currency,
               textCapitalization: TextCapitalization.characters,
-              decoration: const InputDecoration(labelText: '币种'),
+              decoration: const InputDecoration(labelText: 'Loại tiền tệ'),
             ),
             const SizedBox(height: 8),
-            _rateField(_input, '输入价格 / 百万 token'),
-            _rateField(_output, '输出价格 / 百万 token'),
-            _rateField(_cache, '缓存命中价格 / 百万 token'),
-            _rateField(_reasoning, '推理价格 / 百万 token（留空按输出价）'),
+            _rateField(_input, 'Giá đầu vào / triệu token'),
+            _rateField(_output, 'Giá đầu ra / triệu token'),
+            _rateField(_cache, 'Giá cache hit / triệu token'),
+            _rateField(_reasoning, 'Giá suy luận / triệu token (để trống theo giá đầu ra)'),
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
@@ -308,9 +308,9 @@ class _RateEditorState extends State<_RateEditor> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('取消'),
+          child: const Text('Hủy'),
         ),
-        FilledButton(onPressed: _save, child: const Text('保存')),
+        FilledButton(onPressed: _save, child: const Text('Lưu')),
       ],
     );
   }

@@ -64,7 +64,7 @@ class SystemTtsVoice {
 
   String get displayLabel {
     final base = label.trim().isNotEmpty ? label.trim() : name;
-    return network ? '$base · 在线' : base;
+    return network ? '$base · Online' : base;
   }
 
   static List<SystemTtsVoice> sortVoices(Iterable<SystemTtsVoice> voices) {
@@ -173,7 +173,7 @@ class SystemTts {
 
   static Future<void> preview({
     required SystemTtsPreferences prefs,
-    String text = '这是一段系统朗读试听，当前语速与音调已生效。',
+    String text = 'Đây là đoạn nghe thử đọc thành tiếng của hệ thống, tốc độ và cao độ hiện tại đã có hiệu lực.',
   }) => _call<void>('preview', {
     'text': text,
     'engine': prefs.engine,
@@ -190,11 +190,11 @@ class SystemTts {
   static Future<void> openSettings() => _call<void>('settings');
 
   static String errorMessage(Object error) => switch (error) {
-    PlatformException(:final message) => message ?? '系统朗读失败，请检查引擎配置',
-    MissingPluginException() => '当前平台不支持系统朗读',
-    TimeoutException() => '朗读响应超时，请重试或更换引擎',
+    PlatformException(:final message) => message ?? 'Đọc thành tiếng bằng hệ thống thất bại, vui lòng kiểm tra cấu hình engine',
+    MissingPluginException() => 'Nền tảng hiện tại không hỗ trợ đọc thành tiếng của hệ thống',
+    TimeoutException() => 'Phản hồi đọc thành tiếng hết thời gian chờ, vui lòng thử lại hoặc đổi công cụ',
     StateError(:final message) => message,
-    _ => '无法加载正文或朗读引擎，请重试',
+    _ => 'Không thể tải nội dung chính hoặc công cụ đọc thành tiếng, vui lòng thử lại',
   };
 }
 
@@ -382,7 +382,7 @@ class SystemTtsBook {
     if (loader != null) {
       return ChapterContent.fromCacheText(await loader(chapter));
     }
-    if (request?.isCancelled ?? false) throw BackendRequestAborted('已停止朗读');
+    if (request?.isCancelled ?? false) throw BackendRequestAborted('Đã dừng đọc thành tiếng');
     return ApiClient.instance.withCancellation(
       request ?? BackendRequest(),
       () => ApiClient.instance.chapterContent(chapter.itemId),
@@ -825,7 +825,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
       final sourceIndex = book.chapters.indexWhere(
         (c) => c.itemId == target.itemId,
       );
-      if (sourceIndex < 0) throw StateError('章节已不在目录中');
+      if (sourceIndex < 0) throw StateError('Chương không còn trong mục lục');
       final content = await book
           .loadDisplay(
             sourceIndex,
@@ -836,7 +836,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
             const Duration(seconds: 30),
             onTimeout: () {
               request.cancel();
-              throw TimeoutException('正文加载超时');
+              throw TimeoutException('Tải nội dung quá thời gian');
             },
           );
       if (closed || token != _generation) return;
@@ -846,7 +846,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
           .whereType<ChapterParagraph>()
           .map((p) => p.text)
           .join('\n');
-      if (_text.trim().isEmpty) throw StateError('本章没有可朗读的文字');
+      if (_text.trim().isEmpty) throw StateError('Chương này không có văn bản để đọc thành tiếng');
       _offset = _safeOffset(_offset.clamp(0, _text.length));
       loading = false;
       unawaited(_persistProgress());
@@ -1024,7 +1024,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
       return;
     }
     if (value['type'] == 'engine_stopped') {
-      unawaited(_fail(StateError('朗读引擎已停止，请重试')));
+      unawaited(_fail(StateError('Công cụ đọc thành tiếng đã dừng, vui lòng thử lại')));
       return;
     }
     if (value['type'] == 'focus_resume') {
@@ -1078,7 +1078,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
         }
         _schedulePump(_generation);
       case 'error':
-        unawaited(_fail(StateError('引擎朗读失败，请检查音色或网络后重试')));
+        unawaited(_fail(StateError('Động cơ đọc thành tiếng thất bại, vui lòng kiểm tra giọng đọc hoặc mạng rồi thử lại')));
     }
   }
 
@@ -1351,7 +1351,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
             minimumRate: 0.25,
             maximumRate: 4,
             title: book.title,
-            episode: '系统朗读 · ${chapter.title}',
+            episode: 'Đọc thành tiếng (hệ thống) · ${chapter.title}',
             chapterId: chapter.itemId,
             coverUrl: book.coverUrl,
             playing: wantPlay && !loading && error == null,

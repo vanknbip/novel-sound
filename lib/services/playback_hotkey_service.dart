@@ -60,7 +60,7 @@ class PlaybackHotkeyService {
         }
       }
     } catch (error, stack) {
-      AppLog.w('playback-hotkey', '初始化全局播放快捷键失败', error: error, stack: stack);
+      AppLog.w('playback-hotkey', 'Khởi tạo phím tắt phát toàn cục thất bại', error: error, stack: stack);
       status.value = status.value.copyWith(errorMessage: _describe(error));
     }
   });
@@ -90,7 +90,7 @@ class PlaybackHotkeyService {
     bool persist = true,
   }) async {
     if (!_platformSupported()) {
-      return const BossKeyApplyResult.failure('当前平台不支持全局播放快捷键');
+      return const BossKeyApplyResult.failure('Nền tảng hiện tại không hỗ trợ phím tắt phát toàn cục');
     }
     final prefs = PlaybackHotkeyPreferences.instance;
     final previous = status.value;
@@ -106,17 +106,17 @@ class PlaybackHotkeyService {
               !nextShortcut.alt &&
               !nextShortcut.shift &&
               !nextShortcut.meta)) {
-        return const BossKeyApplyResult.failure('该快捷键已用于阅读器全屏或目录，请选择其他组合键');
+        return const BossKeyApplyResult.failure('Phím tắt này đã được dùng cho toàn màn hình hoặc mục lục của trình đọc, vui lòng chọn tổ hợp phím khác');
       }
       if ((nextEnabled || shortcut != null) &&
           BossKeyPreferences.instance.enabled.value &&
           nextShortcut == BossKeyPreferences.instance.shortcut.value) {
-        return const BossKeyApplyResult.failure('该快捷键已用于老板键，请选择其他组合键');
+        return const BossKeyApplyResult.failure('Phím tắt này đã được dùng cho phím sếp, vui lòng chọn tổ hợp phím khác');
       }
       if (nextEnabled) {
         if (!status.value.globalHotkeySupported) {
           return const BossKeyApplyResult.failure(
-            '当前桌面会话不支持全局快捷键；Wayland 请切换到 X11',
+            'Phiên desktop hiện tại không hỗ trợ phím tắt toàn cục; với Wayland hãy chuyển sang X11',
           );
         }
         await _bridge.register(nextShortcut);
@@ -128,7 +128,7 @@ class PlaybackHotkeyService {
         final saved = shortcut != null
             ? await prefs.setShortcut(nextShortcut)
             : await prefs.setEnabled(nextEnabled);
-        if (!saved) throw StateError('未能保存全局播放快捷键设置');
+        if (!saved) throw StateError('Không lưu được cài đặt phím tắt phát toàn cục');
       }
       status.value = status.value.copyWith(
         registered: nextEnabled && _recording == 0,
@@ -150,10 +150,10 @@ class PlaybackHotkeyService {
         status.value = previous.copyWith(
           registered: false,
           clearActiveShortcut: true,
-          errorMessage: '恢复原快捷键失败，请重新启用全局播放快捷键',
+          errorMessage: 'Khôi phục phím tắt cũ thất bại, hãy bật lại phím tắt phát toàn cục',
         );
       }
-      AppLog.w('playback-hotkey', '设置全局播放快捷键失败', error: error, stack: stack);
+      AppLog.w('playback-hotkey', 'Đặt phím tắt phát toàn cục thất bại', error: error, stack: stack);
       return BossKeyApplyResult.failure(status.value.errorMessage);
     }
   }
@@ -193,7 +193,7 @@ class PlaybackHotkeyService {
     try {
       await _togglePlayback();
     } catch (error, stack) {
-      AppLog.w('playback-hotkey', '切换播放状态失败', error: error, stack: stack);
+      AppLog.w('playback-hotkey', 'Chuyển trạng thái phát thất bại', error: error, stack: stack);
     }
   }
 
@@ -206,12 +206,12 @@ class PlaybackHotkeyService {
   });
 
   String _describe(Object error) {
-    if (error is MissingPluginException) return '当前桌面环境未接入全局快捷键通道';
+    if (error is MissingPluginException) return 'Môi trường desktop hiện tại chưa kết nối kênh phím tắt toàn cục';
     if (error is PlatformException) {
       if (error.code == 'HOTKEY_CONFLICT') return '该快捷键已被其他应用或老板键占用，请更换组合键';
-      return error.message ?? '注册全局播放快捷键失败';
+      return error.message ?? 'Đăng ký phím tắt phát toàn cục thất bại';
     }
-    return '未能保存或注册全局播放快捷键，请重试';
+    return 'Không lưu hoặc đăng ký được phím tắt phát toàn cục, vui lòng thử lại';
   }
 
   @visibleForTesting

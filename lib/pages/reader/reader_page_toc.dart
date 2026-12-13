@@ -22,7 +22,7 @@ extension _ReaderToc on _ReaderPageState {
       if (mounted) {
         _setState(() {
           _loading = false;
-          _error = '目录顺序加载失败：$error';
+          _error = 'Tải thứ tự mục lục thất bại: $error';
         });
       }
     }
@@ -259,18 +259,18 @@ extension _ReaderToc on _ReaderPageState {
       );
       if (mounted) {
         final extra = <String>[
-          if (res.migratedBookmarks > 0) '迁移 ${res.migratedBookmarks} 个书签',
-          if (res.migratedUnderlines > 0) '迁移 ${res.migratedUnderlines} 处划线',
+          if (res.migratedBookmarks > 0) 'Chuyển ${res.migratedBookmarks} dấu trang',
+          if (res.migratedUnderlines > 0) 'Chuyển ${res.migratedUnderlines} chỗ gạch chân',
         ];
         _showMessage(
-          '重切完成：共 ${res.book.chapters.length} 章'
+          'Cắt lại hoàn tất: tổng ${res.book.chapters.length} chương'
           '${extra.isEmpty ? '' : '（${extra.join('，')}）'}',
         );
       }
     } catch (error) {
       if (mounted) {
         _showMessage(
-          '重切目录失败：${error is FormatException ? error.message : error}',
+          'Cắt lại mục lục thất bại: ${error is FormatException ? error.message : error}',
         );
       }
     } finally {
@@ -304,7 +304,7 @@ extension _ReaderToc on _ReaderPageState {
         builder: (notesContext) => Theme(
           data: _effectivePreset.theme(Theme.of(notesContext)),
           child: Scaffold(
-            appBar: AppBar(title: const Text('全书划线')),
+            appBar: AppBar(title: const Text('Gạch chân toàn bộ sách')),
             body: SafeArea(
               child: ReaderBookNotes(
                 bookId: widget.bookId,
@@ -360,7 +360,7 @@ extension _ReaderToc on _ReaderPageState {
                       )
                       .trim() !=
                   mark.text.trim()) {
-            _showMessage('原文段落已变化，无法定位这条划线');
+            _showMessage('Đoạn nguyên văn đã thay đổi, không thể định vị dòng gạch chân này');
             return;
           }
           await _landAtOffset(target.start, end: target.end);
@@ -371,7 +371,7 @@ extension _ReaderToc on _ReaderPageState {
           if (layout == null) return;
           if (layout.sourceTextInRange(mark.start, mark.end).trim() !=
               mark.text.trim()) {
-            _showMessage('原文已变化，无法定位这条划线');
+            _showMessage('Nguyên văn đã thay đổi, không thể định vị dòng gạch chân này');
             return;
           }
           await _landAtOffset(

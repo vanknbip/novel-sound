@@ -134,11 +134,11 @@ class ClassicHomeContinueRow extends StatelessWidget {
         ),
         Semantics(
           button: true,
-          label: '隐藏继续阅读',
+          label: 'Ẩn mục đọc tiếp',
           onTap: onDismiss,
           excludeSemantics: true,
           child: IconButton(
-            tooltip: '隐藏继续阅读',
+            tooltip: 'Ẩn mục đọc tiếp',
             onPressed: onDismiss,
             iconSize: 15,
             style: IconButton.styleFrom(

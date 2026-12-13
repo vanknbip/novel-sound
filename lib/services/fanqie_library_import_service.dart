@@ -57,7 +57,7 @@ class FanqieLibraryImportService {
   }) async {
     final parser = FanqieLibraryImport();
     void checkCancelled() {
-      if (request.isCancelled) throw BackendRequestAborted('请求已取消');
+      if (request.isCancelled) throw BackendRequestAborted('Yêu cầu đã hủy');
     }
 
     if (capture.parts.isEmpty) {
@@ -75,25 +75,25 @@ class FanqieLibraryImportService {
         if (bytes == null) throw const FormatException('原始分卷缺失，未导入');
         totalBytes += bytes.length;
         if (totalBytes > 128 * 1024 * 1024) {
-          throw const FormatException('采集分卷总量超过 128 MB，未导入');
+          throw const FormatException('Tổng các phần thu thập vượt 128 MB, chưa nhập');
         }
         final part = jsonDecode(utf8.decode(bytes));
         if (part is! Map ||
             part['format'] != 'fqapp.fanqie-library-part' ||
             part['version'] != 1 ||
             part['sources'] is! List) {
-          throw const FormatException('原始分卷格式不兼容，未导入');
+          throw const FormatException('Định dạng phân quyển gốc không tương thích, chưa nhập');
         }
         for (final source in part['sources'] as List) {
           if (source is! Map<String, dynamic>) {
-            throw const FormatException('原始响应格式不兼容，未导入');
+            throw const FormatException('Định dạng phản hồi gốc không tương thích, chưa nhập');
           }
           parser.addSource(source);
         }
       }
     }
     final records = parser.records;
-    if (records.length > 10000) throw const FormatException('小说超过 10000 本，未导入');
+    if (records.length > 10000) throw const FormatException('Truyện vượt quá 10000 cuốn, chưa nhập');
     var matched = 0;
     var unresolved = 0;
     var done = 0;
@@ -112,7 +112,7 @@ class FanqieLibraryImportService {
           try {
             checkCancelled();
             final record = records[index];
-            progress('解析小说 ${++done}/${records.length}，已匹配 $matched 个章节');
+            progress('Đang phân tích truyện ${++done}/${records.length}, đã khớp $matched chương');
             final chapterId = record['chapterId'];
             if (chapterId == null) continue;
             final chapters = (await load(
@@ -165,7 +165,7 @@ class FanqieLibraryImportService {
                 item: MediaItem(
                   id: record['id'] as String,
                   title: (record['title'] as String).isEmpty
-                      ? '未知作品'
+                      ? 'Tác phẩm không xác định'
                       : record['title'] as String,
                   cover: record['cover'] as String,
                   author: record['author'] as String,

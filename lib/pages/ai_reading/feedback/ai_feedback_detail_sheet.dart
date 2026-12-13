@@ -101,7 +101,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       _versionMatches && _case.status == AiFeedbackStatus.active;
 
   String? get _editBlockedReason {
-    if (!_versionMatches) return '原文版本已变化，暂时不能编辑内容';
+    if (!_versionMatches) return 'Phiên bản nguyên văn đã thay đổi, tạm thời không thể chỉnh sửa nội dung';
     if (_case.status != AiFeedbackStatus.active) return '先恢复这条反馈才能编辑';
     return null;
   }
@@ -139,7 +139,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         }
       });
     } catch (error) {
-      _setNotice('读取保护状态失败：$error', error: true);
+      _setNotice('Đọc trạng thái bảo vệ thất bại: $error', error: true);
     }
   }
 
@@ -199,8 +199,8 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       _setNotice(error.message, error: true);
       _snack(error.message);
     } catch (error) {
-      _setNotice('操作失败：$error', error: true);
-      _snack('操作失败：$error');
+      _setNotice('Thao tác thất bại: $error', error: true);
+      _snack('Thao tác thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -214,8 +214,8 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
     }
     final text = await showAiTextInputDialog(
       context,
-      title: '补充说明',
-      hint: '例如：同音字，这里想表达坚持不住',
+      title: 'Mô tả bổ sung',
+      hint: 'Ví dụ: từ đồng âm, ở đây muốn diễn đạt là không chịu nổi nữa',
       initial: _case.comment,
       maxLines: 3,
     );
@@ -226,7 +226,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         snapshot: widget.snapshot,
         comment: text,
       );
-    }, success: '补充说明已保存');
+    }, success: 'Đã lưu mô tả bổ sung');
   }
 
   Future<void> _editExpected() async {
@@ -238,8 +238,8 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
     final current = _case.assertion.expectedText ?? '';
     final text = await showAiTextInputDialog(
       context,
-      title: '期望文本',
-      hint: '留空表示只记为需要人工确认',
+      title: 'Văn bản kỳ vọng',
+      hint: 'Để trống nghĩa là chỉ ghi nhận cần xác nhận thủ công',
       initial: current,
       maxLines: 3,
     );
@@ -250,14 +250,14 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         snapshot: widget.snapshot,
         expectedText: text,
       );
-    }, success: '期望文本已保存');
+    }, success: 'Văn bản kỳ vọng đã lưu');
   }
 
   Future<void> _reanchor() async {
     if (_busy) return;
     final text = _case.anchor.sourceText;
     if (text.isEmpty) {
-      _setNotice('这条反馈没有可用的原文片段，无法自动重新定位', error: true);
+      _setNotice('Phản hồi này không có đoạn văn bản gốc khả dụng, không thể tự động định vị lại', error: true);
       return;
     }
     final positions = <int>[];
@@ -269,7 +269,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       from = index + text.length;
     }
     if (positions.isEmpty) {
-      _setNotice('当前正文找不到这段原文，请保留为历史或手动重新添加反馈', error: true);
+      _setNotice('Nội dung hiện tại không tìm thấy đoạn gốc này, hãy giữ làm lịch sử hoặc tự thêm lại phản hồi', error: true);
       return;
     }
     var selected = positions.first;
@@ -277,7 +277,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       final chosen = await showDialog<int>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('选择新的原文位置'),
+          title: const Text('Chọn vị trí văn bản gốc mới'),
           content: SizedBox(
             width: double.maxFinite,
             child: ListView(
@@ -311,9 +311,9 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
     }
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '重新定位这条反馈？',
-      message: '只更新这条反馈和它的保护锚点，历史修订保留；不会自动套用到其它章节。',
-      confirmLabel: '重新定位',
+      title: 'Định vị lại phản hồi này?',
+      message: 'Chỉ cập nhật phản hồi này và điểm neo bảo vệ của nó, giữ lại các bản sửa lịch sử; không tự động áp dụng cho các chương khác.',
+      confirmLabel: 'Định vị lại',
     );
     if (!confirmed || !mounted) return;
     final start = selected;
@@ -326,7 +326,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         sourceEnd: end,
       );
       if (mounted) setState(() => _case = updated);
-    }, success: '已重新定位到当前正文');
+    }, success: 'Đã định vị lại tới nội dung hiện tại');
   }
 
   Future<void> _changeKind(AiFeedbackKind kind) async {
@@ -337,7 +337,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       return;
     }
     if (kind == AiFeedbackKind.good && _case.originalObservation == null) {
-      _setNotice('「改得好」必须来自一条已验证的 AI 修改', error: true);
+      _setNotice('「Sửa hay」 phải đến từ một chỉnh sửa AI đã được xác thực', error: true);
       return;
     }
     final previous = _case.kind;
@@ -348,15 +348,15 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         previous == AiFeedbackKind.shouldNotChange;
     if (changesProtection) {
       final message = switch (kind) {
-        AiFeedbackKind.good => '改成「改得好」会把当时认可的改法锁定为显示结果，与它重叠的新 AI 修改会整条跳过。',
-        AiFeedbackKind.shouldNotChange => '改成「不该改」会锁定这段原文，与它重叠的新 AI 修改会整条跳过。',
-        _ => '改成「${kind.label}」会撤销这条反馈当前的显示保护。',
+        AiFeedbackKind.good => 'Đổi thành 「Sửa tốt」 sẽ khóa cách sửa đã được công nhận lúc đó thành kết quả hiển thị, bản sửa AI mới chồng lấn với nó sẽ bị bỏ qua toàn bộ.',
+        AiFeedbackKind.shouldNotChange => 'Đổi thành 「Không nên sửa」 sẽ khóa đoạn văn gốc này, bản sửa AI mới chồng lấn với nó sẽ bị bỏ qua toàn bộ.',
+        _ => 'Đổi thành 「${kind.label}」 sẽ hủy bảo vệ hiển thị hiện tại của phản hồi này.',
       };
       final confirmed = await showSettingsConfirmDialog(
         context: context,
-        title: '改成「${kind.label}」？',
+        title: 'Đổi thành 「${kind.label}」?',
         message: message,
-        confirmLabel: '修改',
+        confirmLabel: 'Chỉnh sửa',
       );
       if (!confirmed || !mounted) return;
     }
@@ -366,7 +366,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         snapshot: widget.snapshot,
         kind: kind,
       );
-    }, success: '反馈类型已改为「${kind.label}」');
+    }, success: 'Loại phản hồi đã đổi thành 「${kind.label}」');
   }
 
   Future<void> _toggleProtection(bool enabled) async {
@@ -380,19 +380,19 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         feedback: _case,
         enabled: enabled,
       ),
-      success: enabled ? '显示保护已启用' : '显示保护已停用',
+      success: enabled ? 'Bảo vệ hiển thị đã bật' : 'Bảo vệ hiển thị đã tắt',
     );
   }
 
   Future<void> _archive() async {
     final message = _protects && _case.protectionEnabled
-        ? '归档后不再参与试验，并会停用这条反馈的显示保护，可以随时恢复。'
-        : '归档后不再参与试验，可以随时恢复。';
+        ? 'Sau khi lưu trữ sẽ không còn tham gia thử nghiệm và tắt bảo vệ hiển thị của phản hồi này, có thể khôi phục bất cứ lúc nào.'
+        : 'Sau khi lưu trữ sẽ không còn tham gia thử nghiệm, có thể khôi phục bất cứ lúc nào.';
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '归档这条反馈？',
+      title: 'Lưu trữ phản hồi này?',
       message: message,
-      confirmLabel: '归档',
+      confirmLabel: 'Lưu trữ',
     );
     if (!confirmed || !mounted) return;
     await _run(
@@ -400,7 +400,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         feedback: _case,
         status: AiFeedbackStatus.archived,
       ),
-      success: '已归档',
+      success: 'Đã lưu trữ',
     );
   }
 
@@ -410,39 +410,39 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         feedback: _case,
         status: AiFeedbackStatus.active,
       ),
-      success: '已恢复',
+      success: 'Đã khôi phục',
     );
   }
 
   Future<void> _deleteSoft() async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '删除这条反馈？',
-      message: '删除后不再参与试验，可以从「已删除」筛选里恢复。',
-      confirmLabel: '删除',
+      title: 'Xóa phản hồi này?',
+      message: 'Sau khi xóa sẽ không còn tham gia thử nghiệm nữa, có thể khôi phục từ bộ lọc 「Đã xóa」.',
+      confirmLabel: 'Xóa',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
     await _run(
       () => AiFeedbackService.instance.deleteCase(_case),
-      success: '已删除，可恢复',
+      success: 'Đã xóa, có thể khôi phục',
     );
   }
 
   Future<void> _deletePermanent() async {
     final first = await showSettingsConfirmDialog(
       context: context,
-      title: '永久删除这条反馈？',
-      message: '永久删除会连同它的保护记录一起清除，无法在应用内恢复。',
-      confirmLabel: '永久删除',
+      title: 'Xóa vĩnh viễn phản hồi này?',
+      message: 'Xóa vĩnh viễn sẽ xóa cả bản ghi bảo vệ của nó và không thể khôi phục trong ứng dụng.',
+      confirmLabel: 'Xóa vĩnh viễn',
       destructive: true,
     );
     if (!first || !mounted) return;
     final second = await showSettingsConfirmDialog(
       context: context,
-      title: '再次确认永久删除',
-      message: '备份文件里可能仍有旧副本，但本机无法恢复这条反馈。',
-      confirmLabel: '永久删除',
+      title: 'Xác nhận lại việc xóa vĩnh viễn',
+      message: 'Trong tệp sao lưu có thể vẫn còn bản sao cũ, nhưng máy này không thể khôi phục phản hồi này.',
+      confirmLabel: 'Xóa vĩnh viễn',
       destructive: true,
     );
     if (!second || !mounted) return;
@@ -489,7 +489,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
     final approved = _approvedReplacement;
     final expected = _case.assertion.expectedText?.trim() ?? '';
     return HomeSheetFrame(
-      title: '反馈详情',
+      title: 'Chi tiết phản hồi',
       maxHeightFactor: 0.9,
       children: [
         Row(
@@ -514,8 +514,8 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         const SizedBox(height: 12),
         if (relocated) ...[
           AiInfoCard(
-            title: '原文版本已变化',
-            body: '正文已变化；可以按原文片段重新定位，或归档/删除。',
+            title: 'Phiên bản nguyên văn đã thay đổi',
+            body: 'Nội dung đã thay đổi; có thể định vị lại theo đoạn nguyên văn, hoặc lưu trữ/xóa.',
             icon: LucideIcons.triangle_alert,
             tone: AiStatusTone.warn,
           ),
@@ -523,44 +523,44 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
           OutlinedButton.icon(
             onPressed: _busy ? null : _reanchor,
             icon: const Icon(LucideIcons.crosshair, size: 16),
-            label: const Text('重新定位'),
+            label: const Text('Định vị lại'),
           ),
           const SizedBox(height: 10),
         ],
-        AiQuoteBlock(label: '原文', text: _case.anchor.sourceText, maxLines: 6),
+        AiQuoteBlock(label: 'Văn bản gốc', text: _case.anchor.sourceText, maxLines: 6),
         if (approved.isNotEmpty && approved != _case.anchor.sourceText) ...[
           const SizedBox(height: 8),
-          AiQuoteBlock(label: 'AI 改为', text: approved, maxLines: 6),
+          AiQuoteBlock(label: 'AI sửa thành', text: approved, maxLines: 6),
         ],
         if (_lockedText case final locked?) ...[
           const SizedBox(height: 8),
-          AiQuoteBlock(label: '当前显示', text: locked, maxLines: 6),
+          AiQuoteBlock(label: 'Hiển thị hiện tại', text: locked, maxLines: 6),
         ],
         const SizedBox(height: 12),
         SettingsGroupCard(
           children: [
             _FieldRow(
-              title: '章节',
-              subtitle: '正文版本 ${_case.canonicalVersion}',
+              title: 'Chương',
+              subtitle: 'Phiên bản nội dung ${_case.canonicalVersion}',
               value: _chapterText,
             ),
             _kindPicker(palette),
             if (_case.kind == AiFeedbackKind.good)
               _FieldRow(
                 title: '认可改法',
-                value: approved.isEmpty ? '未记录' : approved,
+                value: approved.isEmpty ? 'Chưa ghi lại' : approved,
               )
             else if (_case.kind == AiFeedbackKind.shouldNotChange)
-              const _FieldRow(title: '期望结果', subtitle: '保持原文', value: '保持原文')
+              const _FieldRow(title: 'Kết quả kỳ vọng', subtitle: 'Giữ nguyên văn bản gốc', value: 'Giữ nguyên văn bản gốc')
             else
               _FieldRow(
-                title: '期望文本',
-                value: expected.isEmpty ? '未填写' : expected,
+                title: 'Văn bản kỳ vọng',
+                value: expected.isEmpty ? 'Chưa điền' : expected,
                 onTap: _canEdit && !_busy ? _editExpected : null,
               ),
             _FieldRow(
-              title: '补充说明',
-              value: _case.comment.isEmpty ? '未填写' : _case.comment,
+              title: 'Mô tả bổ sung',
+              value: _case.comment.isEmpty ? 'Chưa điền' : _case.comment,
               onTap: _canEdit && !_busy ? _editComment : null,
             ),
           ],
@@ -570,19 +570,19 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
           children: [
             if (_protects)
               SettingsRow(
-                title: '显示保护',
+                title: 'Bảo vệ hiển thị',
                 trailing: SettingsSwitch(
                   value: _latestProtection?.isActive ?? _case.protectionEnabled,
-                  semanticLabel: '显示保护',
+                  semanticLabel: 'Bảo vệ hiển thị',
                   onChanged: _canEdit && !_busy ? _toggleProtection : null,
                 ),
               )
             else
-              const SettingsRow(title: '显示保护', subtitle: '只作为回归用例', value: '无'),
+              const SettingsRow(title: 'Bảo vệ hiển thị', subtitle: 'Chỉ dùng làm trường hợp kiểm thử hồi quy', value: 'Không'),
           ],
         ),
         const SizedBox(height: 14),
-        const SettingsSectionHeader(title: '修改历史'),
+        const SettingsSectionHeader(title: 'Lịch sử chỉnh sửa'),
         const SizedBox(height: 8),
         SettingsGroupCard(
           children: _case.history.isEmpty
@@ -590,7 +590,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                     child: Text(
-                      '暂无修订记录',
+                      'Chưa có bản ghi chỉnh sửa',
                       style: TextStyle(fontSize: 12.5, color: palette.muted),
                     ),
                   ),
@@ -614,7 +614,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
             _techOpen ? LucideIcons.chevron_up : LucideIcons.chevron_down,
             size: 16,
           ),
-          label: Text(_techOpen ? '收起技术详情' : '技术详情'),
+          label: Text(_techOpen ? 'Thu gọn chi tiết kỹ thuật' : 'Chi tiết kỹ thuật'),
         ),
         if (_techOpen) _technicalDetails(palette),
       ],
@@ -624,7 +624,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
   Widget _kindPicker(HomePalette palette) {
     return PopupMenuButton<AiFeedbackKind>(
       enabled: _canEdit && !_busy,
-      tooltip: '修改反馈类型',
+      tooltip: 'Chỉnh sửa loại phản hồi',
       color: palette.surface,
       padding: EdgeInsets.zero,
       onSelected: _changeKind,
@@ -662,7 +662,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
           ),
       ],
       child: SettingsRow(
-        title: '反馈类型',
+        title: 'Loại phản hồi',
         value: _case.kind.label,
         showChevron: true,
       ),
@@ -705,14 +705,14 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
           if (entry.comment.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(
-              '说明：${entry.comment}',
+              'Mô tả: ${entry.comment}',
               style: TextStyle(fontSize: 12.5, height: 1.5, color: palette.ink),
             ),
           ],
           if (expected.isNotEmpty) ...[
             const SizedBox(height: 2),
             Text(
-              '期望：$expected',
+              'Kỳ vọng: $expected',
               style: TextStyle(fontSize: 12.5, height: 1.5, color: palette.ink),
             ),
           ],
@@ -753,7 +753,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
       buttons.add(
         FilledButton(
           onPressed: _busy ? null : _restore,
-          child: const Text('恢复'),
+          child: const Text('Khôi phục'),
         ),
       );
       buttons.add(
@@ -763,7 +763,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
             foregroundColor: destructive,
             side: BorderSide(color: palette.line, width: 0.8),
           ),
-          child: const Text('永久删除'),
+          child: const Text('Xóa vĩnh viễn'),
         ),
       );
     } else {
@@ -775,14 +775,14 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
               foregroundColor: palette.ink,
               side: BorderSide(color: palette.line, width: 0.8),
             ),
-            child: const Text('归档'),
+            child: const Text('Lưu trữ'),
           ),
         );
       } else if (status == AiFeedbackStatus.archived) {
         buttons.add(
           FilledButton(
             onPressed: _busy ? null : _restore,
-            child: const Text('恢复'),
+            child: const Text('Khôi phục'),
           ),
         );
       }
@@ -793,7 +793,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
             foregroundColor: destructive,
             side: BorderSide(color: palette.line, width: 0.8),
           ),
-          child: const Text('删除'),
+          child: const Text('Xóa'),
         ),
       );
       buttons.add(
@@ -803,7 +803,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
             foregroundColor: destructive,
             side: BorderSide(color: palette.line, width: 0.8),
           ),
-          child: const Text('永久删除'),
+          child: const Text('Xóa vĩnh viễn'),
         ),
       );
     }
@@ -823,7 +823,7 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
         if (status == AiFeedbackStatus.superseded) ...[
           const SizedBox(height: 8),
           Text(
-            '这条反馈已经被新的认可改法替代，只保留为历史证据。',
+            'Phản hồi này đã bị cách sửa được công nhận mới thay thế, chỉ giữ lại làm bằng chứng lịch sử.',
             style: TextStyle(fontSize: 12.5, height: 1.5, color: palette.muted),
           ),
         ],
@@ -837,19 +837,19 @@ class _AiFeedbackDetailSheetState extends State<AiFeedbackDetailSheet> {
     final runId = observation?['sourceRunId'];
     final editIndex = observation?['sourceEditIndex'];
     final entries = <(String, String)>[
-      ('反馈 ID', _case.feedbackId),
-      ('章节 ID', _case.chapterId),
+      ('ID phản hồi', _case.feedbackId),
+      ('ID chương', _case.chapterId),
       (
-        '原文区间',
+        'Khoảng nguyên văn',
         '${_case.anchor.sourceStart}–${_case.anchor.sourceEnd}，'
-            '第 ${_case.anchor.paragraphIndex + 1} 段',
+            'Đoạn ${_case.anchor.paragraphIndex + 1}',
       ),
-      ('正文哈希', _case.canonicalHash),
+      ('Hash nội dung', _case.canonicalHash),
       if (protection != null) ('保护 ID', protection.protectionId),
       if (protection?.approvedEdit?.sourceEditIndex != null)
-        ('保护来源 edit 序号', '${protection!.approvedEdit!.sourceEditIndex}'),
-      if (runId is String) ('来源运行', runId),
-      if (editIndex is int) ('来源 edit 序号', '$editIndex'),
+        ('Số thứ tự edit nguồn bảo vệ', '${protection!.approvedEdit!.sourceEditIndex}'),
+      if (runId is String) ('Lần chạy nguồn', runId),
+      if (editIndex is int) ('Số thứ tự edit nguồn', '$editIndex'),
     ];
     return Padding(
       padding: const EdgeInsets.only(top: 4),

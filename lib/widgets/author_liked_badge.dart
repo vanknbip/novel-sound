@@ -22,7 +22,7 @@ class AuthorLikedBadge extends StatelessWidget {
       borderRadius: BorderRadius.circular(3),
     ),
     child: Text(
-      '作者赞过',
+      'Tác giả đã thích',
       textAlign: TextAlign.center,
       style: TextStyle(color: mutedColor, fontSize: 10.5, height: 1),
     ),

@@ -229,7 +229,7 @@ class _ListenModePageState extends State<ListenModePage>
       if (!mounted || _popped) return;
       messenger = ScaffoldMessenger.maybeOf(context);
       if (source == null || source.url.isEmpty) {
-        messenger?.showSnackBar(const SnackBar(content: Text('本集暂时无法收听')));
+        messenger?.showSnackBar(const SnackBar(content: Text('Tập này tạm thời không thể nghe')));
         return;
       }
       // 选当前画质档（同一地址），没有档位信息就用主地址。
@@ -295,7 +295,7 @@ class _ListenModePageState extends State<ListenModePage>
       // 抛出的路径——不补取一次，取流失败会被静默吞掉，界面毫无提示。
       final state =
           messenger ?? (mounted ? ScaffoldMessenger.maybeOf(context) : null);
-      state?.showSnackBar(const SnackBar(content: Text('本集暂时无法收听')));
+      state?.showSnackBar(const SnackBar(content: Text('Tập này tạm thời không thể nghe')));
     } finally {
       _switching = false;
     }
@@ -454,7 +454,7 @@ class _ListenModePageState extends State<ListenModePage>
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      '${widget.episodes.isNotEmpty && widget.episodes[_index].hasKnownIndex ? '第 ${_index + 1} 集' : '当前视频'} · ${_episodeTitle(_index)}',
+                      '${widget.episodes.isNotEmpty && widget.episodes[_index].hasKnownIndex ? 'Tập ${_index + 1}' : 'Video hiện tại'} · ${_episodeTitle(_index)}',
                       key: const ValueKey('listen-episode-title'),
                       textAlign: TextAlign.center,
                       maxLines: 1,

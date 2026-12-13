@@ -1,10 +1,10 @@
 enum ComicReadingMode {
-  inherit('默认'),
-  strip('条漫'),
-  stripWithGaps('条漫（页间留白）'),
-  pageLeftToRight('单页（从左到右）'),
-  pageRightToLeft('单页（从右到左）'),
-  pageVertical('单页（竖向）');
+  inherit('Mặc định'),
+  strip('Truyện tranh dọc'),
+  stripWithGaps('Truyện tranh dọc (khoảng trắng giữa các trang)'),
+  pageLeftToRight('Một trang (trái sang phải)'),
+  pageRightToLeft('Một trang (phải sang trái)'),
+  pageVertical('Một trang (dọc)');
 
   const ComicReadingMode(this.label);
 

@@ -64,7 +64,7 @@ class AiProbeService {
           reserved.needsConfirmation
               ? 'BUDGET_CONFIRM'
               : reserved.code ?? 'BUDGET_EXCEEDED',
-          reserved.reason ?? '预算已用完',
+          reserved.reason ?? 'Ngân sách đã dùng hết',
         );
       }
 

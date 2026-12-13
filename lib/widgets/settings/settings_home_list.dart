@@ -72,7 +72,7 @@ class SettingsHomeList extends StatelessWidget {
           child: query.isNotEmpty && results.isEmpty
               ? Center(
                   child: Text(
-                    '未找到匹配的设置项',
+                    'Không tìm thấy mục cài đặt khớp',
                     style: TextStyle(color: palette.muted),
                   ),
                 )
@@ -104,7 +104,7 @@ class SettingsHomeList extends StatelessWidget {
         ? palette.ink.withValues(alpha: 0.7)
         : palette.accentText.withValues(alpha: 0.6);
     return InputDecoration(
-      hintText: '搜索设置项...',
+      hintText: 'Tìm kiếm mục cài đặt...',
       hintStyle: TextStyle(fontSize: 15, color: palette.muted),
       isDense: true,
       prefixIcon: Padding(
@@ -118,7 +118,7 @@ class SettingsHomeList extends StatelessWidget {
       suffixIcon: search.text.isEmpty
           ? null
           : IconButton(
-              tooltip: '清空搜索',
+              tooltip: 'Xóa sạch tìm kiếm',
               icon: Icon(LucideIcons.x, size: 18, color: palette.muted),
               onPressed: () {
                 search.clear();
@@ -152,14 +152,14 @@ class SettingsHomeList extends StatelessWidget {
         ),
       );
       return InputDecoration(
-        hintText: '搜索设置项...',
+        hintText: 'Tìm kiếm mục cài đặt...',
         hintStyle: TextStyle(fontSize: 13.5, color: palette.muted),
         isDense: true,
         prefixIcon: Icon(LucideIcons.search, color: palette.muted, size: 18),
         suffixIcon: search.text.isEmpty
             ? null
             : IconButton(
-                tooltip: '清空搜索',
+                tooltip: 'Xóa sạch tìm kiếm',
                 icon: Icon(LucideIcons.x, size: 16, color: palette.muted),
                 onPressed: () {
                   search.clear();
@@ -186,13 +186,13 @@ class SettingsHomeList extends StatelessWidget {
       );
     }
     return InputDecoration(
-      hintText: '搜索设置项...',
+      hintText: 'Tìm kiếm mục cài đặt...',
       hintStyle: TextStyle(color: palette.muted),
       prefixIcon: Icon(Icons.search, color: palette.muted, size: 22),
       suffixIcon: search.text.isEmpty
           ? null
           : IconButton(
-              tooltip: '清空搜索',
+              tooltip: 'Xóa sạch tìm kiếm',
               icon: const Icon(Icons.close, size: 20),
               onPressed: () {
                 search.clear();
@@ -361,9 +361,9 @@ class SettingsHomeList extends StatelessWidget {
 
   static String _archiveGroupLabel(SettingsCategoryGroup group) =>
       switch (group) {
-        SettingsCategoryGroup.experience => '核心偏好',
-        SettingsCategoryGroup.dataAndNetwork => '数据与连接',
-        SettingsCategoryGroup.system => '系统',
+        SettingsCategoryGroup.experience => 'Tùy chọn lõi',
+        SettingsCategoryGroup.dataAndNetwork => 'Dữ liệu và kết nối',
+        SettingsCategoryGroup.system => 'Hệ thống',
       };
 
   Widget _buildDesktopList(
@@ -759,15 +759,15 @@ class SettingsCategoryRow extends StatelessWidget {
   );
 
   static Color _categoryColor(String title) => switch (title) {
-    '外观设置' => const Color(0xFF009688),
-    '阅读设置' => const Color(0xFFFF5722),
-    '听书设置' => const Color(0xFF2979A8),
+    'Cài đặt giao diện' => const Color(0xFF009688),
+    'Cài đặt đọc' => const Color(0xFFFF5722),
+    'Cài đặt nghe sách' => const Color(0xFF2979A8),
     '短剧设置' => const Color(0xFFE05279),
-    '网络设置' => const Color(0xFF607D8B),
-    '功能设置' => const Color(0xFF673AB7),
-    '数据管理' => const Color(0xFF795548),
-    '同步设置' => const Color(0xFF7B4CB4),
-    '核心库' => const Color(0xFFB78616),
+    'Cài đặt mạng' => const Color(0xFF607D8B),
+    'Cài đặt tính năng' => const Color(0xFF673AB7),
+    'Quản lý dữ liệu' => const Color(0xFF795548),
+    'Cài đặt đồng bộ' => const Color(0xFF7B4CB4),
+    'Thư viện lõi' => const Color(0xFFB78616),
     _ => const Color(0xFF3F51B5),
   };
 }

@@ -11,7 +11,7 @@ bool resolveFanqieChapter(Map<String, dynamic> record, List<Chapter> chapters) {
   if (index < 0) return false;
   record['episode'] = index;
   record['progress'] = index / chapters.length;
-  record['ep'] = '第 ${index + 1} 章';
+  record['ep'] = 'Chương ${index + 1}';
   return true;
 }
 

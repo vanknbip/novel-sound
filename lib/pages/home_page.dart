@@ -583,7 +583,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                         }
                         if (PluginManager.instance.sourceSeparationEnabled) {
                           return const PluginSourceUnavailableView(
-                            featureLabel: '书城首页',
+                            featureLabel: 'Trang chủ tiệm sách',
                             reserveBottomDockClearance: true,
                           );
                         }
@@ -724,14 +724,14 @@ class _HomePageState extends ConsumerState<HomePage> {
         SliverToBoxAdapter(
           child: classic
               ? ClassicHomeFeedError(
-                  headline: '故事还在路上',
-                  message: '暂时无法加载推荐，稍后再试一次。',
+                  headline: 'Câu chuyện vẫn đang trên đường tới',
+                  message: 'Tạm thời không thể tải đề xuất, lát nữa thử lại.',
                   detail: state.error!,
                   onRetry: _refresh,
                 )
               : HomeFeedError(
-                  headline: '故事还在路上',
-                  message: '暂时无法加载推荐，稍后再试一次。',
+                  headline: 'Câu chuyện vẫn đang trên đường tới',
+                  message: 'Tạm thời không thể tải đề xuất, lát nữa thử lại.',
                   detail: state.error!,
                   onRetry: _refresh,
                 ),
@@ -790,15 +790,15 @@ class _HomePageState extends ConsumerState<HomePage> {
         hasScrollBody: false,
         child: classic
             ? ClassicHomeFeedEmpty(
-                title: '暂无内容',
-                message: '换个分类，或刷新发现新故事',
-                actionLabel: '刷新推荐',
+                title: 'Chưa có nội dung',
+                message: 'Đổi thể loại, hoặc làm mới để khám phá câu chuyện mới',
+                actionLabel: 'Làm mới đề xuất',
                 onRefresh: _refresh,
               )
             : HomeFeedEmpty(
-                title: '暂无内容',
-                message: '换个分类，或刷新发现新故事',
-                actionLabel: '刷新推荐',
+                title: 'Chưa có nội dung',
+                message: 'Đổi thể loại, hoặc làm mới để khám phá câu chuyện mới',
+                actionLabel: 'Làm mới đề xuất',
                 onRefresh: _refresh,
               ),
       ),
@@ -830,7 +830,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         : 'grid tab=${state.tabIndex} items=${_visibleItems(state).length}';
     if (shape == _loggedShape) return;
     _loggedShape = shape;
-    AppLog.d('home', '渲染 $shape');
+    AppLog.d('home', 'Kết xuất $shape');
   }
 
   /// The block pipeline's content slivers, reused verbatim while they still
@@ -1078,7 +1078,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         context,
         MaterialPageRoute<void>(
           builder: (_) => Scaffold(
-            appBar: AppBar(title: Text('${activeLegado.bookSourceName} · 分类')),
+            appBar: AppBar(title: Text('${activeLegado.bookSourceName} · Thể loại')),
             body: LegadoSourceHomeBody(source: activeLegado),
           ),
         ),
@@ -1135,7 +1135,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         context,
         MaterialPageRoute<void>(
           builder: (_) => Scaffold(
-            appBar: AppBar(title: Text('${activeLegado.bookSourceName} · 榜单')),
+            appBar: AppBar(title: Text('${activeLegado.bookSourceName} · Bảng xếp hạng')),
             body: LegadoSourceHomeBody(source: activeLegado),
           ),
         ),

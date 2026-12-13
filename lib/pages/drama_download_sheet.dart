@@ -202,16 +202,16 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
       final proceed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('流量提醒'),
-          content: const Text('当前非 WI-FI 环境，下载将消耗移动流量，是否继续？'),
+          title: const Text('Nhắc nhở lưu lượng'),
+          content: const Text('Hiện không phải môi trường WI-FI, tải xuống sẽ tốn dữ liệu di động, có tiếp tục không?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('取消'),
+              child: const Text('Hủy'),
             ),
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('继续'),
+              child: const Text('Tiếp tục'),
             ),
           ],
         ),
@@ -260,7 +260,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
       children: [
         Expanded(
           child: Text(
-            '离线缓存 · ${widget.title}',
+            'Cache offline · ${widget.title}',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -276,7 +276,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
             context,
             MaterialPageRoute<void>(builder: (_) => const CachedDramasPage()),
           ),
-          child: const Text('管理'),
+          child: const Text('Quản lý'),
         ),
       ],
     ),
@@ -366,7 +366,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
                             }
                           }),
                     child: Text(
-                      _groupAllSelected(groupEpisodes) ? '取消全选' : '全选',
+                      _groupAllSelected(groupEpisodes) ? 'Bỏ chọn tất cả' : 'Chọn tất cả',
                     ),
                   ),
                   const Spacer(),
@@ -376,7 +376,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
                       backgroundColor: const Color(0xFFFA6725),
                     ),
                     onPressed: _selected.isEmpty ? null : _confirmDownload,
-                    child: Text('下载 (${_selected.length})'),
+                    child: Text('Tải xuống (${_selected.length})'),
                   ),
                 ],
               ),
@@ -445,12 +445,12 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
         // 还没取流过（或上游只给单流）：只能给固定档位表达意图，
         // 真正下载时仍按「不超过上限的最高一档」去套。
         ? [
-            (height: 0, label: '最高'),
+            (height: 0, label: 'Cao nhất'),
             for (final height in DramaCachePreferences.presetHeights)
               if (height != 0) (height: height, label: '${height}P'),
           ]
         : [
-            (height: 0, label: '最高'),
+            (height: 0, label: 'Cao nhất'),
             for (final entry
                 in (actual.entries.toList()
                   ..sort((a, b) => b.key.compareTo(a.key))))
@@ -476,7 +476,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Row(
         children: [
-          Text('画质', style: TextStyle(fontSize: 13, color: palette.muted)),
+          Text('Chất lượng hình ảnh', style: TextStyle(fontSize: 13, color: palette.muted)),
           const SizedBox(width: 10),
           for (final option in options)
             Padding(
@@ -512,13 +512,13 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '边看边缓存',
+                  'Vừa xem vừa lưu cache',
                   style: TextStyle(fontSize: 14, color: palette.ink),
                 ),
                 Text(
                   enabled
                       ? '看到哪集就自动往后续存 ${prefs.ahead.value} 集（仅 Wi-Fi）'
-                      : '已关闭，手动缓存不受影响',
+                      : 'Đã tắt, lưu đệm thủ công không bị ảnh hưởng',
                   style: TextStyle(fontSize: 11, color: palette.muted),
                 ),
               ],
@@ -590,9 +590,9 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
         label: switch (task.status) {
           DramaDownloadStatus.downloading =>
             progress != null ? '${(progress * 100).round()}%' : '下载中',
-          DramaDownloadStatus.waiting => '排队中',
-          DramaDownloadStatus.paused => '已暂停',
-          DramaDownloadStatus.failed => '失败',
+          DramaDownloadStatus.waiting => 'Đang xếp hàng',
+          DramaDownloadStatus.paused => 'Đã tạm dừng',
+          DramaDownloadStatus.failed => 'Thất bại',
           DramaDownloadStatus.completed => '已缓存',
         },
         foreground: task.status == DramaDownloadStatus.failed
@@ -610,7 +610,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
       final error = task.error;
       if (task.status == DramaDownloadStatus.failed && error != null) {
         return Tooltip(
-          message: '$error\n点一下重试',
+          message: '$error\nNhấn để thử lại',
           triggerMode: TooltipTriggerMode.longPress,
           child: cell,
         );
@@ -620,7 +620,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
     final selected = _selected.contains(itemId);
     return _cellContainer(
       key: ValueKey('download-cell-$itemId'),
-      label: episode.hasKnownIndex ? '第 $number 集' : '当前视频',
+      label: episode.hasKnownIndex ? 'Tập $number' : 'Video hiện tại',
       foreground: selected ? const Color(0xFFFA6725) : palette.ink,
       background: selected ? const Color(0x14FA6725) : idleBackground,
       border: selected ? const Color(0xFFFA6725) : Colors.transparent,

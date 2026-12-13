@@ -106,7 +106,7 @@ class _ReaderChapterProgressState extends State<ReaderChapterProgress> {
             GlassIconButton(
               key: const ValueKey('reader-previous-chapter'),
               icon: CupertinoIcons.backward_end,
-              label: '上一章',
+              label: 'Chương trước',
               liveGlass: false,
               transparent: true,
               haptic: HapticCue.pageTurn,
@@ -116,7 +116,7 @@ class _ReaderChapterProgressState extends State<ReaderChapterProgress> {
             Expanded(
               child: ReaderValueSlider(
                 sliderKey: const ValueKey('reader-chrome-progress-slider'),
-                label: '本章进度',
+                label: 'Tiến độ chương này',
                 inline: true,
                 showLabels: false,
                 value: widget.fraction ?? 0,
@@ -151,7 +151,7 @@ class _ReaderChapterProgressState extends State<ReaderChapterProgress> {
             GlassIconButton(
               key: const ValueKey('reader-next-chapter'),
               icon: CupertinoIcons.forward_end,
-              label: '下一章',
+              label: 'Chương tiếp theo',
               liveGlass: false,
               transparent: true,
               haptic: HapticCue.pageTurn,

@@ -45,7 +45,7 @@ Future<ReaderColorPickerResult?> showReaderColorPickerSheet(
   Color? companionColor,
   bool editingBackground = false,
   bool allowReset = true,
-  String resetLabel = '恢复默认',
+  String resetLabel = 'Khôi phục mặc định',
 }) {
   final opaqueInitial = Color(
     0xff000000 | (initialColor.toARGB32() & 0x00ffffff),
@@ -193,7 +193,7 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '第一章 风从纸页间来',
+                      'Chương một Gió đến từ giữa trang giấy',
                       style: TextStyle(
                         color: previewFg,
                         fontSize: 15,
@@ -202,7 +202,7 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '　　山雨初歇，窗外的光落在书页上，字句清晰柔和。',
+                      '　　Mưa núi vừa tạnh, ánh sáng ngoài cửa sổ rơi trên trang sách, câu chữ rõ ràng dịu nhẹ.',
                       style: TextStyle(
                         color: previewFg,
                         fontSize: 14,
@@ -246,8 +246,8 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
                       Expanded(
                         child: Text(
                           lowContrast
-                              ? '对比度较低（${contrast.toStringAsFixed(1)}:1，建议 ≥ 4.5:1），长时间阅读可能费眼；仍可直接应用'
-                              : '对比度 ${contrast.toStringAsFixed(1)}:1（阅读清晰）',
+                              ? 'Độ tương phản thấp (${contrast.toStringAsFixed(1)}:1, khuyến nghị ≥ 4.5:1), đọc lâu có thể mỏi mắt; vẫn có thể áp dụng trực tiếp'
+                              : 'Độ tương phản ${contrast.toStringAsFixed(1)}:1 (đọc rõ)',
                           style: TextStyle(
                             fontSize: 12,
                             color: lowContrast
@@ -289,7 +289,7 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
               ),
               const SizedBox(height: 12),
               _HsvSliderRow(
-                label: '色相',
+                label: 'Sắc độ',
                 value: _hsv.hue,
                 max: 360,
                 display: '${_hsv.hue.round()}°',
@@ -305,7 +305,7 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
                 onChanged: (h) => _setColor(_hsv.withHue(h).toColor()),
               ),
               _HsvSliderRow(
-                label: '饱和',
+                label: 'Độ bão hòa',
                 value: _hsv.saturation,
                 max: 1,
                 display: '${(_hsv.saturation * 100).round()}%',
@@ -316,7 +316,7 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
                 onChanged: (s) => _setColor(_hsv.withSaturation(s).toColor()),
               ),
               _HsvSliderRow(
-                label: '明度',
+                label: 'Độ sáng',
                 value: _hsv.value,
                 max: 1,
                 display: '${(_hsv.value * 100).round()}%',
@@ -353,10 +353,10 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
                       onChanged: _onHexChanged,
                       decoration: InputDecoration(
                         isDense: true,
-                        labelText: 'HEX 颜色值',
+                        labelText: 'Giá trị màu HEX',
                         hintText: '#1F3552',
                         errorText: _hexInvalid
-                            ? '请输入 6 位十六进制颜色，如 #1F3552'
+                            ? 'Hãy nhập màu thập lục phân 6 ký tự, ví dụ #1F3552'
                             : null,
                       ),
                     ),
@@ -378,7 +378,7 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
                   const Spacer(),
                   TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('取消'),
+                    child: const Text('Hủy'),
                   ),
                   const SizedBox(width: 8),
                   FilledButton(
@@ -389,7 +389,7 @@ class _ReaderColorPickerSheetState extends State<_ReaderColorPickerSheet> {
                             context,
                             ReaderColorPickerResult.color(_current),
                           ),
-                    child: const Text('应用'),
+                    child: const Text('Áp dụng'),
                   ),
                 ],
               ),
@@ -519,11 +519,11 @@ class ReaderTextColorRow extends StatelessWidget {
     final bg = previewBackground ?? evaluated.contrastReferenceBackground;
     final result = await showReaderColorPickerSheet(
       context,
-      title: '自定义正文颜色',
+      title: 'Màu nội dung tùy chỉnh',
       initialColor: evaluated.effectiveTextColor,
       companionColor: bg,
       allowReset: true,
-      resetLabel: '恢复默认',
+      resetLabel: 'Khôi phục mặc định',
     );
     if (result == null) return;
     if (result.resetToDefault) {
@@ -568,7 +568,7 @@ class ReaderTextColorRow extends StatelessWidget {
           Row(
             children: [
               Text(
-                '正文颜色',
+                'Màu nội dung',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
@@ -597,7 +597,7 @@ class ReaderTextColorRow extends StatelessWidget {
                   onPressed: () => onChanged(
                     value.withManualTextColor(null, modeSuffix: suffix),
                   ),
-                  child: const Text('默认', style: TextStyle(fontSize: 12)),
+                  child: const Text('Mặc định', style: TextStyle(fontSize: 12)),
                 ),
             ],
           ),
@@ -608,8 +608,8 @@ class ReaderTextColorRow extends StatelessWidget {
               children: [
                 _TextColorChip(
                   key: const ValueKey('reader-text-color-default'),
-                  label: '默认',
-                  glyph: '默',
+                  label: 'Mặc định',
+                  glyph: 'Mặc',
                   textColor: evaluated.defaultTextColor,
                   backgroundColor: swatchBg,
                   selected: explicit == null,
@@ -624,7 +624,7 @@ class ReaderTextColorRow extends StatelessWidget {
                   _TextColorChip(
                     key: ValueKey('reader-text-color-${swatch.id}'),
                     label: swatch.label,
-                    glyph: '字',
+                    glyph: 'Chữ',
                     textColor: swatch.color,
                     backgroundColor: swatchBg,
                     selected:
@@ -678,7 +678,7 @@ class ReaderTextColorRow extends StatelessWidget {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      '正文与背景对比度较低（${contrast.toStringAsFixed(1)}:1，建议 ≥ 4.5:1），长时间阅读可能费眼',
+                      'Độ tương phản giữa nội dung và nền thấp (${contrast.toStringAsFixed(1)}:1, khuyến nghị ≥ 4.5:1), đọc lâu có thể mỏi mắt',
                       style: const TextStyle(
                         fontSize: 11,
                         color: Color(0xFF7A4500),
@@ -722,7 +722,7 @@ class _TextColorChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '正文颜色：$label',
+      label: 'Màu nội dung: $label',
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(10),
@@ -799,7 +799,7 @@ class _CustomColorChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '自定义正文颜色',
+      label: 'Màu nội dung tùy chỉnh',
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(10),

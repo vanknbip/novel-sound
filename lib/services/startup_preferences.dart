@@ -6,7 +6,7 @@ import 'drama_feature_preferences.dart';
 /// Root tab shown when the app starts.
 enum StartupPage {
   home('home', '首页', 0),
-  shelf('shelf', '书架', 2),
+  shelf('shelf', 'Kệ sách', 2),
   drama('drama', '短剧', 1);
 
   const StartupPage(this.storageName, this.label, this.tabIndex);

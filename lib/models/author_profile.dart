@@ -37,7 +37,7 @@ class AuthorWork {
   String get statusLabel => switch (creationStatus) {
     0 => '完结',
     1 => '连载中',
-    4 => '停更',
+    4 => 'Ngừng cập nhật',
     _ => '',
   };
 
@@ -113,7 +113,7 @@ class AuthorProfile {
     return formatted.isEmpty || formatted == '0' ? '' : '$formatted粉丝';
   }
 
-  String get workCountLabel => workCount > 0 ? '$workCount 部作品' : '';
+  String get workCountLabel => workCount > 0 ? '$workCount tác phẩm' : '';
 
   /// Reads the profile payload. Accepts the `{code, data}` envelope; a business
   /// error yields [empty].

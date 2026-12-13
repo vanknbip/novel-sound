@@ -108,9 +108,9 @@ class PlayletComment {
   // Note: 映射曾被写成 1/2 档，2026-09-27 主源码复核后翻正 —
   // 见 .agents/notes/implemented/bug-fix/2026-09-27-playlet-evidence-flips.md
   String get rolePrefix => switch (playletRoleType) {
-    0 => '主演说：',
-    1 => '演员说：',
-    _ => '热评：',
+    0 => 'Diễn viên chính nói:',
+    1 => 'Diễn viên nói:',
+    _ => 'Bình luận nổi bật:',
   };
 
   String relativeTime({DateTime? now}) => BookComment(
@@ -227,7 +227,7 @@ class PlayletCommentPage {
 
   /// 官方空态：计数 >0 用「无相关剧评」，==0 用「期待你的第一条剧评」
   /// （`gx1/n0.java:698-708`）。
-  String get emptyText => totalCount > 0 ? '无相关剧评' : '期待你的第一条剧评';
+  String get emptyText => totalCount > 0 ? 'Không có bình luận phim liên quan' : 'Mong chờ bình luận phim đầu tiên của bạn';
 
   /// 官方入口计数：0 时「抢首评」/「评论」（`SeriesCommentView.java:182-188`）。
   static String entryLabel(int count) {
@@ -304,20 +304,20 @@ List<PlayletComment> hotOf(List<PlayletComment> comments) => [
 
 /// 官方分享面板里「复制链接」的固定文案（`LinkShareItem.java:68-72`，
 /// 字符串资源 0x7f061a1c）。
-const shareCopyLinkLabel = '复制链接';
+const shareCopyLinkLabel = 'Sao chép liên kết';
 
 /// 复制成功的 Toast 在官方是**硬编码**串（`LinkShareItem.java:117-122`）。
-const shareCopiedToast = '链接已复制，快去分享吧';
+const shareCopiedToast = 'Đã sao chép liên kết, mau chia sẻ đi';
 
 /// 官方没有可得分享数据时的兜底文案（`m0.java:2118`，0x7f060463）。
-const shareUnavailableToast = '网络错误，请重试';
+const shareUnavailableToast = 'Lỗi mạng, vui lòng thử lại';
 
 /// 弹幕开关的官方 Toast（0x7f060bb1 / 0x7f060bb2）。
-const danmakuEnabledToast = '弹幕已开启';
-const danmakuDisabledToast = '弹幕已关闭，长按视频可开启';
+const danmakuEnabledToast = 'Đã bật bình luận chạy';
+const danmakuDisabledToast = 'Đã tắt bình luận chạy, nhấn giữ video để bật';
 
 /// 官方弹幕输入框占位（`VideoDanmakuSettingConfig` 默认提示语）。
-const danmakuHint = '发条友善的弹幕吧';
+const danmakuHint = 'Gửi một danmaku thân thiện nhé';
 
 String _string(dynamic value) => value == null ? '' : '$value'.trim();
 

@@ -171,7 +171,7 @@ class ReaderLayoutSpec {
 double _readerGlyphHeight(double size, String? family, TextScaler scaler) {
   final painter = TextPainter(
     text: TextSpan(
-      text: '国',
+      text: 'Quốc',
       style: TextStyle(fontSize: size, fontFamily: family),
     ),
     textDirection: TextDirection.ltr,

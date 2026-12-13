@@ -62,7 +62,7 @@ class MineSummary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const ArchiveSection(title: '阅读总览', code: 'READING / AT A GLANCE'),
+        const ArchiveSection(title: 'Tổng quan đọc', code: 'READING / AT A GLANCE'),
         const SizedBox(height: 20),
         _statisticsArrival(
           context,
@@ -71,7 +71,7 @@ class MineSummary extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppText('本机累计 · 阅读时长', style: muted),
+              AppText('Tổng tích lũy trên máy này · Thời gian đọc', style: muted),
               const SizedBox(height: 10),
               FittedBox(
                 fit: BoxFit.scaleDown,
@@ -94,34 +94,34 @@ class MineSummary extends StatelessWidget {
         const SizedBox(height: 24),
         _Metrics([
           _Metric(
-            '活跃天数',
+            'Số ngày hoạt động',
             '$activeDays',
-            '天',
+            'Ngày',
             key: const ValueKey('mine-metric-active-days'),
           ),
           if (stats.rank.isNotEmpty)
             _Metric(
-              '读过的书',
+              'Sách đã đọc',
               '${stats.rank.length}',
-              '本',
+              'cuốn',
               key: const ValueKey('mine-metric-books'),
             ),
           _Metric(
-            '连续阅读',
+            'Đọc liên tục',
             '${stats.streakDays(today)}',
-            '天',
+            'Ngày',
             key: const ValueKey('mine-metric-streak'),
           ),
           _Metric(
-            '今日阅读',
+            'Đọc hôm nay',
             '${stats.minutesOn(today).round()}',
-            '分钟',
+            'Phút',
             key: const ValueKey('mine-metric-today'),
           ),
           _Metric(
-            '本周阅读',
+            'Đọc tuần này',
             '${stats.weekMinutes(today).round()}',
-            '分钟',
+            'Phút',
             key: const ValueKey('mine-metric-week'),
           ),
         ]),
@@ -146,8 +146,8 @@ class MineSummary extends StatelessWidget {
                     Expanded(
                       child: AppText(
                         peak == null
-                            ? '让下一次翻页成为起点'
-                            : '${peak.month}月${peak.day}日，是这段时间最投入的一天',
+                            ? 'Hãy để lần lật trang tiếp theo trở thành điểm bắt đầu'
+                            : 'Tháng ${peak.month}, ngày ${peak.day}, là ngày tập trung nhất trong khoảng thời gian này',
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -162,9 +162,9 @@ class MineSummary extends StatelessWidget {
                 const SizedBox(height: 7),
                 AppText(
                   ratio == null
-                      ? '尚未开始记录'
-                      : '近 16 周活跃占比 ${(ratio * 100).round()}%  ·  '
-                            '活跃日平均 ${formatReadingDuration(activeAverage)}',
+                      ? 'Chưa bắt đầu ghi lại'
+                      : 'Tỷ lệ hoạt động 16 tuần gần đây ${(ratio * 100).round()}%  ·  '
+                            'Trung bình ngày hoạt động ${formatReadingDuration(activeAverage)}',
                   style: muted.copyWith(height: 1.7),
                 ),
               ],
@@ -286,7 +286,7 @@ class MineLibraryOverview extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppText(
-          '当前文库 · ${today.year}.${today.month}.${today.day}',
+          'Thư viện hiện tại · ${today.year}.${today.month}.${today.day}',
           style: muted,
         ),
         const SizedBox(height: 16),
@@ -294,13 +294,13 @@ class MineLibraryOverview extends StatelessWidget {
           _Metric(
             '藏书',
             '$shelfBooks',
-            '本',
+            'cuốn',
             key: const ValueKey('mine-metric-shelf'),
           ),
           _Metric(
             '有阅读记录',
             '$readingBooks',
-            '本',
+            'cuốn',
             key: const ValueKey('mine-metric-reading'),
           ),
         ]),

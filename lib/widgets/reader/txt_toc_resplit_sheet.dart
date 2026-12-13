@@ -86,7 +86,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
       if (!mounted) return;
       setState(() {
         _loadingSource = false;
-        _error = error is FormatException ? error.message : '无法读取本地 TXT 原文';
+        _error = error is FormatException ? error.message : 'Không thể đọc văn bản gốc TXT cục bộ';
       });
     }
   }
@@ -119,7 +119,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
       setState(() {
         _preview = null;
         _previewing = false;
-        _error = error is FormatException ? error.message : '预览失败：$error';
+        _error = error is FormatException ? error.message : 'Xem trước thất bại: $error';
       });
     }
   }
@@ -130,8 +130,8 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
     final preview = _preview;
     return ReaderSettingsSheetFrame(
       preset: widget.preset,
-      title: 'TXT 目录规则与重切',
-      closeTooltip: '关闭目录规则',
+      title: 'Quy tắc mục lục TXT và cắt lại',
+      closeTooltip: 'Đóng quy tắc mục lục',
       scrollKey: const ValueKey('txt-toc-resplit-scroll'),
       children: [
         if (_loadingSource)
@@ -143,7 +143,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
           const Padding(
             padding: EdgeInsets.fromLTRB(4, 0, 4, 8),
             child: Text(
-              '切换规则可实时预览分章效果；应用重切会自动迁移当前阅读进度、书签与划线，并清理旧正文手动编辑。',
+              'Chuyển quy tắc có thể xem trước hiệu quả chia chương theo thời gian thực; áp dụng chia lại sẽ tự động di chuyển tiến độ đọc, dấu trang và gạch chân hiện tại, đồng thời dọn dẹp chỉnh sửa thủ công nội dung cũ.',
               style: TextStyle(fontSize: 12),
             ),
           ),
@@ -153,7 +153,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
             children: [
               ChoiceChip(
                 key: const ValueKey('txt-resplit-rule-auto'),
-                label: const Text('智能自动'),
+                label: const Text('Tự động thông minh'),
                 selected:
                     !_useCustom && _selectedRuleId == TxtTocRule.autoRuleId,
                 onSelected: (_) {
@@ -179,7 +179,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
                 ),
               ChoiceChip(
                 key: const ValueKey('txt-resplit-rule-custom'),
-                label: const Text('临时自定义正则'),
+                label: const Text('Regex tùy chỉnh tạm thời'),
                 selected: _useCustom,
                 onSelected: (_) {
                   setState(() => _useCustom = true);
@@ -199,7 +199,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
                     key: const ValueKey('txt-resplit-custom-input'),
                     controller: _customPattern,
                     decoration: const InputDecoration(
-                      labelText: '章节标题正则',
+                      labelText: 'Biểu thức chính quy tiêu đề chương',
                       hintText: r'例如：^===.*===$',
                       isDense: true,
                     ),
@@ -209,7 +209,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
                 FilledButton.tonal(
                   key: const ValueKey('txt-resplit-preview-btn'),
                   onPressed: _previewing ? null : _runPreview,
-                  child: const Text('预览'),
+                  child: const Text('Xem trước'),
                 ),
               ],
             ),
@@ -224,7 +224,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
             )
           else if (preview != null) ...[
             Text(
-              '预览结果：共 ${preview.chapters.length} 章'
+              'Kết quả xem trước: tổng ${preview.chapters.length} chương'
               '${preview.ruleName != null ? '（${preview.ruleName}）' : ''}',
               key: const ValueKey('txt-resplit-preview-summary'),
               style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
@@ -244,7 +244,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: Text(
-                  '… 共 ${preview.chapters.length} 章，末章：${preview.chapters.last.title}',
+                  '… Tổng ${preview.chapters.length} chương, chương cuối: ${preview.chapters.last.title}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 12),
@@ -262,7 +262,7 @@ class _TxtTocResplitSheetState extends State<_TxtTocResplitSheet> {
                         ? _customPattern.text.trim()
                         : null,
                   )),
-            child: const Text('应用并重切目录'),
+            child: const Text('Áp dụng và chia lại mục lục'),
           ),
         ],
       ],

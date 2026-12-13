@@ -25,7 +25,7 @@ extension _AuthorPageClassic on _AuthorPageState {
         leading: const HomeBackButton(),
         // 作者名只在头部出现一次（原先 AppBar 与头部重复）。
         title: Text(
-          '作者',
+          'Tác giả',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
@@ -114,7 +114,7 @@ extension _AuthorPageClassic on _AuthorPageState {
                 child: HomeStateView(
                   key: const Key('author_empty'),
                   icon: LucideIcons.inbox,
-                  title: '暂无可展示的作品',
+                  title: 'Chưa có tác phẩm để hiển thị',
                 ),
               )
             else ...[
@@ -122,7 +122,7 @@ extension _AuthorPageClassic on _AuthorPageState {
                 child: KeyedSubtree(
                   key: contentAnchorKey('works'),
                   child: HomeSectionHeader(
-                    title: '全部作品',
+                    title: 'Tất cả tác phẩm',
                     action: Text(
                       '${works.length}',
                       style: TextStyle(color: palette.muted, fontSize: 12),
@@ -167,7 +167,7 @@ extension _AuthorPageClassic on _AuthorPageState {
       if (profile.followerLabel.isNotEmpty) profile.followerLabel,
       if (profile.workCountLabel.isNotEmpty) profile.workCountLabel,
       if (profile.works.isNotEmpty && profile.workCount == 0)
-        '${profile.works.length} 部作品',
+        '${profile.works.length} tác phẩm',
     ];
     final body = Column(
       crossAxisAlignment: CrossAxisAlignment.start,

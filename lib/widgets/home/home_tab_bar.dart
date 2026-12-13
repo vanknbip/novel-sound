@@ -17,7 +17,7 @@ const homeCategories = [
   HomeCategory('漫剧'),
   HomeCategory('漫画'),
   HomeCategory('听书'),
-  HomeCategory('短篇'),
+  HomeCategory('Truyện ngắn'),
 ];
 
 /// 七个媒介分类固定在顶部；保留名称和下划线，不再重复分区的编号层级。

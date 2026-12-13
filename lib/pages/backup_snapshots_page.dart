@@ -66,17 +66,17 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
       _error = false;
     });
     try {
-      final meta = await _store.capture(reason: '手动创建的恢复点快照');
+      final meta = await _store.capture(reason: 'Snapshot điểm khôi phục tạo thủ công');
       if (!mounted) return;
       setState(() {
-        _message = '已创建本地快照（${meta.summary}）';
+        _message = 'Đã tạo bản chụp cục bộ (${meta.summary})';
       });
       await _reload();
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _error = true;
-        _message = '创建快照失败：$e';
+        _message = 'Tạo bản chụp thất bại: $e';
       });
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -88,20 +88,20 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('确认回滚到此快照？'),
+        title: const Text('Xác nhận hoàn nguyên về ảnh chụp nhanh này?'),
         content: Text(
-          '将把本机书架、阅读进度、统计、分组、书签划线、替换规则、主题与便携设置恢复到 ${_formatTime(meta.createdAt)} 的状态（${meta.summary}）。\n\n'
-          '不会修改任何账号凭据、API Key 或 WebDAV 密码。',
+          'Sẽ khôi phục kệ sách trên máy, tiến độ đọc, thống kê, nhóm, dấu trang và gạch chân, quy tắc thay thế, chủ đề giao diện và cài đặt di động về trạng thái lúc ${_formatTime(meta.createdAt)} (${meta.summary}).\n\n'
+          'Sẽ không sửa bất kỳ thông tin đăng nhập tài khoản, API Key hay mật khẩu WebDAV nào.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             key: const Key('snapshot-rollback-confirm'),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('确认回滚'),
+            child: const Text('Xác nhận hoàn nguyên'),
           ),
         ],
       ),
@@ -120,13 +120,13 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
       }
       if (!mounted) return;
       setState(() {
-        _message = '已回滚至 ${_formatTime(meta.createdAt)} 的快照，本机数据与设置已生效。';
+        _message = 'Đã quay lại bản chụp lúc ${_formatTime(meta.createdAt)}, dữ liệu và cài đặt trên máy đã có hiệu lực.';
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _error = true;
-        _message = e is FormatException ? e.message : '回滚失败：$e';
+        _message = e is FormatException ? e.message : 'Khôi phục thất bại: $e';
       });
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -157,7 +157,7 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     return SettingsArchivePage(
-      title: '快照与回滚',
+      title: 'Snapshot và khôi phục',
       code: 'BACKUP / ROLLBACK SNAPSHOTS',
       child: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -169,14 +169,14 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
                   padding: featurePadding(context),
                   children: [
                     SettingsHint(
-                      '每次恢复本地备份或合并云端同步前，系统会自动生成一份带 SHA-256 校验的本地压缩快照（最多保留最近 10 份，不含任何密码或凭据），发现误恢复可一键回滚。',
+                      'Trước mỗi lần khôi phục bản sao lưu cục bộ hoặc hợp nhất đồng bộ đám mây, hệ thống sẽ tự tạo một ảnh chụp nhanh nén cục bộ có kiểm tra SHA-256 (giữ tối đa 10 bản gần nhất, không chứa mật khẩu hay thông tin đăng nhập nào), nếu khôi phục nhầm có thể hoàn nguyên chỉ với một chạm.',
                     ),
                     const SizedBox(height: 12),
                     FilledButton.icon(
                       key: const Key('snapshot-create-now'),
                       onPressed: _busy ? null : _createManualSnapshot,
                       icon: const Icon(LucideIcons.camera, size: 17),
-                      label: Text(_busy ? '处理中…' : '立即创建恢复点快照'),
+                      label: Text(_busy ? 'Đang xử lý…' : 'Tạo ngay ảnh chụp nhanh điểm khôi phục'),
                     ),
                     if (_message case final message?) ...[
                       const SizedBox(height: 14),
@@ -188,7 +188,7 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
                         padding: const EdgeInsets.symmetric(vertical: 32),
                         child: Center(
                           child: Text(
-                            '暂无历史快照。恢复备份、云端同步或点击上方按钮后将自动在此记录。',
+                            'Chưa có ảnh chụp lịch sử. Sau khi khôi phục sao lưu, đồng bộ đám mây hoặc nhấn nút phía trên sẽ tự động ghi lại tại đây.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13.5,
@@ -264,7 +264,7 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
                                           LucideIcons.trash,
                                           size: 15,
                                         ),
-                                        label: const Text('删除'),
+                                        label: const Text('Xóa'),
                                       ),
                                       const SizedBox(width: 8),
                                       FilledButton.tonalIcon(
@@ -278,7 +278,7 @@ class _BackupSnapshotsPageState extends State<BackupSnapshotsPage> {
                                           LucideIcons.rotate_ccw,
                                           size: 15,
                                         ),
-                                        label: const Text('回滚此快照'),
+                                        label: const Text('Khôi phục ảnh chụp này'),
                                       ),
                                     ],
                                   ),

@@ -47,7 +47,7 @@ class ComicChapterBar extends StatelessWidget {
             child: Row(
               children: [
                 ComicChromeButton(
-                  tooltip: '上一章',
+                  tooltip: 'Chương trước',
                   icon: LucideIcons.skip_back,
                   onPressed: onPrevious,
                 ),
@@ -56,7 +56,7 @@ class ComicChapterBar extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        '第 ${chapterIndex + 1} / $chapterCount 章',
+                        'Chương ${chapterIndex + 1} / $chapterCount',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -81,7 +81,7 @@ class ComicChapterBar extends StatelessWidget {
                   ),
                 ),
                 ComicChromeButton(
-                  tooltip: '下一章',
+                  tooltip: 'Chương tiếp theo',
                   icon: LucideIcons.skip_forward,
                   onPressed: onNext,
                 ),

@@ -99,7 +99,7 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
         _error = null;
       });
     } catch (_) {
-      if (mounted) setState(() => _error = '无法读取离线音频记录');
+      if (mounted) setState(() => _error = 'Không thể đọc bản ghi âm thanh offline');
     }
   }
 
@@ -132,9 +132,9 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
         chapters: pending,
       );
     } on ArgumentError catch (error) {
-      if (mounted) setState(() => _error = '无法下载：${error.message}');
+      if (mounted) setState(() => _error = 'Không thể tải xuống: ${error.message}');
     } on Exception catch (error) {
-      if (mounted) setState(() => _error = '无法下载：$error');
+      if (mounted) setState(() => _error = 'Không thể tải xuống: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -146,17 +146,17 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('删除离线音频'),
-        content: Text('将删除本书当前音色已下载的 $count 章音频，章节正文缓存不受影响。'),
+        title: const Text('Xóa âm thanh offline'),
+        content: Text('Sẽ xóa $count chương âm thanh đã tải của giọng đọc hiện tại của cuốn này, bộ nhớ đệm nội dung chương không bị ảnh hưởng.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             key: const Key('audio_offline_remove_confirm'),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('删除'),
+            child: const Text('Xóa'),
           ),
         ],
       ),
@@ -166,7 +166,7 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
       await _store.removeBook(widget.bookId, toneId: widget.toneId);
       await _refresh();
     } on Exception catch (error) {
-      if (mounted) setState(() => _error = '删除失败：$error');
+      if (mounted) setState(() => _error = 'Xóa thất bại: $error');
     }
   }
 
@@ -195,20 +195,20 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
     );
     final pending = _pending;
     final downloadedLabel = downloaded == 0
-        ? '尚未下载音频'
-        : '已下载 $downloaded / $total 章 · ${_formatBytes(_bytes)}';
+        ? 'Chưa tải âm thanh'
+        : 'Đã tải $downloaded / $total chương · ${_formatBytes(_bytes)}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         const Divider(height: 32),
-        Text('离线音频', style: theme.textTheme.titleMedium),
+        Text('Âm thanh offline', style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         Text(downloadedLabel, key: const Key('audio_offline_summary')),
         const SizedBox(height: 6),
         Text(
-          '下载当前音色的讲书音频后，断网也能继续听。音频以加密形态保存在本地，'
-          '正文缓存与音频缓存互不影响。',
+          'Sau khi tải âm thanh kể truyện với giọng đọc hiện tại, mất mạng vẫn nghe tiếp được. Âm thanh được lưu mã hóa trên máy,'
+          'Cache nội dung và cache âm thanh không ảnh hưởng lẫn nhau.',
           style: theme.textTheme.bodySmall,
         ),
         const SizedBox(height: 12),
@@ -226,7 +226,7 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
                   }
                 },
                 icon: const Icon(Icons.pause_circle_outline),
-                label: const Text('暂停下载'),
+                label: const Text('Tạm dừng tải xuống'),
               )
             else ...[
               FilledButton(
@@ -235,7 +235,7 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
                     ? null
                     : () => unawaited(_startDownload()),
                 child: Text(
-                  pending.isEmpty ? '本音色已全部下载' : '下载剩余 ${pending.length} 章音频',
+                  pending.isEmpty ? '本音色已全部下载' : 'Tải xuống ${pending.length} chương âm thanh còn lại',
                 ),
               ),
               if (tasks.any(
@@ -246,20 +246,20 @@ class _AudioOfflineSectionState extends State<AudioOfflineSection> {
                 OutlinedButton(
                   key: const Key('audio_offline_resume'),
                   onPressed: _downloader.resumeAll,
-                  child: const Text('继续下载'),
+                  child: const Text('Tiếp tục tải xuống'),
                 ),
             ],
             if (downloaded > 0)
               TextButton(
                 key: const Key('audio_offline_remove'),
                 onPressed: running ? null : () => unawaited(_removeAll()),
-                child: const Text('删除离线音频'),
+                child: const Text('Xóa âm thanh offline'),
               ),
           ],
         ),
         if (running) ...[
           const SizedBox(height: 12),
-          Text('正在下载 ${total - pending.length} / $total 章'),
+          Text('Đang tải xuống ${total - pending.length} / $total chương'),
         ],
         if (failed.error != null)
           Padding(

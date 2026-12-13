@@ -78,7 +78,7 @@ AudioSource parsePlayinfoSource(
         stream['success'] == false) {
       final message = stream['message'];
       throw FormatException(
-        message is String && message.isNotEmpty ? message : '音频资源暂不可用',
+        message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm thời không khả dụng',
       );
     }
     final rawModel = stream['video_model'];
@@ -103,7 +103,7 @@ AudioSource parsePlayinfoSource(
     if (model['status'] != null && model['status'] != 10) {
       final message = model['message'];
       throw FormatException(
-        message is String && message.isNotEmpty ? message : '音频资源暂不可用',
+        message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm thời không khả dụng',
       );
     }
     final selected = _playinfoStream(stream, model, baseUrl);
@@ -210,7 +210,7 @@ AudioSource _parseAudioPlayback(
       if (row is! Map || row['item_id']?.toString() != itemId) continue;
       final itemStatus = row['item_status'];
       if (itemStatus != null && itemStatus != 0) {
-        throw const FormatException('该章节暂时无法播放');
+        throw const FormatException('Chương này tạm thời không thể phát');
       }
       final rawModel = row['video_model'];
       if (rawModel is! String || rawModel.trim().isEmpty) continue;
@@ -219,7 +219,7 @@ AudioSource _parseAudioPlayback(
       if (model['status'] != null && model['status'] != 10) {
         final message = model['message'];
         throw FormatException(
-          message is String && message.isNotEmpty ? message : '音频资源暂不可用',
+          message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm thời không khả dụng',
         );
       }
       final streams = model['video_list'];
@@ -304,7 +304,7 @@ List<ComicImage> parseComicImages(
       if (pages.isNotEmpty) return List.unmodifiable(pages);
     }
   }
-  throw const FormatException('未获取到漫画图片');
+  throw const FormatException('Chưa lấy được ảnh truyện tranh');
 }
 
 /// A web `code=200` envelope can contain an upstream business error. Check
@@ -318,7 +318,7 @@ List<Map<dynamic, dynamic>> _checkedMediaObjects(Map<String, dynamic> payload) {
         current['success'] == false) {
       final message = current['message'] ?? current['error'];
       throw FormatException(
-        message is String && message.trim().isNotEmpty ? message : '媒体请求失败',
+        message is String && message.trim().isNotEmpty ? message : 'Yêu cầu phương tiện thất bại',
       );
     }
     objects.add(current);
@@ -326,7 +326,7 @@ List<Map<dynamic, dynamic>> _checkedMediaObjects(Map<String, dynamic> payload) {
     if (next is! Map) return objects;
     current = next;
   }
-  throw const FormatException('媒体响应嵌套过深');
+  throw const FormatException('Phản hồi phương tiện lồng nhau quá sâu');
 }
 
 final _contentKeyPattern = RegExp(r'^[0-9a-f]{32}$');

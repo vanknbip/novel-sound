@@ -99,7 +99,7 @@ Future<MediaItem?> findLastReadBook({
     }
     return MediaItem(
       id: id,
-      title: entry['title']?.toString() ?? '未知作品',
+      title: entry['title']?.toString() ?? 'Tác phẩm không xác định',
       cover: entry['cover']?.toString() ?? '',
       author: entry['author']?.toString() ?? '',
       badge: '',

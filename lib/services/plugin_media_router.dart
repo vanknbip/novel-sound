@@ -44,7 +44,7 @@ Future<void> openPluginMediaCard(
     if (!plugin.supportsDetail) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('当前书源「${plugin.name}」未声明「详情」能力')));
+      ).showSnackBar(SnackBar(content: Text('Nguồn truyện hiện tại «${plugin.name}» chưa khai báo tính năng «Chi tiết»')));
       return;
     }
     await Navigator.push(
@@ -119,7 +119,7 @@ Future<void> openPluginMediaCard(
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('未能从「${plugin.name}」获取到「${item.title}」的播放目录')),
+      SnackBar(content: Text('Không lấy được từ 「${plugin.name}」 mục lục phát của 「${item.title}」')),
     );
     return;
   }

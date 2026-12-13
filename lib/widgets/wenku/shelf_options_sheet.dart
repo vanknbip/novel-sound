@@ -77,16 +77,16 @@ class ShelfViewOptions extends StatelessWidget {
     children: [
       ArchiveSection(
         title: switch (target) {
-          ShelfViewTarget.all => '整体布局',
-          ShelfViewTarget.shelf => '立体书架视图',
-          ShelfViewTarget.collection => '列表与宫格',
+          ShelfViewTarget.all => 'Bố cục tổng thể',
+          ShelfViewTarget.shelf => 'Chế độ xem kệ sách 3D',
+          ShelfViewTarget.collection => 'Danh sách và lưới',
         },
         code: 'COLLECTION / VIEW',
       ),
       if (target == ShelfViewTarget.all)
         GlassChoiceGroup<BookCollectionMode>(
           name: 'collection-view',
-          label: '布局',
+          label: 'Bố cục',
           value: mode,
           options: {
             for (final value in BookCollectionMode.values) value: value.label,
@@ -98,9 +98,9 @@ class ShelfViewOptions extends StatelessWidget {
       if (target == ShelfViewTarget.collection)
         GlassChoiceGroup<bool>(
           name: 'collection-region-view',
-          label: '显示方式',
+          label: 'Cách hiển thị',
           value: mode.isGrid,
-          options: const {false: '列表', true: '宫格'},
+          options: const {false: 'Danh sách', true: 'Lưới'},
           leading: (grid) => ArchiveIcon(
             grid ? CupertinoIcons.square_grid_2x2 : CupertinoIcons.list_bullet,
             size: 16,
@@ -127,7 +127,7 @@ class ShelfViewOptions extends StatelessWidget {
                     child: Padding(
                       padding: EdgeInsets.only(bottom: 12),
                       child: AppText(
-                        '上方 · 立体书架',
+                        'Phía trên · Kệ sách 3D',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -138,7 +138,7 @@ class ShelfViewOptions extends StatelessWidget {
                 ShelfCountSetting(
                   key: const ValueKey('shelf-minimum-books'),
                   inputKey: const ValueKey('shelf-minimum-books-input'),
-                  label: '显示所需最少本数',
+                  label: 'Số cuốn tối thiểu cần hiển thị',
                   value: preferences.minimumBooks,
                   onChanged: (value) => onPreferencesChanged!(
                     preferences.copyWith(minimumBooks: value),
@@ -148,7 +148,7 @@ class ShelfViewOptions extends StatelessWidget {
                 ShelfCountSetting(
                   key: const ValueKey('shelf-maximum-books'),
                   inputKey: const ValueKey('shelf-maximum-books-input'),
-                  label: '最多展示本数',
+                  label: 'Số cuốn hiển thị tối đa',
                   value: preferences.maximumBooks,
                   onChanged: (value) => onPreferencesChanged!(
                     preferences.copyWith(maximumBooks: value),
@@ -157,7 +157,7 @@ class ShelfViewOptions extends StatelessWidget {
                 const SizedBox(height: 8),
                 ShelfToggle(
                   key: const ValueKey('shelf-repeat-fill'),
-                  label: '重复填充',
+                  label: 'Lặp lại khi lấp đầy',
                   value: preferences.repeatFill,
                   onChanged: (value) => onPreferencesChanged!(
                     preferences.copyWith(repeatFill: value),
@@ -167,7 +167,7 @@ class ShelfViewOptions extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: AppText(
-                    '关闭重复填充时，每本书只展示一次。展示本数不限制藏书数量。',
+                    'Khi tắt điền lặp lại, mỗi cuốn sách chỉ hiển thị một lần. Số cuốn hiển thị không giới hạn số lượng sách lưu trữ.',
                     style: TextStyle(
                       fontSize: 12,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -192,7 +192,7 @@ class ShelfViewOptions extends StatelessWidget {
         GlassTextButton(
           key: const ValueKey('collection-all-layout-options'),
           onPressed: onShowLayoutOptions,
-          child: const AppText('整体布局'),
+          child: const AppText('Bố cục tổng thể'),
         ),
       ],
     ],
@@ -211,9 +211,9 @@ class ShelfFilterOptions extends StatelessWidget {
     required this.onSource,
     this.sourceOptions = const {
       'all': '全部',
-      'local': '本地导入',
+      'local': 'Nhập từ cục bộ',
       'cached': '已缓存',
-      'online': '在线收藏',
+      'online': 'Yêu thích online',
     },
     this.cachedAvailable = true,
   });
@@ -240,16 +240,16 @@ class ShelfFilterOptions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const ArchiveSection(title: '筛选', code: 'LIBRARY / FILTER'),
+        const ArchiveSection(title: 'Lọc', code: 'LIBRARY / FILTER'),
         GlassChoiceGroup<ShelfReadingFilter>(
           name: 'shelf-filter-reading',
-          label: '阅读状态',
+          label: 'Trạng thái đọc',
           value: reading,
           options: const {
             ShelfReadingFilter.all: '全部',
-            ShelfReadingFilter.unread: '未读',
-            ShelfReadingFilter.reading: '阅读中',
-            ShelfReadingFilter.finished: '已读完',
+            ShelfReadingFilter.unread: 'Chưa đọc',
+            ShelfReadingFilter.reading: 'Đang đọc',
+            ShelfReadingFilter.finished: 'Đã đọc xong',
           },
           optionName: (value) => value.storageValue,
           onChanged: onReading,
@@ -257,7 +257,7 @@ class ShelfFilterOptions extends StatelessWidget {
         if (sources.isNotEmpty)
           GlassChoiceGroup<ShelfSourceFilter>(
             name: 'shelf-filter-source',
-            label: '书籍来源',
+            label: 'Nguồn sách',
             value: source,
             options: sources,
             optionName: (value) => value.storageValue,
@@ -268,12 +268,12 @@ class ShelfFilterOptions extends StatelessWidget {
           ),
         GlassChoiceGroup<ShelfSort>(
           name: 'shelf-filter-sort',
-          label: '排列顺序',
+          label: 'Thứ tự sắp xếp',
           value: sort,
           options: const {
-            ShelfSort.recentRead: '最近阅读',
-            ShelfSort.recentAdded: '最近加入',
-            ShelfSort.title: '书名',
+            ShelfSort.recentRead: 'Đọc gần đây',
+            ShelfSort.recentAdded: 'Vừa thêm',
+            ShelfSort.title: 'Tên sách',
           },
           optionName: (value) => value.storageValue,
           onChanged: onSort,
@@ -302,7 +302,7 @@ class ShelfGridDensityOptions extends StatelessWidget {
       const Padding(
         padding: EdgeInsets.only(top: 14, bottom: 4),
         child: AppText(
-          '封面大小',
+          'Kích thước bìa',
           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         ),
       ),
@@ -365,7 +365,7 @@ class _ShelfCountSettingState extends State<ShelfCountSetting> {
     final value = int.tryParse(_text.text);
     if (value == null || value < 1 || value > BookShelfPreferences.maximum) {
       _text.text = '${widget.value}';
-      _feedback('请输入 1–100 本');
+      _feedback('Hãy nhập 1–100 cuốn');
       return;
     }
     _commit(value);
@@ -439,7 +439,7 @@ class _ShelfCountSettingState extends State<ShelfCountSetting> {
       ),
       GlassIconButton(
         icon: CupertinoIcons.plus,
-        label: '增加${widget.label}',
+        label: 'Thêm ${widget.label}',
         onPressed: widget.value < BookShelfPreferences.maximum
             ? () => _step(1)
             : null,

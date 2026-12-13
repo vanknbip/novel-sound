@@ -64,16 +64,16 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(labelText: '名称'),
+          decoration: const InputDecoration(labelText: 'Tên'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('确定'),
+            child: const Text('Xác nhận'),
           ),
         ],
       ),
@@ -93,7 +93,7 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('导出排版预设'),
+        title: const Text('Xuất preset dàn trang'),
         content: SizedBox(
           width: 520,
           height: 300,
@@ -105,7 +105,7 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
               await Clipboard.setData(ClipboardData(text: text));
               if (context.mounted) Navigator.pop(context);
             },
-            child: const Text('复制 JSON'),
+            child: const Text('Sao chép JSON'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -120,7 +120,7 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
     final file = await openFile(
       acceptedTypeGroups: const [
         XTypeGroup(
-          label: '排版 JSON',
+          label: 'Bố cục JSON',
           extensions: ['json'],
           mimeTypes: ['application/json'],
         ),
@@ -137,15 +137,15 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
     child: Column(
       children: [
         ListTile(
-          title: const Text('排版预设'),
+          title: const Text('Preset bố cục'),
           trailing: IconButton(
             onPressed: () => Navigator.pop(context),
             icon: const Icon(Icons.close),
           ),
         ),
         SwitchListTile(
-          title: const Text('本书独立排版'),
-          subtitle: const Text('关闭后保存独立样式，再开启可恢复'),
+          title: const Text('Trình bày riêng cho cuốn này'),
+          subtitle: const Text('Sau khi đóng lưu kiểu riêng, bật lại có thể khôi phục'),
           value:
               store.book(widget.bookId).values['independentReadStyle'] is Map,
           onChanged: (enabled) => run(() async {
@@ -178,7 +178,7 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
                   ),
                   title: Text(preset.name),
                   subtitle: Text(
-                    '${preset.preferences.themePreset.label} · 正文 ${formatReaderHexColor(preset.preferences.effectiveTextColor)}',
+                    '${preset.preferences.themePreset.label} · Nội dung ${formatReaderHexColor(preset.preferences.effectiveTextColor)}',
                     style: const TextStyle(fontSize: 12),
                   ),
                   onTap: () => run(() async {
@@ -206,7 +206,7 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
                           ),
                         ),
                         child: Text(
-                          '文',
+                          'Chữ',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -218,14 +218,14 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
                         onSelected: (action) => run(() async {
                           switch (action) {
                             case 'rename':
-                              final label = await name('重命名', preset.name);
+                              final label = await name('Đổi tên', preset.name);
                               if (label != null) {
                                 await store.rename(preset.id, label);
                               }
                             case 'copy':
                               final label = await name(
-                                '复制预设',
-                                '${preset.name} 副本',
+                                'Sao chép preset',
+                                '${preset.name} (bản sao)',
                               );
                               if (label != null) {
                                 await store.duplicate(preset.id, label);
@@ -242,14 +242,14 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
                           }
                         }),
                         itemBuilder: (_) => const [
-                          PopupMenuItem(value: 'rename', child: Text('重命名')),
-                          PopupMenuItem(value: 'copy', child: Text('复制')),
-                          PopupMenuItem(value: 'export', child: Text('导出')),
+                          PopupMenuItem(value: 'rename', child: Text('Đổi tên')),
+                          PopupMenuItem(value: 'copy', child: Text('Sao chép')),
+                          PopupMenuItem(value: 'export', child: Text('Xuất')),
                           PopupMenuItem(
                             value: 'restore',
-                            child: Text('恢复此预设默认'),
+                            child: Text('Khôi phục mặc định của preset này'),
                           ),
-                          PopupMenuItem(value: 'delete', child: Text('删除')),
+                          PopupMenuItem(value: 'delete', child: Text('Xóa')),
                         ],
                       ),
                     ],
@@ -263,37 +263,37 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
           children: [
             TextButton(
               onPressed: () => run(() async {
-                final label = await name('新建预设');
+                final label = await name('Tạo preset mới');
                 if (label != null) {
                   await store.create(label, current);
                   await apply();
                 }
               }),
-              child: const Text('新建'),
+              child: const Text('Tạo mới'),
             ),
             TextButton(
               onPressed: () => run(import),
-              child: const Text('从文件导入'),
+              child: const Text('Nhập từ tệp'),
             ),
             TextButton(
               onPressed: () => run(() => export(null)),
-              child: const Text('导出全部'),
+              child: const Text('Xuất tất cả'),
             ),
             TextButton(
               onPressed: () => run(() async {
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (context) => AlertDialog(
-                    title: const Text('恢复全部预设？'),
-                    content: const Text('只重建预设列表。人物、规则及本书保存的独立样式会保留。'),
+                    title: const Text('Khôi phục tất cả preset?'),
+                    content: const Text('Chỉ tạo lại danh sách preset. Nhân vật, quy tắc và kiểu riêng đã lưu cho cuốn này sẽ được giữ lại.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context, false),
-                        child: const Text('取消'),
+                        child: const Text('Hủy'),
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(context, true),
-                        child: const Text('恢复'),
+                        child: const Text('Khôi phục'),
                       ),
                     ],
                   ),
@@ -303,7 +303,7 @@ class _ReaderPresetsState extends State<_ReaderPresets> {
                   await apply();
                 }
               }),
-              child: const Text('恢复全部默认'),
+              child: const Text('Khôi phục tất cả mặc định'),
             ),
           ],
         ),

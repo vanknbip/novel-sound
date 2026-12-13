@@ -122,7 +122,7 @@ class _PlayletMorePanelState extends State<PlayletMorePanel> {
                     if (widget.onToggleClearScreen != null)
                       _actionRow(
                         'clear',
-                        widget.clearScreen ? '退出清屏' : '清屏播放',
+                        widget.clearScreen ? 'Thoát xóa màn hình' : 'Phát ẩn giao diện',
                         widget.clearScreen ? 'clear_exit' : 'clear',
                         () {
                           widget.onToggleClearScreen!();
@@ -130,24 +130,24 @@ class _PlayletMorePanelState extends State<PlayletMorePanel> {
                         },
                       ),
                     if (widget.onOpenQuality != null)
-                      _actionRow('quality', '清晰度', null, () {
+                      _actionRow('quality', 'Độ phân giải', null, () {
                         Navigator.pop(context);
                         widget.onOpenQuality!();
                       }, value: widget.qualityLabel),
                     // V2 的 options 在 actions 上方；保留 o() 中撑满、
                     // 静音、弹幕的相对顺序，省略用户排除及未接入的项目。
                     if (widget.onFillScreenChanged != null)
-                      _switchRow('fill', '画面撑满', _fillScreen, () {
+                      _switchRow('fill', 'Kéo giãn đầy khung hình', _fillScreen, () {
                         setState(() => _fillScreen = !_fillScreen);
                         widget.onFillScreenChanged!(_fillScreen);
                       }),
                     if (widget.onDefaultMuteChanged != null)
-                      _switchRow('mute', '默认静音', _defaultMute, () {
+                      _switchRow('mute', 'Mặc định tắt tiếng', _defaultMute, () {
                         setState(() => _defaultMute = !_defaultMute);
                         widget.onDefaultMuteChanged!(_defaultMute);
                       }),
                     if (widget.onToggleDanmaku != null)
-                      _switchRow('danmaku', '弹幕', _danmakuEnabled, () {
+                      _switchRow('danmaku', 'Bình luận chạy', _danmakuEnabled, () {
                         setState(() => _danmakuEnabled = !_danmakuEnabled);
                         widget.onToggleDanmaku!();
                       }),
@@ -156,14 +156,14 @@ class _PlayletMorePanelState extends State<PlayletMorePanel> {
                     if (widget.onOpenDanmakuSettings != null)
                       _actionRow(
                         'danmaku_settings',
-                        '弹幕设置',
+                        'Cài đặt bình luận chạy',
                         'danmaku_settings',
                         widget.onOpenDanmakuSettings!,
                       ),
                     if (widget.onToggleStatistics != null)
                       _switchRow(
                         'statistics',
-                        '详细统计信息',
+                        'Thông tin thống kê chi tiết',
                         widget.statisticsEnabled,
                         () {
                           widget.onToggleStatistics!();
@@ -187,7 +187,7 @@ class _PlayletMorePanelState extends State<PlayletMorePanel> {
                           alignment: Alignment.center,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           width: double.infinity,
-                          child: const Text('取消', style: _labelStyle),
+                          child: const Text('Hủy', style: _labelStyle),
                         ),
                       ),
                     ),

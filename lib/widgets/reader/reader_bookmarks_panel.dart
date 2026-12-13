@@ -106,7 +106,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
       if (!mounted || generation != _generation) return;
       setState(() {
         // Keep the last successful list visible; absence of data is not empty.
-        _readError = '书签读取失败，请重试';
+        _readError = 'Đọc dấu trang thất bại, vui lòng thử lại';
         _loading = false;
       });
     }
@@ -124,13 +124,13 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
       final record = await widget.onAdd();
       if (!mounted || epoch != _epoch) return;
       if (record == null || record.bookId != widget.bookId) {
-        setState(() => _actionError = '当前位置暂不可用，请重试');
+        setState(() => _actionError = 'Vị trí hiện tại tạm thời không khả dụng, vui lòng thử lại');
       } else {
         await _load();
       }
     } catch (_) {
       if (mounted && epoch == _epoch) {
-        setState(() => _actionError = '书签保存失败，请重试');
+        setState(() => _actionError = 'Lưu dấu trang thất bại, vui lòng thử lại');
       }
     } finally {
       if (mounted && epoch == _epoch) setState(() => _adding = false);
@@ -149,9 +149,9 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
     try {
       final confirmed = await confirmArchiveAction(
         context,
-        title: '删除书签？',
-        message: '删除“${record.title}”的本地书签？此操作不可撤销。',
-        confirmLabel: '删除书签',
+        title: 'Xóa dấu trang?',
+        message: 'Xóa dấu trang trên máy của “${record.title}”? Thao tác này không thể hoàn tác.',
+        confirmLabel: 'Xóa dấu trang',
         confirmKey: const ValueKey('reader-bookmark-confirm-delete'),
         cancelKey: const ValueKey('reader-bookmark-cancel-delete'),
         reduceMotion: widget.preset.isEink,
@@ -163,7 +163,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
     } catch (_) {
       if (mounted && epoch == _epoch) {
         setState(() {
-          _actionError = '书签删除失败，请重试';
+          _actionError = 'Xóa dấu trang thất bại, vui lòng thử lại';
           _retryDelete = record;
         });
       }
@@ -221,14 +221,14 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
     final busy = _adding || _deleting != null;
     return ReaderSettingsSheetFrame(
       preset: preset,
-      title: '书签',
-      closeTooltip: '关闭书签',
+      title: 'Dấu trang',
+      closeTooltip: 'Đóng dấu trang',
       scrollKey: const ValueKey('reader-bookmarks-scroll'),
       maxHeightFactor: MediaQuery.viewInsetsOf(context).bottom > 0 ? 1 : .72,
       actions: [
         IconButton(
           key: const ValueKey('reader-add-bookmark'),
-          tooltip: _adding ? '正在保存书签' : '添加当前位置书签',
+          tooltip: _adding ? 'Đang lưu dấu trang' : 'Thêm dấu trang tại vị trí hiện tại',
           onPressed: busy ? null : _add,
           icon: Icon(
             LucideIcons.bookmark_plus,
@@ -285,7 +285,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
                   : records.isEmpty
                   ? Center(
                       child: Text(
-                        '还没有书签，点右上角保存当前位置',
+                        'Chưa có dấu trang, nhấn góc trên bên phải để lưu vị trí hiện tại',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: preset.paletteOf(context).mutedTextColor,
@@ -414,7 +414,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
             ),
             IconButton(
               key: ValueKey('reader-bookmark-delete-${record.key}'),
-              tooltip: deleting ? '正在删除书签' : '删除书签',
+              tooltip: deleting ? 'Đang xóa dấu trang' : 'Xóa dấu trang',
               onPressed: busy
                   ? null
                   : () => unawaited(_delete(context, record)),
@@ -461,14 +461,14 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
               const SizedBox(width: 10),
               const Expanded(
                 child: AppText(
-                  '书签',
+                  'Dấu trang',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                 ),
               ),
               GlassIconButton(
                 key: const ValueKey('reader-add-bookmark'),
                 icon: CupertinoIcons.add,
-                label: _adding ? '正在保存书签' : '添加当前位置书签',
+                label: _adding ? 'Đang lưu dấu trang' : 'Thêm dấu trang tại vị trí hiện tại',
                 liveGlass: false,
                 transparent: true,
                 onPressed: busy ? null : _add,
@@ -476,7 +476,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
               GlassIconButton(
                 key: const ValueKey('reader-bookmarks-close'),
                 icon: CupertinoIcons.xmark,
-                label: '关闭书签',
+                label: 'Đóng dấu trang',
                 onPressed: () => Navigator.pop(context),
               ),
             ],
@@ -540,7 +540,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
                   const SliverPadding(
                     padding: EdgeInsets.fromLTRB(24, 20, 24, 28),
                     sliver: SliverToBoxAdapter(
-                      child: AppText('点右上角＋保存当前位置。书签仅保存在本机。'),
+                      child: AppText('Nhấn ＋ ở góc trên bên phải để lưu vị trí hiện tại. Dấu trang chỉ lưu trên thiết bị này.'),
                     ),
                   )
                 else if (records != null)
@@ -602,7 +602,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
                                           'reader-bookmark-delete-${record.key}',
                                         ),
                                         icon: CupertinoIcons.trash,
-                                        label: '删除书签 ${record.title}',
+                                        label: 'Xóa dấu trang ${record.title}',
                                         liveGlass: false,
                                         transparent: true,
                                         onPressed: busy
@@ -679,7 +679,7 @@ class _ReaderBookmarksPanelState extends State<ReaderBookmarksPanel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppText(
-            '摘录',
+            'Trích đoạn',
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,

@@ -133,7 +133,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Legado 书源：${src.bookSourceName}'
+                        'Nguồn truyện Legado: ${src.bookSourceName}'
                         '${src.bookSourceGroup.isEmpty ? '' : ' · ${src.bookSourceGroup}'}',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w600,
@@ -144,7 +144,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                     ),
                     TextButton(
                       onPressed: () => showBookSourceSwitcherSheet(context),
-                      child: const Text('切换'),
+                      child: const Text('Chuyển đổi'),
                     ),
                   ],
                 ),
@@ -155,7 +155,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                   children: [
                     ActionChip(
                       avatar: const Icon(Icons.search, size: 16),
-                      label: Text(src.supportsSearch ? '搜索本书源' : '搜索(未支持)'),
+                      label: Text(src.supportsSearch ? 'Tìm kiếm nguồn truyện này' : 'Tìm kiếm (chưa hỗ trợ)'),
                       onPressed: () {
                         Navigator.push(
                           context,
@@ -168,7 +168,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                     ),
                     ActionChip(
                       avatar: const Icon(Icons.manage_search, size: 16),
-                      label: const Text('聚合搜索'),
+                      label: const Text('Tìm kiếm tổng hợp'),
                       onPressed: () {
                         Navigator.push(
                           context,
@@ -180,20 +180,20 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                     ),
                     ActionChip(
                       avatar: const Icon(Icons.public, size: 16),
-                      label: const Text('WebView 验证'),
+                      label: const Text('Xác minh WebView'),
                       onPressed: () async {
                         try {
                           await LegadoWebViewClient.fetch(
                             source: src,
                             url: src.bookSourceUrl,
-                            title: '${src.bookSourceName} · 网页验证',
+                            title: '${src.bookSourceName} · Xác minh trang web',
                             interactive: true,
                           );
                           if (!context.mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                '「${src.bookSourceName}」WebView 验证与独立 Cookie 已同步',
+                                '「${src.bookSourceName}」 xác thực WebView và Cookie riêng đã đồng bộ',
                               ),
                             ),
                           );
@@ -208,7 +208,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                     ),
                     ActionChip(
                       avatar: const Icon(Icons.tune, size: 16),
-                      label: const Text('书源管理'),
+                      label: const Text('Quản lý nguồn truyện'),
                       onPressed: () {
                         Navigator.push(
                           context,
@@ -240,7 +240,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '该书源最近校验失效（${check.stage}）：${check.message}',
+                      'Kiểm tra gần đây của nguồn truyện này đã hết hiệu lực (${check.stage}): ${check.message}',
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.red.shade800,
@@ -288,13 +288,13 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
               ),
               const SizedBox(height: 10),
               Text(
-                '当前 Legado 书源未配置「发现」频道',
+                'Nguồn truyện Legado hiện tại chưa cấu hình kênh «Khám phá»',
                 style: Theme.of(context).textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 6),
               Text(
-                '「${src.bookSourceName}」仅声明了${src.supportsSearch ? '搜索/目录/正文' : '部分'}规则，已明确降级。可直接使用关键词搜索或切换其他书源。',
+                '「${src.bookSourceName}」 chỉ khai báo quy tắc ${src.supportsSearch ? 'Tìm kiếm/Mục lục/Nội dung' : 'Một phần'}, đã hạ cấp rõ ràng. Có thể dùng từ khóa tìm kiếm trực tiếp hoặc chuyển sang nguồn truyện khác.',
                 style: Theme.of(
                   context,
                 ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
@@ -318,13 +318,13 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                         );
                       },
                       icon: const Icon(Icons.search),
-                      label: const Text('搜索本书源'),
+                      label: const Text('Tìm kiếm nguồn truyện này'),
                     ),
                   OutlinedButton.icon(
                     onPressed: () =>
                         LegadoSourceStore.instance.setActiveSource(null),
                     icon: const Icon(Icons.restore),
-                    label: const Text('切回默认书源'),
+                    label: const Text('Chuyển về nguồn truyện mặc định'),
                   ),
                 ],
               ),
@@ -346,7 +346,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
               Icon(Icons.cloud_off, size: 44, color: Colors.red.shade400),
               const SizedBox(height: 10),
               Text(
-                '书源「${src.bookSourceName}」加载失败（已降级）',
+                'Nguồn truyện 「${src.bookSourceName}」 tải thất bại (đã hạ cấp)',
                 style: Theme.of(context).textTheme.titleSmall,
                 textAlign: TextAlign.center,
               ),
@@ -369,7 +369,7 @@ class _LegadoSourceHomeBodyState extends State<LegadoSourceHomeBody> {
                   OutlinedButton(
                     onPressed: () =>
                         LegadoSourceStore.instance.setActiveSource(null),
-                    child: const Text('切回默认书源'),
+                    child: const Text('Chuyển về nguồn truyện mặc định'),
                   ),
                 ],
               ),
@@ -504,7 +504,7 @@ class _LegadoSearchPageState extends State<LegadoSearchPage> {
   Widget build(BuildContext context) {
     final title = widget.initialSource != null
         ? '${widget.initialSource!.bookSourceName} · 搜索'
-        : 'Legado 聚合搜索';
+        : 'Tìm kiếm tổng hợp Legado';
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
@@ -520,7 +520,7 @@ class _LegadoSearchPageState extends State<LegadoSearchPage> {
                     textInputAction: TextInputAction.search,
                     onSubmitted: (_) => _doSearch(),
                     decoration: InputDecoration(
-                      hintText: '输入书名或作者（如：凡人、修仙）',
+                      hintText: 'Nhập tên sách hoặc tác giả (ví dụ: phàm nhân, tu tiên)',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -548,7 +548,7 @@ class _LegadoSearchPageState extends State<LegadoSearchPage> {
                 border: Border.all(color: Colors.amber.shade700),
               ),
               child: Text(
-                '部分书源失效或不可达（已跳过降级）：\n${_degradedSources.join('\n')}',
+                'Một số nguồn truyện mất hiệu lực hoặc không truy cập được (đã bỏ qua giảm cấp):\n${_degradedSources.join('\n')}',
                 style: const TextStyle(fontSize: 12),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
@@ -559,8 +559,8 @@ class _LegadoSearchPageState extends State<LegadoSearchPage> {
                 ? Center(
                     child: Text(
                       !_hasSearched
-                          ? '输入关键词开始搜索 Legado 书源'
-                          : (_searching ? '正在解析书源搜索结果...' : '未搜索到匹配书籍'),
+                          ? 'Nhập từ khóa để bắt đầu tìm kiếm nguồn truyện Legado'
+                          : (_searching ? 'Đang phân tích kết quả tìm kiếm nguồn truyện...' : 'Không tìm thấy sách khớp'),
                     ),
                   )
                 : ListView.separated(
@@ -676,7 +676,7 @@ class _LegadoBookDetailPageState extends State<LegadoBookDetailPage> {
     setState(() => _inShelf = added);
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(added ? '已加入书架（支持离线重开）' : '已移出书架')));
+    ).showSnackBar(SnackBar(content: Text(added ? 'Đã thêm vào kệ sách (hỗ trợ mở lại offline)' : 'Đã đưa ra khỏi kệ sách')));
   }
 
   Future<void> _openChapter(int index) async {
@@ -707,7 +707,7 @@ class _LegadoBookDetailPageState extends State<LegadoBookDetailPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('加载详情与目录失败：$_error', textAlign: TextAlign.center),
+                    Text('Tải chi tiết và mục lục thất bại: $_error', textAlign: TextAlign.center),
                     const SizedBox(height: 12),
                     FilledButton.tonal(
                       onPressed: _load,
@@ -732,10 +732,10 @@ class _LegadoBookDetailPageState extends State<LegadoBookDetailPage> {
                       const SizedBox(height: 4),
                       Text(
                         [
-                          '书源：${widget.source.bookSourceName}',
-                          if (_book.author.isNotEmpty) '作者：${_book.author}',
+                          'Nguồn truyện: ${widget.source.bookSourceName}',
+                          if (_book.author.isNotEmpty) 'Tác giả: ${_book.author}',
                           if (_book.kind.isNotEmpty) _book.kind,
-                          '共 ${_chapters.length} 章',
+                          'Tổng cộng ${_chapters.length} chương',
                         ].join(' · '),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
@@ -762,7 +762,7 @@ class _LegadoBookDetailPageState extends State<LegadoBookDetailPage> {
                             icon: Icon(
                               _inShelf ? Icons.bookmark : Icons.bookmark_border,
                             ),
-                            label: Text(_inShelf ? '已在书架' : '加入书架'),
+                            label: Text(_inShelf ? 'Đã có trong kệ sách' : 'Thêm vào kệ sách'),
                           ),
                         ],
                       ),

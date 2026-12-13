@@ -167,7 +167,7 @@ class AiSettingsStore extends ChangeNotifier {
       }
     } catch (error) {
       _available = false;
-      _status = 'AI 设置存储不可用：$error';
+      _status = 'Lưu trữ cài đặt AI không khả dụng: $error';
       _global = const AiGlobalSettings();
     } finally {
       notifyListeners();

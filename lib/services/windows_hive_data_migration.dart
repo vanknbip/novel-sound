@@ -19,9 +19,9 @@ class WindowsHiveDataMigration {
 
   static const _markerName = '.migration-v1.json';
   static const _userWarning =
-      'Windows 数据目录迁移未完成，原文件已保留。'
-      '请勿手动删除这些文件，以免丢失书架、阅读进度、设置或缓存；'
-      '请关闭其他旧版窗口后重启应用重试。';
+      'Di chuyển thư mục dữ liệu Windows chưa hoàn thành, tệp gốc đã được giữ lại.'
+      'Đừng xóa thủ công các tệp này để tránh mất kệ sách, tiến độ đọc, cài đặt hoặc cache;'
+      'Hãy đóng các cửa sổ phiên bản cũ khác rồi khởi động lại ứng dụng và thử lại.';
   static String? _pendingUserWarning;
 
   // Keep historical names here when stores are renamed or removed. Documents
@@ -119,7 +119,7 @@ class WindowsHiveDataMigration {
         if (json['version'] != 1) throw const FormatException('未知的数据目录版本');
         final manifest = Map<String, String>.from(json['files'] as Map);
         if (manifest.keys.any((name) => !_isOwnedName(name))) {
-          throw const FormatException('数据目录迁移清单包含未知文件');
+          throw const FormatException('Danh sách chuyển thư mục dữ liệu chứa tệp không xác định');
         }
         final migration = WindowsHiveDataMigration._(
           target,
@@ -177,12 +177,12 @@ class WindowsHiveDataMigration {
             await raf.close();
           }
           if (await _digest(copy) != digest) {
-            throw FileSystemException('Hive 文件复制校验失败', source.path);
+            throw FileSystemException('Kiểm tra sao chép tệp Hive thất bại', source.path);
           }
         }
         for (final source in legacy) {
           if (await digestSource(source) != manifest[p.basename(source.path)]) {
-            throw FileSystemException('迁移期间旧数据发生变化', source.path);
+            throw FileSystemException('Dữ liệu cũ đã thay đổi trong quá trình chuyển', source.path);
           }
         }
         await File(p.join(stage.path, _markerName)).writeAsString(
@@ -235,7 +235,7 @@ class WindowsHiveDataMigration {
       if (await File(p.join(_source!.path, name)).exists() &&
           !await _hasCopy(name)) {
         throw FileSystemException(
-          '应用支持目录缺少已迁移的数据盒，原文件已保留。请勿手动删除，请检查目录后重试。',
+          'Thư mục hỗ trợ ứng dụng thiếu hộp dữ liệu đã di chuyển, tệp gốc đã được giữ lại. Vui lòng không xóa thủ công, kiểm tra thư mục rồi thử lại.',
           p.join(directory.path, name),
         );
       }
@@ -276,7 +276,7 @@ class WindowsHiveDataMigration {
         }
       } catch (error, stack) {
         incomplete = true;
-        AppLog.w('hive', '旧数据文件暂未清理，保留原文件', error: error, stack: stack);
+        AppLog.w('hive', 'Tệp dữ liệu cũ tạm thời chưa dọn dẹp, giữ tệp gốc', error: error, stack: stack);
       } finally {
         await lock?.close();
       }
@@ -298,14 +298,14 @@ class WindowsHiveDataMigration {
           }
         } catch (error, stack) {
           incomplete = true;
-          AppLog.w('hive', '旧锁文件暂未清理', error: error, stack: stack);
+          AppLog.w('hive', 'Tệp khóa cũ tạm thời chưa dọn dẹp', error: error, stack: stack);
         }
       }
     }
     if (incomplete) {
       warning = _pendingUserWarning =
-          '数据已迁移到应用支持目录，文档根目录有旧文件发生变化或无法清理。'
-          '请勿手动删除这些文件；请关闭旧版窗口后重启应用重试，必要时备份并检查应用日志。';
+          'Dữ liệu đã chuyển đến thư mục hỗ trợ ứng dụng, tệp cũ trong thư mục gốc tài liệu đã thay đổi hoặc không dọn dẹp được.'
+          'Đừng xóa thủ công các tệp này; hãy đóng cửa sổ phiên bản cũ rồi khởi động lại ứng dụng và thử lại, khi cần hãy sao lưu và kiểm tra nhật ký ứng dụng.';
     }
   }
 

@@ -292,7 +292,7 @@ class SeriesDetailHero extends StatelessWidget {
             children: [
               const Icon(LucideIcons.star, size: 16),
               const SizedBox(width: 5),
-              Text(saved ? '已收藏' : '收藏'),
+              Text(saved ? 'Đã yêu thích' : 'Yêu thích'),
             ],
           ),
         ),

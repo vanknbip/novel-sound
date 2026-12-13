@@ -97,7 +97,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SeriesSectionHeader(title: '选集', action: _headerAction(palette)),
+          SeriesSectionHeader(title: 'Chọn tập', action: _headerAction(palette)),
           widget.episodes.isEmpty
               ? _emptyBody(palette)
               : _catalogBody(palette, range, rangeCount),
@@ -130,7 +130,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
           HomeBlockMore(
             key: const ValueKey('series-detail-related-series'),
             onTap: widget.onOpenRelatedSeries,
-            label: '同系列',
+            label: 'Cùng loạt',
           ),
       ],
     );
@@ -159,8 +159,8 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: SeriesRetryInline(
-          message: '剧集加载失败',
-          action: '重试加载',
+          message: 'Tải tập phim thất bại',
+          action: 'Thử tải lại',
           actionKey: const ValueKey('series-episodes-retry'),
           onRetry: widget.onRetry,
         ),
@@ -170,7 +170,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
       padding: const EdgeInsets.symmetric(vertical: 24),
       child: Center(
         child: Text(
-          '暂无剧集',
+          'Chưa có tập phim',
           key: const ValueKey('series-episodes-empty'),
           style: TextStyle(fontSize: 13, color: palette.muted),
         ),
@@ -216,7 +216,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
           child: Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              '展开 ${start + _collapsedCount + 1}–$end 集',
+              'Mở rộng tập ${start + _collapsedCount + 1}–$end',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12, color: palette.muted),
             ),
@@ -284,7 +284,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
     return Semantics(
       button: true,
       selected: _reversed,
-      label: '倒序',
+      label: 'Thứ tự ngược',
       child: GestureDetector(
         key: const ValueKey('series-episode-reverse'),
         behavior: HitTestBehavior.opaque,
@@ -296,7 +296,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
             Icon(LucideIcons.arrow_up_down, size: 14, color: color),
             const SizedBox(width: 2),
             Text(
-              '倒序',
+              'Thứ tự ngược',
               style: TextStyle(fontSize: 12, height: 1.5, color: color),
             ),
           ],
@@ -381,7 +381,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
         : (cardMode && !palette.eink ? palette.soft : palette.surface);
     return Semantics(
       key: ValueKey('series-episode-$index'),
-      label: episode.hasKnownIndex ? '第 ${index + 1} 集' : '当前视频',
+      label: episode.hasKnownIndex ? '第 ${index + 1} 集' : 'Video hiện tại',
       button: true,
       selected: isCurrent,
       enabled: !episode.disabled,

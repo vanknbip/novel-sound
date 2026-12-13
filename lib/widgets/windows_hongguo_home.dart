@@ -165,7 +165,7 @@ class _WindowsHongguoHomeState extends ConsumerState<WindowsHongguoHome> {
                                           SizedBox(width: 10),
                                           Expanded(
                                             child: Text(
-                                              '搜索短剧、漫剧、演员…',
+                                              'Tìm kiếm phim ngắn, truyện tranh động, diễn viên…',
                                               overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
                                                 color: Colors.white70,
@@ -178,7 +178,7 @@ class _WindowsHongguoHomeState extends ConsumerState<WindowsHongguoHome> {
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: '刷新双星',
+                                  tooltip: 'Làm mới Song Tinh',
                                   onPressed: _reload,
                                   icon: const Icon(
                                     Icons.refresh,
@@ -187,7 +187,7 @@ class _WindowsHongguoHomeState extends ConsumerState<WindowsHongguoHome> {
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: '排行榜',
+                                  tooltip: 'Bảng xếp hạng',
                                   onPressed: widget.onRank,
                                   icon: const Icon(
                                     Icons.trending_up,
@@ -214,7 +214,7 @@ class _WindowsHongguoHomeState extends ConsumerState<WindowsHongguoHome> {
                             runSpacing: 4,
                             children: [
                               const Chip(
-                                label: Text('双星'),
+                                label: Text('Hai Sao'),
                                 visualDensity: VisualDensity.compact,
                               ),
                               for (var i = 0; i < widget.channels.length; i++)
@@ -241,7 +241,7 @@ class _WindowsHongguoHomeState extends ConsumerState<WindowsHongguoHome> {
                         child: TextButton(
                           onPressed: widget.onBrowseAll,
                           child: const Text(
-                            '浏览全部短剧与漫剧',
+                            'Duyệt tất cả phim ngắn và truyện tranh động',
                             style: TextStyle(color: Color(0xff99909f)),
                           ),
                         ),
@@ -305,7 +305,7 @@ class _WindowsHongguoHomeState extends ConsumerState<WindowsHongguoHome> {
     final item = items[index];
     return Semantics(
       button: true,
-      label: '打开${item.title}',
+      label: 'Mở ${item.title}',
       child: Material(
         borderRadius: BorderRadius.circular(18),
         clipBehavior: Clip.antiAlias,
@@ -379,7 +379,7 @@ class _WingLabel extends StatelessWidget {
       ),
     ),
     child: Text(
-      comic ? '● 漫剧翼' : '● 真人剧翼',
+      comic ? '● Mục truyện tranh động' : '● Mục phim người thật',
       style: TextStyle(
         color: comic ? const Color(0xffbda3ff) : const Color(0xffd55d50),
         fontSize: 12,

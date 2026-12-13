@@ -107,7 +107,7 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
 
   void updateConnectivity({required bool online, bool metered = false}) {
     if (online && !metered) return;
-    pauseAll(reason: online ? null : '网络已断开，下载已暂停');
+    pauseAll(reason: online ? null : 'Mạng đã ngắt, tải xuống đã tạm dừng');
   }
 
   Future<void> enqueue({
@@ -390,7 +390,7 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
       status: task.snapshot.status == AudioDownloadStatus.paused
           ? AudioDownloadStatus.paused
           : AudioDownloadStatus.failed,
-      error: '清理失败：$error',
+      error: 'Dọn dẹp thất bại: $error',
     );
   }
 
@@ -536,13 +536,13 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
             _check(key, run);
             if (source.itemId != run.key.itemId ||
                 source.toneId != run.key.toneId) {
-              throw const DownloadTransferFailure.permanent('取流结果与章节不匹配');
+              throw const DownloadTransferFailure.permanent('Kết quả lấy luồng không khớp với chương');
             }
             final uri = Uri.tryParse(source.url);
             if (uri == null ||
                 (uri.scheme != 'https' && uri.scheme != 'http') ||
                 uri.host.isEmpty) {
-              throw const DownloadTransferFailure.permanent('该章没有可下载的音频地址');
+              throw const DownloadTransferFailure.permanent('Chương này không có địa chỉ âm thanh có thể tải xuống');
             }
             await transferDownload(
               run: run,
@@ -672,7 +672,7 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
             finalLength != cached.bytes ||
             cached.bytes <= 0 ||
             partLength != null) {
-          throw const DownloadTransferFailure.permanent('已下载记录与文件冲突');
+          throw const DownloadTransferFailure.permanent('Bản ghi đã tải xung đột với tệp');
         }
         run.completedBytes = cached.bytes;
         run.stage = DownloadRunStage.committing;
@@ -680,25 +680,25 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
         return true;
       }
       if (finalLength != null) {
-        throw const DownloadTransferFailure.permanent('未登记的终稿文件冲突');
+        throw const DownloadTransferFailure.permanent('Xung đột tệp bản cuối chưa đăng ký');
       }
       return false;
     }
     final identity = entry.identity!;
     if (identity.containerId != run.task!.snapshot.bookId) {
-      throw const DownloadTransferFailure.permanent('断点记录与目录不匹配');
+      throw const DownloadTransferFailure.permanent('Bản ghi điểm ngắt không khớp với mục lục');
     }
     final full = entry.stage != DownloadResumeStage.receiving;
     if (!full) {
       if (cached != null || finalLength != null) {
-        throw const DownloadTransferFailure.permanent('断点记录与已下载文件冲突');
+        throw const DownloadTransferFailure.permanent('Bản ghi điểm ngắt xung đột với tệp đã tải xuống');
       }
       return false;
     }
     if ((partLength == null) == (finalLength == null) ||
         (partLength ?? finalLength) != identity.total ||
         (cached != null && !entry.matchesAudio(cached, files.finalFile.path))) {
-      throw const DownloadTransferFailure.permanent('断点恢复文件或记录冲突');
+      throw const DownloadTransferFailure.permanent('Tệp khôi phục điểm ngắt hoặc bản ghi xung đột');
     }
     run.ownsFinal = finalLength != null;
     if (cached != null && finalLength != null) {
@@ -710,7 +710,7 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
       return true;
     }
     if (cached != null) {
-      throw const DownloadTransferFailure.permanent('已登记记录缺少终稿');
+      throw const DownloadTransferFailure.permanent('Bản ghi đã đăng ký thiếu bản cuối');
     }
     await _commit(key, run);
     return true;
@@ -731,10 +731,10 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
     if (!run.ownsFinal) {
       final total = ready.identity!.total;
       if (await files.length(files.finalFile) != null) {
-        throw const DownloadTransferFailure.permanent('提交终稿文件冲突');
+        throw const DownloadTransferFailure.permanent('Xung đột tệp bản cuối khi gửi');
       }
       if (await files.length(files.part) != total) {
-        throw const DownloadTransferFailure.permanent('提交半成品文件长度冲突');
+        throw const DownloadTransferFailure.permanent('Xung đột độ dài tệp bán thành phẩm khi gửi');
       }
       await commitAudioDownload(
         partFile: files.part,
@@ -746,7 +746,7 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
       run.ownsFinal = true;
     }
     if (await files.length(files.finalFile) != ready.identity!.total) {
-      throw const DownloadTransferFailure.permanent('提交终稿文件长度冲突');
+      throw const DownloadTransferFailure.permanent('Xung đột độ dài tệp bản cuối khi gửi');
     }
     final promoted = ready.at(DownloadResumeStage.promoted);
     await _journal.write(promoted);
@@ -757,7 +757,7 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
     );
     if (existing != null &&
         !promoted.matchesAudio(existing, files.finalFile.path)) {
-      throw const DownloadTransferFailure.permanent('提交遇到其他下载记录，已保留');
+      throw const DownloadTransferFailure.permanent('Khi gửi gặp bản ghi tải xuống khác, đã giữ lại');
     }
     await _store.saveChapter(promoted.audioChapter(files.finalFile.path));
 
@@ -794,7 +794,7 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
     if (marker.record != null &&
         cached != null &&
         !marker.matchesAudio(cached, files.finalFile.path)) {
-      throw const DownloadTransferFailure.permanent('放弃清理遇到其他下载记录，已保留');
+      throw const DownloadTransferFailure.permanent('Khi bỏ và dọn dẹp gặp bản ghi tải xuống khác, đã giữ lại');
     }
     if ((finalOwned &&
             finalLength != null &&
@@ -802,10 +802,10 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
         (partLength != null &&
             finalLength != null &&
             marker.identity != null)) {
-      throw const DownloadTransferFailure.permanent('放弃清理遇到冲突文件，已保留');
+      throw const DownloadTransferFailure.permanent('Khi bỏ và dọn dẹp gặp tệp xung đột, đã giữ lại');
     }
     if (!finalOwned && finalLength != null && marker.identity != null) {
-      throw const DownloadTransferFailure.permanent('放弃清理遇到不属于本轮的终稿，已保留');
+      throw const DownloadTransferFailure.permanent('Khi bỏ và dọn dẹp gặp bản cuối không thuộc lượt này, đã giữ lại');
     }
     if (marker.record != null || cached == null) {
       await _store.removeChapter(run.key.itemId, toneId: run.key.toneId);
@@ -814,7 +814,7 @@ class AudioDownloader extends ValueNotifier<List<AudioDownloadTask>> {
         toneId: run.key.toneId,
       );
       if (remaining != null) {
-        throw const DownloadTransferFailure.permanent('下载记录未清除');
+        throw const DownloadTransferFailure.permanent('Bản ghi tải xuống chưa được xóa');
       }
     }
     if (finalOwned) await files.delete(files.finalFile);

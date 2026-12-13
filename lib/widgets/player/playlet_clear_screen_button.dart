@@ -21,7 +21,7 @@ class PlayletClearScreenButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '清屏',
+    label: 'Ẩn giao diện',
     button: true,
     child: GestureDetector(
       key: const ValueKey('player-clear-screen'),

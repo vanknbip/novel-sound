@@ -49,6 +49,8 @@ import '../services/ai_reading/ai_controller.dart';
 import '../services/ai_reading/ai_coordinator.dart';
 import '../services/ai_reading/ai_models.dart';
 import '../services/chapter_text_formatter.dart';
+import '../services/chapter_translation_service.dart';
+import '../services/chapter_translation_store.dart';
 import '../services/text_replacement_engine.dart';
 import '../services/text_replacement_store.dart';
 import '../services/imported_book_store.dart';
@@ -487,7 +489,7 @@ class _ReaderPageState extends State<ReaderPage>
     _preferencesFuture = _loadPreferences();
     if (_sourceChapters.isEmpty) {
       _loading = false;
-      _error = '暂无可阅读章节';
+      _error = 'Chưa có chương đọc được';
     } else {
       if (isWindowsDesktop) _syncDesktopShell();
       if (_usesChapterDiskCache) {
@@ -627,6 +629,7 @@ class _ReaderPageState extends State<ReaderPage>
     _aiRefreshTimer?.cancel();
     _aiDeferTimer?.cancel();
     _joinedAiRefreshTimer?.cancel();
+    _translationRetryTimer?.cancel();
     _replacementCancellation?.cancel();
     ++_replacementGeneration;
     _unregisterFairMemoryFlush?.call();

@@ -246,7 +246,7 @@ extension _AudioSourceSelection on _AudioPlaybackController {
 
   Future<void> _resolveInitialSource(AudioSourceChoice choice) async {
     final directory = await _selectionDirectory(choice.bookId);
-    if (_closed || directory.isEmpty) throw StateError('声音目录不可用');
+    if (_closed || directory.isEmpty) throw StateError('Danh mục âm thanh không khả dụng');
     final changed =
         choice.bookId != request.bookId ||
         choice.toneId != (request.initialToneId ?? '0');
@@ -397,7 +397,7 @@ extension _AudioSourceSelection on _AudioPlaybackController {
           !landing.mode.startsWith('text') &&
           landing.mode != 'paragraph' &&
           directory[index].itemId != originalChapter?.itemId) {
-        throw StateError('所选声音无法定位请求章节');
+        throw StateError('Âm thanh đã chọn không định vị được chương yêu cầu');
       }
       position = landing.position;
       AppLog.d(
@@ -468,7 +468,7 @@ extension _AudioSourceSelection on _AudioPlaybackController {
     if (request.directoryLoader case final loader?) {
       return loader(bookId).timeout(const Duration(seconds: 20));
     }
-    if (_offline) throw StateError('所选声音的目录离线不可用');
+    if (_offline) throw StateError('Mục lục của âm thanh đã chọn không khả dụng offline');
     return _defaultDirectory(bookId).timeout(const Duration(seconds: 20));
   }
 
@@ -512,14 +512,14 @@ extension _AudioSourceSelection on _AudioPlaybackController {
       final fixed = request.sourceLoaderToneId;
       if (fixed != null &&
           (choice.bookId != request.bookId || choice.toneId != fixed)) {
-        throw StateError('所选声音未缓存');
+        throw StateError('Âm thanh đã chọn chưa cache');
       }
       final source = await loader(
         chapterId,
         toneId: choice.toneId,
       ).timeout(const Duration(seconds: 30));
       if (choice.toneId != '0' && source.toneId != choice.toneId) {
-        throw StateError('所选声音不可用');
+        throw StateError('Âm thanh đã chọn không khả dụng');
       }
       return source;
     }
@@ -601,11 +601,11 @@ extension _AudioSourceSelection on _AudioPlaybackController {
     AudioSourceChoice choice, {
     bool remember = true,
   }) async {
-    if (_closed || _switchingVersion) throw StateError('声音正在切换');
+    if (_closed || _switchingVersion) throw StateError('Âm thanh đang chuyển đổi');
     if (choice.bookId == _bookId &&
         (choice.toneId == _toneId ||
             (choice.kind == AudioSourceKind.narrator && _hasFixedTone))) {
-      if (!_ready) throw StateError('当前声音尚未就绪');
+      if (!_ready) throw StateError('Âm thanh hiện tại chưa sẵn sàng');
       _automaticTone = false;
       if (remember) await _rememberSource(choice);
       return AudioSourceSelectionResult(
@@ -642,8 +642,8 @@ extension _AudioSourceSelection on _AudioPlaybackController {
               : <String>[_extras.tones.relatedNovel!.id],
         );
       final directory = await _selectionDirectory(choice.bookId);
-      if (!current()) throw StateError('声音切换已取消');
-      if (directory.isEmpty) throw const FormatException('所选声音版本暂无目录');
+      if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
+      if (directory.isEmpty) throw const FormatException('Phiên bản âm thanh đã chọn tạm thời không có mục lục');
       final ordered = ReaderChapterOrder.instance.chapters(
         choice.bookId,
         directory,
@@ -662,8 +662,8 @@ extension _AudioSourceSelection on _AudioPlaybackController {
       final source = await _selectionSource(choice, chapterId);
       _AudioPlaybackController._validateAudioSource(source, chapterId);
       final track = await _selectionTrack(choice, chapterId, source.toneId);
-      if (!current()) throw StateError('声音切换已取消');
-      if (isIOSPlatform && !_appActive) throw StateError('请回到前台切换声音');
+      if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
+      if (isIOSPlatform && !_appActive) throw StateError('Hãy quay lại foreground để chuyển âm thanh');
       final player = transaction.player =
           request.playerFactory?.call() ?? NativePlayer(audioOnly: true);
       player.iosMediaOwner = _mediaOwner;
@@ -671,15 +671,15 @@ extension _AudioSourceSelection on _AudioPlaybackController {
         player.errorStream.listen(transaction.fail),
       );
       await player.create(source.url, source.keyHex);
-      if (!current()) throw StateError('声音切换已取消');
+      if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
       if (player.lastError case final error?) throw error;
       if (transaction.error case final error?) throw error;
       await player.setRate(_rate);
-      if (!current()) throw StateError('声音切换已取消');
+      if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
       // Freeze the old source only when the candidate is configured. Position
       // can advance during network preparation, so capture the anchor again.
       await transaction.oldPlayer?.pause();
-      if (!current()) throw StateError('声音切换已取消');
+      if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
       anchor = _captureTextAnchor(
         transaction.oldPlayer?.position ?? _position.value,
       );
@@ -706,11 +706,11 @@ extension _AudioSourceSelection on _AudioPlaybackController {
       }
       transaction.baseline = landing.position;
       await player.seek(landing.position);
-      if (!current()) throw StateError('声音切换已取消');
+      if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
       if (player.lastError case final error?) throw error;
       if (transaction.error case final error?) throw error;
       await _persistProgress();
-      if (!current()) throw StateError('声音切换已取消');
+      if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
       transaction.choice = AudioSourceChoice(
         workId: choice.workId,
         kind: choice.kind,
@@ -740,7 +740,7 @@ extension _AudioSourceSelection on _AudioPlaybackController {
             transaction.cancelled.future,
           ]);
         }
-        if (!current()) throw StateError('声音切换已取消');
+        if (!current()) throw StateError('Đã hủy chuyển đổi âm thanh');
         if (transaction.error case final error?) throw error;
       }
       _installSourceSelection(

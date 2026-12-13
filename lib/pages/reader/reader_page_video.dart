@@ -74,7 +74,7 @@ extension _ReaderPageVideo on _ReaderPageState {
         tab: '短剧',
         loader: () => parseDirectoryAsync(directory),
       );
-      if (episodes.isEmpty) throw const ApiException('暂无可播放的改编剧集');
+      if (episodes.isEmpty) throw const ApiException('Chưa có tập phim chuyển thể phát được');
       Map<String, dynamic>? saved;
       try {
         saved = await PlayerHistory(_readerStore).load(seriesId);
@@ -94,7 +94,7 @@ extension _ReaderPageVideo on _ReaderPageState {
       final resumeIndex = resumeEpisodeIndex(saved, episodes);
       final index = mappedIndex >= 0 ? mappedIndex : resumeIndex ?? 0;
       if (episodes[index].disabled) {
-        throw const ApiException('该剧集暂不可播放');
+        throw const ApiException('Tập phim này tạm thời không thể phát');
       }
       String? message;
       if (sync) {
@@ -102,14 +102,14 @@ extension _ReaderPageVideo on _ReaderPageState {
           (chapter) => chapter.itemId == match.lastMatchedChapterId,
         );
         message = mappedIndex >= 0
-            ? '已定位在读章节剧情'
+            ? 'Đã định vị tình tiết chương đang đọc'
             : resumeIndex == null
-            ? '暂无本章剧情，将从首集播放'
+            ? 'Chưa có cốt truyện chương này, sẽ phát từ tập đầu tiên'
             : maxIndex >= 0 &&
                   _sourceChapters.indexWhere((c) => c.itemId == chapterId) >
                       maxIndex
-            ? '暂无后续章节剧情，已定位上次在看'
-            : '暂无本章剧情，已定位上次在看';
+            ? 'Chưa có cốt truyện chương tiếp theo, đã định vị lần xem trước'
+            : 'Chưa có cốt truyện chương này, đã định vị lần xem trước';
       }
       _captureScrollProgress();
       await _persistProgress();
@@ -153,7 +153,7 @@ extension _ReaderPageVideo on _ReaderPageState {
       );
     } catch (_) {
       if (mounted && !request.isCancelled) {
-        _showMessage('改编剧暂时无法打开，请稍后重试');
+        _showMessage('Phim chuyển thể tạm thời không mở được, vui lòng thử lại sau');
       }
     } finally {
       if (mounted && identical(_videoOpenRequest, request)) {

@@ -60,7 +60,7 @@ extension _DetailPageClassic on _DetailPageState {
       child: Center(
         child: IconButton(
           key: const Key('detail_classic_back'),
-          tooltip: '返回',
+          tooltip: 'Quay lại',
           onPressed: () => Navigator.maybePop(context),
           style: IconButton.styleFrom(
             foregroundColor: palette.ink,
@@ -88,7 +88,7 @@ extension _DetailPageClassic on _DetailPageState {
       if (_isBook && _allChapters.isNotEmpty)
         IconButton(
           key: const Key('detail_action_ai'),
-          tooltip: '本书 AI 阅读优化',
+          tooltip: 'Tối ưu đọc bằng AI cho cuốn này',
           onPressed: () => Navigator.push(
             context,
             MaterialPageRoute(
@@ -157,8 +157,8 @@ extension _DetailPageClassic on _DetailPageState {
                         ),
                         child: _stateCard(
                           icon: LucideIcons.file_question_mark,
-                          title: '暂不支持此内容类型',
-                          message: '可以返回继续发现其他故事。',
+                          title: 'Tạm thời không hỗ trợ loại nội dung này',
+                          message: 'Bạn có thể quay lại tiếp tục khám phá các câu chuyện khác.',
                         ),
                       )
                     : _loading
@@ -221,7 +221,7 @@ extension _DetailPageClassic on _DetailPageState {
           children: [
             if (_detailError != null) ...[
               Text(
-                '简介',
+                'Giới thiệu',
                 style: TextStyle(
                   fontSize: 15,
                   height: 1.3,
@@ -254,10 +254,10 @@ extension _DetailPageClassic on _DetailPageState {
   String get _classicDirectoryStatus {
     if (_allChapters.isEmpty) return '';
     if (_isVideo && !hasCompleteEpisodeCatalogue(_allChapters)) {
-      return '完整目录暂不可用';
+      return 'Mục lục đầy đủ tạm thời không khả dụng';
     }
     final status = _bookDetail?.statusLabel ?? '';
-    final count = '共${_allChapters.length}$_chapterUnit';
+    final count = 'Tổng cộng ${_allChapters.length}$_chapterUnit';
     return '${status.isEmpty ? '' : '$status '}$count';
   }
 

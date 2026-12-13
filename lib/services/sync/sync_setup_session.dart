@@ -69,7 +69,7 @@ class _SetupSession implements SyncSetupSession {
     if (!cloud) {
       final address = Uri.tryParse(config['endpoint'] ?? '');
       if (isWebDavProvider(provider) && address?.scheme != 'https') {
-        throw const SyncFailure('WebDAV 同步目录需要 HTTPS');
+        throw const SyncFailure('Thư mục đồng bộ WebDAV cần HTTPS');
       }
       if (address == null ||
           address.host.isEmpty ||
@@ -79,12 +79,12 @@ class _SetupSession implements SyncSetupSession {
           !(isWebDavProvider(provider) ? {'https'} : {provider}).contains(
             address.scheme,
           )) {
-        throw const SyncFailure('请输入完整的服务器地址');
+        throw const SyncFailure('Hãy nhập địa chỉ máy chủ đầy đủ');
       }
       final uri = address.replace(
         path: address.path.endsWith('/') ? address.path : '${address.path}/',
       );
-      root = SyncFolder('$uri', '服务器目录', path: uri.path);
+      root = SyncFolder('$uri', 'Thư mục máy chủ', path: uri.path);
       if (isWebDavProvider(provider)) {
         dav = WebDavSyncTransport(
           '$uri',
@@ -98,11 +98,11 @@ class _SetupSession implements SyncSetupSession {
     if (provider == 'weiyun') {
       weiyun = WeiyunSyncTransport(config);
       await weiyun!.entries(root: true);
-      root = SyncFolder(weiyun!.parent, '授权目录', path: '/');
+      root = SyncFolder(weiyun!.parent, 'Thư mục ủy quyền', path: '/');
     } else if (provider == 'ali') {
       ali = AliSyncTransport(config, saveCredentials);
       await ali!.authenticate();
-      root = const SyncFolder('root', '我的网盘', path: '/');
+      root = const SyncFolder('root', 'Ổ đĩa mạng của tôi', path: '/');
     } else {
       android = AndroidCloudSyncTransport(config, saveCredentials);
       await android!.open();
@@ -112,7 +112,7 @@ class _SetupSession implements SyncSetupSession {
           'mobile139' => '/',
           _ => '',
         },
-        '我的网盘',
+        'Ổ đĩa mạng của tôi',
         path: '/',
       );
     }
@@ -145,7 +145,7 @@ class _SetupSession implements SyncSetupSession {
         ),
       );
       if (response.status != 207) {
-        throw SyncFailure('目录读取失败（HTTP ${response.status}），请检查登录信息');
+        throw SyncFailure('Đọc mục lục thất bại (HTTP ${response.status}), vui lòng kiểm tra thông tin đăng nhập');
       }
       final xml = XmlDocument.parse(utf8.decode(response.bytes));
       final byId = <String, SyncFolder>{};
@@ -233,7 +233,7 @@ class _SetupSession implements SyncSetupSession {
     name = name.trim();
     validateSyncFolderName(name);
     if ((await folders(parent)).any((folder) => folder.name == name)) {
-      throw const SyncFailure('目录已存在，请直接选择');
+      throw const SyncFailure('Thư mục đã tồn tại, vui lòng chọn trực tiếp');
     }
     String id;
     if (!cloud) {
@@ -241,7 +241,7 @@ class _SetupSession implements SyncSetupSession {
       if (dav != null) {
         final response = await dav!.request('MKCOL', Uri.parse(id));
         if (response.status != 201) {
-          throw SyncFailure('新建目录失败（HTTP ${response.status}）');
+          throw SyncFailure('Tạo thư mục mới thất bại (HTTP ${response.status})');
         }
       } else {
         await const AppMethodChannel(

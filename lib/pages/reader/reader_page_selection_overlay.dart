@@ -264,7 +264,7 @@ extension _ReaderPageSelectionOverlay on _ReaderPageState {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              '本章完',
+              'Hết chương này',
               style: TextStyle(
                 color: preset.paletteOf(context).mutedTextColor,
                 fontSize: 13,
@@ -276,7 +276,7 @@ extension _ReaderPageSelectionOverlay on _ReaderPageState {
                 key: const ValueKey('reader-chapter-comments'),
                 onPressed: () =>
                     unawaited(_showIdeas(focusParaIndex: endBucket)),
-                child: Text('查看本章评论 · $commentCount'),
+                child: Text('Xem bình luận chương này · $commentCount'),
               ),
           ],
         ),

@@ -149,7 +149,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '加载书评失败，点击重试';
+        _error = 'Tải đánh giá sách thất bại, nhấn để thử lại';
       });
     }
   }
@@ -185,7 +185,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _total > 0 ? '全部书评 · $_total' : '全部书评',
+                        _total > 0 ? 'Tất cả đánh giá sách · $_total' : 'Tất cả đánh giá sách',
                         style: TextStyle(
                           color: palette.ink,
                           fontSize: 18,
@@ -220,7 +220,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
                 ? HomeStateView(
                     key: const Key('detail_reviews_state'),
                     icon: LucideIcons.message_square,
-                    title: _error ?? '暂无书评',
+                    title: _error ?? 'Chưa có bình luận sách',
                     actionLabel: _error != null ? '重试' : null,
                     actionIcon: _error != null ? LucideIcons.refresh_cw : null,
                     onAction: _error != null ? _loadMore : null,

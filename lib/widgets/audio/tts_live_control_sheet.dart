@@ -40,7 +40,7 @@ Future<String?> showSystemTtsVoiceSheet(
                   children: [
                     const Expanded(
                       child: Text(
-                        '选择朗读音色',
+                        'Chọn giọng đọc thành tiếng',
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
@@ -68,7 +68,7 @@ Future<String?> showSystemTtsVoiceSheet(
                         size: 18,
                       ),
                       title: const Text('引擎默认音色'),
-                      subtitle: const Text('跟随系统或引擎内选定的默认中文音色'),
+                      subtitle: const Text('Theo hệ thống hoặc giọng tiếng Trung mặc định đã chọn trong engine'),
                       selected: selectedVoice == null,
                       onTap: () => Navigator.pop(sheetContext, ''),
                     ),
@@ -79,7 +79,7 @@ Future<String?> showSystemTtsVoiceSheet(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '当前引擎未返回可选音色列表（部分第三方引擎如 MultiTTS 仅支持在引擎应用内切换音色）。',
+                              'Engine hiện tại không trả về danh sách giọng đọc tùy chọn (một số engine bên thứ ba như MultiTTS chỉ hỗ trợ đổi giọng trong ứng dụng engine).',
                               style: TextStyle(
                                 fontSize: 13,
                                 color: palette.muted,
@@ -97,7 +97,7 @@ Future<String?> showSystemTtsVoiceSheet(
                                   LucideIcons.settings_2,
                                   size: 15,
                                 ),
-                                label: const Text('打开系统语音设置'),
+                                label: const Text('Mở cài đặt giọng nói hệ thống'),
                               ),
                             ],
                           ],
@@ -123,7 +123,7 @@ Future<String?> showSystemTtsVoiceSheet(
                           subtitle: Text(
                             voice.locale.isEmpty
                                 ? voice.name
-                                : '${voice.locale}${voice.isChinese ? ' · 中文优先' : ''}',
+                                : '${voice.locale}${voice.isChinese ? ' · ưu tiên tiếng Trung' : ''}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -170,12 +170,12 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
         (key: 'off', label: '关闭', choice: SleepTimerChoice.off()),
         (
           key: 'chapter',
-          label: '听完本章',
+          label: 'Nghe hết chương này',
           choice: SleepTimerChoice.endOfChapter(),
         ),
-        (key: '15', label: '15 分钟', choice: SleepTimerChoice.minutes(15)),
-        (key: '30', label: '30 分钟', choice: SleepTimerChoice.minutes(30)),
-        (key: '60', label: '60 分钟', choice: SleepTimerChoice.minutes(60)),
+        (key: '15', label: '15 phút', choice: SleepTimerChoice.minutes(15)),
+        (key: '30', label: '30 phút', choice: SleepTimerChoice.minutes(30)),
+        (key: '60', label: '60 phút', choice: SleepTimerChoice.minutes(60)),
       ];
 
   List<SystemTtsVoice> _voices = const [];
@@ -246,7 +246,7 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
                     children: [
                       const Expanded(
                         child: Text(
-                          '系统朗读控制',
+                          'Điều khiển đọc thành tiếng của hệ thống',
                           style: TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
@@ -264,7 +264,7 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
                     children: [
                       const Expanded(
                         child: Text(
-                          '朗读语速（即时生效）',
+                          'Tốc độ đọc thành tiếng (có hiệu lực ngay)',
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
@@ -309,7 +309,7 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
                     children: [
                       const Expanded(
                         child: Text(
-                          '朗读音调',
+                          'Cao độ đọc thành tiếng',
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
@@ -341,7 +341,7 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
                     children: [
                       const Expanded(
                         child: Text(
-                          '定时关闭',
+                          'Hẹn giờ tắt',
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
@@ -378,9 +378,9 @@ class _TtsLiveControlSheetState extends State<_TtsLiveControlSheet> {
                     key: const ValueKey('tts-live-voice-row'),
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(LucideIcons.audio_lines, size: 20),
-                    title: const Text('朗读音色'),
+                    title: const Text('Giọng đọc thành tiếng'),
                     subtitle: Text(
-                      _loadingVoices ? '正在读取引擎音色…' : _voiceLabel(tts.voice),
+                      _loadingVoices ? 'Đang đọc giọng đọc của engine…' : _voiceLabel(tts.voice),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

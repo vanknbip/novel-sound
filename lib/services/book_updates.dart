@@ -13,7 +13,7 @@ Future<List<Chapter>> loadBookDirectory(
   if (PluginManager.instance.sourceSeparationEnabled) {
     final plugin = PluginManager.instance.resolvePluginForItemSource(source);
     if (plugin == null || !plugin.supportsChapters) {
-      throw StateError('默认官方书源插件未启用或已卸载，请先启用或恢复默认官方插件');
+      throw StateError('Plugin nguồn truyện chính thức mặc định chưa được bật hoặc đã gỡ, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước');
     }
     final list = await PluginManager.instance.chapters(plugin, bookId);
     return list

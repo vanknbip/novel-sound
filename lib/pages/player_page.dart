@@ -149,7 +149,7 @@ class _DramaDisabledPlayerState extends State<PlayerPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('短剧')),
-    body: const Center(child: Text('短剧功能已关闭，可在外观设置中开启。')),
+    body: const Center(child: Text('Tính năng phim ngắn đã tắt, có thể bật trong cài đặt giao diện.')),
   );
 }
 
@@ -1386,7 +1386,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
         onQualitySelected: widget.shortSeries
             ? (variant) {
                 // 官方 `bgw`：切换的 Toast 立即出，不等换流完成。
-                PlayerToast.show(context, '清晰度已成功切换至${variant.name}');
+                PlayerToast.show(context, 'Đã chuyển độ phân giải thành công sang ${variant.name}');
                 unawaited(_switchVariant(variant));
               }
             : null,
@@ -1524,7 +1524,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
             label: waiting
                 ? widget.eps[_index].hasKnownIndex
                       ? '正在加载第 ${_index + 1} 集'
-                      : '正在加载当前视频'
+                      : 'Đang tải video hiện tại'
                 : null,
             onRetry: retry,
           ),

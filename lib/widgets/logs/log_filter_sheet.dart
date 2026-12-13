@@ -8,8 +8,8 @@ export '../../services/logging/log_models.dart' show LogFilterSelection;
 
 String logTimeWindowLabel(Duration? window) {
   if (window == null) return '不限时间';
-  if (window.inMinutes < 60) return '最近 ${window.inMinutes} 分钟';
-  return '最近 ${window.inHours} 小时';
+  if (window.inMinutes < 60) return 'Trong ${window.inMinutes} phút gần đây';
+  return 'Trong ${window.inHours} giờ gần đây';
 }
 
 /// 日志筛选面板内容：由 `showHomeSheet` 提供标题、拖拽柄与滚动。
@@ -33,11 +33,11 @@ class _LogFilterSheetState extends State<LogFilterSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        _section(palette, '日志级别'),
+        _section(palette, 'Cấp độ nhật ký'),
         const SizedBox(height: 8),
         _levelChips(),
         const SizedBox(height: 20),
-        _section(palette, '时间范围'),
+        _section(palette, 'Khoảng thời gian'),
         const SizedBox(height: 8),
         _windowChips(),
         const SizedBox(height: 24),
@@ -95,7 +95,7 @@ class _LogFilterSheetState extends State<LogFilterSheet> {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
-        child: const Text('重置'),
+        child: const Text('Đặt lại'),
       ),
       const SizedBox(width: 12),
       Expanded(
@@ -111,7 +111,7 @@ class _LogFilterSheetState extends State<LogFilterSheet> {
               borderRadius: BorderRadius.circular(12),
             ),
           ),
-          child: const Text('应用筛选'),
+          child: const Text('Áp dụng bộ lọc'),
         ),
       ),
     ],

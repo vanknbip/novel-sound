@@ -349,8 +349,8 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
       _initializingSettings = false;
     }
     if (!mounted) return;
-    if (!preferencesOk) _message('无法读取目录设置，请重新打开目录后重试');
-    if (!replacementsOk) _message('无法读取替换规则，目录保留原始标题');
+    if (!preferencesOk) _message('Không thể đọc cài đặt mục lục, vui lòng mở lại mục lục rồi thử lại');
+    if (!replacementsOk) _message('Không thể đọc quy tắc thay thế, mục lục giữ tiêu đề gốc');
     _lastUseReplace = _preferences.useReplace;
     if (preferencesOk) {
       setState(() => _preferencesReady = true);
@@ -363,7 +363,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
       await _replacementStore.load();
       if (mounted) _refreshTitles();
     } catch (_) {
-      _message('无法读取替换规则，目录保留原始标题');
+      _message('Không thể đọc quy tắc thay thế, mục lục giữ tiêu đề gốc');
     }
   }
 
@@ -395,7 +395,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
       });
     } catch (_) {
       if (!mounted || revision != _bookmarkRevision) return;
-      setState(() => _bookmarkError = '无法读取书签');
+      setState(() => _bookmarkError = 'Không thể đọc dấu trang');
     }
   }
 
@@ -664,7 +664,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
           _positionCurrent();
         }
       }
-      _message('目录反序失败：$error');
+      _message('Đảo ngược mục lục thất bại: $error');
     } finally {
       if (mounted) setState(() => _reversing = false);
     }
@@ -690,7 +690,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
           await _exportBookmarks(markdown: true);
       }
     } catch (error) {
-      _message('目录操作失败：$error');
+      _message('Thao tác mục lục thất bại: $error');
     }
   }
 
@@ -735,7 +735,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
   Future<void> _showTitle(String title) => showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('章节标题'),
+      title: const Text('Tiêu đề chương'),
       content: SelectableText(title),
       actions: [
         TextButton(
@@ -883,7 +883,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
       child: Row(
         children: [
           IconButton(
-            tooltip: '返回',
+            tooltip: 'Quay lại',
             onPressed: _close,
             style: IconButton.styleFrom(
               foregroundColor: palette.ink,
@@ -930,7 +930,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
                     ),
                   )
                 : Text(
-                    '目录',
+                    'Mục lục',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -941,7 +941,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
                   ),
           ),
           IconButton(
-            tooltip: _searchOpen ? '关闭搜索' : '搜索',
+            tooltip: _searchOpen ? 'Đóng tìm kiếm' : '搜索',
             onPressed: _toggleSearch,
             style: IconButton.styleFrom(
               foregroundColor: palette.ink,
@@ -961,7 +961,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
   );
 
   Widget _menu(_TocPalette palette) => PopupMenuButton<_TocMenu>(
-    tooltip: '目录菜单',
+    tooltip: 'Menu mục lục',
     color: palette.surface,
     surfaceTintColor: Colors.transparent,
     shape: RoundedRectangleBorder(
@@ -975,12 +975,12 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
             PopupMenuItem(
               value: _TocMenu.json,
               enabled: !_exporting,
-              child: const Text('导出书签 JSON'),
+              child: const Text('Xuất dấu trang JSON'),
             ),
             PopupMenuItem(
               value: _TocMenu.markdown,
               enabled: !_exporting,
-              child: const Text('导出书签 Markdown'),
+              child: const Text('Xuất dấu trang Markdown'),
             ),
           ]
         : [
@@ -988,31 +988,31 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
               value: _TocMenu.reverse,
               checked: _reverseToc,
               enabled: !_reversing && widget.onReverseToc != null,
-              child: Text(_reversing ? '正在调整目录…' : '目录反序'),
+              child: Text(_reversing ? 'Đang điều chỉnh mục lục…' : 'Đảo ngược mục lục'),
             ),
             CheckedPopupMenuItem(
               value: _TocMenu.replace,
               checked: _preferences.useReplace,
               enabled: _preferencesReady,
-              child: const Text('使用替换规则'),
+              child: const Text('Sử dụng quy tắc thay thế'),
             ),
             CheckedPopupMenuItem(
               value: _TocMenu.wordCount,
               checked: _preferences.loadWordCount,
               enabled: _preferencesReady,
-              child: const Text('显示字数'),
+              child: const Text('Hiển thị số chữ'),
             ),
             if (widget.onResplitToc != null)
               const PopupMenuItem(
                 key: ValueKey('toc-menu-resplit-txt'),
                 value: _TocMenu.resplitTxt,
-                child: Text('TXT 目录规则与重切'),
+                child: Text('Quy tắc mục lục TXT và cắt lại'),
               ),
           ],
   );
 
   Widget _bookIdentity(_TocPalette palette, bool compact) {
-    final title = widget.title.isEmpty ? '当前书籍' : widget.title;
+    final title = widget.title.isEmpty ? 'Sách hiện tại' : widget.title;
     final book = MediaItem(
       id: widget.bookId,
       title: title,
@@ -1042,7 +1042,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Semantics(
-            label: '$title 封面',
+            label: 'Bìa $title',
             image: true,
             child: ExcludeSemantics(
               child: ShelfCoverImage(
@@ -1159,7 +1159,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
               children: [
                 Icon(LucideIcons.list, size: 15),
                 SizedBox(width: 6),
-                Text('章节'),
+                Text('Chương'),
               ],
             ),
           ),
@@ -1169,7 +1169,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
               children: [
                 Icon(LucideIcons.bookmark, size: 15),
                 SizedBox(width: 6),
-                Text('书签'),
+                Text('Dấu trang'),
               ],
             ),
           ),
@@ -1183,10 +1183,10 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
     final number = _currentIndex < 0 ? 0 : _currentIndex + 1;
     final progress = _chapters.isEmpty ? 0.0 : number / _chapters.length * 100;
     final label = bookmarkTab
-        ? '${_query.isEmpty ? '共' : '找到'} ${_filteredBookmarks.length} 个书签'
+        ? '${_query.isEmpty ? 'Tổng' : 'Tìm thấy'} ${_filteredBookmarks.length} 个书签'
         : _query.isNotEmpty
-        ? '找到 $_chapterRowCount 章'
-        : '已读 $number / ${_chapters.length} 章 · ${progress.toStringAsFixed(1)}%';
+        ? 'Tìm thấy $_chapterRowCount chương'
+        : 'Đã đọc $number / ${_chapters.length} chương · ${progress.toStringAsFixed(1)}%';
     final horizontal = widget.embedded ? 12.0 : 16.0;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -1235,7 +1235,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
                     color: palette.muted,
                   ),
                   label: Text(
-                    _descending ? '降序' : '升序',
+                    _descending ? 'Giảm dần' : 'Thứ tự tăng dần',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -1252,7 +1252,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
                     color: palette.muted,
                   ),
                   label: Text(
-                    '全书划线',
+                    'Gạch chân toàn bộ sách',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -1282,7 +1282,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
 
   Widget _chapterPage(_TocPalette palette) {
     if (_rows.isEmpty) {
-      return _empty(palette, _chapters.isEmpty ? '暂无章节' : '没有匹配的章节');
+      return _empty(palette, _chapters.isEmpty ? 'Chưa có chương' : '没有匹配的章节');
     }
     return ReaderDirectoryFastScroll(
       controller: _chapterScroll,
@@ -1389,9 +1389,9 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
       if (chapter.tag.trim().isNotEmpty) chapter.tag.trim(),
       if (status != null)
         switch (status) {
-          AiChapterCheckState.running => 'AI 校对中',
-          AiChapterCheckState.checked => 'AI 已校验',
-          AiChapterCheckState.failed => 'AI 校对失败',
+          AiChapterCheckState.running => 'Đang hiệu đính AI',
+          AiChapterCheckState.checked => 'AI đã kiểm chứng',
+          AiChapterCheckState.failed => 'Hiệu đính AI thất bại',
           AiChapterCheckState.unchecked => '',
         },
     ].join(' · ');
@@ -1524,7 +1524,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
         : Padding(
             padding: const EdgeInsets.only(left: 6),
             child: Text(
-              '$count 字',
+              '$count chữ',
               maxLines: 1,
               softWrap: false,
               style: TextStyle(fontSize: 12, color: color),
@@ -1565,13 +1565,13 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
         child: TextButton.icon(
           onPressed: _reloadBookmarks,
           icon: const Icon(LucideIcons.refresh_cw, size: 16),
-          label: Text('$_bookmarkError，重试'),
+          label: Text('$_bookmarkError, thử lại'),
         ),
       );
     }
     final bookmarks = _filteredBookmarks;
     if (bookmarks.isEmpty) {
-      return _empty(palette, _query.isEmpty ? '暂无书签' : '没有匹配的书签');
+      return _empty(palette, _query.isEmpty ? 'Chưa có dấu trang' : 'Không có dấu trang nào khớp');
     }
     final cardColor = inCard ? palette.soft : palette.surface;
     final cardRadius = palette.isArchive ? 4.0 : 14.0;
@@ -1671,17 +1671,17 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
           children: [
             ListTile(
               leading: Icon(LucideIcons.pencil, size: 19, color: palette.muted),
-              title: const Text('编辑备注'),
+              title: const Text('Chỉnh sửa ghi chú'),
               onTap: () => Navigator.pop(context, _BookmarkAction.edit),
             ),
             ListTile(
               leading: Icon(LucideIcons.copy, size: 19, color: palette.muted),
-              title: const Text('复制书签'),
+              title: const Text('Sao chép dấu trang'),
               onTap: () => Navigator.pop(context, _BookmarkAction.copy),
             ),
             ListTile(
               leading: Icon(LucideIcons.trash, size: 19, color: palette.muted),
-              title: const Text('删除书签'),
+              title: const Text('Xóa dấu trang'),
               onTap: () => Navigator.pop(context, _BookmarkAction.delete),
             ),
           ],
@@ -1697,16 +1697,16 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
           final confirmed = await showDialog<bool>(
             context: context,
             builder: (context) => AlertDialog(
-              title: const Text('删除书签'),
-              content: Text('删除“${bookmark.title}”的这条书签？'),
+              title: const Text('Xóa dấu trang'),
+              content: Text('Xóa dấu trang “${bookmark.title}” này?'),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context, false),
-                  child: const Text('取消'),
+                  child: const Text('Hủy'),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(context, true),
-                  child: const Text('删除'),
+                  child: const Text('Xóa'),
                 ),
               ],
             ),
@@ -1722,10 +1722,10 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
               ].join('\n\n'),
             ),
           );
-          _message('书签已复制');
+          _message('Đã sao chép dấu trang');
       }
     } catch (error) {
-      _message('书签操作失败：$error');
+      _message('Thao tác dấu trang thất bại: $error');
     }
   }
 
@@ -1754,7 +1754,7 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
     try {
       final bookmarks = await _bookmarkStore.loadBook(widget.bookId);
       if (bookmarks.isEmpty) {
-        _message('暂无书签可导出');
+        _message('Chưa có dấu trang để xuất');
         return;
       }
       final title = widget.title.isEmpty ? widget.bookId : widget.title;
@@ -1770,10 +1770,10 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
         for (final bookmark in bookmarks) {
           output.writeln('#### ${bookmark.title}\n');
           if (bookmark.text.trim().isNotEmpty) {
-            output.writeln('###### 原文\n${bookmark.text}\n');
+            output.writeln('###### Nguyên văn\n${bookmark.text}\n');
           }
           if (bookmark.note.trim().isNotEmpty) {
-            output.writeln('###### 备注\n${bookmark.note}\n');
+            output.writeln('###### Ghi chú\n${bookmark.note}\n');
           }
         }
         text = output.toString();
@@ -1786,11 +1786,11 @@ class _ReaderDirectorySheetState extends State<ReaderDirectorySheet>
         fileName: 'bookmark-$safeName.${markdown ? 'md' : 'json'}',
         text: text,
       );
-      _message('书签已导出：${target.path}');
+      _message('Đã xuất dấu trang: ${target.path}');
     } on ExportWriteException catch (error) {
-      _message(error.cancelled ? '已取消导出' : '导出失败：${error.message}');
+      _message(error.cancelled ? '已取消导出' : 'Xuất thất bại: ${error.message}');
     } catch (error) {
-      _message('导出失败：$error');
+      _message('Xuất thất bại: $error');
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -1932,22 +1932,22 @@ class _BookmarkNoteDialogState extends State<_BookmarkNoteDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('编辑书签备注'),
+    title: const Text('Chỉnh sửa ghi chú dấu trang'),
     content: TextField(
       controller: _controller,
       autofocus: true,
       minLines: 3,
       maxLines: 7,
-      decoration: const InputDecoration(hintText: '添加备注'),
+      decoration: const InputDecoration(hintText: 'Thêm ghi chú'),
     ),
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Hủy'),
       ),
       TextButton(
         onPressed: () => Navigator.pop(context, _controller.text),
-        child: const Text('保存'),
+        child: const Text('Lưu'),
       ),
     ],
   );

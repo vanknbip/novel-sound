@@ -450,8 +450,8 @@ abstract final class ReaderAudioBridge {
                         },
                         notice: narrators.isEmpty && tones.relatedNovel == null
                             ? null
-                            : '切换后按正文时间点接续，无法定位时从目标版本历史或章首开始；'
-                                  '可在更多阅读操作 → 阅读设置 → 听书中从本页重新开始。',
+                            : 'Sau khi chuyển sẽ tiếp nối theo mốc thời gian nội dung, khi không thể định vị sẽ bắt đầu từ lịch sử phiên bản đích hoặc đầu chương;'
+                                  'Có thể bắt đầu lại từ trang này trong Thao tác đọc thêm → Cài đặt đọc → Nghe sách.',
                         onSelect: (option) {
                           if (selecting) return;
                           if (!_readerVoiceSessionCurrent(
@@ -483,16 +483,16 @@ abstract final class ReaderAudioBridge {
                                 final confirmed = await showDialog<bool>(
                                   context: sheetContext,
                                   builder: (dialogContext) => AlertDialog(
-                                    title: const Text('切换真人讲书？'),
+                                    title: const Text('Chuyển sang người thật kể sách?'),
                                     content: const Text(
-                                      '将按正文时间点接续，无法定位时从目标版本历史或章首开始。'
-                                      '可在更多阅读操作 → 阅读设置 → 听书中从本页重新开始。',
+                                      'Sẽ tiếp nối theo mốc thời gian nội dung, nếu không định vị được sẽ bắt đầu từ lịch sử phiên bản đích hoặc đầu chương.'
+                                      'Có thể bắt đầu lại từ trang này trong Thao tác đọc thêm → Cài đặt đọc → Nghe sách.',
                                     ),
                                     actions: [
                                       TextButton(
                                         onPressed: () =>
                                             Navigator.pop(dialogContext, false),
-                                        child: const Text('取消'),
+                                        child: const Text('Hủy'),
                                       ),
                                       FilledButton(
                                         key: const Key(
@@ -500,7 +500,7 @@ abstract final class ReaderAudioBridge {
                                         ),
                                         onPressed: () =>
                                             Navigator.pop(dialogContext, true),
-                                        child: const Text('切换'),
+                                        child: const Text('Chuyển đổi'),
                                       ),
                                     ],
                                   ),
@@ -676,7 +676,7 @@ abstract final class ReaderAudioBridge {
     required String targetBookId,
   }) async {
     if (!narrator && !session._selectableTone(option.id)) {
-      throw StateError('该音色当前不可用');
+      throw StateError('Giọng đọc này hiện không khả dụng');
     }
     final novel = session._extras.tones.relatedNovel;
     return session._selectSource(

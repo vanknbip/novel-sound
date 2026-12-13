@@ -118,7 +118,7 @@ class ReaderTextureGallery extends StatelessWidget {
           child: Row(
             children: [
               Text(
-                '内置纹理',
+                'Họa tiết tích hợp sẵn',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -128,7 +128,7 @@ class ReaderTextureGallery extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  isEinkSlot ? '墨水屏固定纯白，不使用纹理' : (selected?.label ?? '纯色无纹理'),
+                  isEinkSlot ? 'Màn hình mực điện tử cố định trắng tinh, không dùng họa tiết' : (selected?.label ?? 'Màu trơn không họa tiết'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12, color: palette.mutedTextColor),
@@ -148,7 +148,7 @@ class ReaderTextureGallery extends StatelessWidget {
                 final noneSelected = !effectiveDisabled && selected == null;
                 return _TextureTile(
                   tileKey: const ValueKey('reader-texture-none'),
-                  label: '无纹理',
+                  label: 'Không họa tiết',
                   selected: noneSelected,
                   disabled: effectiveDisabled,
                   accentColor: palette.accentColor,
@@ -227,7 +227,7 @@ class _TextureTile extends StatelessWidget {
       selected: selected,
       button: true,
       enabled: !disabled,
-      label: '$label阅读纹理',
+      label: 'Kết cấu đọc $label',
       child: Opacity(
         opacity: disabled ? 0.45 : 1,
         child: InkWell(

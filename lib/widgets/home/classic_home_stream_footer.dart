@@ -53,7 +53,7 @@ class ClassicHomeStreamFooter extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
-                  '已显示全部内容',
+                  'Đã hiển thị toàn bộ nội dung',
                   style: TextStyle(fontSize: 12, height: 1.2, color: color),
                 ),
               ),
@@ -83,7 +83,7 @@ class ClassicHomeStreamFooter extends StatelessWidget {
           padding: EdgeInsets.only(top: 16, bottom: 24 + safeBottom),
           child: Center(
             child: Text(
-              '加载中...',
+              'Đang tải...',
               style: TextStyle(fontSize: 12, height: 1.2, color: color),
             ),
           ),

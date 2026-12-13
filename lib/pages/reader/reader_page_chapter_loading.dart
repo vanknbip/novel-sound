@@ -37,14 +37,49 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         TextReplacementCancellation();
     final chapterId = _chapter.itemId;
     final generation = _loadGeneration;
+    final composed = await _composeChapterDisplay(
+      content: content,
+      title: title,
+      chapterId: chapterId,
+      trackCurrent: true,
+      preview: true,
+      stillValid: () =>
+          !cancellation.cancelled &&
+          mounted &&
+          generation == _loadGeneration &&
+          chapterId == _chapter.itemId,
+    );
+    return composed.result;
+  }
+
+  /// Compose hiển thị một chương theo thứ tự lớp: gốc → hiệu đính AI →
+  /// dịch Việt (nếu sách bật) → quy tắc thay thế chạy trên bản đã dịch.
+  /// Tắt dịch thì hành vi y hệt trước đây (quy tắc thay thế chạy trong
+  /// compose AI, rồi giản/phồn + phân đoạn lại).
+  ///
+  /// Bật dịch thì compose AI nhận snapshot quy tắc đã tắt để lớp quy tắc
+  /// chỉ chạy một lần, sau lớp dịch; giản/phồn và phân đoạn lại không áp
+  /// lên văn bản tiếng Việt. Cache dịch trúng thì áp ngay, trượt thì trả
+  /// bản chưa dịch và kích hoạt dịch nền.
+  Future<
+    ({TextReplacementResult result, AiChapterView view, int displayRevision})
+  >
+  _composeChapterDisplay({
+    required ChapterContent content,
+    required String title,
+    required String chapterId,
+    required bool trackCurrent,
+    required bool preview,
+    required bool Function() stillValid,
+  }) async {
     await _replacementStore.load();
     final controller = AiReadingController.instance;
     while (true) {
+      final bookConfig = ReaderStyleStore.instance.book(widget.bookId);
+      final translateVi = bookConfig.flag('translateVi');
+      final useReplaceRule = bookConfig.flag('useReplaceRule', true);
       final storedSnapshot = _replacementStore.snapshot;
-      final snapshot =
-          ReaderStyleStore.instance
-              .book(widget.bookId)
-              .flag('useReplaceRule', true)
+      final snapshot = useReplaceRule
           ? storedSnapshot
           : TextReplacementSnapshot(
               enabled: false,
@@ -56,31 +91,290 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         chapterId: chapterId,
         chapterTitle: title,
         content: content,
-        customSnapshot: snapshot,
+        customSnapshot: translateVi
+            ? TextReplacementSnapshot(
+                enabled: false,
+                rules: storedSnapshot.rules,
+                revision: storedSnapshot.revision,
+              )
+            : snapshot,
         temporaryOriginal: _aiTemporaryOriginal,
-        previewSourceStart: _aiPreviewSourceStart,
-        previewSourceEnd: _aiPreviewSourceEnd,
+        previewSourceStart: preview ? _aiPreviewSourceStart : null,
+        previewSourceEnd: preview ? _aiPreviewSourceEnd : null,
         replacementEngine: widget.replacementEngine,
         replacementContext: _replacementContext,
       );
-      if (cancellation.cancelled ||
-          !mounted ||
-          generation != _loadGeneration ||
-          chapterId != _chapter.itemId) {
-        return ReaderContentConfig.transformReplacement(
-          view.composition.replacement,
-          ReaderStyleStore.instance.book(widget.bookId),
+      if (!stillValid()) {
+        return (
+          result: ReaderContentConfig.transformReplacement(
+            view.composition.replacement,
+            bookConfig,
+          ),
+          view: view,
+          displayRevision: view.composition.displayRevision,
         );
       }
       if (snapshot.revision != _replacementStore.snapshot.revision) continue;
-      _aiView = view;
-      _aiRevision = view.composition.displayRevision;
-      _maybeAutoRequestAi(content, title, view);
-      return ReaderContentConfig.transformReplacement(
-        view.composition.replacement,
-        ReaderStyleStore.instance.book(widget.bookId),
+      if (trackCurrent) {
+        _aiView = view;
+        _aiRevision = view.composition.displayRevision;
+        _maybeAutoRequestAi(content, title, view);
+      }
+      if (!translateVi) {
+        final displayRevision = Object.hash(
+          view.composition.displayRevision,
+          false,
+          useReplaceRule,
+        );
+        if (trackCurrent) {
+          _displayRevision = displayRevision;
+          _translationAppliedKey = null;
+        }
+        return (
+          result: ReaderContentConfig.transformReplacement(
+            view.composition.replacement,
+            bookConfig,
+          ),
+          view: view,
+          displayRevision: displayRevision,
+        );
+      }
+
+      final base = view.composition.replacement;
+      final baseParagraphs = [
+        for (final block in base.content.blocks)
+          if (block is ChapterParagraph) block.text,
+      ];
+      final originalParagraphs = [
+        for (final block in content.blocks)
+          if (block is ChapterParagraph) block.text,
+      ];
+      final sourceHash = ChapterTranslationStore.sourceHash(
+        title,
+        originalParagraphs.length == baseParagraphs.length
+            ? originalParagraphs
+            : baseParagraphs,
       );
+      final key = '${widget.bookId}|$chapterId|$sourceHash';
+      final engine = widget.replacementEngine ?? TextReplacementEngine.instance;
+      final cached = await ChapterTranslationStore.instance.get(
+        bookId: widget.bookId,
+        chapterId: chapterId,
+        sourceHash: sourceHash,
+      );
+      if (cached != null && cached.paragraphs.length == baseParagraphs.length) {
+        final result = await applyReplacementAfterTranslation(
+          composed: composeChapterTranslation(
+            base,
+            cached,
+            originalTitle: title,
+          ),
+          chapterTitle: cached.title,
+          snapshot: snapshot,
+          engine: engine,
+          context: _replacementContext,
+        );
+        final displayRevision = Object.hash(
+          view.composition.displayRevision,
+          true,
+          useReplaceRule,
+          sourceHash,
+        );
+        if (trackCurrent) {
+          _displayRevision = displayRevision;
+          _translationAppliedKey = key;
+        }
+        return (result: result, view: view, displayRevision: displayRevision);
+      }
+
+      if (ChapterTranslationService.hasHan(title) ||
+          baseParagraphs.any(ChapterTranslationService.hasHan)) {
+        _scheduleChapterTranslation(
+          chapterId: chapterId,
+          title: title,
+          paragraphs: baseParagraphs,
+          sourceHash: sourceHash,
+          key: key,
+        );
+      }
+      final result = await applyReplacementAfterTranslation(
+        composed: base,
+        chapterTitle: title,
+        snapshot: snapshot,
+        engine: engine,
+        context: _replacementContext,
+      );
+      final displayRevision = Object.hash(
+        view.composition.displayRevision,
+        true,
+        useReplaceRule,
+      );
+      if (trackCurrent) {
+        _displayRevision = displayRevision;
+        _translationAppliedKey = null;
+      }
+      return (result: result, view: view, displayRevision: displayRevision);
     }
+  }
+
+  /// Dịch nền một chương rồi lưu cache; xong thì áp vào chương đang đọc
+  /// (qua [_onTranslationReady]) và làm mới các chương kề joined-scroll.
+  /// Lỗi dịch giữ nguyên văn, không cache bản dịch thiếu đoạn.
+  void _scheduleChapterTranslation({
+    required String chapterId,
+    required String title,
+    required List<String> paragraphs,
+    required String sourceHash,
+    required String key,
+  }) {
+    if (!_translationInFlight.add(key)) return;
+    unawaited(() async {
+      try {
+        final translated = await ChapterTranslationService.instance.translate(
+          title: title,
+          paragraphs: paragraphs,
+        );
+        if (translated == null ||
+            translated.paragraphs.length != paragraphs.length) {
+          return;
+        }
+        await ChapterTranslationStore.instance.put(
+          bookId: widget.bookId,
+          chapterId: chapterId,
+          sourceHash: sourceHash,
+          translation: translated,
+        );
+        if (!mounted) return;
+        // Đã tắt Dịch Việt trong lúc dịch: giữ cache cho lần sau nhưng
+        // không thay nội dung đang hiển thị.
+        if (!ReaderStyleStore.instance
+            .book(widget.bookId)
+            .flag('translateVi')) {
+          return;
+        }
+        if (_chapters.isNotEmpty &&
+            chapterId == _chapter.itemId &&
+            !_loading &&
+            _error == null) {
+          await _onTranslationReady(chapterId, key);
+        }
+        _scheduleJoinedAiRefresh();
+      } catch (_) {
+        // Dịch thất bại: giữ nguyên văn, mở lại chương sẽ thử lại.
+      } finally {
+        _translationInFlight.remove(key);
+      }
+    }());
+  }
+
+  void _scheduleTranslationRetry(
+    String chapterId,
+    String key,
+    Duration delay,
+  ) {
+    _translationRetryTimer?.cancel();
+    _translationRetryTimer = Timer(delay, () {
+      if (mounted) unawaited(_onTranslationReady(chapterId, key));
+    });
+  }
+
+  /// Áp bản dịch vừa xong vào chương đang đọc, theo cùng cơ chế guard
+  /// như [_runAiChangedOnce]: không thay trang khi đang lật trang, đang
+  /// chọn chữ hoặc đang nghe TTS; giữ neo vị trí đọc theo offset nguồn.
+  Future<void> _onTranslationReady(String chapterId, String key) async {
+    if (!mounted || _loading || _error != null || _chapters.isEmpty) return;
+    if (chapterId != _chapter.itemId) return;
+    if (!ReaderStyleStore.instance.book(widget.bookId).flag('translateVi')) {
+      return;
+    }
+    if (_translationAppliedKey == key) {
+      _scheduleJoinedAiRefresh();
+      return;
+    }
+    if (_selection != null || _narrationRange != null) {
+      _scheduleTranslationRetry(
+        chapterId,
+        key,
+        const Duration(milliseconds: 500),
+      );
+      return;
+    }
+    if (_paged && (_pagedKey.currentState?.isTurning ?? false)) {
+      _scheduleTranslationRetry(
+        chapterId,
+        key,
+        const Duration(milliseconds: 260),
+      );
+      return;
+    }
+    final listening = ListeningSession.instance;
+    if (listening.matchesBook(widget.bookId) &&
+        listening.matchesChapter(_chapter.itemId)) {
+      if (listening.playing) {
+        _scheduleTranslationRetry(
+          chapterId,
+          key,
+          const Duration(milliseconds: 600),
+        );
+        return;
+      }
+      await AudioPlaybackScope.stopSystemTtsForBook(context, widget.bookId);
+      if (!mounted) return;
+    }
+    final beforeAnchor = _aiAnchorOffset();
+    final result = await _replaceContent(_chapterContent, _chapter.title);
+    if (!mounted || _loading || _error != null) return;
+    if (chapterId != _chapter.itemId) return;
+    // Compose lại mà vẫn chưa áp được bản dịch (cache vừa bị xoá hoặc đã
+    // tắt toggle) thì không thay layout.
+    if (_translationAppliedKey != key) return;
+    final anchor = _chapterLayout == null
+        ? (_savedPosition?['textOffset'] as int?) ?? beforeAnchor
+        : _aiAnchorOffset();
+    _setState(() {
+      _replacement = result;
+      _chapterLayout = null;
+      _layoutDisplayRevision = _aiRevision;
+      _savedPosition = <String, dynamic>{
+        'chapterId': _chapter.itemId,
+        'positionVersion': 2,
+        'textOffset': anchor.clamp(0, result.source.legacyText.length),
+      };
+      _needsRestore = true;
+      _textOffset = anchor;
+      _progressReady = false;
+      _narrationRange = null;
+    });
+    _scheduleJoinedAiRefresh();
+  }
+
+  /// Dịch nền có thể xong trong lúc chương còn đang tải, khi đó
+  /// [_onTranslationReady] bị bỏ qua vì `_loading`. Sau khi load xong,
+  /// kiểm tra lại cache để áp bản dịch nếu đã có.
+  Future<void> _checkTranslationAfterLoad(
+    ChapterContent content,
+    String title,
+    String chapterId,
+  ) async {
+    if (!ReaderStyleStore.instance.book(widget.bookId).flag('translateVi')) {
+      return;
+    }
+    if (_translationAppliedKey != null) return;
+    final paragraphs = [
+      for (final block in content.blocks)
+        if (block is ChapterParagraph) block.text,
+    ];
+    final sourceHash = ChapterTranslationStore.sourceHash(title, paragraphs);
+    final cached = await ChapterTranslationStore.instance.get(
+      bookId: widget.bookId,
+      chapterId: chapterId,
+      sourceHash: sourceHash,
+    );
+    if (cached == null || !mounted) return;
+    await _onTranslationReady(
+      chapterId,
+      '${widget.bookId}|$chapterId|$sourceHash',
+    );
   }
 
   void _maybeAutoRequestAi(
@@ -117,12 +411,12 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     if (!mounted) return null;
     if (result?.needsBudgetConfirmation == true) {
       if (!showBudgetPrompt) {
-        _showMessage('预算已达上限，打开 AI 校对面板可确认本次请求');
+        _showMessage('Ngân sách đã đạt giới hạn, mở bảng hiệu đính AI để xác nhận yêu cầu này');
         return result;
       }
       final confirmed = await showAiBudgetDialog(
         context,
-        result?.budgetMessage ?? '本次请求将超出预算',
+        result?.budgetMessage ?? 'Yêu cầu lần này sẽ vượt ngân sách',
       );
       if (!mounted || !confirmed) return null;
       return controller.requestChapter(
@@ -163,7 +457,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
   Future<void> _showAiPanel() async {
     final view = _currentAiView;
     if (view == null) {
-      _showMessage('本章还在加载，稍后再打开 AI 校对');
+      _showMessage('Chương này vẫn đang tải, hãy mở hiệu đính AI sau');
       return;
     }
     await showAiReaderSheet(
@@ -187,9 +481,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             duration: const Duration(days: 1),
-            content: const Text('正在临时预览被拦截的 AI 修改'),
+            content: const Text('Đang xem trước tạm thời sửa đổi AI bị chặn'),
             action: SnackBarAction(
-              label: '退出预览',
+              label: 'Thoát xem trước',
               onPressed: () {
                 _aiPreviewSourceStart = null;
                 _aiPreviewSourceEnd = null;
@@ -394,6 +688,8 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
       _replacement = null;
       _aiView = null;
       _aiRevision = -1;
+      _displayRevision = -1;
+      _translationAppliedKey = null;
       _chapterContent = ChapterContent(blocks: const []);
       _chapterLayout = null;
       _layoutMode = null;
@@ -425,7 +721,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
           loaded.text;
       final content = ChapterContent.fromCacheText(text);
       if (!_nativeEpub && content.withoutLeadingTitle(chapter.title).isEmpty) {
-        throw const ApiException('本章暂无可显示正文，可切换下一章或从目录选择其他章节');
+        throw const ApiException('Chương này hiện không có nội dung để hiển thị, bạn có thể chuyển sang chương tiếp theo hoặc chọn chương khác từ mục lục');
       }
       final replacement = await _replaceContent(content, chapter.title);
       if (!mounted || generation != _loadGeneration) return;
@@ -474,9 +770,12 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         unawaited(EinkRefreshService.instance.requestRefresh());
       }
       if (replacement.error != null) {
-        _showMessage('本章替换失败，已显示原文：${replacement.error}');
+        _showMessage('Thay thế chương này thất bại, đã hiển thị nguyên văn: ${replacement.error}');
       }
       unawaited(_prefetchAround(_index));
+      unawaited(
+        _checkTranslationAfterLoad(content, chapter.title, chapter.itemId),
+      );
       unawaited(_loadIdeas(chapter, generation));
       unawaited(_loadUnderlines());
       if (!loaded.fetched && content.needsRefresh()) {
@@ -627,14 +926,14 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     if (loader == null) {
       if (widget.bookId.startsWith('shuqi:') ||
           ImportedBookStore.isLocalBookId(widget.bookId)) {
-        throw const ApiException('此来源的章节未缓存，请从书籍详情重新打开');
+        throw const ApiException('Chương từ nguồn này chưa có cache, vui lòng mở lại từ chi tiết sách');
       }
       if (PluginManager.instance.sourceSeparationEnabled) {
         final plugin = PluginManager.instance.resolvePluginForItemSource(
           _shelfEntry.source,
         );
         if (plugin == null || !plugin.supportsContent) {
-          throw const ApiException('默认官方书源插件未启用或已卸载，请先启用或恢复默认官方插件');
+          throw const ApiException('Plugin nguồn truyện chính thức mặc định chưa được bật hoặc đã gỡ, vui lòng bật hoặc khôi phục plugin chính thức mặc định trước');
         }
         final res = await PluginManager.instance.content(
           plugin,
@@ -663,7 +962,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
           : ChapterContent.fromPlainText(text, illustrationsChecked: true);
     }
     if (content.withoutLeadingTitle(chapter.title).isEmpty) {
-      throw const ApiException('本章暂无可显示正文，可切换下一章或从目录选择其他章节');
+      throw const ApiException('Chương này hiện không có nội dung để hiển thị, bạn có thể chuyển sang chương tiếp theo hoặc chọn chương khác từ mục lục');
     }
     return content.toCacheText();
   }

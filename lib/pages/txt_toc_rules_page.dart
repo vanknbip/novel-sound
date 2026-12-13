@@ -66,7 +66,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              error is FormatException ? error.message : '保存目录规则失败，请重试',
+              error is FormatException ? error.message : 'Lưu quy tắc mục lục thất bại, vui lòng thử lại',
             ),
           ),
         );
@@ -96,7 +96,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
     final choice = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: const Text('导入 TXT 目录规则（Legado JSON）'),
+        title: const Text('Nhập quy tắc mục lục TXT (Legado JSON)'),
         children: [
           SimpleDialogOption(
             key: const ValueKey('txt-toc-import-file'),
@@ -104,7 +104,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
             child: const ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.upload_file_outlined),
-              title: Text('从 JSON 文件导入'),
+              title: Text('Nhập từ tệp JSON'),
             ),
           ),
           SimpleDialogOption(
@@ -113,7 +113,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
             child: const ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.content_paste_outlined),
-              title: Text('粘贴 JSON 导入'),
+              title: Text('Dán JSON để nhập'),
             ),
           ),
         ],
@@ -133,7 +133,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
         if (mounted) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text('读取文件失败：$error')));
+          ).showSnackBar(SnackBar(content: Text('Đọc tệp thất bại: $error')));
         }
         return;
       }
@@ -151,8 +151,8 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '导入完成：新增 ${res.imported} 条，更新 ${res.updated} 条'
-              '${res.skipped > 0 ? '，跳过 ${res.skipped} 条' : ''}',
+              'Nhập hoàn tất: thêm ${res.imported} mục, cập nhật ${res.updated} mục'
+              '${res.skipped > 0 ? '，bỏ qua ${res.skipped} mục' : ''}',
             ),
           ),
         );
@@ -162,7 +162,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              error is FormatException ? error.message : '导入目录规则失败',
+              error is FormatException ? error.message : 'Nhập quy tắc mục lục thất bại',
             ),
           ),
         );
@@ -177,7 +177,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
     final choice = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: const Text('导出 TXT 目录规则（txtTocRule.json）'),
+        title: const Text('Xuất quy tắc mục lục TXT (txtTocRule.json)'),
         children: [
           SimpleDialogOption(
             key: const ValueKey('txt-toc-export-file'),
@@ -185,7 +185,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
             child: const ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.save_alt_outlined),
-              title: Text('保存为 .json 文件'),
+              title: Text('Lưu thành tệp.json'),
             ),
           ),
           SimpleDialogOption(
@@ -194,7 +194,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
             child: const ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.copy_outlined),
-              title: Text('复制 JSON 到剪贴板'),
+              title: Text('Sao chép JSON vào bảng tạm'),
             ),
           ),
         ],
@@ -206,7 +206,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('已复制 txtTocRule JSON')));
+        ).showSnackBar(const SnackBar(content: Text('Đã sao chép txtTocRule JSON')));
       }
       return;
     }
@@ -221,7 +221,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
       if (ok && mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('已导出 txtTocRule.json')));
+        ).showSnackBar(const SnackBar(content: Text('Đã xuất txtTocRule.json')));
       }
     } catch (_) {}
   }
@@ -234,13 +234,13 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
         ? <Widget>[
             IconButton(
               key: const ValueKey('txt-toc-import'),
-              tooltip: '导入目录规则',
+              tooltip: 'Nhập quy tắc mục lục',
               onPressed: _saving ? null : _importMenu,
               icon: const Icon(LucideIcons.upload, size: 19),
             ),
             IconButton(
               key: const ValueKey('txt-toc-export'),
-              tooltip: '导出目录规则',
+              tooltip: 'Xuất quy tắc mục lục',
               onPressed: _saving ? null : _exportMenu,
               icon: const Icon(LucideIcons.download, size: 19),
             ),
@@ -249,20 +249,20 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
             GlassIconButton(
               key: const ValueKey('txt-toc-import'),
               icon: CupertinoIcons.arrow_down_doc,
-              label: '导入目录规则',
+              label: 'Nhập quy tắc mục lục',
               onPressed: _saving ? null : _importMenu,
             ),
             const SizedBox(width: 6),
             GlassIconButton(
               key: const ValueKey('txt-toc-export'),
               icon: CupertinoIcons.share,
-              label: '导出目录规则',
+              label: 'Xuất quy tắc mục lục',
               onPressed: _saving ? null : _exportMenu,
             ),
           ];
 
     return SettingsArchivePage(
-      title: '本地 TXT 目录规则',
+      title: 'Quy tắc mục lục TXT cục bộ',
       code: 'READER / TXT TOC RULES',
       actions: actions,
       classicBottomBar: classic
@@ -273,7 +273,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                 child: SettingsAction(
                   key: const ValueKey('txt-toc-add'),
-                  label: '新增自定义目录规则',
+                  label: 'Thêm quy tắc mục lục tùy chỉnh',
                   icon: LucideIcons.plus,
                   style: SettingsActionStyle.filled,
                   expand: true,
@@ -300,7 +300,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
                             ),
                       children: [
                         const SettingsHint(
-                          '导入本地 TXT 时自动按已启用的规则切分章节；在阅读器目录菜单中可随时按任意规则无损重切。',
+                          'Khi nhập TXT cục bộ, tự động chia chương theo quy tắc đã bật; trong menu mục lục của trình đọc, có thể chia lại không mất dữ liệu theo bất kỳ quy tắc nào bất cứ lúc nào.',
                         ),
                         const SizedBox(height: 12),
                         SettingsCard(
@@ -316,7 +316,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
                             key: const ValueKey('txt-toc-reset'),
                             onPressed: _saving ? null : _store.resetDefaults,
                             icon: const Icon(Icons.restore_outlined, size: 18),
-                            label: const Text('恢复默认规则'),
+                            label: const Text('Khôi phục quy tắc mặc định'),
                           ),
                         ),
                       ],
@@ -336,7 +336,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
                           child: GlassPillButton(
                             key: const ValueKey('txt-toc-add'),
                             icon: CupertinoIcons.add,
-                            label: '新增规则',
+                            label: 'Thêm quy tắc',
                             onPressed: _loading || _saving ? null : _editRule,
                           ),
                         ),
@@ -357,7 +357,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
     final toggle = classic
         ? SettingsSwitch(
             value: rule.enable,
-            semanticLabel: '${rule.name} 启用',
+            semanticLabel: 'Bật ${rule.name}',
             onChanged: _saving
                 ? null
                 : (v) {
@@ -369,7 +369,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
         : GlassControls.toggle(
             context,
             value: rule.enable,
-            semanticLabel: '${rule.name} 启用',
+            semanticLabel: 'Bật ${rule.name}',
             onChanged: _saving
                 ? null
                 : (v) {
@@ -398,7 +398,7 @@ class _TxtTocRulesPageState extends State<TxtTocRulesPage> {
               if (!rule.builtIn)
                 IconButton(
                   key: ValueKey('txt-toc-delete-${rule.id}'),
-                  tooltip: '删除',
+                  tooltip: 'Xóa',
                   icon: const Icon(LucideIcons.trash, size: 17),
                   onPressed: _saving
                       ? null
@@ -462,7 +462,7 @@ class _TxtTocRuleEditorDialogState extends State<_TxtTocRuleEditorDialog> {
     } catch (error) {
       if (mounted) {
         setState(
-          () => _error = error is FormatException ? error.message : '正则语法无效',
+          () => _error = error is FormatException ? error.message : 'Cú pháp regex không hợp lệ',
         );
       }
     } finally {
@@ -484,7 +484,7 @@ class _TxtTocRuleEditorDialogState extends State<_TxtTocRuleEditorDialog> {
               key: const ValueKey('txt-toc-editor-name'),
               controller: _name,
               enabled: !_checking,
-              decoration: const InputDecoration(labelText: '规则名称'),
+              decoration: const InputDecoration(labelText: 'Tên quy tắc'),
             ),
             TextField(
               key: const ValueKey('txt-toc-editor-rule'),
@@ -492,15 +492,15 @@ class _TxtTocRuleEditorDialogState extends State<_TxtTocRuleEditorDialog> {
               enabled: !_checking,
               maxLines: 3,
               decoration: const InputDecoration(
-                labelText: '章节标题正则',
-                helperText: r'支持 (?i)/(?m)/(?s) 与 \h；匹配整行标题',
+                labelText: 'Biểu thức chính quy tiêu đề chương',
+                helperText: r'Hỗ trợ (?i)/(?m)/(?s) và \h; khớp toàn bộ dòng tiêu đề',
               ),
             ),
             TextField(
               key: const ValueKey('txt-toc-editor-example'),
               controller: _example,
               enabled: !_checking,
-              decoration: const InputDecoration(labelText: '示例标题（可选）'),
+              decoration: const InputDecoration(labelText: 'Tiêu đề ví dụ (tùy chọn)'),
             ),
             if (_error != null) ...[
               const SizedBox(height: 8),
@@ -520,12 +520,12 @@ class _TxtTocRuleEditorDialogState extends State<_TxtTocRuleEditorDialog> {
     actions: [
       TextButton(
         onPressed: _checking ? null : () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Hủy'),
       ),
       FilledButton(
         key: const ValueKey('txt-toc-editor-save'),
         onPressed: _checking ? null : _submit,
-        child: const Text('保存'),
+        child: const Text('Lưu'),
       ),
     ],
   );
@@ -549,7 +549,7 @@ class _PasteTocJsonDialogState extends State<_PasteTocJsonDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('粘贴 txtTocRule JSON'),
+    title: const Text('Dán JSON txtTocRule'),
     content: SizedBox(
       width: 460,
       child: TextField(
@@ -564,12 +564,12 @@ class _PasteTocJsonDialogState extends State<_PasteTocJsonDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Hủy'),
       ),
       FilledButton(
         key: const ValueKey('txt-toc-paste-confirm'),
         onPressed: () => Navigator.pop(context, _ctrl.text),
-        child: const Text('导入'),
+        child: const Text('Nhập'),
       ),
     ],
   );

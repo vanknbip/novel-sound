@@ -27,7 +27,7 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
   DateTime? _picked;
 
   static const _gap = 3.0;
-  static const _weekdayLabels = ['周一', '', '周三', '', '周五', '', ''];
+  static const _weekdayLabels = ['Thứ Hai', '', 'Thứ Tư', '', 'Thứ Sáu', '', ''];
 
   @override
   void didUpdateWidget(ClassicMineHeatmap oldWidget) {
@@ -60,7 +60,7 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const HomeSectionHeader(title: '阅读热力图'),
+        const HomeSectionHeader(title: 'Bản đồ nhiệt đọc'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: homeGutter),
           child: Column(
@@ -71,7 +71,7 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
                   for (final date in [dates.first, dates[56], dates.last])
                     Expanded(
                       child: Text(
-                        '${date.month}月',
+                        'Tháng ${date.month}',
                         textAlign: TextAlign.center,
                         style: labelStyle.copyWith(fontSize: 11),
                       ),
@@ -81,7 +81,7 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
               const SizedBox(height: 8),
               Semantics(
                 container: true,
-                label: '最近16周阅读热力图，可用前一天和后一天按钮查看每日阅读时长',
+                label: 'Biểu đồ nhiệt đọc 16 tuần gần đây, có thể dùng nút ngày trước và ngày sau để xem thời lượng đọc mỗi ngày',
                 child: ExcludeSemantics(
                   child: _grid(
                     palette,
@@ -102,7 +102,7 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
                     key: const ValueKey('reading-heatmap-today'),
                     onPressed: () => setState(() => _picked = null),
                     icon: const Icon(LucideIcons.calendar_check, size: 16),
-                    label: const Text('回到今天'),
+                    label: const Text('Quay về hôm nay'),
                     style: TextButton.styleFrom(
                       minimumSize: const Size(48, 48),
                       foregroundColor: palette.accentText,
@@ -128,20 +128,20 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
     final canGoPrevious = !previous.isBefore(dates.first);
     final canGoNext = !next.isAfter(today);
     final minutes = widget.stats.minutesOn(shown);
-    final duration = minutes > 0 ? formatReadingDuration(minutes) : '未阅读';
+    final duration = minutes > 0 ? formatReadingDuration(minutes) : 'Chưa đọc';
     final label =
-        '${shown.year}年${shown.month}月${shown.day}日，'
+        '${shown.year}-${shown.month}-${shown.day},'
         '${_dayLabel(shown, today)}，$duration';
     return Column(
       children: [
         Semantics(
           container: true,
           liveRegion: true,
-          label: '阅读日期，$label',
+          label: 'Ngày đọc, $label',
           excludeSemantics: true,
           child: Text(
-            '${shown.year}年${shown.month}月${shown.day}日'
-            '${DateUtils.isSameDay(shown, today) ? ' · 今天' : ''}',
+            '${shown.year}-${shown.month}-${shown.day}'
+            '${DateUtils.isSameDay(shown, today) ? ' · hôm nay' : ''}',
             key: const ValueKey('reading-heatmap-full-day'),
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -156,7 +156,7 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
           children: [
             IconButton(
               key: const ValueKey('reading-heatmap-previous-day'),
-              tooltip: '前一天',
+              tooltip: 'Ngày hôm trước',
               onPressed: canGoPrevious
                   ? () => _selectDay(previous, today)
                   : null,
@@ -178,7 +178,7 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
             ),
             IconButton(
               key: const ValueKey('reading-heatmap-next-day'),
-              tooltip: '后一天',
+              tooltip: 'Ngày hôm sau',
               onPressed: canGoNext ? () => _selectDay(next, today) : null,
               icon: const Icon(LucideIcons.chevron_right, size: 20),
             ),
@@ -302,5 +302,5 @@ class _ClassicMineHeatmapState extends State<ClassicMineHeatmap> {
 String _dayLabel(DateTime day, DateTime today) {
   if (day == today) return '今天';
   if (day == DateTime(today.year, today.month, today.day - 1)) return '昨天';
-  return '${day.month}月${day.day}日';
+  return 'Tháng ${day.month}, ngày ${day.day}';
 }

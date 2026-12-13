@@ -41,8 +41,8 @@ class ChannelTab {
     '推荐' => kChannelVideoFeed,
     '看剧' => kChannelVideoEpisode,
     '漫剧' => kChannelDynamicComic,
-    '最近' => kChannelRecent,
-    '收藏' => kChannelFollow,
+    'Gần đây' => kChannelRecent,
+    'Yêu thích' => kChannelFollow,
     _ => null,
   };
 

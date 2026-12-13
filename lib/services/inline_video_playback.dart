@@ -326,7 +326,7 @@ class InlineVideoPlayback {
   }) async {
     if (_disposed) return;
     if (!isVideoKind(series.kind)) {
-      AppLog.w('drama-inline', '拒绝为非视频内容启动播放器: ${series.kind}:${series.id}');
+      AppLog.w('drama-inline', 'Từ chối khởi động trình phát cho nội dung không phải video: ${series.kind}:${series.id}');
       return;
     }
     final generation = ++_generation;
@@ -421,7 +421,7 @@ class InlineVideoPlayback {
     try {
       final episodes = await _episodesFor(contentId, tab, series);
       if (!_current(generation)) return;
-      if (episodes.isEmpty) throw const ApiException('剧集列表暂时无法加载');
+      if (episodes.isEmpty) throw const ApiException('Danh sách tập phim tạm thời không thể tải');
       Map<String, dynamic>? saved;
       try {
         saved = await _history.load(contentId);
@@ -1150,13 +1150,13 @@ class InlineVideoPlayback {
     final episode = activeEpisode;
     if (episode != null) _sources.invalidate(episode.itemId);
     _currentSource = null;
-    AppLog.e('drama', '内联短剧取流或播放失败', error: failure);
+    AppLog.e('drama', 'Lấy luồng hoặc phát phim ngắn nội tuyến thất bại', error: failure);
     if (retry == null) {
       error.value = failure is NativePlaybackException
           ? issue.title
           : userFacingError(failure);
     } else {
-      AppLog.w('drama-inline', '首帧前媒体失败，静默重新取流一次: ${issue.name}');
+      AppLog.w('drama-inline', 'Phương tiện lỗi trước khung hình đầu tiên, lặng lẽ lấy lại luồng một lần: ${issue.name}');
     }
     firstFrame.value = false;
     playing.value = false;

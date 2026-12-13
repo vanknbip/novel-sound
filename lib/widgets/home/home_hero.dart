@@ -36,7 +36,7 @@ class HomeHero extends StatefulWidget {
   static const double maxToolbarWidth = 1120;
 
   /// 官方 `@string/duw`：`SearchWordDisplayView` 的默认文案。
-  static const String searchHint = '请输入书名或作者名';
+  static const String searchHint = 'Hãy nhập tên sách hoặc tên tác giả';
 
   /// 官方 `@string/gl`。
   static const String categoryLabel = '分类';

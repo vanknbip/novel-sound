@@ -137,7 +137,7 @@ class _DesktopDetailDirectoryState extends State<DesktopDetailDirectory> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '目录',
+                'Mục lục',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -172,8 +172,8 @@ class _DesktopDetailDirectoryState extends State<DesktopDetailDirectory> {
     final color = enabled ? palette.ink : palette.muted;
     return _control(
       key: const Key('desktop_detail_directory_order'),
-      semanticLabel: '目录顺序',
-      semanticValue: widget.reversed ? '倒序' : '正序',
+      semanticLabel: 'Thứ tự mục lục',
+      semanticValue: widget.reversed ? 'Thứ tự ngược' : 'Thứ tự tăng dần',
       enabled: enabled,
       onTap: widget.onToggleOrder,
       child: Container(
@@ -188,7 +188,7 @@ class _DesktopDetailDirectoryState extends State<DesktopDetailDirectory> {
             Icon(LucideIcons.arrow_up_down, size: 14, color: color),
             const SizedBox(width: 4),
             Text(
-              widget.reversed ? '倒序' : '正序',
+              widget.reversed ? 'Thứ tự ngược' : 'Thứ tự tăng dần',
               style: TextStyle(color: color, fontSize: 12, height: 1.5),
             ),
           ],
@@ -207,8 +207,8 @@ class _DesktopDetailDirectoryState extends State<DesktopDetailDirectory> {
       onChanged: (value) => setState(() => _query = value.trim()),
       style: TextStyle(color: palette.ink, fontSize: 13, height: 1.5),
       decoration: InputDecoration(
-        labelText: '搜索目录',
-        hintText: '搜索目录',
+        labelText: 'Tìm kiếm mục lục',
+        hintText: 'Tìm kiếm mục lục',
         hintStyle: TextStyle(color: palette.muted, fontSize: 13),
         prefixIcon: Icon(LucideIcons.search, size: 18, color: palette.muted),
         prefixIconConstraints: const BoxConstraints(
@@ -245,7 +245,7 @@ class _DesktopDetailDirectoryState extends State<DesktopDetailDirectory> {
           ? _message(palette, error)
           : DetailInlineError(message: error, onRetry: widget.onRetry!);
     }
-    if (widget.chapters.isEmpty) return _message(palette, '暂无目录');
+    if (widget.chapters.isEmpty) return _message(palette, 'Chưa có mục lục');
     final indexes = _visibleIndexes;
     if (indexes.isEmpty) return _message(palette, '没有匹配的章节');
     final currentIndex = widget.currentIndex;
@@ -280,7 +280,7 @@ class _DesktopDetailDirectoryState extends State<DesktopDetailDirectory> {
     final color = enabled ? palette.ink : palette.muted;
     return _control(
       key: const Key('desktop_detail_directory_all'),
-      semanticLabel: '查看完整目录',
+      semanticLabel: 'Xem mục lục đầy đủ',
       enabled: enabled,
       onTap: widget.onOpenAll,
       child: Container(
@@ -294,7 +294,7 @@ class _DesktopDetailDirectoryState extends State<DesktopDetailDirectory> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              '查看完整目录',
+              'Xem mục lục đầy đủ',
               style: TextStyle(color: color, fontSize: 13, height: 1.5),
             ),
             const SizedBox(width: 4),

@@ -52,7 +52,7 @@ class _ReaderNumericControlState extends State<ReaderNumericControl> {
     onLongPressEnd: (_) => _stop(),
     onLongPressCancel: _stop,
     child: IconButton(
-      tooltip: direction < 0 ? '减少${widget.label}' : '增加${widget.label}',
+      tooltip: direction < 0 ? '减少${widget.label}' : 'Thêm ${widget.label}',
       onPressed: () => _change(direction),
       icon: Icon(direction < 0 ? Icons.remove : Icons.add),
       visualDensity: VisualDensity.compact,
@@ -80,13 +80,13 @@ class _ReaderNumericControlState extends State<ReaderNumericControl> {
           ),
           decoration: InputDecoration(
             helperText:
-                '${widget.min} – ${widget.max}，步进 ${widget.step.toStringAsFixed(decimals)}',
+                '${widget.min} – ${widget.max}, bước ${widget.step.toStringAsFixed(decimals)}',
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () {
@@ -95,7 +95,7 @@ class _ReaderNumericControlState extends State<ReaderNumericControl> {
                 Navigator.pop(context, number);
               }
             },
-            child: const Text('确定'),
+            child: const Text('Xác nhận'),
           ),
         ],
       ),

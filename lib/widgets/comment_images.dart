@@ -30,11 +30,11 @@ class CommentImages extends StatelessWidget {
             width: imageUrls.length == 1 ? 144 : 96,
             height: imageUrls.length == 1 ? 180 : 96,
             child: ReaderIllustration(
-              image: ChapterImage(url: url, alt: '评论配图'),
+              image: ChapterImage(url: url, alt: 'Ảnh kèm bình luận'),
               maxDecodeWidth: maxDecodeWidth,
               maxDecodeHeight: maxDecodeHeight,
               allowSave: true,
-              viewerTitle: '评论配图',
+              viewerTitle: 'Ảnh kèm bình luận',
               imageSaver: imageSaver,
             ),
           ),

@@ -8,7 +8,7 @@ class ReaderBookmarkRibbon extends StatelessWidget {
     required this.color,
     this.height = 72,
     this.textInset = 20,
-    this.semanticLabel = '当前页已添加书签',
+    this.semanticLabel = 'Trang hiện tại đã thêm dấu trang',
   });
 
   final Color color;

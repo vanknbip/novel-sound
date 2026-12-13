@@ -6,6 +6,7 @@ import 'package:hive_ce/hive.dart';
 import '../models/media_item.dart';
 import 'chapter_cache_bytes.dart';
 import 'chapter_offline_images.dart';
+import 'chapter_translation_store.dart';
 
 typedef ChapterIllustrationScope = ({
   ChapterCacheStore cache,
@@ -106,7 +107,7 @@ class CachedBook {
     if (chapters.isEmpty) return null;
     return CachedBook(
       id: raw['id'] as String,
-      title: raw['title']?.toString() ?? '未知书籍',
+      title: raw['title']?.toString() ?? 'Sách không xác định',
       cover: raw['cover']?.toString() ?? '',
       chapters: chapters,
     );
@@ -387,7 +388,7 @@ class ChapterCacheStore implements ChapterCache {
   }) => _serialize((box) async {
     if (bookId.isEmpty || chapterId.isEmpty || text.trim().isEmpty) return;
     final bytes = utf8.encode(text).length;
-    if (bytes > maxBytes) throw StateError('该章节超过缓存容量上限');
+    if (bytes > maxBytes) throw StateError('Chương này vượt quá giới hạn dung lượng cache');
     final key = _key(bookId, chapterId);
     final previous = await box.get(key);
     final previousValid = _isChapter(previous);
@@ -763,6 +764,13 @@ class ChapterCacheStore implements ChapterCache {
   Future<void> clear({String? bookId}) => _serialize((box) async {
     final catalog = await _catalogBox();
     await _offlineImages.clear(bookId: bookId);
+    // Bản dịch cache theo nội dung gốc nên xoá cache chương thì xoá kèm,
+    // tránh giữ bản dịch mồ côi không còn chương gốc để đối chiếu.
+    if (bookId == null) {
+      await ChapterTranslationStore.instance.clear();
+    } else {
+      await ChapterTranslationStore.instance.clearBook(bookId);
+    }
     offlineImageChanges.value = (bookId: bookId, chapterId: null, url: null);
     if (bookId == null) {
       await box.clear();

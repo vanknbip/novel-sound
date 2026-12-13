@@ -142,8 +142,8 @@ class LegadoWebViewClient {
     } else {
       if (!isNativeSupportedPlatform) {
         throw LegadoWebViewUnavailableException(
-          '当前桌面端（${Platform.operatingSystem}）未提供原生 WebView 抓取环境，'
-          '无法执行「${source.bookSourceName}」的 WebView 渲染/人机验证（已明确降级，未伪装成功）。',
+          'Desktop hiện tại (${Platform.operatingSystem}) không cung cấp môi trường lấy dữ liệu WebView gốc,'
+          'Không thể thực thi kết xuất WebView/xác minh người-máy của 「${source.bookSourceName}」 (đã giảm cấp rõ ràng, không giả vờ thành công).',
         );
       }
       try {
@@ -166,7 +166,7 @@ class LegadoWebViewClient {
         });
         if (raw == null) {
           throw const LegadoWebViewUnavailableException(
-            '用户取消了 WebView 验证抓取',
+            'Người dùng đã hủy việc thu thập xác minh WebView',
             cancelled: true,
           );
         }
@@ -180,17 +180,17 @@ class LegadoWebViewClient {
         );
       } on MissingPluginException {
         throw LegadoWebViewUnavailableException(
-          '当前平台未注册原生 WebView 抓取通道（fqapp/legado_webview），已明确降级。',
+          'Nền tảng hiện tại chưa đăng ký kênh lấy dữ liệu WebView gốc (fqapp/legado_webview), đã hạ cấp rõ ràng.',
         );
       } on PlatformException catch (e) {
         if (e.code == 'CANCELLED') {
           throw const LegadoWebViewUnavailableException(
-            '用户取消了 WebView 验证抓取',
+            'Người dùng đã hủy việc thu thập xác minh WebView',
             cancelled: true,
           );
         }
         throw LegadoWebViewUnavailableException(
-          'WebView 抓取失败（${e.code}）：${e.message ?? '未知错误'}',
+          'Thu thập WebView thất bại (${e.code}): ${e.message ?? 'Lỗi không rõ'}',
         );
       }
     }

@@ -52,31 +52,31 @@ class CommentReply {
     Iterable<CommentReply> loadedReplies = const [],
   }) {
     final target = replyToUserName.trim();
-    if (target.isNotEmpty) return '回复 @$target';
+    if (target.isNotEmpty) return 'Trả lời @$target';
     // The live API can omit the target nickname while retaining both IDs.
     // Resolve against the full loaded thread so targets on another page work.
     if (_validId(replyToReplyId)) {
       for (final reply in loadedReplies) {
         if (reply.id == replyToReplyId && reply.userName.trim().isNotEmpty) {
-          return '回复 @${reply.userName.trim()}';
+          return 'Trả lời @${reply.userName.trim()}';
         }
       }
     }
     if (_validId(replyToUserId)) {
       if (replyToUserId == commentAuthorId && commentAuthor.trim().isNotEmpty) {
-        return '回复 @${commentAuthor.trim()}';
+        return 'Trả lời @${commentAuthor.trim()}';
       }
       for (final reply in loadedReplies) {
         if (reply.userId == replyToUserId && reply.userName.trim().isNotEmpty) {
-          return '回复 @${reply.userName.trim()}';
+          return 'Trả lời @${reply.userName.trim()}';
         }
       }
     }
     if (hasReplyTarget || _validId(replyToReplyId) || _validId(replyToUserId)) {
-      return '回复对象未知';
+      return 'Đối tượng trả lời không rõ';
     }
     final author = commentAuthor.trim();
-    return author.isEmpty ? '回复本条评论' : '回复 @$author';
+    return author.isEmpty ? 'Trả lời bình luận này' : 'Trả lời @$author';
   }
 
   /// Relative publish time, matching the review list.
@@ -84,12 +84,12 @@ class CommentReply {
     final created = createdAt;
     if (created == null) return '';
     final seconds = (now ?? DateTime.now()).difference(created).inSeconds;
-    if (seconds < 60) return '刚刚';
-    if (seconds < 3600) return '${seconds ~/ 60}分钟前';
-    if (seconds < 86400) return '${seconds ~/ 3600}小时前';
-    if (seconds < 86400 * 30) return '${seconds ~/ 86400}天前';
-    if (seconds < 86400 * 365) return '${seconds ~/ (86400 * 30)}个月前';
-    return '${seconds ~/ (86400 * 365)}年前';
+    if (seconds < 60) return 'Vừa xong';
+    if (seconds < 3600) return '${seconds ~/ 60} phút trước';
+    if (seconds < 86400) return '${seconds ~/ 3600} giờ trước';
+    if (seconds < 86400 * 30) return '${seconds ~/ 86400} ngày trước';
+    if (seconds < 86400 * 365) return '${seconds ~/ (86400 * 30)} tháng trước';
+    return '${seconds ~/ (86400 * 365)} năm trước';
   }
 
   static CommentReply? fromRaw(dynamic entry) {
@@ -169,7 +169,7 @@ class CommentReplyPage {
   bool get isEmpty => replies.isEmpty;
   bool get isNotEmpty => replies.isNotEmpty;
 
-  String get headerLabel => totalCount > 0 ? '共 $totalCount 条回复' : '回复';
+  String get headerLabel => totalCount > 0 ? 'Tổng cộng $totalCount phản hồi' : 'Trả lời';
 
   static CommentReplyPage fromPayload(Map<String, dynamic> payload) {
     final code = payload['code'];

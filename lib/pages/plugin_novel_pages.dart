@@ -14,9 +14,9 @@ import 'reader_page.dart';
 String _formatWordCount(int words) {
   if (words <= 0) return '';
   if (words >= 10000) {
-    return '${(words / 10000).toStringAsFixed(1)}万字';
+    return '${(words / 10000).toStringAsFixed(1)} vạn chữ';
   }
-  return '$words字';
+  return '$words chữ';
 }
 
 String _statusLabel(String raw) {
@@ -103,7 +103,7 @@ class _PluginNovelSearchPageState extends State<PluginNovelSearchPage> {
     final palette = HomePalette.of(context);
     return Scaffold(
       backgroundColor: palette.canvas,
-      appBar: AppBar(title: Text('${widget.plugin.name} · 搜索')),
+      appBar: AppBar(title: Text('${widget.plugin.name} · Tìm kiếm')),
       body: Column(
         children: [
           Padding(
@@ -116,7 +116,7 @@ class _PluginNovelSearchPageState extends State<PluginNovelSearchPage> {
                     textInputAction: TextInputAction.search,
                     onSubmitted: (_) => _doSearch(),
                     decoration: InputDecoration(
-                      hintText: '输入关键词搜索小说',
+                      hintText: 'Nhập từ khóa tìm kiếm truyện',
                       prefixIcon: const Icon(Icons.search, size: 20),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -141,7 +141,7 @@ class _PluginNovelSearchPageState extends State<PluginNovelSearchPage> {
                     child: Padding(
                       padding: const EdgeInsets.all(24),
                       child: Text(
-                        '搜索失败：$_error',
+                        'Tìm kiếm thất bại: $_error',
                         style: const TextStyle(color: Colors.red),
                       ),
                     ),
@@ -149,7 +149,7 @@ class _PluginNovelSearchPageState extends State<PluginNovelSearchPage> {
                 : _results.isEmpty
                 ? Center(
                     child: Text(
-                      _searched ? '未找到结果' : '输入关键词后点击搜索',
+                      _searched ? 'Không tìm thấy kết quả' : 'Nhập từ khóa rồi nhấn tìm kiếm',
                       style: TextStyle(color: palette.muted),
                     ),
                   )
@@ -426,13 +426,13 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
     setState(() => _inShelf = added);
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(added ? '已加入书架' : '已移出书架')));
+    ).showSnackBar(SnackBar(content: Text(added ? 'Đã thêm vào kệ sách' : 'Đã đưa ra khỏi kệ sách')));
   }
 
   void _openInMainReader(int index) {
     if (!widget.plugin.supportsContent) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('当前书源「${widget.plugin.name}」未声明「正文」能力（已降级）')),
+        SnackBar(content: Text('Nguồn truyện hiện tại «${widget.plugin.name}» chưa khai báo tính năng «Nội dung» (đã hạ cấp)')),
       );
       return;
     }
@@ -470,9 +470,9 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
   }
 
   String get _primaryActionLabel => switch (_kind) {
-    'audio' => '立即听书',
-    'video' || 'manju' => '立即观看',
-    'manga' => '开始看漫',
+    'audio' => 'Nghe sách ngay',
+    'video' || 'manju' => 'Xem ngay',
+    'manga' => 'Bắt đầu xem truyện tranh',
     _ => '开始阅读',
   };
 
@@ -519,7 +519,7 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('加载详情失败：$_error', textAlign: TextAlign.center),
+                    Text('Tải chi tiết thất bại: $_error', textAlign: TextAlign.center),
                     const SizedBox(height: 12),
                     FilledButton.tonal(
                       onPressed: _load,
@@ -700,7 +700,7 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                     : Icons.bookmark_border,
                                 size: 18,
                               ),
-                              label: Text(_inShelf ? '已在书架' : '加入书架'),
+                              label: Text(_inShelf ? 'Đã có trong kệ sách' : 'Thêm vào kệ sách'),
                             ),
                             OutlinedButton.icon(
                               onPressed: () {
@@ -743,7 +743,7 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    '作品简介',
+                                    'Giới thiệu tác phẩm',
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
@@ -772,7 +772,7 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                         Row(
                           children: [
                             Text(
-                              '目录（共 ${_chapters.length} 章）',
+                              'Mục lục (tổng ${_chapters.length} chương)',
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
@@ -786,7 +786,7 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                                   () => _reverseOrder = !_reverseOrder,
                                 ),
                                 icon: const Icon(Icons.swap_vert, size: 17),
-                                label: Text(_reverseOrder ? '倒序' : '正序'),
+                                label: Text(_reverseOrder ? 'Thứ tự ngược' : 'Thứ tự tăng dần'),
                               ),
                           ],
                         ),
@@ -803,8 +803,8 @@ class _PluginNovelDetailPageState extends State<PluginNovelDetailPage> {
                       ),
                       child: Text(
                         widget.plugin.supportsChapters
-                            ? '暂无章节目录'
-                            : '当前书源未声明「目录」能力（已降级）',
+                            ? 'Chưa có mục lục chương'
+                            : 'Nguồn truyện hiện tại chưa khai báo tính năng «Mục lục» (đã hạ cấp)',
                         style: TextStyle(color: palette.muted),
                       ),
                     ),

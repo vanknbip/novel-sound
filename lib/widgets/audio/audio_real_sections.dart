@@ -91,7 +91,7 @@ class AudioRealBookRow extends StatelessWidget {
               const SizedBox(width: 12),
               HomePressable(
                 key: const Key('audio_real_swap'),
-                semanticLabel: '书籍简介',
+                semanticLabel: 'Giới thiệu sách',
                 onTap: onSwap!,
                 borderRadius: BorderRadius.circular(6),
                 child: Container(
@@ -147,14 +147,14 @@ class AudioRealListenAlong extends StatelessWidget {
         0,
       ),
       child: Semantics(
-        label: '边听边读',
+        label: 'Vừa nghe vừa đọc',
         button: true,
         enabled: onTap != null,
         excludeSemantics: true,
         onTap: onTap,
         child: HomePressable(
           key: const Key('audio_real_read_along'),
-          semanticLabel: '边听边读',
+          semanticLabel: 'Vừa nghe vừa đọc',
           onTap: onTap ?? () {},
           borderRadius: BorderRadius.circular(10),
           child: Container(
@@ -167,7 +167,7 @@ class AudioRealListenAlong extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  '边听边读',
+                  'Vừa nghe vừa đọc',
                   style: TextStyle(
                     color: onTap == null ? theme.muted : theme.ink,
                     fontSize: titleFontSize,
@@ -273,7 +273,7 @@ class AudioRealSubtitle extends StatelessWidget {
                         // 整块有 24dp 渐隐，状态文案避开它。
                         padding: const EdgeInsets.only(top: fadeExtent),
                         child: Text(
-                          '本章暂无同步字幕',
+                          'Chương này hiện không có phụ đề đồng bộ',
                           key: const Key('audio_real_subtitle_status'),
                           style: TextStyle(color: theme.ink, fontSize: 16),
                         ),
@@ -336,14 +336,14 @@ class _AudioRealExpandTag extends StatelessWidget {
     final theme = AudioPageThemeScope.of(context);
     return HomePressable(
       key: const Key('audio_real_subtitle_expand'),
-      semanticLabel: '展开全文',
+      semanticLabel: 'Mở rộng toàn bộ nội dung',
       onTap: onTap ?? () {},
       borderRadius: BorderRadius.circular(4),
       child: CustomPaint(
         painter: _CornerBracketPainter(color: theme.ink.withValues(alpha: 0.7)),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-          child: Text('展开', style: TextStyle(color: theme.ink, fontSize: 12)),
+          child: Text('Mở rộng', style: TextStyle(color: theme.ink, fontSize: 12)),
         ),
       ),
     );

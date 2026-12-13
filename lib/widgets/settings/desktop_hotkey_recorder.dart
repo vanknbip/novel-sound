@@ -51,7 +51,7 @@ class _DesktopHotkeyRecorderDialogState
       ]);
       if (mounted) setState(() => _recordingReady = true);
     } catch (_) {
-      if (mounted) setState(() => _error = '未能暂挂全局快捷键，请关闭后重试');
+      if (mounted) setState(() => _error = 'Không thể tạm dừng phím tắt toàn cục, vui lòng đóng rồi thử lại');
     }
   }
 
@@ -110,7 +110,7 @@ class _DesktopHotkeyRecorderDialogState
     if (captured == null) {
       setState(() {
         _heldModifiersText = null;
-        _error = '暂不支持该按键，请换用字母、数字或功能键';
+        _error = 'Tạm thời không hỗ trợ phím này, vui lòng đổi sang chữ cái, số hoặc phím chức năng';
       });
       return KeyEventResult.handled;
     }
@@ -167,7 +167,7 @@ class _DesktopHotkeyRecorderDialogState
     }
     setState(() {
       _saving = false;
-      _error = result.errorMessage ?? '快捷键设置失败，请重试';
+      _error = result.errorMessage ?? 'Đặt phím tắt thất bại, vui lòng thử lại';
     });
   }
 
@@ -183,7 +183,7 @@ class _DesktopHotkeyRecorderDialogState
       onKeyEvent: _handleKeyEvent,
       child: AlertDialog(
         scrollable: true,
-        title: Text(widget.playback ? '设置全局播放/暂停快捷键' : '设置老板键'),
+        title: Text(widget.playback ? 'Đặt phím tắt phát/tạm dừng toàn cục' : 'Đặt phím sếp'),
         content: SizedBox(
           width: 360,
           child: Column(
@@ -191,7 +191,7 @@ class _DesktopHotkeyRecorderDialogState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '直接按下想要的组合键（例如 Alt + Q、Ctrl + Shift + H 或 F9）。按 Esc 取消。',
+                'Nhấn trực tiếp tổ hợp phím mong muốn (ví dụ Alt + Q, Ctrl + Shift + H hoặc F9). Nhấn Esc để hủy.',
                 style: TextStyle(fontSize: 13, color: palette.muted),
               ),
               const SizedBox(height: 16),
@@ -233,7 +233,7 @@ class _DesktopHotkeyRecorderDialogState
                 )
               else
                 Text(
-                  _capturedNew ? '点击「保存」立即生效' : '录制期间已暂挂老板键和全局播放键，不会误触发',
+                  _capturedNew ? 'Nhấn “Lưu” để áp dụng ngay' : 'Trong lúc ghi đã tạm treo phím boss và phím phát toàn cục, sẽ không kích hoạt nhầm',
                   style: TextStyle(fontSize: 12.5, color: palette.muted),
                 ),
             ],
@@ -252,11 +252,11 @@ class _DesktopHotkeyRecorderDialogState
                     });
                     _focusNode.requestFocus();
                   },
-            child: const Text('恢复默认'),
+            child: const Text('Khôi phục mặc định'),
           ),
           TextButton(
             onPressed: _saving ? null : () => Navigator.of(context).pop(),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             key: const ValueKey('boss-key-recorder-save'),
@@ -267,7 +267,7 @@ class _DesktopHotkeyRecorderDialogState
                     height: 14,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('保存'),
+                : const Text('Lưu'),
           ),
         ],
       ),

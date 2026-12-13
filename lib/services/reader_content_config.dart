@@ -24,7 +24,7 @@ class ReaderContentConfig {
     final next = global.update(changes);
     final sp = await SharedPreferences.getInstance();
     if (!await sp.setString(preferenceKey, jsonEncode(next.toJson()))) {
-      throw StateError('内容偏好保存失败');
+      throw StateError('Lưu tùy chọn nội dung thất bại');
     }
     global = next;
   }
@@ -277,7 +277,7 @@ class ReaderEpubLayoutPreferences {
       key(bookUrl),
       jsonEncode({for (final flag in flags) flag: value.flag(flag, true)}),
     )) {
-      throw StateError('EPUB设置保存失败');
+      throw StateError('Lưu cài đặt EPUB thất bại');
     }
   }
 

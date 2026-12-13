@@ -97,7 +97,7 @@ extension _PlayerPageRecovery on _PlayerPageState {
     _logDecoderRecovery('succeeded', recovery);
     PlayerToast.show(
       context,
-      recovery.playWhenReady ? '硬解异常，已切换软件解码继续播放' : '硬解异常，已切换软件解码，保持暂停',
+      recovery.playWhenReady ? 'Giải mã phần cứng bất thường, đã chuyển sang giải mã phần mềm để tiếp tục phát' : 'Giải mã phần cứng bất thường, đã chuyển sang giải mã phần mềm, giữ tạm dừng',
     );
   }
 

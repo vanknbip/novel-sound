@@ -25,10 +25,10 @@ Color aiFeedbackToneColor(
 };
 
 String aiFeedbackStatusText(AiFeedbackStatus status) => switch (status) {
-  AiFeedbackStatus.active => '生效中',
-  AiFeedbackStatus.archived => '已归档',
-  AiFeedbackStatus.superseded => '已被替代',
-  AiFeedbackStatus.deleted => '已删除',
+  AiFeedbackStatus.active => 'Đang có hiệu lực',
+  AiFeedbackStatus.archived => 'Đã lưu trữ',
+  AiFeedbackStatus.superseded => 'Đã bị thay thế',
+  AiFeedbackStatus.deleted => 'Đã xóa',
 };
 
 /// 状态文案。生效中的反馈如果绑定的正文版本已经不是当前版本，显示为
@@ -38,7 +38,7 @@ String aiFeedbackStatusLabel(
   bool relocated = false,
 }) {
   if (feedback.status == AiFeedbackStatus.active && relocated) {
-    return '待重新定位';
+    return 'Chờ định vị lại';
   }
   return aiFeedbackStatusText(feedback.status);
 }
@@ -61,8 +61,8 @@ String aiFeedbackPolicyLabel(AiProtectionPolicy policy) =>
 
 String aiFeedbackPolicyEffect(AiProtectionPolicy policy) =>
     policy == AiProtectionPolicy.keepApprovedEdit
-    ? '此处已锁定认可改法，与它重叠的新修改会整条跳过'
-    : '此处已锁定原文，与它重叠的新修改会整条跳过';
+    ? 'Tại đây đã khóa cách sửa đã chấp nhận, sửa đổi mới chồng lấp với nó sẽ bị bỏ qua toàn bộ'
+    : 'Tại đây đã khóa nguyên văn, sửa đổi mới chồng lấp với nó sẽ bị bỏ qua toàn bộ';
 
 /// 一条反馈是否会产生显示保护。
 bool aiFeedbackProtects(AiFeedbackCase feedback) =>
@@ -72,22 +72,22 @@ bool aiFeedbackProtects(AiFeedbackCase feedback) =>
 /// 卡片上的一句话保护说明。
 String aiFeedbackProtectionSummary(AiFeedbackCase feedback) {
   if (feedback.kind == AiFeedbackKind.good) {
-    return feedback.protectionEnabled ? '已锁定认可改法' : '保护已停用';
+    return feedback.protectionEnabled ? '已锁定认可改法' : 'Bảo vệ đã tắt';
   }
   if (feedback.kind == AiFeedbackKind.shouldNotChange) {
-    return feedback.protectionEnabled ? '已锁定原文' : '保护已停用';
+    return feedback.protectionEnabled ? '已锁定原文' : 'Bảo vệ đã tắt';
   }
   if (feedback.kind == AiFeedbackKind.wrongChange) {
-    return '不产生显示保护，保留为错误改法反例';
+    return 'Không tạo bảo vệ hiển thị, giữ làm ví dụ ngược của cách sửa sai';
   }
-  return '不产生显示保护，等待人工确认';
+  return 'Không tạo bảo vệ hiển thị, chờ xác nhận thủ công';
 }
 
 String aiFeedbackKindDescription(AiFeedbackKind kind) => switch (kind) {
-  AiFeedbackKind.good => '锁定这次认可的改法',
-  AiFeedbackKind.shouldNotChange => '锁定这段原文，不允许 AI 再改',
-  AiFeedbackKind.wrongChange => '记录这次改错的地方，不锁定显示',
-  AiFeedbackKind.missedChange => '记录 AI 漏掉的问题，不锁定显示',
+  AiFeedbackKind.good => 'Khóa cách sửa được công nhận lần này',
+  AiFeedbackKind.shouldNotChange => 'Khóa đoạn văn bản gốc này, không cho phép AI sửa nữa',
+  AiFeedbackKind.wrongChange => 'Ghi lại chỗ sửa sai lần này, không khóa hiển thị',
+  AiFeedbackKind.missedChange => 'Ghi lại vấn đề AI bỏ sót, không khóa hiển thị',
 };
 
 /// 反馈时间：同年只显示月日，跨年补年份。

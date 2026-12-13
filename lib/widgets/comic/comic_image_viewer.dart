@@ -36,9 +36,9 @@ class ComicImageViewer extends StatelessWidget {
         backgroundColor: palette.canvas,
         foregroundColor: palette.ink,
         elevation: 0,
-        title: Text('第 $pageNumber 页', style: TextStyle(color: palette.ink)),
+        title: Text('Trang $pageNumber', style: TextStyle(color: palette.ink)),
         leading: IconButton(
-          tooltip: '关闭大图',
+          tooltip: 'Đóng hình lớn',
           color: palette.ink,
           icon: const Icon(LucideIcons.x, size: 22),
           onPressed: () => Navigator.pop(context),

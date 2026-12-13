@@ -197,20 +197,20 @@ class _AiTrialPageState extends State<AiTrialPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('运行整章试验？'),
+        title: const Text('Chạy thử nghiệm toàn bộ chương?'),
         content: Text(
-          '将用${_selectedCandidateId == null ? '当前本书提示词' : '选中的候选提示词'}，'
-          '对 ${_trialChapters.length} 个章节发送完整原文请求，'
-          '并按 ${_trialCases.length} 条反馈评分。可能产生 API 费用，结果不会写入正式缓存。',
+          '将用${_selectedCandidateId == null ? 'Prompt của sách này' : 'Prompt ứng viên đã chọn'}，'
+          'Gửi yêu cầu nguyên văn đầy đủ cho ${_trialChapters.length} chương,'
+          'Và chấm điểm theo ${_trialCases.length} phản hồi. Có thể phát sinh phí API, kết quả sẽ không ghi vào bộ nhớ đệm chính thức.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('开始试验'),
+            child: const Text('Bắt đầu thử nghiệm'),
           ),
         ],
       ),
@@ -246,9 +246,9 @@ class _AiTrialPageState extends State<AiTrialPage> {
         );
       }
       await _load();
-      if (mounted) aiShowSnack(context, '试验完成');
+      if (mounted) aiShowSnack(context, 'Thử nghiệm hoàn tất');
     } catch (error) {
-      if (mounted) aiShowSnack(context, '试验失败：$error');
+      if (mounted) aiShowSnack(context, 'Thử nghiệm thất bại: $error');
     } finally {
       if (mounted) setState(() => _running = false);
     }
@@ -257,7 +257,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
   @override
   Widget build(BuildContext context) {
     return SettingsScaffold(
-      title: '试验结果',
+      title: 'Kết quả thử nghiệm',
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
@@ -275,7 +275,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              '试验记录读取失败',
+              'Đọc bản ghi thử nghiệm thất bại',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -310,25 +310,25 @@ class _AiTrialPageState extends State<AiTrialPage> {
         SettingsGroupCard(
           children: [
             SettingsRow(
-              title: '试验提示词',
+              title: 'Prompt thử nghiệm',
               value: _selectedCandidateId == null ? '当前生效' : '候选',
               onTap: _candidates.isEmpty
                   ? null
                   : () async {
                       final choice = await showAiChoiceDialog(
                         context,
-                        title: '选择试验提示词',
+                        title: 'Chọn prompt thử nghiệm',
                         options: [
                           (
                             key: '__current__',
-                            label: '当前生效（v${currentPrompt.promptId}）',
+                            label: 'Đang có hiệu lực (v${currentPrompt.promptId})',
                             selected: _selectedCandidateId == null,
                           ),
                           for (final candidate in _candidates)
                             (
                               key: candidate.candidateId,
                               label:
-                                  '候选 ${aiFormatDateTime(candidate.createdAt)}',
+                                  'Ứng viên ${aiFormatDateTime(candidate.createdAt)}',
                               selected:
                                   _selectedCandidateId == candidate.candidateId,
                             ),
@@ -344,7 +344,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
             ),
             if (_selectedCandidateId != null)
               SettingsRow(
-                title: '候选内容',
+                title: 'Nội dung ứng viên',
                 subtitle: _candidates
                     .firstWhere(
                       (candidate) =>
@@ -357,8 +357,8 @@ class _AiTrialPageState extends State<AiTrialPage> {
         const SizedBox(height: 12),
         if (_trials.isEmpty)
           AiInfoCard(
-            title: '还没有试验记录',
-            body: '运行一次试验后会显示在这里。',
+            title: 'Chưa có bản ghi thử nghiệm',
+            body: 'Sau khi chạy một lần thử nghiệm sẽ hiển thị tại đây.',
             icon: Icons.history_toggle_off,
           )
         else
@@ -388,7 +388,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
   Future<void> _rescore(AiTrialRecord trial) async {
     if (_running) return;
     if (_trialCases.isEmpty) {
-      aiShowSnack(context, '没有可用于评分的反馈');
+      aiShowSnack(context, 'Không có phản hồi nào dùng để chấm điểm');
       return;
     }
     setState(() => _running = true);
@@ -402,12 +402,12 @@ class _AiTrialPageState extends State<AiTrialPage> {
       if (mounted) {
         aiShowSnack(
           context,
-          '已用本机原始输出重新评分 ${result.rescored} 章'
-          '${result.skipped > 0 ? '，${result.skipped} 章缺少原始输出或正文已变' : ''}',
+          'Đã dùng đầu ra gốc trên máy chấm điểm lại ${result.rescored} chương'
+          '${result.skipped > 0 ? '，${result.skipped} chương thiếu đầu ra gốc hoặc nội dung đã đổi' : ''}',
         );
       }
     } catch (error) {
-      if (mounted) aiShowSnack(context, '重新评分失败：$error');
+      if (mounted) aiShowSnack(context, 'Chấm điểm lại thất bại: $error');
     } finally {
       if (mounted) setState(() => _running = false);
     }
@@ -436,12 +436,12 @@ class _AiTrialPageState extends State<AiTrialPage> {
     }
     final currency = AiSettingsStore.instance.global.costCurrency;
     final costText = requestCount == 0 || (costUnknown && costMicros == 0)
-        ? '未知'
+        ? 'Không xác định'
         : costUnknown
         ? '${aiFormatCostMicros(costMicros, currency)}，部分未知'
         : aiFormatCostMicros(costMicros, currency);
     final verdictText = verdicts.isEmpty
-        ? '没有逐条判定'
+        ? 'Chưa đánh giá từng mục'
         : verdicts.entries
               .map((entry) => '${entry.key.label} ${entry.value}')
               .join('，');
@@ -476,15 +476,15 @@ class _AiTrialPageState extends State<AiTrialPage> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: Text(
-            '章节 ${trial.chapterHashes.length} 条，已记录 ${results.length} 条，'
-            '反馈快照 ${trial.feedbackCaseRevisions.length} 条',
+            'Chương ${trial.chapterHashes.length} mục, đã ghi ${results.length} mục,'
+            'Ảnh chụp phản hồi ${trial.feedbackCaseRevisions.length} mục',
             style: TextStyle(fontSize: 12.5, height: 1.4, color: palette.muted),
           ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
           child: Text(
-            '请求 $requestCount 次，费用 $costText'
+            '$requestCount yêu cầu, chi phí $costText'
             '${verdictText.isEmpty ? '' : '。$verdictText'}',
             style: TextStyle(fontSize: 12.5, height: 1.45, color: palette.ink),
           ),
@@ -495,7 +495,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             child: Text(
-              '这轮试验没有结果记录，可能是请求失败或摘要已被清理。',
+              'Đợt thử nghiệm này không có bản ghi kết quả, có thể yêu cầu thất bại hoặc bản tóm tắt đã bị dọn dẹp.',
               style: TextStyle(fontSize: 12, height: 1.4, color: palette.muted),
             ),
           ),
@@ -517,7 +517,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
                 const SizedBox(height: 4),
                 if (result.perFeedback.isEmpty)
                   Text(
-                    '没有逐条判定。',
+                    'Chưa đánh giá từng mục.',
                     style: TextStyle(fontSize: 12, color: palette.muted),
                   )
                 else
@@ -556,7 +556,7 @@ class _AiTrialPageState extends State<AiTrialPage> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             child: OutlinedButton(
               onPressed: _running ? null : () => _rescore(trial),
-              child: const Text('用当前反馈离线重新评分'),
+              child: const Text('Chấm điểm lại offline bằng phản hồi hiện tại'),
             ),
           )
         else
@@ -569,29 +569,29 @@ class _AiTrialPageState extends State<AiTrialPage> {
     for (final chapter in _trialChapters) {
       if (chapter.chapterId == chapterId) return chapter.title;
     }
-    return '章节';
+    return 'Chương';
   }
 
   String _feedbackLabel(String feedbackId) {
     final index = _trialCases.indexWhere(
       (feedback) => feedback.feedbackId == feedbackId,
     );
-    if (index < 0) return '反馈';
+    if (index < 0) return 'Phản hồi';
     return '反馈 ${index + 1} · ${_trialCases[index].kind.label}';
   }
 
   static String _validationLabel(String status) => switch (status) {
-    'valid' => '已逐条判定',
-    'failed' => '未通过校验',
+    'valid' => 'Đã phán định từng mục',
+    'failed' => 'Chưa qua kiểm tra',
     _ => status,
   };
 
   static String _stateLabel(String state) => switch (state) {
-    'running' => '进行中',
-    'completed' || 'success' || 'done' => '已完成',
-    'failed' => '失败',
-    'interrupted' => '已中断',
-    'cancelled' => '已取消',
+    'running' => 'Đang tiến hành',
+    'completed' || 'success' || 'done' => 'Đã hoàn thành',
+    'failed' => 'Thất bại',
+    'interrupted' => 'Đã gián đoạn',
+    'cancelled' => 'Đã hủy',
     _ => state,
   };
 }

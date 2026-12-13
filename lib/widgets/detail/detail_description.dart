@@ -32,7 +32,7 @@ class DetailDescription extends StatefulWidget {
     super.key,
     required this.text,
     this.desktop = false,
-    this.title = '简介',
+    this.title = 'Giới thiệu',
     this.showHeader = true,
     this.card = false,
     this.expanded,
@@ -100,7 +100,7 @@ class _DetailDescriptionState extends State<DetailDescription> {
           mainAxisSize: MainAxisSize.min,
           children: [
             AppText(
-              _isExpanded ? '收起' : '展开全部',
+              _isExpanded ? 'Thu gọn' : 'Mở rộng tất cả',
               style: TextStyle(
                 color: classic ? palette.muted : scheme.onSurfaceVariant,
                 fontSize: widget.card ? 12.5 : 13,
@@ -155,7 +155,7 @@ class _DetailDescriptionState extends State<DetailDescription> {
           padding: EdgeInsets.symmetric(horizontal: horizontal),
           child: widget.text.isEmpty
               ? Text(
-                  '暂无简介',
+                  'Chưa có giới thiệu',
                   style: style.copyWith(
                     color: classic ? palette.muted : scheme.onSurfaceVariant,
                   ),

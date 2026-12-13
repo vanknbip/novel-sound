@@ -336,16 +336,16 @@ class TextReplacementEngine {
     final subscription = port.listen((message) {
       if (done.isCompleted) return;
       if (message is Map && message['ready'] == true) {
-        timer = Timer(budget, () => fail(const FormatException('替换规则执行超时')));
+        timer = Timer(budget, () => fail(const FormatException('Thực thi quy tắc thay thế hết thời gian chờ')));
       } else if (message is Map && message['error'] is String) {
         fail(FormatException(message['error'] as String));
       } else if (message is Map && message.containsKey('result')) {
         done.complete(message['result']);
       } else {
-        fail(const FormatException('替换任务异常退出'));
+        fail(const FormatException('Tác vụ thay thế thoát bất thường'));
       }
     });
-    cancellation?._onCancel = () => fail(const FormatException('替换任务已取消'));
+    cancellation?._onCancel = () => fail(const FormatException('Tác vụ thay thế đã hủy'));
     try {
       worker = await Isolate.spawn(
         _replacementWorker,
@@ -354,7 +354,7 @@ class TextReplacementEngine {
         onExit: port.sendPort,
       );
       if (cancellation?.cancelled == true) {
-        fail(const FormatException('替换任务已取消'));
+        fail(const FormatException('Tác vụ thay thế đã hủy'));
       }
       return await done.future;
     } finally {
@@ -396,7 +396,7 @@ RegExp? _compile(TextReplacementRule rule) {
     if (flags.contains('s')) dotAll = true;
     source = source.substring(flagMatch.end);
     if (source.isEmpty) {
-      throw const FormatException('匹配内容不能为空');
+      throw const FormatException('Nội dung khớp không được trống');
     }
   }
   final regex = RegExp(
@@ -428,7 +428,7 @@ String _expandTemplate(
   final out = StringBuffer();
   void append(String value) {
     if (maxLength != null && out.length + value.length > maxLength) {
-      throw const FormatException('替换结果超过大小限制');
+      throw const FormatException('Kết quả thay thế vượt quá giới hạn kích thước');
     }
     out.write(value);
   }
@@ -439,7 +439,7 @@ String _expandTemplate(
       append(ch);
       continue;
     }
-    if (++i >= template.length) throw const FormatException(r'美元符请写为 $$');
+    if (++i >= template.length) throw const FormatException(r'Ký tự đô la vui lòng viết là $$');
     if (template[i] == r'$') {
       append(r'$');
       continue;
@@ -452,7 +452,7 @@ String _expandTemplate(
       number = number * 10 + next;
       i++;
     }
-    if (number > groups) throw const FormatException('替换模板引用了不存在的捕获组');
+    if (number > groups) throw const FormatException('Mẫu thay thế tham chiếu nhóm bắt không tồn tại');
     append(group(number));
   }
   return out.toString();
@@ -487,7 +487,7 @@ final _lineBreakPattern = RegExp(r'[\r\n\u0085\u2028\u2029]');
             maxLength: maxOut < 0 ? 0 : maxOut,
           );
     if (!allowLineBreaks && _lineBreakPattern.hasMatch(replacement)) {
-      throw const FormatException('替换结果不能包含换行');
+      throw const FormatException('Kết quả thay thế không thể chứa xuống dòng');
     }
     final projectedGrowth =
         (buffer.length +
@@ -496,7 +496,7 @@ final _lineBreakPattern = RegExp(r'[\r\n\u0085\u2028\u2029]');
             (text.length - match.end)) -
         text.length;
     if (projectedGrowth > remainingBudget || ++currentEdits > 200000) {
-      throw const FormatException('替换结果超过大小限制');
+      throw const FormatException('Kết quả thay thế vượt quá giới hạn kích thước');
     }
     buffer.write(text.substring(cursor, match.start));
     final start = buffer.length;
@@ -814,7 +814,7 @@ void _replacementWorker(
     });
   } catch (error) {
     port.send({
-      'error': error is FormatException ? error.message : '替换规则无效：$error',
+      'error': error is FormatException ? error.message : 'Quy tắc thay thế không hợp lệ: $error',
     });
   }
 }

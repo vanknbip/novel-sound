@@ -212,11 +212,11 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
 
     if (detail == null) {
       final message = failure == null
-          ? '暂时无法确认这篇短篇的阅读范围。'
+          ? 'Tạm thời không thể xác nhận phạm vi đọc của truyện ngắn này.'
           : userFacingError(failure);
       await _showScopeNotice(
-        title: '暂时无法打开',
-        message: '$message\n\n可前往官方阅读，完整范围以官方页面为准。',
+        title: 'Tạm thời không thể mở',
+        message: '$message\n\nCó thể đến trang chính thức để đọc, phạm vi đầy đủ lấy trang chính thức làm chuẩn.',
         item: item,
         detail: null,
         allowRelatedBook: false,
@@ -232,10 +232,10 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
         detail.relatedChapterId.isNotEmpty;
     if (!matches) {
       await _showScopeNotice(
-        title: '关联信息不一致',
+        title: 'Thông tin liên kết không nhất quán',
         message:
-            '详情返回的短篇、书籍或章节与列表不一致，暂不打开关联书籍。'
-            '你仍可前往官方页面查看。',
+            'Truyện ngắn, sách hoặc chương do chi tiết trả về không khớp với danh sách, tạm thời không mở sách liên quan.'
+            'Bạn vẫn có thể tới trang chính thức để xem.',
         item: item,
         detail: detail,
         allowRelatedBook: false,
@@ -248,12 +248,12 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
         if (detail.isTruncated) {
           final remaining = detail.truncatedWordCount ?? 0;
           await _showScopeNotice(
-            title: '当前提供试读',
+            title: 'Hiện cung cấp đọc thử',
             message: remaining > 0
-                ? '当前仅提供试读内容，剩余 $remaining 字未返回。'
-                      '完整阅读以官方开放范围为准。'
-                : '当前仅提供试读内容，正文仍有部分未返回。'
-                      '完整阅读以官方开放范围为准。',
+                ? 'Hiện chỉ cung cấp nội dung đọc thử, còn $remaining ký tự chưa trả về.'
+                      'Việc đọc đầy đủ theo phạm vi mở chính thức.'
+                : 'Hiện chỉ cung cấp nội dung đọc thử, nội dung vẫn còn một phần chưa trả về.'
+                      'Việc đọc đầy đủ theo phạm vi mở chính thức.',
             item: item,
             detail: detail,
             allowRelatedBook: true,
@@ -263,26 +263,26 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
         }
       case UgcStoryAvailability.restricted:
         await _showScopeNotice(
-          title: '内容受发布权限限制',
-          message: '这篇短篇的访问范围受限。可查看关联书籍，或前往官方阅读。',
+          title: 'Nội dung bị giới hạn bởi quyền xuất bản',
+          message: 'Phạm vi truy cập truyện ngắn này bị hạn chế. Có thể xem sách liên quan, hoặc đến đọc chính thức.',
           item: item,
           detail: detail,
           allowRelatedBook: true,
         );
       case UgcStoryAvailability.unavailable:
         await _showScopeNotice(
-          title: '当前内容不可用',
-          message: '这篇短篇的访问状态受限。关联书籍仍按现有详情、书架与阅读流程打开。',
+          title: 'Nội dung hiện tại không khả dụng',
+          message: 'Trạng thái truy cập truyện ngắn này bị hạn chế. Sách liên quan vẫn mở theo chi tiết, kệ sách và quy trình đọc hiện có.',
           item: item,
           detail: detail,
           allowRelatedBook: true,
         );
       case UgcStoryAvailability.unknown:
         await _showScopeNotice(
-          title: '阅读范围待确认',
+          title: 'Phạm vi đọc chờ xác nhận',
           message:
-              '暂时无法确认这篇短篇的完整可读范围。'
-              '可查看关联书籍，或前往官方阅读。',
+              'Tạm thời không thể xác nhận phạm vi đọc đầy đủ của truyện ngắn này.'
+              'Có thể xem sách liên quan, hoặc đến đọc chính thức.',
           item: item,
           detail: detail,
           allowRelatedBook: true,
@@ -308,13 +308,13 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
             TextButton(
               onPressed: () =>
                   Navigator.of(dialogContext).pop(_StoryOpenAction.official),
-              child: const Text('官方阅读'),
+              child: const Text('Đọc chính thức'),
             ),
           if (allowRelatedBook)
             FilledButton(
               onPressed: () =>
                   Navigator.of(dialogContext).pop(_StoryOpenAction.relatedBook),
-              child: const Text('查看关联书籍'),
+              child: const Text('Xem sách liên quan'),
             ),
         ],
       ),
@@ -396,19 +396,19 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
       final Widget body;
       if (state.isLoading || state.isLoadMore) {
         body = classic
-            ? const ClassicHomeFeedLoading(message: '正在加载短篇')
-            : const HomeFeedLoading(message: '正在加载短篇');
+            ? const ClassicHomeFeedLoading(message: 'Đang tải truyện ngắn')
+            : const HomeFeedLoading(message: 'Đang tải truyện ngắn');
       } else if (state.error != null) {
         body = classic
             ? ClassicHomeFeedError(
-                headline: '短篇还在路上',
-                message: '暂时无法加载短篇，稍后再试一次。',
+                headline: 'Truyện ngắn đang trên đường tới',
+                message: 'Tạm thời không thể tải truyện ngắn, lát nữa thử lại.',
                 detail: state.error!,
                 onRetry: _retry,
               )
             : HomeFeedError(
-                headline: '短篇还在路上',
-                message: '暂时无法加载短篇，稍后再试一次。',
+                headline: 'Truyện ngắn đang trên đường tới',
+                message: 'Tạm thời không thể tải truyện ngắn, lát nữa thử lại.',
                 detail: state.error!,
                 onRetry: _retry,
               );
@@ -416,15 +416,15 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
         final canContinue = state.hasMore;
         body = classic
             ? ClassicHomeFeedEmpty(
-                title: '暂无短篇',
-                message: canContinue ? '已检查多页，暂时没有可显示的短篇' : '稍后刷新，看看新到的故事',
-                actionLabel: canContinue ? '继续加载短篇' : '刷新短篇',
+                title: 'Chưa có truyện ngắn',
+                message: canContinue ? 'Đã kiểm tra nhiều trang, tạm thời không có truyện ngắn có thể hiển thị' : 'Làm mới sau, xem những câu chuyện mới đến',
+                actionLabel: canContinue ? 'Tiếp tục tải truyện ngắn' : 'Làm mới truyện ngắn',
                 onRefresh: canContinue ? _continueEmptyLoadMore : _refresh,
               )
             : HomeFeedEmpty(
-                title: '暂无短篇',
-                message: canContinue ? '已检查多页，暂时没有可显示的短篇' : '稍后刷新，看看新到的故事',
-                actionLabel: canContinue ? '继续加载短篇' : '刷新短篇',
+                title: 'Chưa có truyện ngắn',
+                message: canContinue ? 'Đã kiểm tra nhiều trang, tạm thời không có truyện ngắn có thể hiển thị' : 'Làm mới sau, xem những câu chuyện mới đến',
+                actionLabel: canContinue ? 'Tiếp tục tải truyện ngắn' : 'Làm mới truyện ngắn',
                 onRefresh: canContinue ? _continueEmptyLoadMore : _refresh,
               );
       }
@@ -471,7 +471,7 @@ class _UgcStoryFeedState extends ConsumerState<UgcStoryFeed> {
         child: Center(
           child: TextButton(
             onPressed: _continueEmptyLoadMore,
-            child: const Text('继续加载短篇'),
+            child: const Text('Tiếp tục tải truyện ngắn'),
           ),
         ),
       );
@@ -521,7 +521,7 @@ class _UgcFeedHeading extends StatelessWidget {
     return Row(
       children: [
         Text(
-          '今日短篇',
+          'Truyện ngắn hôm nay',
           style: TextStyle(
             fontSize: classic ? 18 : 16,
             height: 1.2,
@@ -533,7 +533,7 @@ class _UgcFeedHeading extends StatelessWidget {
         Expanded(child: Container(height: 1, color: palette.line)),
         const SizedBox(width: 10),
         Text(
-          '$count 篇',
+          '$count bài',
           style: TextStyle(fontSize: 12, height: 1.2, color: palette.muted),
         ),
       ],
@@ -558,7 +558,7 @@ class _UgcStoryCard extends StatelessWidget {
     final palette = HomePalette.of(context);
     final tokens = AppStyleTokens.of(context);
     final radius = BorderRadius.circular(tokens.isClassic ? 14 : 16);
-    final title = item.title.trim().isEmpty ? '未命名短篇' : item.title.trim();
+    final title = item.title.trim().isEmpty ? 'Truyện ngắn chưa đặt tên' : item.title.trim();
     final summary = item.summary.replaceAll(RegExp(r'\s+'), ' ').trim();
     final author = item.author.trim();
     final imageWidth = (MediaQuery.sizeOf(context).width * 0.24).clamp(
@@ -570,7 +570,7 @@ class _UgcStoryCard extends StatelessWidget {
     return HomePressable(
       onTap: onOpen,
       borderRadius: radius,
-      semanticLabel: author.isEmpty ? '$title，短篇' : '$title，作者 $author，短篇',
+      semanticLabel: author.isEmpty ? '$title, truyện ngắn' : '$title, tác giả $author, truyện ngắn',
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: palette.surface,
@@ -613,7 +613,7 @@ class _UgcStoryCard extends StatelessWidget {
                             border: Border.all(color: palette.line),
                           ),
                           child: Text(
-                            '短篇',
+                            'Truyện ngắn',
                             style: TextStyle(
                               fontSize: 10,
                               height: 1.1,
@@ -687,7 +687,7 @@ class _UgcStoryCard extends StatelessWidget {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            busy ? '正在确认内容范围' : '查看试读与关联书籍',
+                            busy ? 'Đang xác nhận phạm vi nội dung' : 'Xem đọc thử và sách liên quan',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -740,7 +740,7 @@ class _UgcStoryCover extends StatelessWidget {
         child: Align(
           alignment: Alignment.bottomLeft,
           child: Text(
-            item.title.trim().isEmpty ? '短篇' : item.title.trim(),
+            item.title.trim().isEmpty ? 'Truyện ngắn' : item.title.trim(),
             maxLines: 4,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(

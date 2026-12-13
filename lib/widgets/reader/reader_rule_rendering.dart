@@ -212,7 +212,7 @@ List<Map<String, dynamic>> resolveReaderRuleDecorations(
     if (image != null) {
       imageUrl = assetUrlResolver?.call(imagePath);
       if (imageUrl == null || imageUrl.isEmpty) {
-        throw StateError('规则背景图片缺少原书资源地址');
+        throw StateError('Ảnh nền quy tắc thiếu địa chỉ tài nguyên sách gốc');
       }
     }
     result.add(

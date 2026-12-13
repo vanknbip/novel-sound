@@ -88,18 +88,18 @@ class _AiUsagePageState extends State<AiUsagePage> {
   Future<void> _clearLedger() async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '清理历史账本？',
-      message: '只会删除请求记录、运行记录和用量聚合，不会删除正式校对缓存、反馈、保护或提示词。',
-      confirmLabel: '清理账本',
+      title: 'Dọn sổ lịch sử?',
+      message: 'Chỉ xóa bản ghi yêu cầu, bản ghi chạy và tổng hợp mức sử dụng, không xóa cache hiệu đính chính thức, phản hồi, bảo vệ hay prompt.',
+      confirmLabel: 'Dọn sổ ghi chép',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
     try {
       await AiStore.instance.clearLedgers();
       await _load();
-      if (mounted) aiShowSnack(context, '历史账本已清理');
+      if (mounted) aiShowSnack(context, 'Sổ ghi lịch sử đã được xóa');
     } catch (error) {
-      if (mounted) aiShowSnack(context, '清理失败：$error');
+      if (mounted) aiShowSnack(context, 'Dọn dẹp thất bại: $error');
     }
   }
 
@@ -124,7 +124,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              '用量读取失败',
+              'Đọc mức dùng thất bại',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -169,7 +169,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
     final estimatedCost = summary?['estimatedCostMicros'] as int? ?? 0;
     final unknownRequests = summary?['unknownUsageCount'] as int? ?? 0;
     final costText = estimatedCost == 0 && unknownRequests > 0
-        ? '未知'
+        ? 'Không xác định'
         : unknownRequests > 0
         ? '${aiFormatCostMicros(estimatedCost, currency)}，另有 $unknownRequests 次未知'
         : aiFormatCostMicros(estimatedCost, currency);
@@ -194,18 +194,18 @@ class _AiUsagePageState extends State<AiUsagePage> {
           unknownUsage: unknownUsage,
         ),
         const SizedBox(height: 16),
-        const SettingsSectionHeader(title: '用量汇总'),
+        const SettingsSectionHeader(title: 'Tổng hợp mức dùng'),
         const SizedBox(height: 8),
         SettingsGroupCard(
           children: [
             SettingsRow(
               icon: Icons.cloud_upload_outlined,
-              title: 'API 请求',
+              title: 'Yêu cầu API',
               value: '${summary?['requestCount'] ?? 0} 次',
             ),
             SettingsRow(
               icon: Icons.task_alt,
-              title: '校对任务',
+              title: 'Tác vụ hiệu đính',
               value: '${summary?['runCount'] ?? 0} 个',
             ),
             SettingsRow(
@@ -218,18 +218,18 @@ class _AiUsagePageState extends State<AiUsagePage> {
             ),
             SettingsRow(
               icon: Icons.help_outline,
-              title: '未知用量',
+              title: 'Mức dùng không xác định',
               value: '${summary?['unknownUsageCount'] ?? 0} 次',
             ),
             SettingsRow(
               icon: Icons.payments_outlined,
-              title: '预估费用',
+              title: 'Chi phí ước tính',
               value: costText,
             ),
           ],
         ),
         const SizedBox(height: 16),
-        const SettingsSectionHeader(title: '最近请求'),
+        const SettingsSectionHeader(title: 'Yêu cầu gần đây'),
         const SizedBox(height: 8),
         SettingsGroupCard(
           children: [
@@ -237,7 +237,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  '还没有请求记录。',
+                  'Chưa có bản ghi yêu cầu.',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.4,
@@ -252,10 +252,10 @@ class _AiUsagePageState extends State<AiUsagePage> {
                       '${aiFormatDateTime(request.startedAt)}，'
                       '${_purposeLabel(request)}',
                   subtitle:
-                      '${request.model.isEmpty ? '未知模型' : request.model}，'
-                      '${request.usage.hasAnyKnown ? '${aiFormatTokens(request.usage.totalTokens ?? request.usage.knownTokenSum)} tokens' : '用量未知'}'
-                      '，用时 ${_formatDuration(request.latencyMs)}'
-                      '${request.errorCode == null ? '' : '，错误 ${request.errorCode}'}',
+                      '${request.model.isEmpty ? 'Mô hình không rõ' : request.model},'
+                      '${request.usage.hasAnyKnown ? '${aiFormatTokens(request.usage.totalTokens ?? request.usage.knownTokenSum)} tokens' : 'Lượng dùng không rõ'}'
+                      ', mất ${_formatDuration(request.latencyMs)}'
+                      '${request.errorCode == null ? '' : '，lỗi ${request.errorCode}'}',
                 ),
           ],
         ),
@@ -264,7 +264,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
           children: [
             SettingsRow(
               icon: Icons.delete_sweep_outlined,
-              title: '清理历史账本',
+              title: 'Dọn sổ lịch sử',
               onTap: _clearLedger,
             ),
           ],
@@ -298,7 +298,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 2),
           child: Text(
-            '今日',
+            'Hôm nay',
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -315,7 +315,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
         ),
         _progressBlock(
           palette,
-          label: '请求',
+          label: 'Yêu cầu',
           used: '$dailyRequests',
           limit: '$dailyRequestLimit',
           ratio: dailyRequestLimit <= 0 ? 0 : dailyRequests / dailyRequestLimit,
@@ -332,7 +332,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 2),
             child: Text(
-              '本书',
+              'Cuốn sách này',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -349,7 +349,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
           ),
           _progressBlock(
             palette,
-            label: '请求',
+            label: 'Yêu cầu',
             used: '$bookRequests',
             limit: '$bookRequestLimit',
             ratio: bookRequestLimit <= 0 ? 0 : bookRequests / bookRequestLimit,
@@ -366,7 +366,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: Text(
-              '今日有 $unknownUsage 次请求未返回用量，费用可能更高。',
+              'Hôm nay có $unknownUsage yêu cầu không trả về lượng dùng, chi phí có thể cao hơn.',
               style: TextStyle(fontSize: 12, height: 1.4, color: palette.muted),
             ),
           )
@@ -430,12 +430,12 @@ class _AiUsagePageState extends State<AiUsagePage> {
     required bool unknown,
   }) {
     final usedText = unknown && used == 0
-        ? '未知'
+        ? 'Không xác định'
         : unknown
         ? '${aiFormatCostMicros(used, currency)}，部分未知'
         : aiFormatCostMicros(used, currency);
     final limitText = limit == null
-        ? '未配置上限'
+        ? 'Chưa cấu hình giới hạn'
         : aiFormatCostMicros((limit * 1000000).round(), currency);
     final ratio = limit == null || limit <= 0 ? 0.0 : used / (limit * 1000000);
     return Padding(
@@ -447,7 +447,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
             children: [
               Expanded(
                 child: Text(
-                  '预估费用',
+                  'Chi phí ước tính',
                   style: TextStyle(fontSize: 13, color: palette.ink),
                 ),
               ),
@@ -483,7 +483,7 @@ class _AiUsagePageState extends State<AiUsagePage> {
     if (milliseconds < 1000) return '$milliseconds ms';
     if (milliseconds < 60000) {
       final seconds = milliseconds / 1000;
-      return '${seconds.toStringAsFixed(seconds < 10 ? 1 : 0)} 秒';
+      return '${seconds.toStringAsFixed(seconds < 10 ? 1 : 0)} giây';
     }
     final minutes = milliseconds ~/ 60000;
     final seconds = (milliseconds % 60000) ~/ 1000;
@@ -494,23 +494,23 @@ class _AiUsagePageState extends State<AiUsagePage> {
     final kind = _runKinds[request.runId];
     if (kind != null) {
       return switch (kind) {
-        AiRunKind.formalFirst => '正式校对',
+        AiRunKind.formalFirst => 'Hiệu đính chính thức',
         AiRunKind.formalRefresh => '重新校对',
-        AiRunKind.formalPrefetch => '预校对',
-        AiRunKind.trial => '提示词试验',
-        AiRunKind.promptOptimize => '提示词优化',
-        AiRunKind.probe => '连接测试',
-        AiRunKind.readerCharacters => '人物卡提取',
-        AiRunKind.readerScene => '场景插图',
-        AiRunKind.readerReadAloud => 'AI 朗读',
-        AiRunKind.recovered => '崩溃恢复',
+        AiRunKind.formalPrefetch => 'Hiệu đính trước',
+        AiRunKind.trial => 'Thử nghiệm prompt',
+        AiRunKind.promptOptimize => 'Tối ưu prompt',
+        AiRunKind.probe => 'Kiểm tra kết nối',
+        AiRunKind.readerCharacters => 'Trích xuất thẻ nhân vật',
+        AiRunKind.readerScene => 'Hình minh họa cảnh',
+        AiRunKind.readerReadAloud => 'Đọc thành tiếng AI',
+        AiRunKind.recovered => 'Khôi phục sau sự cố',
       };
     }
     return switch (request.reason) {
-      'first' => '正式校对',
-      'content_repair' => '内容纠错',
-      'crash_recovered' => '崩溃恢复（用量未知）',
-      _ => 'API 请求',
+      'first' => 'Hiệu đính chính thức',
+      'content_repair' => 'Sửa lỗi nội dung',
+      'crash_recovered' => 'Khôi phục sau sự cố (lượng dùng chưa rõ)',
+      _ => 'Yêu cầu API',
     };
   }
 }

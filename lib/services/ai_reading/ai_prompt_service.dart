@@ -97,35 +97,35 @@ class AiPromptService {
   }) async {
     final effective = _settings.resolve(bookId);
     if (!effective.enabled) {
-      throw const AiNetworkException('AI_DISABLED', 'AI 阅读优化未开启');
+      throw const AiNetworkException('AI_DISABLED', 'Tối ưu đọc AI chưa bật');
     }
     if (_settings.device.deviceDisabled) {
-      throw const AiNetworkException('DEVICE_DISABLED', '本机已停用 AI 请求');
+      throw const AiNetworkException('DEVICE_DISABLED', 'Máy này đã tắt yêu cầu AI');
     }
     if (!_settings.device.cloudConsent) {
-      throw const AiNetworkException('NO_CONSENT', '还没有同意云端正文传输');
+      throw const AiNetworkException('NO_CONSENT', 'Chưa đồng ý truyền nội dung lên đám mây');
     }
     final budget = await AiBudgetService.instance.check(
       bookId: bookId,
       automatic: false,
     );
     if (budget.needsConfirmation) {
-      throw AiNetworkException('BUDGET_EXCEEDED', budget.reason ?? '本次请求将超出预算');
+      throw AiNetworkException('BUDGET_EXCEEDED', budget.reason ?? 'Yêu cầu lần này sẽ vượt ngân sách');
     }
     if (!budget.allowed) {
       throw AiNetworkException(
         budget.code ?? 'BUDGET_EXCEEDED',
-        budget.reason ?? '预算已用完',
+        budget.reason ?? 'Ngân sách đã dùng hết',
       );
     }
     final provider = _settings.provider(effective.providerId);
     final model = effective.modelId;
     if (provider == null || model == null) {
-      throw const AiNetworkException('PROVIDER_MISSING', '还没有选择提供商和模型');
+      throw const AiNetworkException('PROVIDER_MISSING', 'Chưa chọn nhà cung cấp và mô hình');
     }
     final key = await _credentials.read(provider.credentialRef);
     if (key == null) {
-      throw const AiNetworkException('MISSING_KEY', '还没有填写 API Key');
+      throw const AiNetworkException('MISSING_KEY', 'Chưa nhập API Key');
     }
     final foreground = await AiRequestForeground.acquire();
     try {
@@ -144,16 +144,16 @@ class AiPromptService {
       if (reservation == null) {
         throw AiNetworkException(
           reserved.code ?? 'BUDGET_EXCEEDED',
-          reserved.reason ?? '预算已用完',
+          reserved.reason ?? 'Ngân sách đã dùng hết',
         );
       }
       final samples = feedback
           .take(30)
           .map((f) {
-            return '类型：${f.kind.label}\n'
-                '原文：${f.anchor.sourceText}\n'
-                '期望：${f.assertion.expectedText ?? f.assertion.type}\n'
-                '说明：${f.comment}';
+            return 'Loại: ${f.kind.label}\n'
+                'Nguyên văn: ${f.anchor.sourceText}\n'
+                'Kỳ vọng: ${f.assertion.expectedText ?? f.assertion.type}\n'
+                'Mô tả: ${f.comment}';
           })
           .join('\n\n');
       final rateProfile = _settings.rateFor(provider.id, model);
@@ -198,13 +198,13 @@ class AiPromptService {
             {
               'role': 'system',
               'content':
-                  '你是中文小说校对提示词编辑。只输出修订后的完整提示词，不要解释，不要 Markdown。'
-                  '保留原有保守校对原则，不得放宽为文学润色。',
+                  'Bạn là biên tập viên prompt hiệu đính truyện Trung Quốc. Chỉ xuất prompt đầy đủ sau khi sửa, không giải thích, không Markdown.'
+                  'Giữ nguyên nguyên tắc hiệu đính thận trọng ban đầu, không được nới lỏng thành trau chuốt văn học.',
             },
             {
               'role': 'user',
               'content':
-                  '当前提示词：\n${_settings.resolvedPrompt(bookId).text}\n\n'
+                  'Prompt hiện tại:\n${_settings.resolvedPrompt(bookId).text}\n\n'
                   '用户反馈样本：\n$samples\n\n'
                   '${instruction ?? '请根据这些反馈收紧提示词，减少误改，并补充容易漏掉的同类错误。'}',
             },
@@ -306,7 +306,7 @@ class AiPromptService {
       );
       final body = response.content.trim();
       if (body.isEmpty) {
-        throw const AiNetworkException('RESPONSE_EMPTY', '候选提示词为空');
+        throw const AiNetworkException('RESPONSE_EMPTY', 'Prompt ứng viên trống');
       }
       final candidate = await createDraft(
         bookId: bookId,
@@ -364,13 +364,13 @@ class AiPromptService {
   AiNetworkException? _liveGate(String bookId) {
     final live = _settings.resolve(bookId);
     if (!live.enabled) {
-      return const AiNetworkException('AI_DISABLED', 'AI 阅读优化未开启');
+      return const AiNetworkException('AI_DISABLED', 'Tối ưu đọc AI chưa bật');
     }
     if (_settings.device.deviceDisabled) {
-      return const AiNetworkException('DEVICE_DISABLED', '本机已停用 AI 请求');
+      return const AiNetworkException('DEVICE_DISABLED', 'Máy này đã tắt yêu cầu AI');
     }
     if (!_settings.device.cloudConsent) {
-      return const AiNetworkException('NO_CONSENT', '还没有同意云端正文传输');
+      return const AiNetworkException('NO_CONSENT', 'Chưa đồng ý truyền nội dung lên đám mây');
     }
     return null;
   }

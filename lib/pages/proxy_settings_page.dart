@@ -11,7 +11,7 @@ class ProxySettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SettingsArchivePage(
-    title: '代理设置',
+    title: 'Cài đặt proxy',
     code: 'SYSTEM / NETWORK PROXY',
     child: ListView(
       padding: featurePadding(context),

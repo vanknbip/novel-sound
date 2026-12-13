@@ -307,7 +307,7 @@ class MediaItem {
           _firstString(bd, ['title', 'name', 'raw_book_name', 'book_name']) ??
           _firstString(item, ['book_name']) ??
           _firstString(item, ['cell_name']) ??
-          '未知',
+          'Không xác định',
       cover:
           _firstString(item, [
             'series_cover',
@@ -868,7 +868,7 @@ class Episode {
 
   factory Episode.fromRaw(Map<String, dynamic> m, {int index = 0}) => Episode(
     itemId: _entryId(m),
-    title: _entryTitle(m, index: index, fallbackPrefix: '第', suffix: '集'),
+    title: _entryTitle(m, index: index, fallbackPrefix: 'Thứ', suffix: '集'),
     index: _asInt(m['index'] ?? m['episode_index'] ?? m['episode_no']) ?? index,
     durationSeconds: _asInt(m['duration'] ?? m['duration_seconds']) ?? 0,
     // 官方字段名（`EpisodeInfo.java` 的 @SerializedName）：
@@ -900,7 +900,7 @@ class Episode {
   Chapter toChapter() => Chapter(
     itemId: itemId,
     title: title,
-    volumeName: '剧集',
+    volumeName: 'Tập phim',
     trailer: trailer,
     highlight: highlight,
     disabled: disabled,
@@ -1088,7 +1088,7 @@ List<SearchTab> parseSearchTabs(Map<String, dynamic> payload, {int? tabType}) {
   if (tabs is! List) return [];
 
   final requestedTitle = const {
-    1: '综合',
+    1: 'Tổng hợp',
     3: '书籍',
     11: '短剧',
     8: '漫画',
@@ -1419,7 +1419,7 @@ String _entryId(Map<String, dynamic> m) {
 String _entryTitle(
   Map<String, dynamic> m, {
   int? index,
-  String fallbackPrefix = '第',
+  String fallbackPrefix = 'Thứ',
   String suffix = '章',
 }) {
   for (final key in [

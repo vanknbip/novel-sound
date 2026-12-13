@@ -165,7 +165,7 @@ class SyncSnapshot {
 
   static void validateKey(String key, Map<String, dynamic>? value) {
     final parts = key.split('|');
-    if (parts.isEmpty) throw const FormatException('同步记录标识无效');
+    if (parts.isEmpty) throw const FormatException('Mã định danh bản ghi đồng bộ không hợp lệ');
     final tag = parts[0];
     if (tag == 's' || tag == 'h' || tag == 'w') {
       if (parts.length != 3 ||
@@ -173,49 +173,49 @@ class SyncSnapshot {
           (tag == 'w'
               ? !_idPattern.hasMatch(parts[1])
               : !_kinds.contains(parts[1]))) {
-        throw const FormatException('同步记录标识无效');
+        throw const FormatException('Mã định danh bản ghi đồng bộ không hợp lệ');
       }
       if (value == null) return;
       if (tag == 'w') {
         final at = value['at'];
         if (at is! int || at < 0 || at > 8640000000000000) {
-          throw const FormatException('已看记录时间无效');
+          throw const FormatException('Thời gian bản ghi đã xem không hợp lệ');
         }
       } else if (value['kind'] != parts[1] ||
           (tag == 's' ? value['seriesId'] ?? value['id'] : value['id']) !=
               parts[2]) {
-        throw const FormatException('同步记录内容与标识不一致');
+        throw const FormatException('Nội dung và mã định danh bản ghi đồng bộ không nhất quán');
       }
       return;
     }
 
     if (parts.length != 2 || parts[1].isEmpty) {
-      throw const FormatException('同步记录标识无效');
+      throw const FormatException('Mã định danh bản ghi đồng bộ không hợp lệ');
     }
     final id = parts[1];
     switch (tag) {
       case 'rt':
         if (!_rtIdPattern.hasMatch(id) ||
             !ReadingStatsBackup.isPortableId(id)) {
-          throw const FormatException('阅读统计同步标识无效');
+          throw const FormatException('Dấu hiệu đồng bộ thống kê đọc không hợp lệ');
         }
       case 'gp':
         if (id.length > 80 || id.startsWith('_')) {
-          throw const FormatException('分组同步标识无效');
+          throw const FormatException('Định danh đồng bộ nhóm không hợp lệ');
         }
       case 'ga':
         if (ShelfIdentity.parseContentKey(id) == null) {
-          throw const FormatException('分组归属同步标识无效');
+          throw const FormatException('Định danh đồng bộ thuộc nhóm không hợp lệ');
         }
       case 'bm':
       case 'up':
       case 'ur':
         if (!_hex64Pattern.hasMatch(id)) {
-          throw const FormatException('阅读标记同步标识无效');
+          throw const FormatException('Dấu hiệu đồng bộ dấu đọc không hợp lệ');
         }
       case 'tr':
         if (!_ruleOrPkgIdPattern.hasMatch(id)) {
-          throw const FormatException('替换规则同步标识无效');
+          throw const FormatException('Định danh đồng bộ quy tắc thay thế không hợp lệ');
         }
       case 'trm':
         if (id != 'enabled') throw const FormatException('替换规则状态标识无效');
@@ -223,14 +223,14 @@ class SyncSnapshot {
         if (id != 'meta') throw const FormatException('主题设置同步标识无效');
       case 'thp':
         if (!_ruleOrPkgIdPattern.hasMatch(id)) {
-          throw const FormatException('主题包同步标识无效');
+          throw const FormatException('Mã định danh đồng bộ gói chủ đề giao diện không hợp lệ');
         }
       case 'st':
         if (!portableSettingsAllowlist.contains(id)) {
-          throw const FormatException('设置项同步标识无效');
+          throw const FormatException('Định danh đồng bộ mục cài đặt không hợp lệ');
         }
       default:
-        throw const FormatException('同步记录标识无效');
+        throw const FormatException('Mã định danh bản ghi đồng bộ không hợp lệ');
     }
   }
 

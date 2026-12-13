@@ -129,11 +129,11 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
     if (_deleting.contains(entry.key)) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '删除《${entry.item.title}》的缓存',
+      title: 'Xóa cache của 《${entry.item.title}》',
       message: entry.item.kind == 'book'
-          ? '只清理缓存正文与目录，阅读历史和排版设置会保留。'
-          : '已下载的 ${entry.progress}会从设备删除，联网后可重新缓存。${entry.toneId == null ? '' : '只删除当前音色的音频，章节正文缓存不受影响。'}',
-      confirmLabel: '删除',
+          ? 'Chỉ dọn nội dung và mục lục đã cache, lịch sử đọc và cài đặt dàn trang sẽ được giữ lại.'
+          : '已下载的 ${entry.progress}会从设备删除，联网后可重新缓存。${entry.toneId == null ? '' : 'Chỉ xoá audio của giọng hiện tại, cache nội dung chương không bị ảnh hưởng.'}',
+      confirmLabel: 'Xóa',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -142,7 +142,7 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
       await widget.library.remove(entry);
       await _reload();
     } catch (_) {
-      _message('清理失败，请重试');
+      _message('Dọn dẹp thất bại, vui lòng thử lại');
     } finally {
       if (mounted) setState(() => _deleting.remove(entry.key));
     }
@@ -158,7 +158,7 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
       setState(() => _snapshot = latest);
       final matches = latest.entries.where((e) => e.key == previous.key);
       if (matches.isEmpty) {
-        _message('缓存已失效，请重新下载');
+        _message('Cache đã hết hạn, vui lòng tải xuống lại');
         return;
       }
       final entry = matches.first;
@@ -176,7 +176,7 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
           readerStore: widget.readerStore,
           startAtFirstCachedChapter: true,
         );
-        if (!opened) _message('缓存章节无法打开，请从目录选择已缓存章节');
+        if (!opened) _message('Không thể mở chương đã cache, vui lòng chọn chương đã cache từ mục lục');
       } else {
         var audioStartIndex = entry.firstCachedIndex;
         if (item.kind == 'audio') {
@@ -214,7 +214,7 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
                       if (chapter == null ||
                           File(chapter.filePath).statSync().size !=
                               chapter.bytes) {
-                        throw StateError('该章节未缓存');
+                        throw StateError('Chương này chưa được cache');
                       }
                       return chapter.toSource();
                     },
@@ -234,7 +234,7 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
         );
       }
     } catch (_) {
-      _message('无法打开缓存，请重试');
+      _message('Không thể mở cache, vui lòng thử lại');
     } finally {
       _opening = false;
       if (mounted) await _reload();
@@ -259,14 +259,14 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
             SliverToBoxAdapter(
               child: TextButton(
                 onPressed: _reload,
-                child: const Text('无法读取缓存，点击重试'),
+                child: const Text('Không thể đọc cache, nhấn để thử lại'),
               ),
             ),
           if (snapshot != null && snapshot.failedKinds.isNotEmpty)
             SliverToBoxAdapter(
               child: TextButton(
                 onPressed: _reload,
-                child: Text('${snapshot.failedKinds.join('、')}缓存读取失败，点击重试'),
+                child: Text('Đọc cache ${snapshot.failedKinds.join('、')} thất bại, nhấn để thử lại'),
               ),
             ),
           if (snapshot == null)
@@ -274,7 +274,7 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
               hasScrollBody: false,
               child: Center(
                 child: _failed
-                    ? const Text('离线缓存暂不可用')
+                    ? const Text('Cache offline tạm thời không khả dụng')
                     : const CircularProgressIndicator(),
               ),
             )
@@ -349,12 +349,12 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
     ),
     title: Text(entry.item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
     subtitle: Text(
-      '已缓存 ${entry.progress} · ${formatCacheBytes(entry.bytes)}${entry.toneId == null ? '' : '\n音色 ${entry.toneId}'}${entry.typeUnknown ? '\n旧缓存未记录类型（短剧/漫剧）' : ''}',
+      '已缓存 ${entry.progress} · ${formatCacheBytes(entry.bytes)}${entry.toneId == null ? '' : '\nGiọng ${entry.toneId}'}${entry.typeUnknown ? '\nCache cũ chưa ghi loại (phim ngắn/truyện tranh động)' : ''}',
     ),
     onTap: () => _open(entry),
     trailing: IconButton(
       key: ValueKey('delete-cached-${entry.key}'),
-      tooltip: '删除缓存',
+      tooltip: 'Xóa cache',
       icon: const Icon(Icons.delete_outline),
       onPressed: _deleting.contains(entry.key) ? null : () => _delete(entry),
     ),

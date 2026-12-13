@@ -105,7 +105,7 @@ class ImportedBook {
     title: title,
     cover: coverPath ?? '',
     author: author,
-    badge: '本地',
+    badge: 'Cục bộ',
     ep: chapters.length.toString(),
     kind: 'book',
   );
@@ -324,7 +324,7 @@ class ImportedBookStore {
       'pickBookFolder',
     );
     if (raw == null) return null;
-    final folderName = raw['folderName']?.toString().trim() ?? '所选文件夹';
+    final folderName = raw['folderName']?.toString().trim() ?? 'Thư mục đã chọn';
     final truncated = raw['truncated'] == true;
     final rawFiles = raw['files'];
     final files = <PickedBookDescriptor>[
@@ -370,7 +370,7 @@ class ImportedBookStore {
     if (fileName.isEmpty ||
         (isTxt && (decodedText == null || sourceByteLength == null)) ||
         (!isTxt && bytes == null)) {
-      throw const FormatException('无法读取所选文件');
+      throw const FormatException('Không thể đọc tệp đã chọn');
     }
     return importBytes(
       fileName: fileName,
@@ -438,11 +438,11 @@ class ImportedBookStore {
         );
         try {
           if (item.size > _maxBookFileBytes) {
-            throw const FormatException('文件超过 32 MB 上限');
+            throw const FormatException('Tệp vượt quá giới hạn 32 MB');
           }
           final payload = await readPickedBook(item.token);
           if (payload == null) {
-            throw const FormatException('无法读取文件内容');
+            throw const FormatException('Không thể đọc nội dung tệp');
           }
           final fileName = payload['name']?.toString().trim().isNotEmpty == true
               ? payload['name']!.toString().trim()
@@ -546,12 +546,12 @@ class ImportedBookStore {
     List<TxtTocRule>? enabledTocRules,
   }) async {
     if (bytes.isEmpty && decodedText == null) {
-      throw const FormatException('文件内容为空');
+      throw const FormatException('Nội dung tệp trống');
     }
     final byteLength = sourceByteLength ?? bytes.lengthInBytes;
-    if (byteLength < 0) throw const FormatException('文件长度无效');
+    if (byteLength < 0) throw const FormatException('Độ dài tệp không hợp lệ');
     if (byteLength > _maxBookFileBytes) {
-      throw const FormatException('请选择小于 32 MB 的 TXT 或 EPUB 文件');
+      throw const FormatException('Hãy chọn tệp TXT hoặc EPUB nhỏ hơn 32 MB');
     }
     final rulesForSplit = enabledTocRules ?? TxtTocRule.builtInRules;
     final parsedData = await Isolate.run<Map<String, Object?>>(() {
@@ -713,7 +713,7 @@ class ImportedBookStore {
   Future<String> readTxtSource(String id) async {
     final record = await book(id);
     if (record == null || record.format != 'txt') {
-      throw const FormatException('仅支持对本地 TXT 书籍重切目录');
+      throw const FormatException('Chỉ hỗ trợ chia lại mục lục cho sách TXT trên máy');
     }
     final sourcePath = '${record.directory}${Platform.pathSeparator}source.txt';
     final sourceFile = File(sourcePath);
@@ -730,7 +730,7 @@ class ImportedBookStore {
       }
     }
     final reconstructed = parts.join('\n\n').trim();
-    if (reconstructed.isEmpty) throw const FormatException('本地 TXT 正文不可用');
+    if (reconstructed.isEmpty) throw const FormatException('Nội dung TXT cục bộ không khả dụng');
     return reconstructed;
   }
 
@@ -743,10 +743,10 @@ class ImportedBookStore {
   }) async {
     final existing = await book(bookId);
     if (existing == null || existing.format != 'txt') {
-      throw const FormatException('找不到目标本地 TXT 书籍');
+      throw const FormatException('Không tìm thấy sách TXT local đích');
     }
     if (split.chapters.isEmpty) {
-      throw const FormatException('新规则未切分出有效章节');
+      throw const FormatException('Quy tắc mới không tách được chương hợp lệ');
     }
     final root = await _root();
     final bookDir = Directory('${root.path}${Platform.pathSeparator}$bookId');
@@ -907,7 +907,7 @@ class ImportedBookStore {
         uri.hasFragment ||
         !uri.path.startsWith('/') ||
         !isReaderEpubResourcePath(uri.path.substring(1))) {
-      throw const FormatException('EPUB插图资源地址无效');
+      throw const FormatException('Địa chỉ tài nguyên minh họa EPUB không hợp lệ');
     }
     // Do not use _root()/prepare here: a render fallback may only read files.
     final support = await _rootDirectoryProvider();
@@ -924,7 +924,7 @@ class ImportedBookStore {
     if (manifest is! Map ||
         manifest['id'] != bookId ||
         manifest['format'] != 'epub') {
-      throw const FormatException('找不到本地EPUB书籍');
+      throw const FormatException('Không tìm thấy sách EPUB local');
     }
     final file = File(
       [
@@ -935,7 +935,7 @@ class ImportedBookStore {
       ].join(Platform.pathSeparator),
     );
     if (!await file.exists()) {
-      throw const FileSystemException('本地EPUB插图资源不存在');
+      throw const FileSystemException('Tài nguyên ảnh minh họa EPUB cục bộ không tồn tại');
     }
     return file;
   }
@@ -1046,7 +1046,7 @@ class ImportedBookStore {
     final index = record.chapters.indexWhere(
       (chapter) => chapter.itemId == chapterId,
     );
-    if (index < 0) throw const FileSystemException('找不到本地章节');
+    if (index < 0) throw const FileSystemException('Không tìm thấy chương local');
     final root = await _root();
     final file = File(
       [
@@ -1090,7 +1090,7 @@ ParsedImportedBook parseImportedBookBytes({
     );
   }
   if (extension == 'epub') return _parseEpub(title, bytes);
-  throw const FormatException('仅支持 TXT 和 EPUB 文件');
+  throw const FormatException('Chỉ hỗ trợ tệp TXT và EPUB');
 }
 
 ParsedImportedBook _parseTxt(
@@ -1180,22 +1180,22 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
     if (!entry.isFile) continue;
     if (!isReaderEpubResourcePath(entry.name) ||
         resources.containsKey(entry.name)) {
-      throw const FormatException('EPUB资源路径无效或重复');
+      throw const FormatException('Đường dẫn tài nguyên EPUB không hợp lệ hoặc bị trùng');
     }
     if (entry.size > _maxBookFileBytes) {
-      throw const FormatException('EPUB单个资源超过32MB');
+      throw const FormatException('Một tài nguyên EPUB vượt quá 32MB');
     }
     resources[entry.name] = entry.content;
   }
   final containerBytes = resources['META-INF/container.xml'];
   if (containerBytes == null) {
-    throw const FormatException('EPUB 缺少 META-INF/container.xml');
+    throw const FormatException('EPUB thiếu META-INF/container.xml');
   }
   final container = XmlDocument.parse(_decodeXmlBytes(containerBytes));
   final rootfile = _firstElement(container, 'rootfile');
   final opfPath = rootfile?.getAttribute('full-path');
   if (opfPath == null || opfPath.trim().isEmpty) {
-    throw const FormatException('EPUB 目录文件无效');
+    throw const FormatException('Tệp mục lục EPUB không hợp lệ');
   }
   final normalizedOpfPath = _resolveArchiveHref('', opfPath);
   final opfBytes = resources[normalizedOpfPath];
@@ -1236,12 +1236,12 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
     if (!(item.mediaType.contains('xhtml') ||
         item.mediaType.contains('html') ||
         item.mediaType == 'image/svg+xml')) {
-      throw FormatException('EPUB脊柱章节格式暂不支持：${item.mediaType}');
+      throw FormatException('Định dạng chương spine EPUB tạm thời chưa hỗ trợ: ${item.mediaType}');
     }
     final path = _resolveArchiveHref(baseDirectory, item.href);
     final contentBytes = resources[path];
     if (path.isEmpty || contentBytes == null) {
-      throw const FormatException('EPUB脊柱章节文件不存在或路径无效');
+      throw const FormatException('Tệp chương spine EPUB không tồn tại hoặc đường dẫn không hợp lệ');
     }
     final source = _decodeXmlBytes(contentBytes);
     final document = html_parser.parse(source, generateSpans: true);
@@ -1282,7 +1282,7 @@ ParsedImportedBook _parseEpub(String fileTitle, Uint8List bytes) {
       ),
     );
   }
-  if (chapters.isEmpty) throw const FormatException('EPUB 中没有可阅读的章节');
+  if (chapters.isEmpty) throw const FormatException('Trong EPUB không có chương đọc được');
   return ParsedImportedBook(
     title: title,
     author: author,
@@ -1571,7 +1571,7 @@ XmlElement? _firstElement(XmlDocument document, String localName) {
 }
 
 void _checkEpubZipLimits(Uint8List bytes) {
-  if (bytes.length < 22) throw const FormatException('EPUB 文件不是有效的 ZIP');
+  if (bytes.length < 22) throw const FormatException('Tệp EPUB không phải ZIP hợp lệ');
   final view = ByteData.sublistView(bytes);
   final minOffset = max(0, bytes.length - 65557);
   var endOffset = -1;
@@ -1581,25 +1581,25 @@ void _checkEpubZipLimits(Uint8List bytes) {
       break;
     }
   }
-  if (endOffset < 0) throw const FormatException('EPUB ZIP 目录损坏');
+  if (endOffset < 0) throw const FormatException('Mục lục ZIP EPUB bị hỏng');
   final entries = view.getUint16(endOffset + 10, Endian.little);
   final directorySize = view.getUint32(endOffset + 12, Endian.little);
   final directoryOffset = view.getUint32(endOffset + 16, Endian.little);
   if (entries == 0xffff ||
       directorySize == 0xffffffff ||
       directoryOffset == 0xffffffff) {
-    throw const FormatException('暂不支持 ZIP64 格式 EPUB');
+    throw const FormatException('Tạm thời không hỗ trợ EPUB định dạng ZIP64');
   }
   if (entries > _maxEpubEntries ||
       directoryOffset + directorySize > endOffset) {
-    throw const FormatException('EPUB 目录超出支持范围');
+    throw const FormatException('Mục lục EPUB vượt phạm vi hỗ trợ');
   }
   var offset = directoryOffset;
   var expandedBytes = 0;
   for (var index = 0; index < entries; index++) {
     if (offset + 46 > bytes.length ||
         view.getUint32(offset, Endian.little) != 0x02014b50) {
-      throw const FormatException('EPUB ZIP 目录条目损坏');
+      throw const FormatException('Mục trong mục lục ZIP EPUB bị hỏng');
     }
     final compressed = view.getUint32(offset + 20, Endian.little);
     final expanded = view.getUint32(offset + 24, Endian.little);
@@ -1607,19 +1607,19 @@ void _checkEpubZipLimits(Uint8List bytes) {
     final extraLength = view.getUint16(offset + 30, Endian.little);
     final commentLength = view.getUint16(offset + 32, Endian.little);
     if (compressed == 0xffffffff || expanded == 0xffffffff) {
-      throw const FormatException('暂不支持 ZIP64 格式 EPUB');
+      throw const FormatException('Tạm thời không hỗ trợ EPUB định dạng ZIP64');
     }
     if (compressed == 0 && expanded > 0 ||
         compressed > 0 && expanded / compressed > 1000) {
-      throw const FormatException('EPUB 压缩比例异常');
+      throw const FormatException('Tỷ lệ nén EPUB bất thường');
     }
     expandedBytes += expanded;
     if (expandedBytes > _maxExpandedEpubBytes) {
-      throw const FormatException('EPUB 解压后超过 64 MB');
+      throw const FormatException('EPUB sau giải nén vượt quá 64 MB');
     }
     offset += 46 + nameLength + extraLength + commentLength;
     if (offset > directoryOffset + directorySize) {
-      throw const FormatException('EPUB ZIP 目录条目越界');
+      throw const FormatException('Mục trong mục lục ZIP EPUB vượt giới hạn');
     }
   }
 }
@@ -1635,5 +1635,5 @@ String _fileTitle(String fileName) {
   final leaf = fileName.replaceAll('\\', '/').split('/').last;
   final dot = leaf.lastIndexOf('.');
   final name = (dot > 0 ? leaf.substring(0, dot) : leaf).trim();
-  return name.isEmpty ? '未命名书籍' : name;
+  return name.isEmpty ? 'Sách chưa đặt tên' : name;
 }

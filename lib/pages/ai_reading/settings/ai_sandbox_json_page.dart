@@ -30,7 +30,7 @@ class AiSandboxJsonPage extends StatefulWidget {
 class _AiSandboxJsonPageState extends State<AiSandboxJsonPage> {
   @override
   Widget build(BuildContext context) => AppFeaturePage(
-    title: 'JSON 校验',
+    title: 'Kiểm chứng JSON',
     code: 'JSON / VALIDATION',
     child: AiSandboxLayout(
       padding: featurePadding(context),
@@ -38,17 +38,17 @@ class _AiSandboxJsonPageState extends State<AiSandboxJsonPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AiSandboxField(
-            label: '原文',
+            label: 'Văn bản gốc',
             controller: widget.state.original,
             minLines: 4,
             action: TextButton(
               onPressed: () => widget.state.original.text = widget.sample,
-              child: const Text('使用测试正文'),
+              child: const Text('Sử dụng nội dung thử nghiệm'),
             ),
           ),
           const SizedBox(height: 8),
           AiSandboxField(
-            label: '模型响应',
+            label: 'Phản hồi mô hình',
             controller: widget.state.response,
             minLines: 8,
             monospace: true,
@@ -57,7 +57,7 @@ class _AiSandboxJsonPageState extends State<AiSandboxJsonPage> {
                 widget.state.original.text = aiSandboxSample;
                 widget.state.response.text = aiSandboxExampleResponse;
               },
-              child: const Text('填入示例'),
+              child: const Text('Điền ví dụ'),
             ),
           ),
           const SizedBox(height: 18),
@@ -69,7 +69,7 @@ class _AiSandboxJsonPageState extends State<AiSandboxJsonPage> {
                 widget.state.response.text,
               );
             }),
-            child: const Text('校验并预览'),
+            child: const Text('Kiểm tra và xem trước'),
           ),
         ],
       ),

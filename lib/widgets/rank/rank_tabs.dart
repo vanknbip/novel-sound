@@ -40,7 +40,7 @@ class RankBoardTabs extends StatelessWidget {
             child: Semantics(
               selected: selected,
               button: true,
-              label: '查看${tab.name}',
+              label: 'Xem ${tab.name}',
               excludeSemantics: true,
               onTap: () => onSelect(index),
               child: HomePressable(

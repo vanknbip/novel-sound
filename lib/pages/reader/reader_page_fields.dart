@@ -49,6 +49,15 @@ mixin _ReaderPageFields on State<ReaderPage> {
   TextReplacementCancellation? _replacementCancellation;
   int _replacementGeneration = 0;
 
+  /// Dịch Việt: các chương đang dịch nền (khóa book|chapter|hash), khóa
+  /// bản dịch đang hiển thị ở chương hiện tại, revision hiển thị gộp cả
+  /// lớp dịch cho joined-scroll và timer hoãn áp bản dịch khi đang lật
+  /// trang/đang nghe.
+  final _translationInFlight = <String>{};
+  String? _translationAppliedKey;
+  int _displayRevision = -1;
+  Timer? _translationRetryTimer;
+
   ChapterIdeas _ideas = ChapterIdeas.empty;
   final _ideasCache = <String, ({String version, ChapterIdeas ideas})>{};
   final _underlineCache =

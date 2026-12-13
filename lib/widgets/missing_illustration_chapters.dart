@@ -20,7 +20,7 @@ class MissingIllustrationChapters extends StatelessWidget {
     children: [
       ExpansionTile(
         tilePadding: EdgeInsets.zero,
-        title: Text('查看缺图章节（${chapters.length}）'),
+        title: Text('Xem chương thiếu ảnh (${chapters.length})'),
         children: [
           ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 160),
@@ -40,7 +40,7 @@ class MissingIllustrationChapters extends StatelessWidget {
       OutlinedButton.icon(
         onPressed: onRetry,
         icon: const Icon(LucideIcons.download),
-        label: const Text('补下载缺图'),
+        label: const Text('Tải bổ sung ảnh còn thiếu'),
       ),
     ],
   );

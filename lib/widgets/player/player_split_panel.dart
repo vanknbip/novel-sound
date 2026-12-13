@@ -226,15 +226,15 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
     final meta = _meta();
     final actions = <Widget>[
       if (widget.onOpenSeriesDetail != null)
-        _action('作品详情', widget.onOpenSeriesDetail, palette),
+        _action('Chi tiết tác phẩm', widget.onOpenSeriesDetail, palette),
       if (widget.onOpenRelatedSeries != null)
-        _action('同系列', widget.onOpenRelatedSeries, palette),
+        _action('Cùng loạt', widget.onOpenRelatedSeries, palette),
       if (widget.onOpenListenMode != null)
-        _action('听剧', widget.onOpenListenMode, palette),
+        _action('Nghe phim', widget.onOpenListenMode, palette),
       if (widget.onOpenDownload != null)
         _action('下载', widget.onOpenDownload, palette),
       if (widget.relateBook != null && widget.onOpenRelateBook != null)
-        _action('原著', widget.onOpenRelateBook, palette),
+        _action('Nguyên tác', widget.onOpenRelateBook, palette),
     ];
     final content = Padding(
       padding: EdgeInsets.fromLTRB(16, sideBySide ? 8 : 12, 12, 6),
@@ -412,7 +412,7 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _tabButton('简介', 0, palette),
+            _tabButton('Giới thiệu', 0, palette),
             _tabButton(
               _shownCommentTotal > 0
                   ? '评论 ${formatCount(_shownCommentTotal)}'
@@ -558,7 +558,7 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
       child: Row(
         children: [
           Text(
-            '选集',
+            'Chọn tập',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
@@ -586,9 +586,9 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
   String _episodeProgress() {
     final count = widget.episodes.length;
     if (count == 0) return '';
-    if (!hasCompleteEpisodeCatalogue(widget.episodes)) return '当前视频';
+    if (!hasCompleteEpisodeCatalogue(widget.episodes)) return 'Video hiện tại';
     final current = widget.currentIndex.clamp(0, count - 1) + 1;
-    return '第$current/$count集';
+    return 'Tập $current/$count';
   }
 
   /// 行高跟随字号：2x 字号下 14sp 文本约 28 高，固定 34 会溢出。

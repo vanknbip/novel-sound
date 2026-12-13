@@ -202,7 +202,7 @@ class CachedDrama {
         Chapter(
           itemId: value['itemId'] as String,
           title: value['title']?.toString() ?? '',
-          volumeName: '剧集',
+          volumeName: 'Tập phim',
           trailer: value['trailer'] == true,
           highlight: value['highlight'] == true,
           disabled: value['disabled'] == true,
@@ -220,7 +220,7 @@ class CachedDrama {
       kind: raw['kind'] == 'manju' || raw['kind'] == 'video'
           ? raw['kind'] as String
           : null,
-      title: raw['title']?.toString() ?? '未知剧集',
+      title: raw['title']?.toString() ?? 'Tập phim không xác định',
       cover: raw['cover']?.toString() ?? '',
       episodes: episodes,
     );

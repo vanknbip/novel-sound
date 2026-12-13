@@ -110,7 +110,7 @@ class ChapterOfflineImages {
     Uint8List bytes,
   ) async {
     if (bytes.isEmpty || bytes.length > maxImageBytes) {
-      throw const FormatException('图片大小不适合离线保存');
+      throw const FormatException('Kích thước ảnh không phù hợp để lưu offline');
     }
     final box = (await _box(create: true))!;
     final key = _key(bookId, chapterId, url);

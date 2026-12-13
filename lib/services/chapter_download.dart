@@ -273,13 +273,13 @@ class ChapterDownload extends ValueNotifier<ChapterDownloadState> {
             ? (remaining == 0 ? '缺图补下载完成' : '补下载结束，还有 $remaining 章缺图')
             : offline != null
             ? (remaining == 0
-                  ? '正文和插图已下载，可离线阅读'
+                  ? 'Nội dung và ảnh minh họa đã tải xuống, có thể đọc offline'
                   : heifUnsupported
-                  ? '已保存 $completed 章正文，其中 $remaining 章含 HEIF 插图未下载，请在 Microsoft Store 安装 HEIF 与 HEVC 扩展后重试'
-                  : '已保存 $completed 章正文，其中 $remaining 章的插图未下载完，可联网重试')
+                  ? 'Đã lưu $completed chương nội dung, trong đó $remaining chương chứa hình minh họa HEIF chưa tải, vui lòng cài đặt tiện ích mở rộng HEIF và HEVC trong Microsoft Store rồi thử lại'
+                  : 'Đã lưu $completed chương nội dung, trong đó hình minh họa của $remaining chương chưa tải xong, có mạng có thể thử lại')
             : (remaining == 0
-                  ? '缓存完成，可从书架的离线缓存入口继续阅读'
-                  : '已保存 $completed/${chapters.length} 章，其中 $remaining 章插图未更新，联网后可重试'),
+                  ? 'Cache hoàn tất, bạn có thể tiếp tục đọc từ mục cache offline trong kệ sách'
+                  : 'Đã lưu $completed/${chapters.length} chương, trong đó hình minh họa của $remaining chương chưa cập nhật, có mạng có thể thử lại'),
       );
     } catch (_) {
       if (!_alive(job)) return;
@@ -288,8 +288,8 @@ class ChapterDownload extends ValueNotifier<ChapterDownloadState> {
       ++_job;
       value = snapshot(
         message: retryMissing
-            ? '补下载未完成，检查网络后可重试'
-            : '缓存未完成，已保存 $completed/${chapters.length} 章。检查网络后可重试',
+            ? 'Tải bổ sung chưa hoàn tất, kiểm tra mạng rồi thử lại'
+            : 'Cache chưa hoàn tất, đã lưu $completed/${chapters.length} chương. Kiểm tra mạng rồi thử lại',
       );
     } finally {
       imageClient?.close();
@@ -308,7 +308,7 @@ class ChapterDownload extends ValueNotifier<ChapterDownloadState> {
       total: state.total,
       incompleteImages: state.incompleteImages,
       missingIllustrationChapters: state.missingIllustrationChapters,
-      message: '已停止缓存，已保存的章节会保留',
+      message: 'Đã dừng lưu đệm, các chương đã lưu sẽ được giữ lại',
     );
   }
 
@@ -419,7 +419,7 @@ class ChapterDownload extends ValueNotifier<ChapterDownloadState> {
         ? ChapterContent.fromCacheText(text)
         : ChapterContent.fromPlainText(text, illustrationsChecked: false);
     if (fetched.withoutLeadingTitle(chapter.title).isEmpty) {
-      throw StateError('章节正文为空');
+      throw StateError('Nội dung chương trống');
     }
     return fetched;
   }

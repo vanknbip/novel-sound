@@ -44,7 +44,7 @@ class ReaderTocPreferences extends ChangeNotifier {
       await load();
       final preferences = await SharedPreferences.getInstance();
       if (!await preferences.setBool(key, value)) {
-        throw StateError('目录设置保存失败');
+        throw StateError('Lưu cài đặt mục lục thất bại');
       }
       if (key == _replaceKey) {
         _useReplace = value;

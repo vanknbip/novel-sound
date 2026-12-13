@@ -21,8 +21,8 @@ extension _PlayerPageOverlays on _PlayerPageState {
     final status = switch (series.status) {
       1 => '已完结',
       0 => '连载中',
-      3 => '今日更新',
-      4 => '断更',
+      3 => 'Cập nhật hôm nay',
+      4 => 'Ngừng cập nhật',
       _ => null,
     };
     final book = series.originalBook;
@@ -35,7 +35,7 @@ extension _PlayerPageOverlays on _PlayerPageState {
       _seriesTitle = series.title;
       _seriesCover = series.cover;
       _episodeLabel = !hasCompleteEpisodeCatalogue(widget.eps)
-          ? '完整目录暂不可用'
+          ? 'Mục lục đầy đủ tạm thời không khả dụng'
           : seriesEpisodeLabel(
               status: series.status,
               count: episodes,
@@ -49,7 +49,7 @@ extension _PlayerPageOverlays on _PlayerPageState {
               id: book.id,
               title: book.title,
               cover: book.cover,
-              label: '原著小说',
+              label: 'Tiểu thuyết nguyên tác',
             );
     });
   }

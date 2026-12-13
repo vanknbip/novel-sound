@@ -519,7 +519,7 @@ class ShelfStore {
         : _sourceFromStorageKey(storageKey);
     return MediaItem(
       id: id,
-      title: title.isEmpty ? '未知作品' : title,
+      title: title.isEmpty ? 'Tác phẩm không xác định' : title,
       cover: raw['cover']?.toString() ?? '',
       author: raw['author']?.toString() ?? '',
       badge: raw['badge']?.toString() ?? '',

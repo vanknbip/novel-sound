@@ -94,22 +94,22 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
     if (!mounted) return;
     setState(() {
       _statusBanner =
-          '通过$channel导入完成：新增 ${res.added} 个，更新 ${res.updated} 个（共 ${sources.length} 个书源）';
+          'Nhập qua $channel hoàn tất: thêm ${res.added}, cập nhật ${res.updated} (tổng ${sources.length} nguồn truyện)';
     });
   }
 
   Future<void> _importFromFile() async {
     try {
       const group = XTypeGroup(
-        label: 'Legado 书源 JSON',
+        label: 'Nguồn truyện Legado JSON',
         extensions: ['json', 'txt'],
       );
       final file = await openFile(acceptedTypeGroups: [group]);
       if (file == null || !mounted) return;
       final list = await LegadoSourceIo.importFromFile(file.path);
-      await _importList(list, '本地文件');
+      await _importList(list, 'Tệp cục bộ');
     } catch (e) {
-      _snack('文件导入失败：$e');
+      _snack('Nhập tệp thất bại: $e');
     }
   }
 
@@ -118,13 +118,13 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
       final data = await Clipboard.getData(Clipboard.kTextPlain);
       final text = data?.text ?? '';
       if (text.trim().isEmpty) {
-        _snack('剪贴板为空');
+        _snack('Bảng tạm trống');
         return;
       }
       final list = await LegadoSourceIo.importFromTextOrUrl(text);
-      await _importList(list, '剪贴板');
+      await _importList(list, 'Bảng tạm');
     } catch (e) {
-      _snack('剪贴板导入失败：$e');
+      _snack('Nhập từ bảng tạm thất bại: $e');
     }
   }
 
@@ -133,7 +133,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
     final url = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('网络 URL 导入 Legado 书源'),
+        title: const Text('Nhập nguồn truyện Legado từ URL mạng'),
         content: TextField(
           controller: ctrl,
           autofocus: true,
@@ -145,11 +145,11 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-            child: const Text('导入'),
+            child: const Text('Nhập'),
           ),
         ],
       ),
@@ -157,54 +157,54 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
     ctrl.dispose();
     if (url == null || url.isEmpty || !mounted) return;
     try {
-      setState(() => _statusBanner = '正在从网络拉取书源...');
+      setState(() => _statusBanner = 'Đang kéo nguồn truyện từ mạng...');
       final list = await LegadoSourceIo.importFromUrl(url);
-      await _importList(list, '网络 URL');
+      await _importList(list, 'URL mạng');
     } catch (e) {
       if (mounted) setState(() => _statusBanner = null);
-      _snack('URL 导入失败：$e');
+      _snack('Nhập URL thất bại: $e');
     }
   }
 
   Future<void> _importFromQrImage() async {
     try {
       const group = XTypeGroup(
-        label: '书源二维码图片',
+        label: 'Ảnh mã QR nguồn truyện',
         extensions: ['png', 'jpg', 'jpeg', 'webp'],
       );
       final file = await openFile(acceptedTypeGroups: [group]);
       if (file == null || !mounted) return;
       final list = await LegadoSourceIo.importFromQrImageFile(file.path);
-      await _importList(list, '二维码图片');
+      await _importList(list, 'Ảnh mã QR');
     } catch (e) {
-      _snack('二维码解析失败：$e');
+      _snack('Phân tích mã QR thất bại: $e');
     }
   }
 
   Future<void> _exportAllToClipboard() async {
     final targets = _filteredSources;
     if (targets.isEmpty) {
-      _snack('当前列表没有可导出的书源');
+      _snack('Danh sách hiện tại không có nguồn truyện nào để xuất');
       return;
     }
     final json = LegadoSourceIo.exportToJsonString(targets);
     await Clipboard.setData(ClipboardData(text: json));
-    _snack('已复制 ${targets.length} 个书源 JSON 到剪贴板');
+    _snack('Đã sao chép JSON của ${targets.length} nguồn truyện vào bộ nhớ tạm');
   }
 
   Future<void> _exportAllToFile() async {
     final targets = _filteredSources;
     if (targets.isEmpty) {
-      _snack('当前列表没有可导出的书源');
+      _snack('Danh sách hiện tại không có nguồn truyện nào để xuất');
       return;
     }
     try {
       final loc = await getSaveLocation(suggestedName: 'legado_sources.json');
       if (loc == null || !mounted) return;
       await LegadoSourceIo.exportToFile(targets, loc.path);
-      _snack('已导出 ${targets.length} 个书源至 ${loc.path}');
+      _snack('Đã xuất ${targets.length} nguồn truyện tới ${loc.path}');
     } catch (e) {
-      _snack('导出文件失败：$e');
+      _snack('Xuất tệp thất bại: $e');
     }
   }
 
@@ -219,7 +219,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('${source.bookSourceName} · 二维码分享'),
+        title: Text('${source.bookSourceName} · Chia sẻ mã QR'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -234,7 +234,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              '可截屏分享，并在其他设备通过「导入 → 二维码图片」识别导入。',
+              'Có thể chụp màn hình chia sẻ, và trên thiết bị khác nhận diện nhập qua 「Nhập → Ảnh mã QR」.',
               style: Theme.of(ctx).textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),
@@ -245,9 +245,9 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: payload));
               if (ctx.mounted) Navigator.pop(ctx);
-              _snack('已同时复制书源 JSON 到剪贴板');
+              _snack('Đã đồng thời sao chép JSON nguồn truyện vào bộ nhớ tạm');
             },
-            child: const Text('复制 JSON'),
+            child: const Text('Sao chép JSON'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx),
@@ -261,7 +261,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
   Future<void> _runBatchValidation() async {
     final targets = _filteredSources;
     if (targets.isEmpty) {
-      _snack('没有可校验的书源');
+      _snack('Không có nguồn truyện nào để kiểm tra');
       return;
     }
     setState(() {
@@ -287,7 +287,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
     setState(() {
       _checking = false;
       _statusBanner =
-          '批量校验完成：共 $_checkTotal 个，可用 ${_checkTotal - _failedCount} 个，失效 $_failedCount 个';
+          'Kiểm tra hàng loạt hoàn tất: tổng $_checkTotal, khả dụng ${_checkTotal - _failedCount}, hết hiệu lực $_failedCount';
     });
   }
 
@@ -296,23 +296,23 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
     final updated = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('编辑分组 · ${source.bookSourceName}'),
+        title: Text('Chỉnh sửa nhóm · ${source.bookSourceName}'),
         content: TextField(
           controller: ctrl,
           autofocus: true,
           decoration: const InputDecoration(
-            hintText: '多个分组用逗号分隔，例如：精选,小说',
+            hintText: 'Nhiều nhóm ngăn cách bằng dấu phẩy, ví dụ: Tuyển chọn,Tiểu thuyết',
             border: OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-            child: const Text('保存'),
+            child: const Text('Lưu'),
           ),
         ],
       ),
@@ -333,15 +333,15 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Legado 书源（${_store.sources.length}）'),
+        title: Text('Nguồn truyện Legado (${_store.sources.length})'),
         actions: [
           IconButton(
-            tooltip: '批量校验失效源',
+            tooltip: 'Kiểm tra hàng loạt nguồn hết hiệu lực',
             onPressed: _checking ? null : _runBatchValidation,
             icon: const Icon(Icons.fact_check_outlined),
           ),
           PopupMenuButton<String>(
-            tooltip: '导入书源',
+            tooltip: 'Nhập nguồn truyện',
             icon: const Icon(Icons.add),
             onSelected: (v) {
               if (v == 'file') _importFromFile();
@@ -355,7 +355,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                 child: ListTile(
                   dense: true,
                   leading: Icon(Icons.folder_open),
-                  title: Text('本地文件导入 (.json)'),
+                  title: Text('Nhập tệp cục bộ (.json)'),
                 ),
               ),
               PopupMenuItem(
@@ -363,7 +363,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                 child: ListTile(
                   dense: true,
                   leading: Icon(Icons.content_paste),
-                  title: Text('剪贴板导入 (JSON / URL)'),
+                  title: Text('Nhập từ bảng tạm (JSON / URL)'),
                 ),
               ),
               PopupMenuItem(
@@ -371,7 +371,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                 child: ListTile(
                   dense: true,
                   leading: Icon(Icons.link),
-                  title: Text('网络 URL 导入'),
+                  title: Text('Nhập từ URL mạng'),
                 ),
               ),
               PopupMenuItem(
@@ -379,13 +379,13 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                 child: ListTile(
                   dense: true,
                   leading: Icon(Icons.qr_code_scanner),
-                  title: Text('二维码图片导入'),
+                  title: Text('Nhập ảnh mã QR'),
                 ),
               ),
             ],
           ),
           PopupMenuButton<String>(
-            tooltip: '更多操作',
+            tooltip: 'Thêm thao tác',
             onSelected: (v) async {
               if (v == 'export_clipboard') {
                 await _exportAllToClipboard();
@@ -393,19 +393,19 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                 await _exportAllToFile();
               } else if (v == 'disable_failed') {
                 final n = await _store.disableFailedSources();
-                _snack(n > 0 ? '已禁用 $n 个失效书源并归入「失效」分组' : '暂无已校验的失效书源');
+                _snack(n > 0 ? 'Đã tắt $n nguồn truyện không hợp lệ và đưa vào nhóm 「Không hợp lệ」' : 'Chưa có nguồn truyện hỏng đã xác minh');
               }
             },
             itemBuilder: (_) => const [
               PopupMenuItem(
                 value: 'export_clipboard',
-                child: Text('导出当前列表到剪贴板'),
+                child: Text('Xuất danh sách hiện tại vào bộ nhớ tạm'),
               ),
               PopupMenuItem(
                 value: 'export_file',
-                child: Text('导出当前列表为 JSON 文件'),
+                child: Text('Xuất danh sách hiện tại thành tệp JSON'),
               ),
-              PopupMenuItem(value: 'disable_failed', child: Text('一键禁用失效源')),
+              PopupMenuItem(value: 'disable_failed', child: Text('Tắt nguồn lỗi bằng một chạm')),
             ],
           ),
         ],
@@ -423,7 +423,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '正在批量校验书源：$_checkedCount / $_checkTotal（失效 $_failedCount）',
+                    'Đang kiểm tra hàng loạt nguồn truyện: $_checkedCount / $_checkTotal (hỏng $_failedCount)',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -437,9 +437,9 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                   TextButton(
                     onPressed: () async {
                       final n = await _store.disableFailedSources();
-                      _snack('已禁用 $n 个失效书源');
+                      _snack('Đã tắt $n nguồn truyện không hợp lệ');
                     },
-                    child: const Text('禁用失效源'),
+                    child: const Text('Tắt nguồn đã hỏng'),
                   ),
                 TextButton(
                   onPressed: () => setState(() => _statusBanner = null),
@@ -453,7 +453,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
               controller: _searchCtrl,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search, size: 20),
-                hintText: '筛选书源名称、域名或分组',
+                hintText: 'Lọc theo tên nguồn truyện, tên miền hoặc nhóm',
                 isDense: true,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -504,7 +504,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                           ),
                           const SizedBox(height: 12),
                           const Text(
-                            '尚未导入 Legado JSON 书源\n点击右上角「+」通过文件、剪贴板、URL 或二维码图片导入',
+                            'Chưa nhập nguồn truyện Legado JSON\nNhấn 「+」 ở góc trên bên phải để nhập qua tệp, bộ nhớ tạm, URL hoặc ảnh mã QR',
                             textAlign: TextAlign.center,
                           ),
                           const SizedBox(height: 16),
@@ -516,12 +516,12 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                               FilledButton.tonalIcon(
                                 onPressed: _importFromUrlDialog,
                                 icon: const Icon(Icons.link),
-                                label: const Text('网络 URL 导入'),
+                                label: const Text('Nhập từ URL mạng'),
                               ),
                               OutlinedButton.icon(
                                 onPressed: _importFromClipboard,
                                 icon: const Icon(Icons.content_paste),
-                                label: const Text('剪贴板导入'),
+                                label: const Text('Nhập từ bảng tạm'),
                               ),
                             ],
                           ),
@@ -569,7 +569,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                                               ),
                                         label: Text(
                                           check.ok
-                                              ? '可用 ${check.elapsedMs}ms'
+                                              ? 'Khả dụng ${check.elapsedMs}ms'
                                               : '失效',
                                           style: TextStyle(
                                             fontSize: 11,
@@ -598,7 +598,7 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 4),
                                   child: Text(
-                                    '校验失败（${check.stage}）：${check.message}',
+                                    'Kiểm tra thất bại (${check.stage}): ${check.message}',
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: Colors.red.shade700,
@@ -616,15 +616,15 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                                       Icons.label_outline,
                                       size: 16,
                                     ),
-                                    label: const Text('分组'),
+                                    label: const Text('Nhóm'),
                                   ),
                                   TextButton.icon(
                                     onPressed: () => _showQrExportDialog(src),
                                     icon: const Icon(Icons.qr_code, size: 16),
-                                    label: const Text('二维码'),
+                                    label: const Text('Mã QR'),
                                   ),
                                   PopupMenuButton<String>(
-                                    tooltip: '书源操作',
+                                    tooltip: 'Thao tác nguồn truyện',
                                     onSelected: (act) async {
                                       if (act == 'copy') {
                                         final j =
@@ -635,14 +635,14 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                                           ClipboardData(text: j),
                                         );
                                         _snack(
-                                          '已复制「${src.bookSourceName}」JSON',
+                                          'Đã sao chép JSON 「${src.bookSourceName}」',
                                         );
                                       } else if (act == 'clear_session') {
                                         await _store.clearSourceSession(
                                           src.sourceKey,
                                         );
                                         _snack(
-                                          '已清除「${src.bookSourceName}」的独立 Cookie 与登录态',
+                                          'Đã xóa Cookie độc lập và trạng thái đăng nhập của 「${src.bookSourceName}」',
                                         );
                                       } else if (act == 'delete') {
                                         await _store.remove(src.bookSourceUrl);
@@ -651,15 +651,15 @@ class _LegadoSourceManagerPageState extends State<LegadoSourceManagerPage> {
                                     itemBuilder: (_) => const [
                                       PopupMenuItem(
                                         value: 'copy',
-                                        child: Text('复制 JSON'),
+                                        child: Text('Sao chép JSON'),
                                       ),
                                       PopupMenuItem(
                                         value: 'clear_session',
-                                        child: Text('清除独立登录态与 Cookie'),
+                                        child: Text('Xóa trạng thái đăng nhập riêng và Cookie'),
                                       ),
                                       PopupMenuItem(
                                         value: 'delete',
-                                        child: Text('删除书源'),
+                                        child: Text('Xóa nguồn truyện'),
                                       ),
                                     ],
                                   ),

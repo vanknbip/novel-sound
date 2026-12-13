@@ -291,15 +291,15 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
 
   /// 选集区头部右侧的状态文案（官方实机：`已完结 共105集 ›`）。
   String? get _episodeStatusText {
-    if (!hasCompleteEpisodeCatalogue(_episodes)) return '完整目录暂不可用';
+    if (!hasCompleteEpisodeCatalogue(_episodes)) return 'Mục lục đầy đủ tạm thời không khả dụng';
     final count = _detail.episodeCount > 0
         ? _detail.episodeCount
         : _episodes.length;
     return switch (_detail.status) {
-      SeriesStatus.finished => count > 0 ? '已完结 共$count集' : '已完结',
-      SeriesStatus.updating => count > 0 ? '更新至$count集' : '更新中',
-      SeriesStatus.updateToday => '今日更新',
-      SeriesStatus.updateStop => '断更',
+      SeriesStatus.finished => count > 0 ? 'Đã hoàn thành Tổng $count tập' : '已完结',
+      SeriesStatus.updating => count > 0 ? 'Cập nhật đến tập $count' : 'Đang cập nhật',
+      SeriesStatus.updateToday => 'Cập nhật hôm nay',
+      SeriesStatus.updateStop => 'Ngừng cập nhật',
       _ => null,
     };
   }
@@ -307,13 +307,13 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
   /// 播放钮文案。目录失败不再是「重试加载」——重试在选集区块里；
   /// 这里只是不可播。
   String get _playLabel {
-    if (!_episodesDone || !_historyDone) return '加载中…';
-    if (_episodes.isEmpty) return _episodesFailed ? '暂不可播放' : '暂无剧集';
-    if (_episodes[_currentIndex].disabled) return '暂不可播放';
-    if (!_hasProgress) return '立即播放';
+    if (!_episodesDone || !_historyDone) return 'Đang tải…';
+    if (_episodes.isEmpty) return _episodesFailed ? 'Tạm thời không phát được' : 'Chưa có tập phim';
+    if (_episodes[_currentIndex].disabled) return 'Tạm thời không phát được';
+    if (!_hasProgress) return 'Phát ngay';
     return _episodes[_currentIndex].hasKnownIndex
         ? '继续播放 · 第${_currentIndex + 1}集'
-        : '继续播放 · 当前视频';
+        : 'Tiếp tục phát · Video hiện tại';
   }
 
   bool get _playable =>
@@ -343,13 +343,13 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
     if (_episodes[target].disabled) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('该剧集暂不可播放')));
+      ).showSnackBar(const SnackBar(content: Text('Tập phim này tạm thời không thể phát')));
       return;
     }
     if (!supportsVideoPlayback) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('当前平台暂不支持视频播放')));
+      ).showSnackBar(const SnackBar(content: Text('Nền tảng hiện tại tạm thời không hỗ trợ phát video')));
       return;
     }
     if (widget.onPlaySelection != null) {
@@ -367,7 +367,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
           builder: (_) => PlayerPage(
             bookId: widget.seriesId,
             kind: widget.kind,
-            title: _titleText.isEmpty ? '当前视频' : _titleText,
+            title: _titleText.isEmpty ? 'Video hiện tại' : _titleText,
             cover: _coverText,
             eps: _episodes,
             startIndex: target,
@@ -389,7 +389,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
           title: book.title,
           cover: book.cover,
           author: '',
-          badge: '原著小说',
+          badge: 'Tiểu thuyết nguyên tác',
           ep: '',
           kind: 'book',
         ),
@@ -469,7 +469,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
             retry: _detailFailed
                 ? TextButton(
                     onPressed: _loadDetail,
-                    child: const Text('详情加载失败 · 重试'),
+                    child: const Text('Tải chi tiết thất bại · Thử lại'),
                   )
                 : null,
             originalBook: _detail.originalBook == null
@@ -639,7 +639,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
     if (!shelf.isReady) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('本地收藏暂不可用，请稍后重试')));
+      ).showSnackBar(const SnackBar(content: Text('Yêu thích cục bộ tạm thời không khả dụng, vui lòng thử lại sau')));
       return;
     }
     setState(() => _shelfBusy = true);
@@ -659,12 +659,12 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(added ? '已收藏到本机书架' : '已取消收藏')));
+      ).showSnackBar(SnackBar(content: Text(added ? 'Đã yêu thích vào kệ sách trên máy' : 'Đã hủy yêu thích')));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('收藏失败，请重试')));
+      ).showSnackBar(const SnackBar(content: Text('Yêu thích thất bại, vui lòng thử lại')));
     } finally {
       if (mounted) setState(() => _shelfBusy = false);
     }

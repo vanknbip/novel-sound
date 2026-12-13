@@ -45,7 +45,7 @@ class DesktopLogin extends StatefulWidget {
 }
 
 class _DesktopLoginState extends State<DesktopLogin> {
-  String _hint = '请在番茄官方网页完成登录和验证，再点击“读取书架”。账号只用于读取。';
+  String _hint = 'Hãy hoàn tất đăng nhập và xác minh trên trang web chính thức của Fanqie, rồi nhấn “Đọc kệ sách”. Tài khoản chỉ dùng để đọc.';
   bool _reading = false;
   StreamSubscription<String>? _navigation;
   @override
@@ -66,7 +66,7 @@ class _DesktopLoginState extends State<DesktopLogin> {
             'zijieapi.com',
           ].any((host) => uri.host == host || uri.host.endsWith('.$host'))) {
         unawaited(DesktopLogin._controller.stop());
-        if (mounted) setState(() => _hint = '已阻止离开官方登录域名。');
+        if (mounted) setState(() => _hint = 'Đã chặn rời khỏi tên miền đăng nhập chính thức.');
       }
     });
     unawaited(
@@ -108,14 +108,14 @@ class _DesktopLoginState extends State<DesktopLogin> {
             ['sessionid', 'sessionid_ss', 'sid_tt'].contains(cookie['name']) &&
             (cookie['value'] as String? ?? '').isNotEmpty,
       )) {
-        if (mounted) setState(() => _hint = '尚未取得有效登录态，请先完成官方登录。');
+        if (mounted) setState(() => _hint = 'Chưa lấy được trạng thái đăng nhập hợp lệ, vui lòng hoàn tất đăng nhập chính thức trước.');
         return;
       }
       final value = cookies.map((c) => '${c['name']}=${c['value']}').join('; ');
       if (value.length > 12 * 1024) throw StateError('cookie size');
       if (mounted) Navigator.pop(context, value);
     } catch (_) {
-      if (mounted) setState(() => _hint = '无法读取官方登录态，请重试。');
+      if (mounted) setState(() => _hint = 'Không thể đọc trạng thái đăng nhập chính thức, vui lòng thử lại.');
     } finally {
       if (mounted) setState(() => _reading = false);
     }
@@ -135,7 +135,7 @@ class _DesktopLoginState extends State<DesktopLogin> {
               children: [
                 const Expanded(
                   child: Text(
-                    '番茄官方登录 · 只读导入',
+                    'Đăng nhập chính thức Fanqie · Chỉ nhập để đọc',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -161,7 +161,7 @@ class _DesktopLoginState extends State<DesktopLogin> {
                 const SizedBox(width: 16),
                 FilledButton(
                   onPressed: _reading ? null : _read,
-                  child: Text(_reading ? '正在读取…' : '读取书架'),
+                  child: Text(_reading ? 'Đang đọc…' : 'Đọc kệ sách'),
                 ),
               ],
             ),

@@ -95,19 +95,19 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: preset.panelColor,
-        title: Text('替代旧认可改法？', style: TextStyle(color: preset.textColor)),
+        title: Text('Thay thế cách sửa đã công nhận cũ?', style: TextStyle(color: preset.textColor)),
         content: Text(
-          '这里已有一条「改得好」锁定。继续会把旧改法标为历史，改用当前这条。',
+          'Tại đây đã có một khóa 「Sửa tốt」. Tiếp tục sẽ đánh dấu cách sửa cũ là lịch sử, chuyển sang cách sửa hiện tại này.',
           style: TextStyle(color: preset.mutedTextColor, height: 1.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('替代'),
+            child: const Text('Thay thế'),
           ),
         ],
       ),
@@ -137,7 +137,7 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    'AI 修改详情',
+                    'Chi tiết sửa AI',
                     style: TextStyle(
                       color: preset.textColor,
                       fontSize: 17,
@@ -164,7 +164,7 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
             ),
             const SizedBox(height: 14),
             Text(
-              '原文',
+              'Văn bản gốc',
               style: TextStyle(color: preset.mutedTextColor, fontSize: 12),
             ),
             const SizedBox(height: 4),
@@ -178,12 +178,12 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
             ),
             const SizedBox(height: 12),
             Text(
-              'AI 改为',
+              'AI sửa thành',
               style: TextStyle(color: preset.mutedTextColor, fontSize: 12),
             ),
             const SizedBox(height: 4),
             SelectableText(
-              span.replacement.isEmpty ? '（删除）' : span.replacement,
+              span.replacement.isEmpty ? '(đã xóa)' : span.replacement,
               style: TextStyle(
                 color: preset.accentColor,
                 fontSize: 15,
@@ -193,12 +193,12 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
             ),
             const SizedBox(height: 12),
             Text(
-              '当前显示',
+              'Hiển thị hiện tại',
               style: TextStyle(color: preset.mutedTextColor, fontSize: 12),
             ),
             const SizedBox(height: 4),
             SelectableText(
-              span.replacement.isEmpty ? '（删除）' : span.replacement,
+              span.replacement.isEmpty ? '(đã xóa)' : span.replacement,
               style: TextStyle(
                 color: preset.textColor,
                 fontSize: 15,
@@ -208,7 +208,7 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
             if (span.reason.trim().isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
-                '理由',
+                'Lý do',
                 style: TextStyle(color: preset.mutedTextColor, fontSize: 12),
               ),
               const SizedBox(height: 4),
@@ -236,7 +236,7 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
                     onPressed: _busy
                         ? null
                         : () => _feedback(AiFeedbackKind.shouldNotChange),
-                    child: const Text('不该改'),
+                    child: const Text('Không nên sửa'),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -245,7 +245,7 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
                     onPressed: _busy
                         ? null
                         : () => _feedback(AiFeedbackKind.wrongChange),
-                    child: const Text('改错了'),
+                    child: const Text('Sửa sai rồi'),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -254,7 +254,7 @@ class _AiEditDetailSheetState extends State<_AiEditDetailSheet> {
                     onPressed: _busy
                         ? null
                         : () => _feedback(AiFeedbackKind.good),
-                    child: const Text('改得好'),
+                    child: const Text('Sửa hay'),
                   ),
                 ),
               ],

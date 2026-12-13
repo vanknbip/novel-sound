@@ -80,7 +80,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
               valueListenable: DesktopShellState.canPop,
               builder: (context, canPop, _) => _TitleBarIconButton(
                 key: const Key('desktop-back'),
-                tooltip: '返回',
+                tooltip: 'Quay lại',
                 icon: LucideIcons.arrow_left,
                 color: canPop ? inkColor : mutedColor.withValues(alpha: 0.45),
                 hoverColor: hoverColor,
@@ -96,8 +96,8 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                 _TitleBarIconButton(
                   key: const Key('desktop-reader-toc-toggle'),
                   tooltip: reader.sidebarOpen
-                      ? '收起目录 (Ctrl+B)'
-                      : '展开目录 (Ctrl+B)',
+                      ? 'Thu gọn mục lục (Ctrl+B)'
+                      : 'Mở rộng mục lục (Ctrl+B)',
                   icon: reader.sidebarOpen
                       ? LucideIcons.panel_left_close
                       : LucideIcons.panel_left_open,
@@ -123,7 +123,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                       child: Padding(
                         padding: const EdgeInsets.only(right: 12),
                         child: Text(
-                          reader.title.trim().isNotEmpty ? reader.title : '什锦铺',
+                          reader.title.trim().isNotEmpty ? reader.title : 'Thập Cẩm Phô',
                           key: const Key('desktop-reader-title'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -143,7 +143,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                 const SizedBox(width: 4),
                 _TitleBarIconButton(
                   key: const Key('desktop-reader-mini-window-toggle'),
-                  tooltip: '迷你窗阅读 (Ctrl+M)',
+                  tooltip: 'Đọc cửa sổ mini (Ctrl+M)',
                   icon: LucideIcons.picture_in_picture_2,
                   color: mutedColor,
                   hoverColor: hoverColor,
@@ -155,7 +155,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                 const SizedBox(width: 4),
                 _TitleBarIconButton(
                   key: const Key('desktop-reader-fullscreen-toggle'),
-                  tooltip: '全屏阅读 (F11)',
+                  tooltip: 'Đọc toàn màn hình (F11)',
                   icon: LucideIcons.maximize_2,
                   color: mutedColor,
                   hoverColor: hoverColor,
@@ -184,7 +184,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                         child: Text(
                           cleanPlayer.title.trim().isNotEmpty
                               ? cleanPlayer.title
-                              : '什锦铺',
+                              : 'Thập Cẩm Phô',
                           key: const Key('desktop-player-clean-title'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -222,7 +222,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                     padding: const EdgeInsets.only(left: 2),
                     child: _TitleBarIconButton(
                       key: const Key('desktop-sidebar-toggle'),
-                      tooltip: widget.sidebarExpanded ? '收起导航栏' : '展开导航栏',
+                      tooltip: widget.sidebarExpanded ? 'Thu gọn thanh điều hướng' : 'Mở rộng thanh điều hướng',
                       icon: LucideIcons.panel_left,
                       color: palette.ink,
                       hoverColor: hoverColor,
@@ -244,7 +244,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
               ),
               const SizedBox(width: 8),
               Text(
-                '什锦铺',
+                'Thập Cẩm Phô',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -292,7 +292,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                                         color: palette.ink,
                                       ),
                                       decoration: InputDecoration(
-                                        hintText: '搜索书名、作者或作品 ID',
+                                        hintText: 'Tìm kiếm tên sách, tác giả hoặc ID tác phẩm',
                                         hintStyle: TextStyle(
                                           fontSize: 12.5,
                                           color: palette.muted,
@@ -441,7 +441,7 @@ class _WindowCaptionButtons extends StatelessWidget {
       children: [
         _CaptionButton(
           key: const Key('desktop-window-minimize'),
-          tooltip: '最小化',
+          tooltip: 'Thu nhỏ tối thiểu',
           ink: ink,
           hoverColor: hoverColor,
           eink: eink,
@@ -452,7 +452,7 @@ class _WindowCaptionButtons extends StatelessWidget {
           valueListenable: DesktopPlatform.maximized,
           builder: (context, maximized, _) => _CaptionButton(
             key: const Key('desktop-window-maximize'),
-            tooltip: maximized ? '还原' : '最大化',
+            tooltip: maximized ? 'Khôi phục' : 'Phóng to tối đa',
             ink: ink,
             hoverColor: hoverColor,
             eink: eink,

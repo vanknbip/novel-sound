@@ -185,7 +185,7 @@ class AiBookProofread extends ChangeNotifier {
           ? -1
           : chapters.indexWhere((chapter) => chapter.itemId == startChapterId);
       if (startChapterId != null && identityIndex < 0) {
-        throw StateError('起始章节已不在目录，请重新选择');
+        throw StateError('Chương bắt đầu không còn trong mục lục, hãy chọn lại');
       }
       final first = identityIndex >= 0
           ? identityIndex
@@ -260,9 +260,9 @@ class AiBookProofread extends ChangeNotifier {
   String? _gateBlocked() {
     final settings = AiReadingController.instance.settings;
     final effective = settings.resolve(bookId);
-    if (!effective.enabled) return '本书未开启 AI 阅读，已跳过';
+    if (!effective.enabled) return 'Cuốn này chưa bật đọc bằng AI, đã bỏ qua';
     if (!settings.device.cloudConsent || settings.device.deviceDisabled) {
-      return '未同意云端 AI 或本机已停用，已跳过';
+      return 'Chưa đồng ý AI đám mây hoặc máy này đã tắt, đã bỏ qua';
     }
     return null;
   }
@@ -278,7 +278,7 @@ class AiBookProofread extends ChangeNotifier {
           chapterId: chapter.itemId,
           title: chapter.title,
           outcome: AiProofreadOutcome.skipped,
-          message: '正文为空，已跳过',
+          message: 'Nội dung trống, đã bỏ qua',
         );
       }
       final ChapterContent content;
@@ -291,7 +291,7 @@ class AiBookProofread extends ChangeNotifier {
           chapterId: chapter.itemId,
           title: chapter.title,
           outcome: AiProofreadOutcome.failed,
-          message: '正文无法解析',
+          message: 'Nội dung không thể phân tích',
         );
       }
       AiTaskResult? result;
@@ -315,7 +315,7 @@ class AiBookProofread extends ChangeNotifier {
           chapterId: chapter.itemId,
           title: chapter.title,
           outcome: AiProofreadOutcome.failed,
-          message: '请求失败：$error',
+          message: 'Yêu cầu thất bại: $error',
         );
       }
       if (_stopped) return _stoppedEntry(chapter);
@@ -324,7 +324,7 @@ class AiBookProofread extends ChangeNotifier {
           chapterId: chapter.itemId,
           title: chapter.title,
           outcome: AiProofreadOutcome.skipped,
-          message: 'AI 未启用或该章不可校对，已跳过',
+          message: 'AI chưa bật hoặc chương này không thể hiệu đính, đã bỏ qua',
         );
       }
       if (result.needsBudgetConfirmation) {
@@ -332,7 +332,7 @@ class AiBookProofread extends ChangeNotifier {
           chapterId: chapter.itemId,
           title: chapter.title,
           outcome: AiProofreadOutcome.skipped,
-          message: result.budgetMessage ?? '超出预算，已跳过',
+          message: result.budgetMessage ?? 'Vượt ngân sách, đã bỏ qua',
         );
       }
       if (!result.ok) {
@@ -340,7 +340,7 @@ class AiBookProofread extends ChangeNotifier {
           chapterId: chapter.itemId,
           title: chapter.title,
           outcome: AiProofreadOutcome.failed,
-          message: result.error ?? '校对未通过',
+          message: result.error ?? 'Hiệu đính không đạt',
         );
       }
       final validation = result.validation;
@@ -354,7 +354,7 @@ class AiBookProofread extends ChangeNotifier {
           chapterId: chapter.itemId,
           title: chapter.title,
           outcome: AiProofreadOutcome.failed,
-          message: codes.isEmpty ? '校对未通过' : '校对未通过：$codes',
+          message: codes.isEmpty ? 'Hiệu đính không đạt' : 'Hiệu đính không đạt: $codes',
         );
       }
       return AiProofreadEntry(
@@ -372,7 +372,7 @@ class AiBookProofread extends ChangeNotifier {
     chapterId: chapter.itemId,
     title: chapter.title,
     outcome: AiProofreadOutcome.skipped,
-    message: '已停止',
+    message: 'Đã dừng',
   );
 
   Future<String?> _text(Chapter chapter) async {

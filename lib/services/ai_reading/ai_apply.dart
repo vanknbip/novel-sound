@@ -72,7 +72,7 @@ class AiApply {
             edit.sourceStart - snapshot.paragraphStart(paragraph);
         final localEnd = edit.sourceEnd - snapshot.paragraphStart(paragraph);
         if (localStart < sourceCursor || localEnd > original.length) {
-          throw StateError('AI 编辑区间在合成时越界');
+          throw StateError('Khoảng chỉnh sửa AI vượt giới hạn khi tổng hợp');
         }
         buffer.write(original.substring(sourceCursor, localStart));
         outputCursor += localStart - sourceCursor;

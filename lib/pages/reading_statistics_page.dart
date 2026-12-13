@@ -162,7 +162,7 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
     final minimal = AppUiScope.isMinimal(context);
     final classic = AppUiScope.isClassic(context);
     return SettingsArchivePage(
-      title: '统计',
+      title: 'Thống kê',
       code: 'PERSONAL / READING RECORDS',
       child: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -228,7 +228,7 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '当前文库 · ${today.year}.${today.month}.${today.day}',
+                'Thư viện hiện tại · ${today.year}.${today.month}.${today.day}',
                 style: TextStyle(fontSize: 12, color: palette.muted),
               ),
               const SizedBox(height: 12),
@@ -256,7 +256,7 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '阅读节律',
+                'Nhịp đọc',
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -332,7 +332,7 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '当前文库 · ${today.year}.${today.month}.${today.day}',
+                'Thư viện hiện tại · ${today.year}.${today.month}.${today.day}',
                 style: TextStyle(
                   fontSize: 12,
                   height: 1.4,
@@ -386,7 +386,7 @@ class _ReadingStatisticsPageState extends State<ReadingStatisticsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SettingsSection(title: '阅读节律', code: 'READING / RHYTHM'),
+        const SettingsSection(title: 'Nhịp đọc', code: 'READING / RHYTHM'),
         const SizedBox(height: 22),
         ReadingRhythmChart(
           dates: dates,

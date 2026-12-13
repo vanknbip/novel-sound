@@ -89,15 +89,15 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
 
   String? _validateSelection() {
     final snapshot = widget.snapshot;
-    if (widget.sourceEnd <= widget.sourceStart) return '还没有选中文字';
+    if (widget.sourceEnd <= widget.sourceStart) return 'Chưa chọn văn bản';
     if (widget.sourceStart < 0 ||
         widget.sourceEnd > snapshot.requestText.length) {
-      return '选区超出本章正文';
+      return 'Vùng chọn vượt quá nội dung chương này';
     }
     final paragraph = snapshot.paragraphIndexAt(widget.sourceStart);
     if (paragraph == null) return '选区不在正文段落里';
     if (widget.sourceEnd > snapshot.paragraphEnd(paragraph)) {
-      return '漏改了只能标在同一个段落内';
+      return '“Sót chưa sửa” chỉ có thể đánh dấu trong cùng một đoạn';
     }
     final endParagraph = snapshot.paragraphIndexAt(
       widget.sourceEnd,
@@ -136,13 +136,13 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('已保存「漏改了」反馈')));
+      ).showSnackBar(const SnackBar(content: Text('Đã lưu phản hồi 「Bỏ sót sửa」')));
       widget.onChanged?.call();
       Navigator.of(context).pop(true);
     } on AiFeedbackConflict catch (error) {
       if (mounted) setState(() => _submitError = error.message);
     } catch (error) {
-      if (mounted) setState(() => _submitError = '提交失败：$error');
+      if (mounted) setState(() => _submitError = 'Gửi thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -153,16 +153,16 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
     final palette = HomePalette.of(context);
     final canSubmit = _selectionError == null && !_busy;
     return HomeSheetFrame(
-      title: '漏改了',
+      title: 'Sót chưa sửa',
       maxHeightFactor: 0.9,
       children: [
         Text(
-          _selectionError ?? '已选中 ${_snippet.characters.length} 个字',
+          _selectionError ?? 'Đã chọn ${_snippet.characters.length} ký tự',
           style: TextStyle(fontSize: 12.5, height: 1.4, color: palette.muted),
         ),
         if (_snippet.isNotEmpty) ...[
           const SizedBox(height: 8),
-          AiQuoteBlock(label: '选中的原文', text: _snippet, maxLines: 5),
+          AiQuoteBlock(label: 'Văn bản gốc đã chọn', text: _snippet, maxLines: 5),
         ],
         if (_selectionError != null) ...[
           const SizedBox(height: 10),
@@ -177,7 +177,7 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '请重新选择同一段落里的连续文字。',
+                  'Hãy chọn lại đoạn văn bản liên tục trong cùng một đoạn.',
                   style: TextStyle(
                     fontSize: 12.5,
                     height: 1.5,
@@ -189,16 +189,16 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
           ),
         ],
         const SizedBox(height: 14),
-        _label(palette, '你期望改成（可选）'),
+        _label(palette, 'Bạn mong muốn sửa thành (tùy chọn)'),
         const SizedBox(height: 6),
-        _field(palette, controller: _expected, hint: '例如：撑不住', enabled: !_busy),
+        _field(palette, controller: _expected, hint: 'Ví dụ: không chịu nổi', enabled: !_busy),
         const SizedBox(height: 12),
-        _label(palette, '补充说明（可选）'),
+        _label(palette, 'Mô tả bổ sung (tùy chọn)'),
         const SizedBox(height: 6),
         _field(
           palette,
           controller: _comment,
-          hint: '这里想表达坚持不住，不是够不到',
+          hint: 'Ở đây muốn diễn đạt không chịu nổi nữa, không phải không với tới',
           maxLines: 3,
           enabled: !_busy,
         ),
@@ -241,14 +241,14 @@ class _AiMissedSheetState extends State<AiMissedSheet> {
             Expanded(
               child: OutlinedButton(
                 onPressed: _busy ? null : () => Navigator.of(context).pop(),
-                child: const Text('取消'),
+                child: const Text('Hủy'),
               ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: FilledButton(
                 onPressed: canSubmit ? _submit : null,
-                child: const Text('提交反馈'),
+                child: const Text('Gửi phản hồi'),
               ),
             ),
           ],

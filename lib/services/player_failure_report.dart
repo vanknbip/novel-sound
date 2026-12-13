@@ -57,16 +57,16 @@ class PlayerFailureReport {
       duringPlayback ? 'playback' : sample?.failureStage ?? 'other';
 
   String get stageLabel => switch (stage) {
-    'address' => '获取播放地址',
-    'releaseWait' => '释放上一播放器',
-    'history' => '读取播放进度',
-    'pagingBeforeCreate' || 'pagingBeforePlay' => '等待切集',
-    'create' => '创建播放器',
-    'initialize' => '初始化播放器',
-    'autoplayWait' => '等待播放',
-    'firstFrame' => '等待首帧',
-    'playback' => '播放中',
-    _ => '未知阶段',
+    'address' => 'Lấy địa chỉ phát',
+    'releaseWait' => 'Giải phóng trình phát trước',
+    'history' => 'Đọc tiến độ phát',
+    'pagingBeforeCreate' || 'pagingBeforePlay' => 'Đang chờ chuyển tập',
+    'create' => 'Tạo trình phát',
+    'initialize' => 'Khởi tạo trình phát',
+    'autoplayWait' => 'Đang chờ phát',
+    'firstFrame' => 'Đang chờ khung hình đầu tiên',
+    'playback' => 'Đang phát',
+    _ => 'Giai đoạn không xác định',
   };
 
   String get summary => [
@@ -95,19 +95,19 @@ class PlayerFailureReport {
       }
     }
     return [
-      '什锦铺播放诊断',
-      '应用版本：$version',
+      'Chẩn đoán phát Thập Cẩm Phô',
+      'Phiên bản ứng dụng: $version',
       if (Platform.isAndroid)
-        '设备：${_safeText(environment['model'] as String? ?? '未获取')}',
-      '系统：${_safeText(environment['system'] as String? ?? '${Platform.operatingSystem} ${Platform.operatingSystemVersion}')}',
-      '失败时间：${time.toIso8601String()}',
-      '作品：$title',
-      '作品 ID：$bookId',
-      '集数：第 $episode 集',
-      '剧集 ID：$episodeId',
-      '播放尝试：$attempt',
-      '错误分类：${issue.name}',
-      '失败阶段：$stageLabel ($stage)',
+        '设备：${_safeText(environment['model'] as String? ?? 'Chưa lấy')}',
+      'Hệ thống: ${_safeText(environment['system'] as String? ?? '${Platform.operatingSystem} ${Platform.operatingSystemVersion}')}',
+      'Thời gian thất bại: ${time.toIso8601String()}',
+      'Tác phẩm: $title',
+      'ID tác phẩm: $bookId',
+      'Số tập: Tập $episode',
+      'ID tập phim: $episodeId',
+      'Lần thử phát: $attempt',
+      'Phân loại lỗi: ${issue.name}',
+      'Giai đoạn thất bại: $stageLabel ($stage)',
       if (httpStatusCode != null) 'HTTP 状态：$httpStatusCode',
       if (errorCode != null) '播放器错误码：$errorCode',
       if (upstreamCode != null) '上游错误码：$upstreamCode',

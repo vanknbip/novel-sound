@@ -117,7 +117,7 @@ class Bytevc2TranscodeService {
     try {
       await _transcode(input.path, partial.path, source.keyHex);
       if (!await _isMp4(partial)) {
-        throw const ApiException('bytevc2 转码结果不是 MP4');
+        throw const ApiException('Kết quả chuyển mã bytevc2 không phải MP4');
       }
       await partial.rename(output.path);
     } catch (_) {
@@ -155,11 +155,11 @@ class Bytevc2TranscodeService {
         'timeoutMs': _transcodeTimeout.inMilliseconds,
       });
       if (result == null || result.isEmpty) {
-        throw const ApiException('bytevc2 转码失败');
+        throw const ApiException('Chuyển mã bytevc2 thất bại');
       }
     } on PlatformException catch (error) {
       AppLog.w('bytevc2', 'transcode failed: ${error.message}');
-      throw ApiException('bytevc2 转码失败:${error.message ?? ''}'.trim());
+      throw ApiException('Chuyển mã bytevc2 thất bại: ${error.message ?? ''}'.trim());
     } on MissingPluginException {
       throw const ApiException(PlaybackIssue.unsupportedCodecError);
     }
@@ -182,7 +182,7 @@ class Bytevc2TranscodeService {
       request.headers.set(HttpHeaders.acceptEncodingHeader, 'identity');
       final response = await request.close().timeout(_readTimeout);
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw ApiException('bytevc2 片源下载失败(${response.statusCode})');
+        throw ApiException('Tải xuống nguồn phim bytevc2 thất bại (${response.statusCode})');
       }
       final handle = await target.open(mode: FileMode.write);
       try {
@@ -193,13 +193,13 @@ class Bytevc2TranscodeService {
         await handle.close();
       }
       if (!await _isMp4(target)) {
-        throw const ApiException('bytevc2 片源不是 MP4');
+        throw const ApiException('Nguồn phim bytevc2 không phải MP4');
       }
       completed = true;
     } on SocketException catch (error) {
-      throw ApiException('bytevc2 片源下载失败:${error.message}');
+      throw ApiException('Tải xuống nguồn phim bytevc2 thất bại: ${error.message}');
     } on HttpException catch (error) {
-      throw ApiException('bytevc2 片源下载失败:${error.message}');
+      throw ApiException('Tải xuống nguồn phim bytevc2 thất bại: ${error.message}');
     } finally {
       client.close(force: true);
       if (!completed && target.existsSync()) {

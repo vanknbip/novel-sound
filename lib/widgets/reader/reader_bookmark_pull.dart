@@ -290,8 +290,8 @@ class _ReaderBookmarkPullState extends State<ReaderBookmarkPull>
                             Flexible(
                               child: Text(
                                 _removeGesture
-                                    ? (armed ? '松手删除书签' : '下拉删除书签')
-                                    : (armed ? '松手添加书签' : '下拉添加书签'),
+                                    ? (armed ? 'Thả tay để xóa dấu trang' : 'Kéo xuống để xóa dấu trang')
+                                    : (armed ? 'Thả tay để thêm dấu trang' : 'Kéo xuống để thêm dấu trang'),
                                 style: TextStyle(
                                   color: widget.preset
                                       .paletteOf(context)
@@ -323,8 +323,8 @@ class _ReaderBookmarkPullState extends State<ReaderBookmarkPull>
                     height: savedRibbon ? 72 + offset : offset,
                     textInset: widget.ribbonTextInset,
                     semanticLabel: savedRibbon
-                        ? '当前页已添加书签'
-                        : (_removeGesture ? '删除书签' : '添加书签'),
+                        ? 'Trang hiện tại đã thêm dấu trang'
+                        : (_removeGesture ? 'Xóa dấu trang' : 'Thêm dấu trang'),
                   ),
               ],
             ),

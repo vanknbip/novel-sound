@@ -9,17 +9,17 @@ import 'native_player.dart';
 /// User-facing explanations only. Raw exceptions can contain signed video URLs
 /// or backend response bodies and must never become the on-screen message.
 enum PlaybackIssue {
-  network('网络连接异常', '请检查 Wi-Fi 或移动网络，连接正常后重试。'),
-  timeout('加载超时', '网络或视频响应较慢，请稍后重试。'),
-  unavailable('视频暂时无法播放', '播放地址可能已失效，可以重试获取新地址，或切换其他剧集。'),
-  service('播放服务暂时不可用', '请稍后重试，或先观看其他剧集。'),
-  decoding('视频解析失败', '视频格式可能不受支持，可以重试或切换其他剧集。'),
+  network('Kết nối mạng bất thường', 'Hãy kiểm tra Wi-Fi hoặc mạng di động, khi kết nối bình thường hãy thử lại.'),
+  timeout('Hết thời gian tải', 'Mạng hoặc video phản hồi chậm, vui lòng thử lại sau.'),
+  unavailable('Video tạm thời không thể phát', 'Địa chỉ phát có thể đã hết hiệu lực, có thể thử lại để lấy địa chỉ mới, hoặc chuyển sang tập khác.'),
+  service('Dịch vụ phát tạm thời không khả dụng', 'Vui lòng thử lại sau, hoặc xem tập khác trước.'),
+  decoding('Phân tích video thất bại', 'Định dạng video có thể không được hỗ trợ, bạn có thể thử lại hoặc chuyển sang tập khác.'),
   unsupportedCodec(
-    '该集暂不支持播放',
-    '这一集只提供当前客户端无法解码的视频编码（bytevc2），重试也无法播放，请先观看其他剧集。',
+    'Tập này tạm thời không hỗ trợ phát',
+    'Tập này chỉ cung cấp codec video mà ứng dụng hiện tại không giải mã được (bytevc2), thử lại cũng không phát được, hãy xem tập khác trước.',
   ),
-  unknown('播放失败', '请重试，或切换其他剧集。'),
-  empty('暂无可播放剧集', '返回后试试其他作品。');
+  unknown('Phát thất bại', 'Hãy thử lại, hoặc chuyển sang tập khác.'),
+  empty('Chưa có tập phim phát được', 'Quay lại rồi thử tác phẩm khác.');
 
   final String title;
   final String message;
@@ -34,16 +34,16 @@ enum PlaybackIssue {
     if (this != decoding) return title;
     if (errorCode == 4003 && duringPlayback) return '播放中断（解码异常）';
     return switch (errorCode) {
-      2003 => '视频内容异常',
-      3001 => '视频文件损坏',
-      3002 => '播放清单损坏',
-      3003 => '视频容器不受支持',
-      3004 => '播放清单不受支持',
-      4001 => '解码器初始化失败',
-      4002 => '解码器查询失败',
-      4004 => '设备解码能力不足',
-      4005 => '视频格式不受支持',
-      4006 => '解码器资源被占用',
+      2003 => 'Nội dung video bất thường',
+      3001 => 'Tệp video bị hỏng',
+      3002 => 'Danh sách phát hỏng',
+      3003 => 'Container video không được hỗ trợ',
+      3004 => 'Danh sách phát không được hỗ trợ',
+      4001 => 'Khởi tạo bộ giải mã thất bại',
+      4002 => 'Truy vấn bộ giải mã thất bại',
+      4004 => 'Khả năng giải mã của thiết bị không đủ',
+      4005 => 'Định dạng video không được hỗ trợ',
+      4006 => 'Tài nguyên bộ giải mã đang bị chiếm dụng',
       _ => title,
     };
   }
@@ -51,19 +51,19 @@ enum PlaybackIssue {
   String messageFor({int? errorCode, bool duringPlayback = false}) {
     if (this != decoding) return message;
     if (errorCode == 4003 && duringPlayback) {
-      return '播放过程中解码器发生异常，请重试或切换其他剧集。';
+      return 'Trong lúc phát bộ giải mã xảy ra bất thường, hãy thử lại hoặc chuyển sang tập khác.';
     }
     return switch (errorCode) {
-      2003 => '播放服务返回的内容不是有效视频，请稍后重试，或切换其他剧集。',
-      3001 => '视频容器数据异常，无法继续播放，请切换其他剧集。',
-      3002 => '播放清单数据异常，无法继续播放，请稍后重试或切换其他剧集。',
-      3003 => '当前播放器不支持这个视频的容器格式，请切换其他剧集。',
-      3004 => '当前播放器不支持这个播放清单格式，请切换其他剧集。',
-      4001 => '无法启动视频解码器，请重试，或切换其他剧集。',
-      4002 => '无法确认设备是否支持当前视频格式，请重试，或切换其他剧集。',
-      4004 => '当前视频超出了设备的解码能力，请切换其他剧集。',
-      4005 => '视频格式可能不受支持，可以重试或切换其他剧集。',
-      4006 => '视频解码资源被系统回收或正被其他应用占用，请关闭其他播放后重试，或切换其他剧集。',
+      2003 => 'Nội dung dịch vụ phát trả về không phải video hợp lệ, vui lòng thử lại sau, hoặc chuyển sang tập khác.',
+      3001 => 'Dữ liệu container video bất thường, không thể tiếp tục phát, vui lòng chuyển sang tập khác.',
+      3002 => 'Dữ liệu danh sách phát bất thường, không thể tiếp tục phát, vui lòng thử lại sau hoặc chuyển sang tập khác.',
+      3003 => 'Trình phát hiện tại không hỗ trợ định dạng container của video này, hãy chuyển sang tập khác.',
+      3004 => 'Trình phát hiện tại không hỗ trợ định dạng danh sách phát này, hãy chuyển sang tập khác.',
+      4001 => 'Không thể khởi động bộ giải mã video, vui lòng thử lại, hoặc chuyển sang tập khác.',
+      4002 => 'Không thể xác nhận thiết bị có hỗ trợ định dạng video hiện tại hay không, vui lòng thử lại, hoặc chuyển sang tập khác.',
+      4004 => 'Video hiện tại vượt quá khả năng giải mã của thiết bị, hãy chuyển sang tập khác.',
+      4005 => 'Định dạng video có thể không được hỗ trợ, bạn có thể thử lại hoặc chuyển sang tập khác.',
+      4006 => 'Tài nguyên giải mã video đã bị hệ thống thu hồi hoặc đang được ứng dụng khác sử dụng, vui lòng đóng trình phát khác rồi thử lại, hoặc chuyển sang tập khác.',
       _ => message,
     };
   }
@@ -71,7 +71,7 @@ enum PlaybackIssue {
   /// 预编译核心编码门的拒绝文案：上游这一集只给了 bytevc2，
   /// 没有可解码的版本。它和普通 500 同状态码，只能按文案区分；
   /// `test/rust_host_integration_test.dart` 钉住了两侧一致。
-  static const unsupportedCodecError = '该视频暂不支持播放';
+  static const unsupportedCodecError = 'Video này tạm thời không hỗ trợ phát';
 
   /// 结论是确定的：换地址、换档位重试都拿不到能解码的流。
   bool get retryable => this != unsupportedCodec;

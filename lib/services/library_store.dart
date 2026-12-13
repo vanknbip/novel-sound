@@ -454,7 +454,7 @@ class LibraryStore implements ReaderStore {
   }) {
     final guard = ReadingDataWriteGuard(this);
     return _serializeResult(() async {
-      if (!guard.canWriteHistory) throw StateError('历史已清理，请重新导入');
+      if (!guard.canWriteHistory) throw StateError('Lịch sử đã được xóa, vui lòng nhập lại');
       final identities = historySnapshot().map(_historyIdentity).toSet();
       var addedHistory = 0;
       for (final entry in history) {
@@ -505,7 +505,7 @@ class LibraryStore implements ReaderStore {
   }) {
     final guard = ReadingDataWriteGuard(this);
     return _serializeResult(() async {
-      if (!guard.canWriteReadTime) throw StateError('阅读统计已清理，请重新导入');
+      if (!guard.canWriteReadTime) throw StateError('Thống kê đọc đã dọn dẹp, hãy nhập lại');
       var updatedDays = 0;
       for (final entry in days.entries) {
         final id = entry.key;
@@ -601,7 +601,7 @@ class LibraryStore implements ReaderStore {
   Future<int> mergeFanqie(List<Map<String, dynamic>> records) {
     final guard = ReadingDataWriteGuard(this);
     return _serializeResult(() async {
-      if (!guard.canWriteHistory) throw StateError('历史已清理，请重新导入');
+      if (!guard.canWriteHistory) throw StateError('Lịch sử đã được xóa, vui lòng nhập lại');
       var changed = 0;
       for (final incoming in records) {
         final id = incoming['id'] as String;
@@ -858,7 +858,7 @@ class LibraryStore implements ReaderStore {
     // remove() updates the preferences cache even if its platform write fails.
     // Always retry the disk deletion; containsKey() is not proof it succeeded.
     if (!await preferences.remove(key)) {
-      throw StateError('无法清除旧阅读数据，请重试');
+      throw StateError('Không thể xóa dữ liệu đọc cũ, vui lòng thử lại');
     }
   }
 

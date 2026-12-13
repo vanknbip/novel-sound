@@ -107,7 +107,7 @@ class BackupSnapshotStore {
   Future<Directory> _dir() async {
     final provider = supportDirectoryProvider;
     if (provider == null && Platform.environment['FLUTTER_TEST'] == 'true') {
-      throw StateError('测试环境未注入快照目录');
+      throw StateError('Môi trường kiểm tra chưa được cấp thư mục ảnh chụp nhanh');
     }
     final support = await (provider ?? getApplicationSupportDirectory)()
         .timeout(const Duration(seconds: 2));
@@ -178,7 +178,7 @@ class BackupSnapshotStore {
     final library = LibraryStore.instance;
     final shelfStore = ShelfStore.instance;
     if (!library.isInitialized || !shelfStore.isReady) {
-      throw StateError('本机数据尚未初始化，无法创建快照');
+      throw StateError('Dữ liệu trên máy này chưa được khởi tạo, không thể tạo ảnh chụp nhanh');
     }
     final libSnap = await library.backupSnapshot();
     final readTimeDays = library.readTimeSnapshot();
@@ -248,9 +248,9 @@ class BackupSnapshotStore {
     await tmp.rename(target.path);
 
     final summary =
-        '${shelfRecords.length} 收藏 · ${libSnap.history.length} 进度 · '
-        '${readTimeDays.length} 统计 · ${replacements.rules.length} 规则 · '
-        '${bookmarks.length + paragraphs.length + selections.length} 标记';
+        '${shelfRecords.length} yêu thích · ${libSnap.history.length} tiến độ · '
+        '${readTimeDays.length} thống kê · ${replacements.rules.length} quy tắc · '
+        '${bookmarks.length + paragraphs.length + selections.length} dấu';
 
     final meta = BackupSnapshotMeta(
       id: id,
@@ -281,7 +281,7 @@ class BackupSnapshotStore {
   /// Verifies integrity and rolls back ALL captured local stores to [snapshotId].
   Future<void> rollback(String snapshotId) => _enqueue(() async {
     if (!_idPattern.hasMatch(snapshotId)) {
-      throw const FormatException('快照标识无效');
+      throw const FormatException('Định danh snapshot không hợp lệ');
     }
     final dir = await _dir();
     final index = await _readIndex(dir);
@@ -294,19 +294,19 @@ class BackupSnapshotStore {
     }
     if (meta == null) throw StateError('找不到指定的快照记录');
     final file = _payloadFile(dir, snapshotId);
-    if (!await file.exists()) throw StateError('快照文件已丢失');
+    if (!await file.exists()) throw StateError('Tệp snapshot đã mất');
 
     final compressed = await file.readAsBytes();
     final digest = sha256.convert(compressed).toString();
     if (digest != meta.sha256Hex) {
-      throw const FormatException('快照校验失败（SHA-256 不匹配），已取消回滚');
+      throw const FormatException('Xác minh snapshot thất bại (SHA-256 không khớp), đã hủy khôi phục');
     }
 
     final decoded = jsonDecode(utf8.decode(gzip.decode(compressed)));
     if (decoded is! Map<String, dynamic> ||
         decoded['format'] != 'fqapp.local-snapshot' ||
         decoded['version'] != 1) {
-      throw const FormatException('快照格式不受支持');
+      throw const FormatException('Định dạng snapshot không được hỗ trợ');
     }
 
     final shelf = <ShelfRecord>[
@@ -457,7 +457,7 @@ class BackupSnapshotStore {
     if (id.isEmpty && title.isEmpty) return null;
     final item = MediaItem(
       id: id,
-      title: title.isEmpty ? '未知作品' : title,
+      title: title.isEmpty ? 'Tác phẩm không xác định' : title,
       cover: raw['cover']?.toString() ?? '',
       author: raw['author']?.toString() ?? '',
       badge: raw['badge']?.toString() ?? '',

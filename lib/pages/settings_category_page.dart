@@ -82,16 +82,16 @@ class SettingsItem {
 /// Archive address shown under a category title. fqapp category names are its
 /// own; the upstream `SYSTEM / ...` vocabulary is kept for the ported chrome.
 String settingsCategoryCode(String title) => switch (title) {
-  '外观设置' => 'SYSTEM / APPEARANCE',
-  '阅读设置' => 'SYSTEM / READING',
-  '听书设置' => 'SYSTEM / LISTENING',
+  'Cài đặt giao diện' => 'SYSTEM / APPEARANCE',
+  'Cài đặt đọc' => 'SYSTEM / READING',
+  'Cài đặt nghe sách' => 'SYSTEM / LISTENING',
   '短剧设置' => 'SYSTEM / DRAMA',
-  '网络设置' => 'SYSTEM / NETWORK',
-  '功能设置' => 'SYSTEM / FEATURES',
-  '核心库' => 'SYSTEM / CORE LIBRARY',
-  '数据管理' => 'SYSTEM / STORAGE',
-  '同步设置' => 'SYSTEM / SYNC',
-  '关于' => 'SYSTEM / ABOUT',
+  'Cài đặt mạng' => 'SYSTEM / NETWORK',
+  'Cài đặt tính năng' => 'SYSTEM / FEATURES',
+  'Thư viện lõi' => 'SYSTEM / CORE LIBRARY',
+  'Quản lý dữ liệu' => 'SYSTEM / STORAGE',
+  'Cài đặt đồng bộ' => 'SYSTEM / SYNC',
+  'Giới thiệu' => 'SYSTEM / ABOUT',
   _ => 'SYSTEM / SETTINGS',
 };
 

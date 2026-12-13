@@ -475,8 +475,8 @@ Future<bool> showSettingsConfirmDialog({
   required BuildContext context,
   required String title,
   String? message,
-  String confirmLabel = '确定',
-  String cancelLabel = '取消',
+  String confirmLabel = 'Xác nhận',
+  String cancelLabel = 'Hủy',
   bool destructive = false,
 }) async {
   final confirmed = await showDialog<bool>(

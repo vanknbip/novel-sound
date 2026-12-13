@@ -35,7 +35,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
   bool _running = false;
   Completer<void>? _cancel;
   AiStreamProgress? _progress;
-  String _stage = '连接中';
+  String _stage = 'Đang kết nối';
   AiSandboxRequest? _request;
   AiSandboxResult? _result;
 
@@ -76,9 +76,9 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
     final text = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => AiPromptEditorPage(
-          title: '测试行为提示词',
+          title: 'Prompt kiểm tra hành vi',
           initial: _customBehavior ?? global,
-          actionLabel: '使用',
+          actionLabel: 'Sử dụng',
           restoreText: global,
         ),
       ),
@@ -128,13 +128,13 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
 
   void _stop() {
     if (_cancel?.isCompleted == false) _cancel!.complete();
-    if (mounted && _running) setState(() => _stage = '停止中');
+    if (mounted && _running) setState(() => _stage = 'Đang dừng');
   }
 
   Future<void> _run() async {
     if (_running) return;
     if (_input.text.trim().isEmpty) {
-      aiShowSnack(context, '请输入测试正文');
+      aiShowSnack(context, 'Hãy nhập nội dung kiểm tra');
       return;
     }
     final AiSandboxRequest request;
@@ -152,7 +152,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
       _result = null;
       _request = request;
       _progress = null;
-      _stage = '连接中';
+      _stage = 'Đang kết nối';
     });
     try {
       await AiReadingController.instance.init();
@@ -175,7 +175,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
               if (mounted &&
                   !cancel.isCompleted &&
                   state == AiRunState.validating) {
-                setState(() => _stage = '校验中');
+                setState(() => _stage = 'Đang kiểm tra');
               }
             },
             onProgress: (progress) {
@@ -183,10 +183,10 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
                 setState(() {
                   _progress = progress;
                   _stage = progress.contentChars > 0
-                      ? '生成中'
+                      ? 'Đang tạo'
                       : progress.reasoningChars > 0
-                      ? '思考中'
-                      : '连接中';
+                      ? 'Đang suy nghĩ'
+                      : 'Đang kết nối';
                 });
               }
             },
@@ -200,7 +200,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
         watch.stop();
         final confirmed = await showAiBudgetDialog(
           context,
-          result.budgetMessage ?? '本次请求将超出预算',
+          result.budgetMessage ?? 'Yêu cầu lần này sẽ vượt ngân sách',
         );
         if (!mounted || cancel.isCompleted) return;
         if (confirmed) {
@@ -217,11 +217,11 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
       if (mounted) {
         setState(() {
           _result = AiSandboxResult(
-            title: cancel.isCompleted ? '测试已停止' : '测试失败',
+            title: cancel.isCompleted ? 'Đã dừng kiểm tra' : 'Kiểm tra thất bại',
             source: request.source,
             request: request,
             elapsed: watch.elapsed,
-            message: '测试请求未完成：$error',
+            message: 'Yêu cầu kiểm tra chưa hoàn tất: $error',
           );
         });
       }
@@ -233,7 +233,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
           _running = false;
           _request = null;
           _result ??= AiSandboxResult(
-            title: '测试已停止',
+            title: 'Đã dừng kiểm tra',
             source: request.source,
             request: request,
             elapsed: watch.elapsed,
@@ -253,10 +253,10 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
     setState(() {
       _result = AiSandboxResult(
         title: stopped || result.errorCodes.contains('REQUEST_ABORTED')
-            ? '测试已停止'
+            ? 'Đã dừng kiểm tra'
             : result.ok
-            ? '测试完成'
-            : '测试失败',
+            ? 'Kiểm tra hoàn tất'
+            : 'Kiểm tra thất bại',
         request: request,
         source: result.snapshot.requestText,
         raw: result.rawResponse,
@@ -298,7 +298,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
             : _settings.global.modelId;
         final progress = _progress;
         return AppFeaturePage(
-          title: 'AI 测试台',
+          title: 'Bàn thử AI',
           code: 'AI / SANDBOX',
           actions: [
             PopupMenuButton<String>(
@@ -307,18 +307,18 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
                 minimumSize: const Size(48, 48),
                 visualDensity: VisualDensity.standard,
               ),
-              tooltip: '更多工具',
+              tooltip: 'Thêm công cụ',
               onSelected: (_) => _openJson(),
               itemBuilder: (_) => [
-                const PopupMenuItem(value: 'json', child: Text('JSON 校验')),
+                const PopupMenuItem(value: 'json', child: Text('Kiểm chứng JSON')),
               ],
             ),
           ],
           child: AiSandboxLayout(
             padding: featurePadding(context),
             header: AiSandboxProviderSummary(
-              provider: provider?.label ?? '未选择提供商',
-              model: model ?? '未选择模型',
+              provider: provider?.label ?? 'Chưa chọn nhà cung cấp',
+              model: model ?? 'Chưa chọn mô hình',
               onViewRequest: _viewRequest,
             ),
             empty: _result == null,
@@ -326,7 +326,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AiSandboxField(
-                  label: '测试正文',
+                  label: 'Nội dung kiểm tra',
                   controller: _input,
                   enabled: !_running,
                   action: TextButton(
@@ -336,7 +336,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
                             _input.text = aiSandboxSample;
                             _request = null;
                           }),
-                    child: const Text('填入示例'),
+                    child: const Text('Điền ví dụ'),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -356,7 +356,7 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
                           children: [
                             Expanded(
                               child: Text(
-                                '行为提示词',
+                                'Prompt hành vi',
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: HomePalette.of(context).ink,
@@ -406,13 +406,13 @@ class _DeveloperToolsPageState extends State<DeveloperToolsPage> {
                       child: Text(
                         _running
                             ? '$_stage${progress == null ? '…' : ' ${progress.exact ? '' : '约 '}${progress.estimatedTokens} tokens'}'
-                            : '开始测试',
+                            : 'Bắt đầu kiểm tra',
                       ),
                     );
                     final stop = OutlinedButton(
                       style: AiSandboxStyle(context).stopButton,
                       onPressed: _stop,
-                      child: const Text('停止'),
+                      child: const Text('Dừng'),
                     );
                     if (_running &&
                         constraints.maxWidth <

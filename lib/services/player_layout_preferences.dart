@@ -8,21 +8,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 enum PlayerLayoutMode {
   immersive(
     storageName: 'immersive',
-    label: '沉浸式',
-    shortLabel: '沉浸式',
-    description: '保持现在的全屏刷剧，不显示下半区面板',
+    label: 'Đắm chìm',
+    shortLabel: 'Đắm chìm',
+    description: 'Giữ nguyên chế độ xem phim toàn màn hình hiện tại, không hiển thị bảng nửa dưới',
   ),
   auto(
     storageName: 'auto',
-    label: '自动适配布局',
-    shortLabel: '自动分屏',
-    description: '宽窗口竖版剧展开侧栏，横版剧优先画面；窄竖屏横版片源上下分栏',
+    label: 'Tự động thích ứng bố cục',
+    shortLabel: 'Tự động chia màn hình',
+    description: 'Cửa sổ rộng: phim dọc mở thanh bên, phim ngang ưu tiên hình ảnh; màn hình dọc hẹp: nguồn phim ngang chia trên-dưới',
   ),
   split(
     storageName: 'split',
-    label: '始终分屏',
-    shortLabel: '始终分屏',
-    description: '竖屏上下分栏，横屏左右分栏',
+    label: 'Luôn chia màn hình',
+    shortLabel: 'Luôn chia màn hình',
+    description: 'Màn hình dọc chia trên/dưới, màn hình ngang chia trái/phải',
   );
 
   const PlayerLayoutMode({

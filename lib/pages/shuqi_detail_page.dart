@@ -293,13 +293,13 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
       header: ArchiveHeaderBar(
         leading: GlassIconButton(
           icon: CupertinoIcons.back,
-          label: '返回',
+          label: 'Quay lại',
           onPressed: () => Navigator.maybePop(context),
         ),
         title: FittedBox(
           fit: BoxFit.scaleDown,
           child: const AppText(
-            '书籍详情',
+            'Chi tiết sách',
             style: TextStyle(
               fontSize: 18,
               height: 1.2,
@@ -338,11 +338,11 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
               width: double.infinity,
               child: LoadingSkeleton(
                 layout: SkeletonLayout.detail,
-                label: '正在加载书旗书籍',
+                label: 'Đang tải sách Shuqi',
               ),
             ),
             const SizedBox(height: 18),
-            const AppText('正在加载书籍与目录'),
+            const AppText('Đang tải sách và mục lục'),
           ],
         ),
       );
@@ -361,13 +361,13 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
     }
     final book = _book;
     if (book == null) {
-      return Center(child: AppText('没有取到书籍数据'));
+      return Center(child: AppText('Không lấy được dữ liệu sách'));
     }
     final toc = _toc;
     final chapters = toc?.chapters ?? const <ShuqiChapter>[];
     final geometry = glassActionDockGeometry(
       context,
-      primary: chapters.isEmpty ? '暂无章节' : _readLabel,
+      primary: chapters.isEmpty ? 'Chưa có chương' : _readLabel,
       secondary: '',
     );
     // 目录条目可能上万章，只有真正进入视口的行才构建（上游目录同样是
@@ -417,7 +417,7 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
                           height: 40,
                           child: LoadingSkeleton(
                             layout: SkeletonLayout.inline,
-                            label: '正在加载目录',
+                            label: 'Đang tải mục lục',
                           ),
                         ),
                     ],
@@ -462,7 +462,7 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
                 maxWidth: DockLayout.actionMaxWidth,
               ),
               child: DetailArchiveDock(
-                primaryLabel: chapters.isEmpty ? '暂无章节' : _readLabel,
+                primaryLabel: chapters.isEmpty ? 'Chưa có chương' : _readLabel,
                 primaryIcon: CupertinoIcons.play_fill,
                 onPrimary: chapters.isEmpty ? null : _openReading,
               ),
@@ -480,7 +480,7 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
       book.status,
       book.wordCount,
       book.kind,
-      '书旗小说',
+      'Truyện Shuqi',
     ].where((part) => part.isNotEmpty).join(' · ');
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -564,14 +564,14 @@ class _ShuqiDetailPageState extends State<ShuqiDetailPage> {
       children: [
         Expanded(
           child: ArchiveSection(
-            title: '目录',
+            title: 'Mục lục',
             code: '02 / CONTENTS',
             subtitle: toc == null ? '目录未加载' : '共 ${chapters.length} 章',
           ),
         ),
         if (toc != null && !toc.hasRealTitles)
           AppText(
-            '（章名为占位）',
+            '(tên chương tạm)',
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 12,

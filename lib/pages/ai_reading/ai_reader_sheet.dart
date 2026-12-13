@@ -164,7 +164,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
     try {
       result = await widget.onRefresh(force);
     } catch (error) {
-      if (mounted) showAiTopToast(context, '校对失败：$error');
+      if (mounted) showAiTopToast(context, 'Hiệu đính thất bại: $error');
     } finally {
       if (mounted) {
         setState(() {
@@ -176,10 +176,10 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
     if (!mounted || result == null) return;
     if (!result.ok) {
       if (result.errorCodes.contains('REQUEST_ABORTED')) {
-        showAiTopToast(context, '已停止本次校对');
+        showAiTopToast(context, 'Đã dừng hiệu đính lần này');
         return;
       }
-      showAiTopToast(context, '校对失败：${result.error ?? '未知错误'}');
+      showAiTopToast(context, 'Hiệu đính thất bại: ${result.error ?? 'Lỗi không rõ'}');
       return;
     }
     final edits = result.formal?.edits.length ?? 0;
@@ -197,26 +197,26 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
 
   String _buttonLabel(bool hasFormal) {
     if (_running) {
-      if (_stopping) return '正在停止…';
+      if (_stopping) return 'Đang dừng…';
       final progress = _progress;
       if (progress == null) return '准备中…';
       final attempt = progress.attempt > 1 ? '第 ${progress.attempt} 次 · ' : '';
       final prefix = progress.exact ? '' : '~';
       return '$attempt$prefix${_formatTokens(progress.estimatedTokens)} tokens';
     }
-    return hasFormal ? '重新校对' : '立即校对';
+    return hasFormal ? '重新校对' : 'Hiệu đính ngay';
   }
 
   String _statusText() {
-    if (_stopping) return '正在停止…';
+    if (_stopping) return 'Đang dừng…';
     if (_running) {
       final progress = _progress;
       if (progress == null) return '正在连接…';
       if (progress.notice != null) return progress.notice!;
       if (progress.contentChars == 0 && progress.reasoningChars > 0) {
-        return '正在思考…';
+        return 'Đang suy nghĩ…';
       }
-      return '正在生成修改…';
+      return 'Đang tạo sửa đổi…';
     }
     final progress = _progress;
     if (progress != null && progress.estimatedTokens > 0) {
@@ -281,14 +281,14 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
                 ],
               ),
               Text(
-                _temporaryOriginal ? '显示原文，AI 修改已临时隐藏' : _statusText(),
+                _temporaryOriginal ? 'Hiển thị văn bản gốc, bản sửa AI đã tạm ẩn' : _statusText(),
                 style: TextStyle(color: preset.mutedTextColor, fontSize: 12.5),
               ),
               if (formal != null && formal.edits.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Text(
-                  '${_view.composition.skippedByProtection} 处锁定'
-                  '${_view.composition.approvedCount > 0 ? '，回放 ${_view.composition.approvedCount} 处' : ''}',
+                  '${_view.composition.skippedByProtection} chỗ bị khóa'
+                  '${_view.composition.approvedCount > 0 ? '，phát lại ${_view.composition.approvedCount} chỗ' : ''}',
                   style: TextStyle(color: preset.mutedTextColor, fontSize: 12),
                 ),
               ],
@@ -311,7 +311,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(
-                  '本次看原文',
+                  'Xem nguyên văn lần này',
                   style: TextStyle(color: preset.textColor, fontSize: 13),
                 ),
                 value: _temporaryOriginal,
@@ -360,7 +360,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                     ),
                     icon: const Icon(LucideIcons.circle_stop, size: 15),
-                    label: Text(_stopping ? '正在停止…' : '停止校对'),
+                    label: Text(_stopping ? 'Đang dừng…' : 'Dừng hiệu đính'),
                   ),
                 ),
               ],
@@ -383,7 +383,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                   ),
                   icon: const Icon(LucideIcons.settings_2, size: 15),
-                  label: const Text('本书 AI 设置'),
+                  label: const Text('Cài đặt AI của cuốn này'),
                 ),
               ),
               if (spans.isNotEmpty) ...[
@@ -397,7 +397,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
                       children: [
                         Expanded(
                           child: Text(
-                            '查看修改（${spans.length}）',
+                            'Xem sửa đổi (${spans.length})',
                             style: TextStyle(
                               color: preset.textColor,
                               fontSize: 13,
@@ -429,7 +429,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
               if (_view.composition.blockedEdits.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Text(
-                  '被保护拦截（${_view.composition.blockedEdits.length}）',
+                  'Bị chặn bảo vệ (${_view.composition.blockedEdits.length})',
                   style: TextStyle(color: preset.mutedTextColor, fontSize: 12),
                 ),
                 for (final blocked in _view.composition.blockedEdits)
@@ -446,7 +446,7 @@ class _AiReaderSheetState extends State<_AiReaderSheet> {
                 Padding(
                   padding: const EdgeInsets.only(top: 16),
                   child: Text(
-                    '本章没有需要修改的地方。',
+                    'Chương này không có chỗ cần sửa.',
                     style: TextStyle(
                       color: preset.mutedTextColor,
                       fontSize: 12.5,
@@ -477,9 +477,9 @@ class _ModeRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const labels = {
-      AiDisplayMode.original: '原文',
-      AiDisplayMode.customOnly: '仅自定义',
-      AiDisplayMode.aiOptimized: 'AI 优化',
+      AiDisplayMode.original: 'Văn bản gốc',
+      AiDisplayMode.customOnly: 'Chỉ tùy chỉnh',
+      AiDisplayMode.aiOptimized: 'Tối ưu AI',
     };
     return Container(
       padding: const EdgeInsets.all(2),
@@ -587,7 +587,7 @@ class _EditTile extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              '${span.original} → ${span.replacement.isEmpty ? '（删除）' : span.replacement}',
+              '${span.original} → ${span.replacement.isEmpty ? '(xoá)' : span.replacement}',
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -652,12 +652,12 @@ class _BlockedTile extends StatelessWidget {
                   minimumSize: const Size(0, 30),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                child: const Text('临时预览'),
+                child: const Text('Xem trước tạm thời'),
               ),
             ],
           ),
           Text(
-            '原文：${span.original}',
+            'Nguyên văn: ${span.original}',
             style: TextStyle(
               color: preset.textColor,
               fontSize: 12.5,
@@ -665,7 +665,7 @@ class _BlockedTile extends StatelessWidget {
             ),
           ),
           Text(
-            'AI 改为：${span.replacement.isEmpty ? '（删除）' : span.replacement}',
+            'AI sửa thành: ${span.replacement.isEmpty ? '(xoá)' : span.replacement}',
             style: TextStyle(
               color: preset.textColor,
               fontSize: 12.5,

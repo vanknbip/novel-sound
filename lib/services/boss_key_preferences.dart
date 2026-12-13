@@ -57,13 +57,13 @@ class BossKeyShortcut {
   /// User-facing validation error, or `null` if the shortcut is safe to bind.
   String? get validationError {
     if (!_keySpecs.containsKey(key)) {
-      return '暂不支持该按键，请换用字母、数字或功能键';
+      return 'Tạm thời không hỗ trợ phím này, vui lòng đổi sang chữ cái, số hoặc phím chức năng';
     }
     if (!isFunctionKey && !hasPrimaryModifier) {
-      return '普通按键需要搭配 Ctrl、Alt 或 Win/Super 修饰键';
+      return 'Phím thường cần kết hợp với phím bổ trợ Ctrl, Alt hoặc Win/Super';
     }
     if (_isReservedSystemShortcut) {
-      return '该组合为系统保留快捷键，请选择其他按键';
+      return 'Tổ hợp này là phím tắt hệ thống dành riêng, vui lòng chọn phím khác';
     }
     return null;
   }

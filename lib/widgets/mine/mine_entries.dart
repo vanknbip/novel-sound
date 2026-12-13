@@ -23,24 +23,24 @@ class MineEntries extends StatelessWidget {
       children: [
         FeatureEntry(
           key: const ValueKey('mine-settings'),
-          title: '设置',
-          subtitle: '阅读、外观、播放与本地数据',
+          title: 'Cài đặt',
+          subtitle: 'Đọc, giao diện, phát và dữ liệu cục bộ',
           icon: CupertinoIcons.settings,
           onTap: () => _push(context, const SettingsPage()),
         ),
         SizedBox(height: style.entryGap),
         FeatureEntry(
           key: const ValueKey('mine-cache'),
-          title: '离线缓存',
-          subtitle: '管理已下载的离线内容',
+          title: 'Cache offline',
+          subtitle: 'Quản lý nội dung offline đã tải xuống',
           icon: CupertinoIcons.tray_arrow_down,
           onTap: () => _showCacheChoices(context),
         ),
         SizedBox(height: style.entryGap),
         FeatureEntry(
           key: const ValueKey('mine-backup'),
-          title: '备份与导入',
-          subtitle: '本机备份、恢复与外部书架导入',
+          title: 'Sao lưu và nhập',
+          subtitle: 'Sao lưu, khôi phục trên máy này và nhập kệ sách bên ngoài',
           icon: CupertinoIcons.archivebox,
           onTap: () => _push(context, const LibraryBackupPage()),
         ),
@@ -49,8 +49,8 @@ class MineEntries extends StatelessWidget {
         // 这里用静态说明替代。
         FeatureEntry(
           key: const ValueKey('mine-about'),
-          title: '关于',
-          subtitle: '版本与应用信息',
+          title: 'Giới thiệu',
+          subtitle: 'Phiên bản và thông tin ứng dụng',
           icon: CupertinoIcons.info_circle,
           onTap: () => _push(context, const AboutPage()),
         ),
@@ -71,7 +71,7 @@ Future<void> _showCacheChoices(BuildContext context) async {
   final style = AppStyleTokens.of(context);
   await showHomeSheet<void>(
     context: context,
-    title: '离线缓存',
+    title: 'Cache offline',
     contentPadding: EdgeInsets.fromLTRB(
       style.pageGutter,
       4,
@@ -80,8 +80,8 @@ Future<void> _showCacheChoices(BuildContext context) async {
     ),
     children: [
       FeatureEntry(
-        title: '小说离线缓存',
-        subtitle: '离线续读、查看占用和清理缓存',
+        title: 'Bộ nhớ đệm offline truyện',
+        subtitle: 'Đọc tiếp offline, xem dung lượng chiếm và dọn cache',
         icon: CupertinoIcons.book,
         onTap: () {
           Navigator.pop(context);
@@ -90,8 +90,8 @@ Future<void> _showCacheChoices(BuildContext context) async {
       ),
       SizedBox(height: style.entryGap),
       FeatureEntry(
-        title: '短剧离线缓存',
-        subtitle: '短剧下载、离线播放和清理缓存',
+        title: 'Cache offline phim ngắn',
+        subtitle: 'Tải xuống phim ngắn, phát offline và dọn cache',
         icon: CupertinoIcons.play_rectangle,
         onTap: () {
           Navigator.pop(context);

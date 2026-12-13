@@ -11,12 +11,12 @@ abstract final class AppBuildInfo {
 
   @visibleForTesting
   static String channelLabelFor(String channel) => switch (channel) {
-    'release' => '正式版',
-    'preview' => '预览版',
-    'ci' => 'CI 构建',
-    'experimental' => '实验版',
-    'local' => '本地构建',
-    _ => '渠道未知',
+    'release' => 'Bản chính thức',
+    'preview' => 'Bản xem trước',
+    'ci' => 'Bản dựng CI',
+    'experimental' => 'Bản thử nghiệm',
+    'local' => 'Bản dựng cục bộ',
+    _ => 'Kênh không xác định',
   };
 
   @visibleForTesting

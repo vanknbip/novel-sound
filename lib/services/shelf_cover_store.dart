@@ -40,21 +40,21 @@ class ShelfCoverStore {
       bytes = raw;
     } else if (raw is List<int>) {
       if (raw.length > maxCoverBytes) {
-        throw const FormatException('封面图片过大，请选择 10 MB 以内的图片');
+        throw const FormatException('Ảnh bìa quá lớn, vui lòng chọn ảnh trong vòng 10 MB');
       }
       bytes = Uint8List.fromList(raw);
     } else {
       final path = selected['path'];
       if (path is! String || path.isEmpty) {
-        throw const FormatException('未能读取所选图片，请重新选择');
+        throw const FormatException('Không thể đọc ảnh đã chọn, vui lòng chọn lại');
       }
       final file = File(path);
       if (!await file.exists()) {
-        throw const FormatException('所选图片不存在，请重新选择');
+        throw const FormatException('Hình ảnh đã chọn không tồn tại, hãy chọn lại');
       }
       final length = await file.length();
       if (length <= 0 || length > maxCoverBytes) {
-        throw const FormatException('封面图片过大或为空，请选择 10 MB 以内的图片');
+        throw const FormatException('Ảnh bìa quá lớn hoặc trống, vui lòng chọn ảnh trong vòng 10 MB');
       }
       bytes = await file.readAsBytes();
     }
@@ -133,15 +133,15 @@ class ShelfCoverStore {
     Uint8List bytes,
   ) {
     if (bytes.isEmpty || bytes.length > maxCoverBytes) {
-      throw const FormatException('封面图片无效或超过 10 MB');
+      throw const FormatException('Ảnh bìa không hợp lệ hoặc vượt quá 10 MB');
     }
     return Isolate.run(() {
       final decoded = img.decodeImage(bytes);
       if (decoded == null || decoded.width <= 0 || decoded.height <= 0) {
-        throw const FormatException('不支持该图片格式，请选择 JPG、PNG 或 WebP');
+        throw const FormatException('Không hỗ trợ định dạng ảnh này, vui lòng chọn JPG, PNG hoặc WebP');
       }
       if (decoded.width * decoded.height > _maxCoverPixels) {
-        throw const FormatException('图片分辨率过高，请选择较小图片');
+        throw const FormatException('Độ phân giải ảnh quá cao, vui lòng chọn ảnh nhỏ hơn');
       }
       var processed = decoded;
       if (decoded.width > _maxCoverEdge || decoded.height > _maxCoverEdge) {

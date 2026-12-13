@@ -222,7 +222,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                                                           Flexible(
                                                             child: Text(
                                                               authorName.isEmpty
-                                                                  ? '作者信息暂无'
+                                                                  ? 'Chưa có thông tin tác giả'
                                                                   : authorName,
                                                               maxLines: 1,
                                                               overflow:
@@ -255,7 +255,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                                           Semantics(
                                             button: true,
                                             child: Tooltip(
-                                              message: '全文搜索',
+                                              message: 'Tìm kiếm toàn văn',
                                               child: InkWell(
                                                 key: const ValueKey(
                                                   'reader-book-full-search',
@@ -309,7 +309,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                                                                 width: 6,
                                                               ),
                                                               Text(
-                                                                '搜全文',
+                                                                'Tìm toàn văn',
                                                                 style: TextStyle(
                                                                   fontSize: 13,
                                                                   color: preset
@@ -339,8 +339,8 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                           children: [
                             for (final (index, label) in const [
                               '详情',
-                              '目录',
-                              '笔记',
+                              'Mục lục',
+                              'Ghi chú',
                             ].indexed)
                               Expanded(
                                 child: Semantics(
@@ -373,7 +373,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                               ),
                             if (compact) ...[
                               IconButton(
-                                tooltip: '全文搜索',
+                                tooltip: 'Tìm kiếm toàn văn',
                                 onPressed: widget.onSearch,
                                 icon: const Icon(LucideIcons.search, size: 20),
                               ),
@@ -403,7 +403,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                           Row(
                             children: [
                               _bottom(
-                                '目录',
+                                'Mục lục',
                                 LucideIcons.book_open,
                                 () => setState(() => _tab = 1),
                               ),
@@ -415,14 +415,14 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
                                   key: const ValueKey('reader-book-ai'),
                                 ),
                               _bottom(
-                                preset.isDark ? '日间' : '夜间',
+                                preset.isDark ? 'Ban ngày' : '夜间',
                                 preset.isDark
                                     ? LucideIcons.sun
                                     : LucideIcons.moon,
                                 widget.onNight,
                               ),
                               _bottom(
-                                '设置',
+                                'Cài đặt',
                                 LucideIcons.settings_2,
                                 widget.onSettings,
                               ),
@@ -481,7 +481,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
         if (snapshot.hasError)
           Row(
             children: [
-              const Expanded(child: Text('书籍信息暂时无法加载')),
+              const Expanded(child: Text('Thông tin sách tạm không tải được')),
               TextButton(
                 onPressed: () => setState(() {
                   _detail = widget.loadDetail();
@@ -491,7 +491,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
             ],
           ),
         Text(
-          '简介',
+          'Giới thiệu',
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w600,
@@ -520,7 +520,7 @@ class _ReaderBookPanelState extends State<ReaderBookPanel> {
           ),
         const SizedBox(height: 12),
         Text(
-          text.isEmpty ? '暂无简介' : text,
+          text.isEmpty ? 'Chưa có giới thiệu' : text,
           style: TextStyle(
             fontSize: 16,
             height: 1.7,

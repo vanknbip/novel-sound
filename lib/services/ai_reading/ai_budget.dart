@@ -92,14 +92,14 @@ class AiBudgetService {
     if (!_store.isAvailable) {
       return const AiBudgetDecision(
         allowed: false,
-        reason: 'AI 数据存储不可用，已停止请求',
+        reason: 'Lưu trữ dữ liệu AI không khả dụng, đã dừng yêu cầu',
         code: 'STORE_UNAVAILABLE',
         usageRatio: 1,
       );
     }
     final effective = _settings.resolve(bookId);
     if (!effective.enabled) {
-      return const AiBudgetDecision(allowed: false, reason: 'AI 阅读优化未开启');
+      return const AiBudgetDecision(allowed: false, reason: 'Tối ưu đọc AI chưa bật');
     }
     final day = dayKey();
     final displayCurrency = effective.global.costCurrency;
@@ -144,7 +144,7 @@ class AiBudgetService {
       if (!_store.isAvailable) {
         return const AiBudgetDecision(
           allowed: false,
-          reason: 'AI 数据存储不可用，已停止请求',
+          reason: 'Lưu trữ dữ liệu AI không khả dụng, đã dừng yêu cầu',
           code: 'STORE_UNAVAILABLE',
           usageRatio: 1,
         );
@@ -153,7 +153,7 @@ class AiBudgetService {
       if (requireEnabled && !effective.enabled) {
         return const AiBudgetDecision(
           allowed: false,
-          reason: 'AI 阅读优化未开启',
+          reason: 'Tối ưu đọc AI chưa bật',
           code: 'DISABLED',
           usageRatio: 1,
         );
@@ -161,7 +161,7 @@ class AiBudgetService {
       if (_settings.device.deviceDisabled) {
         return const AiBudgetDecision(
           allowed: false,
-          reason: '本机已停用 AI 请求',
+          reason: 'Máy này đã tắt yêu cầu AI',
           code: 'DEVICE_DISABLED',
           usageRatio: 1,
         );
@@ -169,7 +169,7 @@ class AiBudgetService {
       if (requireConsent && !_settings.device.cloudConsent) {
         return const AiBudgetDecision(
           allowed: false,
-          reason: '还没有同意把章节正文发送给第三方',
+          reason: 'Chưa đồng ý gửi nội dung chương cho bên thứ ba',
           code: 'CONSENT_REQUIRED',
           usageRatio: 1,
         );
@@ -240,7 +240,7 @@ class AiBudgetService {
         } catch (_) {}
         return const AiBudgetDecision(
           allowed: false,
-          reason: '预算写入失败，请重试',
+          reason: 'Ghi ngân sách thất bại, vui lòng thử lại',
           code: 'BUDGET_WRITE_FAILED',
           usageRatio: 1,
         );
@@ -502,7 +502,7 @@ class AiBudgetService {
             startedAt: request.startedAt,
             finishedAt: now,
             errorCodes: const ['CRASH_RECOVERED'],
-            detail: '应用异常退出，用量按账本或未知值保守计入',
+            detail: 'Ứng dụng thoát bất thường, lượng dùng tính thận trọng theo sổ cái hoặc giá trị chưa rõ',
           ),
         );
       } catch (_) {
@@ -517,7 +517,7 @@ class AiBudgetService {
             state: AiRunState.interrupted,
             finishedAt: now,
             errorCodes: const ['CRASH_RECOVERED'],
-            detail: '应用异常退出，已恢复未结算请求',
+            detail: 'Ứng dụng thoát bất thường, đã khôi phục yêu cầu chưa quyết toán',
           ),
         );
       } catch (_) {}
@@ -631,7 +631,7 @@ class AiBudgetService {
       return AiBudgetDecision(
         allowed: false,
         usageRatio: 1,
-        reason: '$message，自动预校对已暂停',
+        reason: '$message, hiệu đính sơ bộ tự động đã tạm dừng',
       );
     }
     if (!confirmedOverBudget) {
@@ -639,7 +639,7 @@ class AiBudgetService {
         allowed: true,
         needsConfirmation: true,
         usageRatio: 1,
-        reason: '$message，本次请求将超出预算',
+        reason: '$message, yêu cầu lần này sẽ vượt ngân sách',
       );
     }
     return AiBudgetDecision(allowed: true, usageRatio: 1);

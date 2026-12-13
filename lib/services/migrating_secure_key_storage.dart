@@ -44,10 +44,10 @@ class MigratingSecureKeyStorage implements SecureKeyStorage {
     if (!importLegacy) return legacyValue;
     try {
       await primary.write(key, legacyValue);
-      AppLog.i('keys', '已将 $key 迁移到本机密钥库');
+      AppLog.i('keys', 'Đã di chuyển $key tới kho khóa trên máy');
     } catch (error) {
       // Keep serving the legacy value; the next read retries the import.
-      AppLog.w('keys', '迁移 $key 到本机密钥库失败：$error');
+      AppLog.w('keys', 'Chuyển $key sang kho khóa của máy này thất bại: $error');
     }
     return legacyValue;
   }
@@ -60,7 +60,7 @@ class MigratingSecureKeyStorage implements SecureKeyStorage {
     } catch (error) {
       // Dual-write is only a rollback aid; the native store already holds the
       // authoritative value.
-      AppLog.w('keys', '同步 $key 到旧存储失败：$error');
+      AppLog.w('keys', 'Đồng bộ $key sang bộ nhớ cũ thất bại: $error');
     }
   }
 

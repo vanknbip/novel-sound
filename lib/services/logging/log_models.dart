@@ -6,10 +6,10 @@ enum LogLevel {
   error;
 
   String get label => switch (this) {
-    LogLevel.debug => '调试',
-    LogLevel.info => '资讯',
-    LogLevel.warn => '警告',
-    LogLevel.error => '错误',
+    LogLevel.debug => 'Gỡ lỗi',
+    LogLevel.info => 'Tin tức',
+    LogLevel.warn => 'Cảnh báo',
+    LogLevel.error => 'Lỗi',
   };
 
   String get token => switch (this) {
@@ -43,8 +43,8 @@ class LogEntry {
 
 /// Sources available to the log viewer and export pipeline.
 enum LogSource {
-  app('应用'),
-  rust('核心');
+  app('Áp dụng'),
+  rust('Lõi');
 
   const LogSource(this.label);
   final String label;

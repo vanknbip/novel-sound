@@ -50,7 +50,7 @@ Future<RecentListen?> loadRecentListen() async {
         tab: '听书',
       );
       final chapters = [for (final volume in volumes) ...volume];
-      if (chapters.isEmpty) throw const FormatException('暂无听书目录');
+      if (chapters.isEmpty) throw const FormatException('Chưa có mục lục nghe sách');
       await ReaderChapterOrder.instance.load();
       final startIndex =
           ReaderChapterOrder.instance.resolveResumeSourceIndex(
@@ -90,7 +90,7 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
         await acquire(request);
       }
     } catch (_) {
-      _toast('暂时无法继续收听，请稍后重试');
+      _toast('Tạm thời không thể tiếp tục nghe, vui lòng thử lại sau');
     } finally {
       _resuming = false;
       _changed();
@@ -208,11 +208,11 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
     if (!mounted || !context.mounted) return;
     switch (outcome) {
       case VoicePickerOutcome.changed:
-        _toast('已切换声音');
+        _toast('Đã chuyển giọng');
       case VoicePickerOutcome.unavailable:
-        _toast('暂时无法获取音色列表');
+        _toast('Tạm thời không thể lấy danh sách giọng đọc');
       case VoicePickerOutcome.failed:
-        _toast('切换失败，请稍后重试');
+        _toast('Chuyển đổi thất bại, vui lòng thử lại sau');
       case VoicePickerOutcome.dismissed:
         break;
     }
@@ -230,18 +230,18 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
     if (playing) {
       final action = await showHomeSheet<String>(
         context: context,
-        title: '朗读选项',
+        title: 'Tùy chọn đọc thành tiếng',
         children: [
           ListTile(
             key: const ValueKey('capsule-more-voices'),
             leading: const Icon(LucideIcons.audio_lines),
-            title: const Text('切换音色'),
+            title: const Text('Chuyển giọng đọc'),
             onTap: () => Navigator.pop(context, 'voices'),
           ),
           ListTile(
             key: const ValueKey('capsule-more-engine'),
             leading: const Icon(LucideIcons.headphones),
-            title: const Text('切换播放引擎'),
+            title: const Text('Chuyển công cụ phát'),
             onTap: () => Navigator.pop(context, 'engine'),
           ),
         ],
@@ -266,27 +266,27 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
       );
       final action = await showHomeSheet<String>(
         context: context,
-        title: '朗读选项',
+        title: 'Tùy chọn đọc thành tiếng',
         children: [
           ListTile(
             key: const ValueKey('capsule-more-tts-live'),
             leading: const Icon(LucideIcons.gauge),
-            title: const Text('调速、音调与定时'),
+            title: const Text('Tốc độ, cao độ và hẹn giờ'),
             subtitle: Text(
-              '语速 ${tts.rate.toStringAsFixed(1)}× · 音调 ${tts.pitch.toStringAsFixed(1)}× · $timerText',
+              'Tốc độ nói ${tts.rate.toStringAsFixed(1)}× · Cao độ ${tts.pitch.toStringAsFixed(1)}× · $timerText',
             ),
             onTap: () => Navigator.pop(context, 'live'),
           ),
           ListTile(
             key: const ValueKey('capsule-more-tts-settings'),
             leading: const Icon(LucideIcons.sliders_horizontal),
-            title: const Text('朗读设置'),
+            title: const Text('Cài đặt đọc thành tiếng'),
             onTap: () => Navigator.pop(context, 'settings'),
           ),
           ListTile(
             key: const ValueKey('capsule-more-engine'),
             leading: const Icon(LucideIcons.headphones),
-            title: const Text('切换播放引擎'),
+            title: const Text('Chuyển công cụ phát'),
             onTap: () => Navigator.pop(context, 'engine'),
           ),
         ],
@@ -312,7 +312,7 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
     final current = AudioPreferences.instance.listenEngine.value;
     final picked = await showHomeSheet<ListenEngine>(
       context: context,
-      title: '选择播放引擎',
+      title: 'Chọn engine phát',
       children: [
         for (final engine in ListenEngine.values.where(
           (engine) => supportsSystemTts || engine == ListenEngine.smart,
@@ -328,7 +328,7 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
                   color: palette.muted,
                 ),
                 title: Text(
-                  smart ? '智能朗读' : '系统朗读',
+                  smart ? '智能朗读' : 'Đọc thành tiếng (hệ thống)',
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
@@ -336,7 +336,7 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
                   ),
                 ),
                 subtitle: Text(
-                  smart ? '作品自带朗读音频，音色可换，需要联网' : '手机已装的 TTS 引擎，离线可用，音色由系统决定',
+                  smart ? 'Tác phẩm có sẵn âm thanh đọc thành tiếng, có thể đổi giọng đọc, cần kết nối mạng' : 'Engine TTS đã cài trên điện thoại, dùng offline được, giọng đọc do hệ thống quyết định',
                   style: TextStyle(fontSize: 12.5, color: palette.muted),
                 ),
                 trailing: engine == current
@@ -360,8 +360,8 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
       resumed
           ? (picked == ListenEngine.smart ? '播放引擎：智能朗读' : '播放引擎：系统朗读')
           : (picked == ListenEngine.smart
-                ? '已切换到智能朗读，点「听书」继续'
-                : '已切换到系统朗读，回书页点「听书」继续'),
+                ? 'Đã chuyển sang đọc thành tiếng thông minh, nhấn 「Nghe sách」 để tiếp tục'
+                : 'Đã chuyển sang đọc thành tiếng hệ thống, quay lại trang sách nhấn 「Nghe sách」 để tiếp tục'),
     );
   }
 
@@ -492,7 +492,7 @@ extension _AudioCapsule on _AudioPlaybackScopeState {
             child: Semantics(
               container: true,
               explicitChildNodes: true,
-              label: '听书控制',
+              label: 'Điều khiển nghe sách',
               child: player,
             ),
           ),

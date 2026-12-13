@@ -119,9 +119,9 @@ class AiModeSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     const labels = {
-      AiDisplayMode.original: '原文',
+      AiDisplayMode.original: 'Văn bản gốc',
       AiDisplayMode.customOnly: '仅自定义替换',
-      AiDisplayMode.aiOptimized: 'AI 优化',
+      AiDisplayMode.aiOptimized: 'Tối ưu AI',
     };
     return Container(
       padding: const EdgeInsets.all(2),
@@ -192,21 +192,21 @@ Future<bool> showAiConsentDialog(
     barrierDismissible: false,
     builder: (context) => AlertDialog(
       backgroundColor: palette.surface,
-      title: const Text('把章节正文发给第三方？'),
+      title: const Text('Gửi nội dung chương cho bên thứ ba?'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '开启后，每次校对会把当前章节的完整正文发送到 $host'
-              '${model == null ? '' : '（模型 $model）'}。',
+              'Sau khi bật, mỗi lần hiệu đính sẽ gửi toàn bộ nội dung chương hiện tại tới $host'
+              '${model == null ? '' : '(mô hình $model)'}。',
               style: TextStyle(color: palette.ink, height: 1.5),
             ),
             const SizedBox(height: 12),
             Text(
-              '服务商可能按 Token 收费；请求一旦发出，即使取消也可能已经计费。'
-              'API Key 只保存在系统安全存储，不会进入备份。',
+              'Nhà cung cấp có thể tính phí theo Token; yêu cầu một khi đã gửi, dù hủy cũng có thể đã tính phí.'
+              'API Key chỉ lưu trong lưu trữ an toàn của hệ thống, không vào bản sao lưu.',
               style: TextStyle(color: palette.muted, height: 1.5),
             ),
           ],
@@ -215,11 +215,11 @@ Future<bool> showAiConsentDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('暂不开启'),
+          child: const Text('Tạm thời chưa bật'),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('同意并开启'),
+          child: const Text('Đồng ý và bật'),
         ),
       ],
     ),
@@ -233,16 +233,16 @@ Future<bool> showAiBudgetDialog(BuildContext context, String message) async {
     context: context,
     builder: (context) => AlertDialog(
       backgroundColor: palette.surface,
-      title: const Text('本次请求将超出预算'),
+      title: const Text('Yêu cầu lần này sẽ vượt ngân sách'),
       content: Text(message, style: TextStyle(color: palette.ink, height: 1.5)),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('取消'),
+          child: const Text('Hủy'),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('仍然请求'),
+          child: const Text('Vẫn yêu cầu'),
         ),
       ],
     ),
@@ -318,12 +318,12 @@ Future<String?> showAiTextInputDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () =>
                 Navigator.pop(dialogContext, controller.text.trim()),
-            child: const Text('保存'),
+            child: const Text('Lưu'),
           ),
         ],
       ),

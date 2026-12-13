@@ -20,14 +20,14 @@ Future<String> illustrationDiagnostics({
   String? resizedKey,
 }) async {
   final stage = timedOut
-      ? '等待首帧超时'
+      ? 'Hết thời gian chờ khung hình đầu tiên'
       : switch (error) {
-          ReaderImageFailure() => 'HEIF 解码',
-          TimeoutException() => '下载超时',
-          HttpExceptionWithStatus(:final statusCode) => '下载（HTTP $statusCode）',
+          ReaderImageFailure() => 'Giải mã HEIF',
+          TimeoutException() => 'Tải xuống quá thời gian',
+          HttpExceptionWithStatus(:final statusCode) => 'Tải xuống (HTTP $statusCode)',
           ClientException() || SocketException() || HttpException() => '下载',
-          FileSystemException() => '读取图片文件',
-          _ => '加载或解码',
+          FileSystemException() => 'Đọc tệp hình ảnh',
+          _ => 'Tải hoặc giải mã',
         };
   final parsedPath = Uri.tryParse(url)?.path;
   final effectivePath = (parsedPath != null && parsedPath.isNotEmpty)
@@ -45,22 +45,22 @@ Future<String> illustrationDiagnostics({
     'webp' => 'WebP',
     'heic' || 'heif' => 'HEIF',
     'avif' => 'AVIF',
-    _ => '未知',
+    _ => 'Không xác định',
   };
   final cacheLines = cache == null
-      ? ['缓存：由图片提供器管理']
+      ? ['Cache: do trình cung cấp ảnh quản lý']
       : await Future.wait([
-          _cacheEntry(cache, url, '原图缓存'),
+          _cacheEntry(cache, url, 'Cache hình gốc'),
           if (resizedKey != null) _cacheEntry(cache, resizedKey, '缩放缓存'),
         ]);
   return [
-    '什锦铺插图诊断',
-    '版本：${AppBuildInfo.label}',
-    '平台：${Platform.operatingSystem}',
-    '阶段：$stage',
-    '尝试次数：$attempt',
-    '加载路径：${heifBridge ? 'Windows HEIF 通道' : '常规图片'}',
-    '地址后缀提示：$hint',
+    'Chẩn đoán minh họa Thập Cẩm Phô',
+    'Phiên bản: ${AppBuildInfo.label}',
+    'Nền tảng: ${Platform.operatingSystem}',
+    'Giai đoạn: $stage',
+    'Số lần thử: $attempt',
+    'Đường dẫn tải: ${heifBridge ? 'Kênh HEIF Windows' : 'Ảnh thường'}',
+    'Gợi ý hậu tố địa chỉ: $hint',
     ...cacheLines,
   ].join('\n');
 }
@@ -75,9 +75,9 @@ Future<String> _cacheEntry(
       cache,
       key,
       label,
-    ).timeout(const Duration(seconds: 2), onTimeout: () => '$label：检查超时');
+    ).timeout(const Duration(seconds: 2), onTimeout: () => '$label: Kiểm tra hết thời gian');
   } on Object {
-    return '$label：无法检查';
+    return '$label: Không thể kiểm tra';
   }
 }
 
@@ -92,7 +92,7 @@ Future<String> _describeCacheEntry(
   final file = await entry.file.open();
   try {
     final format = _format(await file.read(64));
-    final freshness = entry.validTill.isBefore(DateTime.now()) ? '已过期' : '未过期';
+    final freshness = entry.validTill.isBefore(DateTime.now()) ? 'Đã hết hạn' : 'Chưa hết hạn';
     return '$label：$freshness（$format，$length B）';
   } finally {
     await file.close();
@@ -139,5 +139,5 @@ String _format(Uint8List header) {
       }
     }
   }
-  return '格式未知';
+  return 'Định dạng không xác định';
 }

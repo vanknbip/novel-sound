@@ -45,8 +45,8 @@ HomePageAffinity homePageAffinity(
   if (page.tabScoped && page.answeredTabType != tabType) {
     AppLog.w(
       'home',
-      '丢弃不属于 tab_type=$tabType 的首页响应（回答的是 '
-          '${page.answeredTabType ?? "未声明的分类"}，'
+      'Bỏ qua phản hồi trang chủ không thuộc tab_type=$tabType (phản hồi thuộc về '
+          '${page.answeredTabType ?? "Thể loại chưa khai báo"},'
           'shows=${describeHomeCells(page.cells)}，items=${page.items.length}）',
     );
     return HomePageAffinity.foreignTab;
@@ -54,14 +54,14 @@ HomePageAffinity homePageAffinity(
   if (page.cells.any((cell) => !_blockFitsKind(cell.showType, kind))) {
     AppLog.w(
       'home',
-      '丢弃带别的分类区块的 tab_type=$tabType 首页响应'
+      'Bỏ qua phản hồi trang chủ tab_type=$tabType có khối thể loại khác'
           '（shows=${describeHomeCells(page.cells)}，items=${page.items.length}）',
     );
     return HomePageAffinity.foreignBlocks;
   }
   AppLog.d(
     'home',
-    '收下 tab_type=$tabType 首页响应（回答 ${page.answeredTabType ?? "未声明"}，'
+    'Nhận phản hồi trang chủ tab_type=$tabType (trả lời ${page.answeredTabType ?? "Chưa khai báo"},'
         'shows=${describeHomeCells(page.cells)}，items=${page.items.length}，'
         'next=${page.nextOffset}）',
   );

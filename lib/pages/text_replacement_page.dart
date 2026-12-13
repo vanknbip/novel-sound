@@ -141,7 +141,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       context: context,
       builder: (context) => SimpleDialog(
         key: const ValueKey('replacement-import-dialog'),
-        title: const Text('导入替换规则（兼容 Legado JSON）'),
+        title: const Text('Nhập quy tắc thay thế (tương thích Legado JSON)'),
         children: [
           SimpleDialogOption(
             key: const ValueKey('replacement-import-file'),
@@ -149,8 +149,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             child: const ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.upload_file_outlined),
-              title: Text('从 JSON 文件导入'),
-              subtitle: Text('支持 Legado ReplaceRule 数组或本应用导出文件'),
+              title: Text('Nhập từ tệp JSON'),
+              subtitle: Text('Hỗ trợ mảng Legado ReplaceRule hoặc tệp xuất của ứng dụng này'),
             ),
           ),
           SimpleDialogOption(
@@ -159,8 +159,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             child: const ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.content_paste_outlined),
-              title: Text('粘贴 JSON 导入'),
-              subtitle: Text('自动读取剪贴板或手动粘贴规则 JSON'),
+              title: Text('Dán JSON để nhập'),
+              subtitle: Text('Tự động đọc clipboard hoặc dán thủ công JSON quy tắc'),
             ),
           ),
         ],
@@ -223,13 +223,13 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
 
   void _showImportOutcome(({int imported, int updated, int skipped}) outcome) {
     final parts = <String>[
-      if (outcome.imported > 0) '新增 ${outcome.imported} 条',
-      if (outcome.updated > 0) '更新 ${outcome.updated} 条',
-      if (outcome.skipped > 0) '跳过不兼容/无效 ${outcome.skipped} 条',
+      if (outcome.imported > 0) 'Thêm mới ${outcome.imported} mục',
+      if (outcome.updated > 0) 'Cập nhật ${outcome.updated} mục',
+      if (outcome.skipped > 0) 'Bỏ qua ${outcome.skipped} mục không tương thích/không hợp lệ',
     ];
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('导入完成：${parts.join('，')}')));
+    ).showSnackBar(SnackBar(content: Text('Nhập hoàn tất: ${parts.join('，')}')));
   }
 
   Future<void> _showExportMenu() async {
@@ -243,8 +243,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
         key: const ValueKey('replacement-export-dialog'),
         title: Text(
           groupFilter == null
-              ? '导出全部替换规则（Legado JSON）'
-              : '导出当前分组规则（Legado JSON）',
+              ? 'Xuất tất cả quy tắc thay thế (Legado JSON)'
+              : 'Xuất quy tắc nhóm hiện tại (Legado JSON)',
         ),
         children: [
           SimpleDialogOption(
@@ -253,8 +253,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             child: const ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.save_alt_outlined),
-              title: Text('保存为 .json 文件'),
-              subtitle: Text('标准 Legado ReplaceRule 数组格式'),
+              title: Text('Lưu thành tệp.json'),
+              subtitle: Text('Định dạng mảng Legado ReplaceRule tiêu chuẩn'),
             ),
           ),
           SimpleDialogOption(
@@ -263,8 +263,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             child: const ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.copy_outlined),
-              title: Text('复制 JSON 到剪贴板'),
-              subtitle: Text('可直接分享或导入到 Legado'),
+              title: Text('Sao chép JSON vào bảng tạm'),
+              subtitle: Text('Có thể chia sẻ trực tiếp hoặc nhập vào Legado'),
             ),
           ),
         ],
@@ -277,7 +277,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('已复制 Legado JSON 到剪贴板')));
+        ).showSnackBar(const SnackBar(content: Text('Đã sao chép Legado JSON vào bộ nhớ tạm')));
       }
       return;
     }
@@ -292,7 +292,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
           false;
       if (saved && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('已导出 Legado 替换规则文件 (.json)')),
+          const SnackBar(content: Text('Đã xuất tệp quy tắc thay thế Legado (.json)')),
         );
       }
     } catch (error) {
@@ -359,13 +359,13 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
         ? <Widget>[
             IconButton(
               key: const ValueKey('replacement-import'),
-              tooltip: '导入替换规则',
+              tooltip: 'Nhập quy tắc thay thế',
               onPressed: _loading || _saving ? null : _showImportMenu,
               icon: const Icon(LucideIcons.upload, size: 19),
             ),
             IconButton(
               key: const ValueKey('replacement-export'),
-              tooltip: '导出替换规则',
+              tooltip: 'Xuất quy tắc thay thế',
               onPressed: _loading || _saving || snapshot.rules.isEmpty
                   ? null
                   : _showExportMenu,
@@ -376,14 +376,14 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             GlassIconButton(
               key: const ValueKey('replacement-import'),
               icon: CupertinoIcons.arrow_down_doc,
-              label: '导入替换规则',
+              label: 'Nhập quy tắc thay thế',
               onPressed: _loading || _saving ? null : _showImportMenu,
             ),
             const SizedBox(width: 6),
             GlassIconButton(
               key: const ValueKey('replacement-export'),
               icon: CupertinoIcons.share,
-              label: '导出替换规则',
+              label: 'Xuất quy tắc thay thế',
               onPressed: _loading || _saving || snapshot.rules.isEmpty
                   ? null
                   : _showExportMenu,
@@ -398,10 +398,10 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             SettingsToggleRow(
               key: const ValueKey('replacement-enabled'),
               icon: CupertinoIcons.textformat,
-              title: '启用正文替换',
+              title: 'Bật thay thế nội dung',
               description: snapshot.rules.isEmpty
-                  ? '应用于所有小说，原始缓存保持不变'
-                  : '共 ${snapshot.rules.length} 条规则，原始缓存保持不变',
+                  ? 'Áp dụng cho tất cả truyện, bộ nhớ đệm gốc giữ nguyên'
+                  : 'Tổng cộng ${snapshot.rules.length} quy tắc, cache gốc giữ nguyên không đổi',
               value: snapshot.enabled,
               onChanged: _saving
                   ? null
@@ -413,9 +413,9 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       const SizedBox(height: 12),
       SettingsHint(
         supportsSystemTts
-            ? '支持 Legado ReplaceRule JSON 导入导出、分组、作用域、标题/正文/朗读开关及跨段匹配。'
-                  '修改规则会停止当前系统朗读。'
-            : '支持 Legado ReplaceRule JSON 导入导出、分组、作用域、标题/正文开关及跨段匹配。',
+            ? 'Hỗ trợ nhập xuất Legado ReplaceRule JSON, nhóm, phạm vi tác dụng, bật/tắt tiêu đề/nội dung/đọc thành tiếng và khớp xuyên đoạn.'
+                  'Chỉnh sửa quy tắc sẽ dừng đọc thành tiếng của hệ thống hiện tại.'
+            : 'Hỗ trợ nhập xuất Legado ReplaceRule JSON, nhóm, phạm vi tác dụng, bật/tắt tiêu đề/nội dung và khớp xuyên đoạn.',
       ),
       if (_store.warning case final warning?) ...[
         const SizedBox(height: 8),
@@ -430,7 +430,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             child: Row(
               children: [
                 ChoiceChip(
-                  label: Text('全部 (${snapshot.rules.length})'),
+                  label: Text('Tất cả (${snapshot.rules.length})'),
                   selected: _selectedGroup == _allGroupSentinel,
                   onSelected: (_) =>
                       setState(() => _selectedGroup = _allGroupSentinel),
@@ -447,7 +447,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
                 if (hasUngrouped) ...[
                   const SizedBox(width: 8),
                   ChoiceChip(
-                    label: const Text('未分组'),
+                    label: const Text('Chưa phân nhóm'),
                     selected: _selectedGroup == _ungroupedSentinel,
                     onSelected: (_) =>
                         setState(() => _selectedGroup = _ungroupedSentinel),
@@ -461,13 +461,13 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
           key: const ValueKey('replacement-search'),
           controller: _searchCtrl,
           decoration: InputDecoration(
-            hintText: '搜索规则名称、分组、匹配内容或作用域',
+            hintText: 'Tìm kiếm tên quy tắc, nhóm, nội dung khớp hoặc phạm vi tác dụng',
             prefixIcon: const Icon(Icons.search, size: 18),
             isDense: true,
             suffixIcon: _query.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: '清空搜索',
+                    tooltip: 'Xóa sạch tìm kiếm',
                     icon: const Icon(Icons.close, size: 18),
                     onPressed: () {
                       _searchCtrl.clear();
@@ -488,7 +488,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
           ).copyWith(bottom: MediaQuery.paddingOf(context).bottom + 120);
 
     return SettingsArchivePage(
-      title: '正文替换',
+      title: 'Thay thế nội dung',
       code: 'SYSTEM / TEXT REPLACEMENT',
       actions: headerActions,
       // Classic pins the add button to the bottom edge like the pre-#291 page;
@@ -529,9 +529,9 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
                                 child: const SettingsNotice(
                                   icon: CupertinoIcons.doc_text,
                                   classicIcon: LucideIcons.file_text,
-                                  title: '还没有替换规则',
+                                  title: 'Chưa có quy tắc thay thế',
                                   message:
-                                      '点击下方「添加规则」新增一条，或点击右上角导入 Legado JSON。',
+                                      'Nhấn “Thêm quy tắc” ở dưới để thêm một quy tắc, hoặc nhấn góc trên bên phải để nhập Legado JSON.',
                                 ),
                               ),
                             ),
@@ -548,8 +548,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
                               child: SettingsNotice(
                                 icon: CupertinoIcons.search,
                                 classicIcon: LucideIcons.search,
-                                title: '没有匹配的规则',
-                                message: '换个关键词或切换全部分组试试。',
+                                title: 'Không có quy tắc nào khớp',
+                                message: 'Thử từ khóa khác hoặc chuyển sang tất cả nhóm.',
                               ),
                             ),
                           )
@@ -635,17 +635,17 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
 
   String _ruleMetaSummary(TextReplacementRule rule) {
     final tags = <String>[
-      if (rule.group.isNotEmpty) '分组:${rule.group}',
-      if (rule.isRegex) '正则' else '普通文本',
-      if (rule.scopeTitle) '标题',
+      if (rule.group.isNotEmpty) 'Nhóm:${rule.group}',
+      if (rule.isRegex) 'Regex' else 'Văn bản thường',
+      if (rule.scopeTitle) 'Tiêu đề',
       if (rule.scopeContent) '正文',
-      if (rule.scopeTts) '朗读',
-      if (rule.crossParagraph) '跨段',
-      if (rule.scope.isNotEmpty) '作用:${rule.scope}',
-      if (rule.excludeScope.isNotEmpty) '排除:${rule.excludeScope}',
+      if (rule.scopeTts) 'Đọc thành tiếng',
+      if (rule.crossParagraph) 'Xuyên đoạn',
+      if (rule.scope.isNotEmpty) 'Tác dụng:${rule.scope}',
+      if (rule.excludeScope.isNotEmpty) 'Loại trừ:${rule.excludeScope}',
     ];
     final targetText = rule.replacement.isEmpty
-        ? '（删除）'
+        ? '(đã xóa)'
         : rule.replacement.replaceAll('\n', '↵');
     return '${tags.join(' · ')}\n${rule.pattern} → $targetText';
   }
@@ -655,7 +655,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
     final enabledToggle = classic
         ? SettingsSwitch(
             value: rule.enabled,
-            semanticLabel: '第 ${i + 1} 条规则启用',
+            semanticLabel: 'Quy tắc ${i + 1} đã bật',
             onChanged: _saving
                 ? null
                 : (value) => _updateRule(i, rule, enabled: value),
@@ -663,7 +663,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
         : GlassControls.toggle(
             context,
             value: rule.enabled,
-            semanticLabel: '第 ${i + 1} 条规则启用',
+            semanticLabel: 'Quy tắc ${i + 1} đã bật',
             onChanged: _saving
                 ? null
                 : (value) => _updateRule(i, rule, enabled: value),
@@ -674,14 +674,14 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             children: [
               IconButton(
                 key: ValueKey('replacement-up-$i'),
-                tooltip: '上移',
+                tooltip: 'Di chuyển lên',
                 color: palette.muted,
                 onPressed: _saving || i == 0 ? null : () => _move(i, -1),
                 icon: const Icon(LucideIcons.arrow_up, size: 18),
               ),
               IconButton(
                 key: ValueKey('replacement-down-$i'),
-                tooltip: '下移',
+                tooltip: 'Di chuyển xuống',
                 color: palette.muted,
                 onPressed: _saving || i == _store.snapshot.rules.length - 1
                     ? null
@@ -690,7 +690,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
               ),
               IconButton(
                 key: ValueKey('replacement-delete-$i'),
-                tooltip: '删除',
+                tooltip: 'Xóa',
                 color: palette.muted,
                 onPressed: _saving
                     ? null
@@ -705,14 +705,14 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
               GlassIconButton(
                 key: ValueKey('replacement-up-$i'),
                 icon: CupertinoIcons.chevron_up,
-                label: '上移',
+                label: 'Di chuyển lên',
                 onPressed: _saving || i == 0 ? null : () => _move(i, -1),
               ),
               const SizedBox(width: 4),
               GlassIconButton(
                 key: ValueKey('replacement-down-$i'),
                 icon: CupertinoIcons.chevron_down,
-                label: '下移',
+                label: 'Di chuyển xuống',
                 onPressed: _saving || i == _store.snapshot.rules.length - 1
                     ? null
                     : () => _move(i, 1),
@@ -721,7 +721,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
               GlassIconButton(
                 key: ValueKey('replacement-delete-$i'),
                 icon: CupertinoIcons.trash,
-                label: '删除',
+                label: 'Xóa',
                 onPressed: _saving
                     ? null
                     : () => _update([..._store.snapshot.rules]..removeAt(i)),
@@ -803,7 +803,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
 }
 
 String _errorText(Object error) =>
-    error is FormatException ? error.message : '替换规则保存失败，请重试';
+    error is FormatException ? error.message : 'Lưu quy tắc thay thế thất bại, vui lòng thử lại';
 
 class _PasteImportDialog extends StatefulWidget {
   const _PasteImportDialog();
@@ -834,7 +834,7 @@ class _PasteImportDialogState extends State<_PasteImportDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('粘贴替换规则 JSON'),
+    title: const Text('Dán JSON quy tắc thay thế'),
     content: SizedBox(
       width: 480,
       child: SingleChildScrollView(
@@ -847,7 +847,7 @@ class _PasteImportDialogState extends State<_PasteImportDialog> {
               controller: _ctrl,
               maxLines: 8,
               decoration: const InputDecoration(
-                labelText: 'Legado ReplaceRule JSON 数组或单条规则',
+                labelText: 'Mảng JSON Legado ReplaceRule hoặc một quy tắc',
                 hintText: '[{"name":"去广告","pattern":"...","replacement":""}]',
                 alignLabelWithHint: true,
               ),
@@ -858,7 +858,7 @@ class _PasteImportDialogState extends State<_PasteImportDialog> {
                 key: const ValueKey('replacement-import-read-clipboard'),
                 onPressed: _pasteClipboard,
                 icon: const Icon(Icons.content_paste_outlined, size: 16),
-                label: const Text('从剪贴板粘贴'),
+                label: const Text('Dán từ bảng tạm'),
               ),
             ),
             CheckboxListTile(
@@ -866,7 +866,7 @@ class _PasteImportDialogState extends State<_PasteImportDialog> {
               controlAffinity: ListTileControlAffinity.leading,
               value: _replaceExisting,
               onChanged: (v) => setState(() => _replaceExisting = v ?? false),
-              title: const Text('覆盖现有规则（默认增量合并）'),
+              title: const Text('Ghi đè quy tắc hiện có (mặc định hợp nhất tăng dần)'),
             ),
           ],
         ),
@@ -875,7 +875,7 @@ class _PasteImportDialogState extends State<_PasteImportDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Hủy'),
       ),
       FilledButton(
         key: const ValueKey('replacement-import-confirm'),
@@ -883,7 +883,7 @@ class _PasteImportDialogState extends State<_PasteImportDialog> {
           text: _ctrl.text,
           replaceExisting: _replaceExisting,
         )),
-        child: const Text('导入'),
+        child: const Text('Nhập'),
       ),
     ],
   );
@@ -1037,7 +1037,7 @@ class _RuleEditorState extends State<_RuleEditor> {
               controller: _pattern,
               enabled: !_busy,
               maxLength: 2048,
-              decoration: const InputDecoration(labelText: '匹配内容'),
+              decoration: const InputDecoration(labelText: 'Nội dung khớp'),
             ),
             TextField(
               key: const ValueKey('replacement-value'),
@@ -1046,14 +1046,14 @@ class _RuleEditorState extends State<_RuleEditor> {
               maxLines: _crossParagraph ? 3 : 1,
               maxLength: 2048,
               decoration: InputDecoration(
-                labelText: '替换内容',
-                helperText: _crossParagraph ? '留空表示删除；跨段模式支持换行' : '留空表示删除匹配文字',
+                labelText: 'Nội dung thay thế',
+                helperText: _crossParagraph ? 'Để trống nghĩa là xóa; chế độ xuyên đoạn hỗ trợ xuống dòng' : 'Để trống nghĩa là xóa văn bản khớp',
               ),
             ),
             _toggleRow(
               context,
               key: const ValueKey('replacement-toggle-regex'),
-              label: '使用正则表达式',
+              label: 'Sử dụng biểu thức chính quy',
               value: _regex,
               onChanged: (v) => setState(() => _regex = v),
             ),
@@ -1061,7 +1061,7 @@ class _RuleEditorState extends State<_RuleEditor> {
               const Padding(
                 padding: EdgeInsets.only(bottom: 4),
                 child: Text(
-                  r'支持 Dart 正则与 (?i)/(?m)/(?s) 前导标志，替换支持 $0…$99 和 $$。',
+                  r'Hỗ trợ biểu thức chính quy Dart và cờ tiền tố (?i)/(?m)/(?s), thay thế hỗ trợ $0…$99 và $$.',
                   style: TextStyle(fontSize: 12),
                 ),
               ),
@@ -1072,7 +1072,7 @@ class _RuleEditorState extends State<_RuleEditor> {
               children: [
                 FilterChip(
                   key: const ValueKey('replacement-toggle-title'),
-                  label: const Text('标题'),
+                  label: const Text('Tiêu đề'),
                   selected: _scopeTitle,
                   onSelected: _busy
                       ? null
@@ -1088,7 +1088,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                 ),
                 FilterChip(
                   key: const ValueKey('replacement-toggle-tts'),
-                  label: const Text('朗读'),
+                  label: const Text('Đọc thành tiếng'),
                   selected: _scopeTts,
                   onSelected: _busy
                       ? null
@@ -1096,7 +1096,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                 ),
                 FilterChip(
                   key: const ValueKey('replacement-toggle-cross'),
-                  label: const Text('跨段'),
+                  label: const Text('Xuyên đoạn'),
                   selected: _crossParagraph,
                   onSelected: _busy
                       ? null
@@ -1109,14 +1109,14 @@ class _RuleEditorState extends State<_RuleEditor> {
               enabled: !_busy,
               maxLines: 3,
               maxLength: 10000,
-              decoration: const InputDecoration(labelText: '测试文本'),
+              decoration: const InputDecoration(labelText: 'Văn bản kiểm tra'),
             ),
             TextButton(
               onPressed: _busy ? null : () => _run(preview: true),
-              child: const Text('预览本条规则'),
+              child: const Text('Xem trước quy tắc này'),
             ),
             if (_preview != null)
-              SelectableText(_preview!.isEmpty ? '（替换结果为空）' : _preview!),
+              SelectableText(_preview!.isEmpty ? '(kết quả thay thế trống)' : _preview!),
             if (_error != null)
               Text(
                 _error!,
@@ -1136,7 +1136,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                 _advancedExpanded ? Icons.expand_less : Icons.expand_more,
                 size: 18,
               ),
-              label: const Text('名称、分组与作用域设置'),
+              label: const Text('Cài đặt tên, nhóm và phạm vi'),
             ),
             if (_advancedExpanded) ...[
               TextField(
@@ -1145,7 +1145,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                 enabled: !_busy,
                 maxLength: 200,
                 decoration: const InputDecoration(
-                  labelText: '规则名称（可选）',
+                  labelText: 'Tên quy tắc (tùy chọn)',
                   counterText: '',
                 ),
               ),
@@ -1156,7 +1156,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                 enabled: !_busy,
                 maxLength: 200,
                 decoration: const InputDecoration(
-                  labelText: '分组（可选，如 净化 / 错别字）',
+                  labelText: 'Nhóm (tùy chọn, ví dụ Làm sạch / Lỗi chính tả)',
                   counterText: '',
                 ),
               ),
@@ -1181,8 +1181,8 @@ class _RuleEditorState extends State<_RuleEditor> {
                 controller: _scope,
                 enabled: !_busy,
                 decoration: const InputDecoration(
-                  labelText: '作用范围（可选）',
-                  helperText: '留空对全部书籍生效；多个书名/ID/来源用逗号分隔',
+                  labelText: 'Phạm vi tác dụng (tùy chọn)',
+                  helperText: 'Để trống áp dụng cho mọi sách; nhiều tên sách/ID/nguồn cách nhau bằng dấu phẩy',
                 ),
               ),
               TextField(
@@ -1190,8 +1190,8 @@ class _RuleEditorState extends State<_RuleEditor> {
                 controller: _excludeScope,
                 enabled: !_busy,
                 decoration: const InputDecoration(
-                  labelText: '排除范围（可选）',
-                  helperText: '命中排除范围的书籍跳过本条规则',
+                  labelText: 'Phạm vi loại trừ (tùy chọn)',
+                  helperText: 'Sách thuộc phạm vi loại trừ sẽ bỏ qua quy tắc này',
                 ),
               ),
               TextField(
@@ -1200,7 +1200,7 @@ class _RuleEditorState extends State<_RuleEditor> {
                 enabled: !_busy,
                 keyboardType: TextInputType.number,
                 decoration: const InputDecoration(
-                  labelText: '超时时间（毫秒，100–30000）',
+                  labelText: 'Thời gian chờ (mili giây, 100–30000)',
                 ),
               ),
             ],
@@ -1211,11 +1211,11 @@ class _RuleEditorState extends State<_RuleEditor> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Hủy'),
       ),
       FilledButton(
         onPressed: _busy ? null : () => _run(preview: false),
-        child: const Text('保存'),
+        child: const Text('Lưu'),
       ),
     ],
   );

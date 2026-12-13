@@ -76,13 +76,13 @@ class BookComment {
     if (created == null) return '';
     final reference = now ?? DateTime.now();
     final seconds = reference.difference(created).inSeconds;
-    if (seconds < 0) return '刚刚';
-    if (seconds < 60) return '刚刚';
-    if (seconds < 3600) return '${seconds ~/ 60}分钟前';
-    if (seconds < 86400) return '${seconds ~/ 3600}小时前';
-    if (seconds < 86400 * 30) return '${seconds ~/ 86400}天前';
-    if (seconds < 86400 * 365) return '${seconds ~/ (86400 * 30)}个月前';
-    return '${seconds ~/ (86400 * 365)}年前';
+    if (seconds < 0) return 'Vừa xong';
+    if (seconds < 60) return 'Vừa xong';
+    if (seconds < 3600) return '${seconds ~/ 60} phút trước';
+    if (seconds < 86400) return '${seconds ~/ 3600} giờ trước';
+    if (seconds < 86400 * 30) return '${seconds ~/ 86400} ngày trước';
+    if (seconds < 86400 * 365) return '${seconds ~/ (86400 * 30)} tháng trước';
+    return '${seconds ~/ (86400 * 365)} năm trước';
   }
 
   /// Paragraph lists show recent times, then MM-dd or yyyy-MM-dd for older
@@ -105,10 +105,10 @@ class BookComment {
   String get readDurationLabel {
     if (readSeconds <= 0) return '';
     final hours = readSeconds ~/ 3600;
-    if (hours >= 1) return '阅读$hours小时后点评';
+    if (hours >= 1) return 'Đọc $hours giờ rồi đánh giá';
     final minutes = readSeconds ~/ 60;
-    if (minutes >= 1) return '阅读$minutes分钟后点评';
-    return '阅读$readSeconds秒后点评';
+    if (minutes >= 1) return 'Đọc $minutes phút rồi đánh giá';
+    return 'Đọc $readSeconds giây rồi đánh giá';
   }
 
   static BookComment? fromRaw(dynamic raw) {
@@ -164,12 +164,12 @@ class BookCommentPage {
   bool get isEmpty => comments.isEmpty;
 
   /// Header label: `书评 · 24364`, or just `书评` when the count is unknown.
-  String get headerLabel => totalCount > 0 ? '书评 · $totalCount' : '书评';
+  String get headerLabel => totalCount > 0 ? 'Bình luận sách · $totalCount' : 'Bình luận sách';
 
   /// Reviews labelled with the ready-made upstream string when present.
   String get scoreLabel {
     if (scoreContext.isNotEmpty) return scoreContext;
-    if (scoreCount > 0) return '${formatCount(scoreCount)}人点评';
+    if (scoreCount > 0) return '${formatCount(scoreCount)} người đánh giá';
     return '';
   }
 

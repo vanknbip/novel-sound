@@ -82,7 +82,7 @@ class AiRequestForeground {
     try {
       final result = await _channel.invokeMethod<String>('acquire');
       if (result == null || result.isEmpty) {
-        throw AiNetworkException('FOREGROUND_UNAVAILABLE', '无法保持后台连接，已取消本次请求');
+        throw AiNetworkException('FOREGROUND_UNAVAILABLE', 'Không thể giữ kết nối nền, đã hủy yêu cầu lần này');
       }
       leaseId = result;
     } on AiNetworkException {
@@ -90,12 +90,12 @@ class AiRequestForeground {
       rethrow;
     } on PlatformException catch (error) {
       _aborts.remove(abort);
-      throw AiNetworkException(error.code, error.message ?? '无法启动 AI 前台服务');
+      throw AiNetworkException(error.code, error.message ?? 'Không thể khởi động dịch vụ tiền cảnh AI');
     } on MissingPluginException {
       _aborts.remove(abort);
       throw const AiNetworkException(
         'FOREGROUND_UNAVAILABLE',
-        '当前安装包缺少 AI 前台服务',
+        'Gói cài đặt hiện tại thiếu dịch vụ nền AI',
       );
     } catch (error) {
       _aborts.remove(abort);
@@ -107,7 +107,7 @@ class AiRequestForeground {
       } catch (error) {
         debugPrint('[AI] foreground handshake release failed: $error');
       }
-      throw const AiNetworkException('FOREGROUND_STOPPED', 'AI 前台服务在启动握手期间已停止');
+      throw const AiNetworkException('FOREGROUND_STOPPED', 'Dịch vụ tiền cảnh AI đã dừng trong lúc bắt tay khởi động');
     }
     return AiRequestLease._(leaseId, abort);
   }

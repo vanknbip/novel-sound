@@ -73,7 +73,7 @@ class ShelfToolbar extends StatelessWidget {
     final countLabel = loading
         ? const InlineSkeleton(width: 38, height: 18)
         : AppText(
-            '${activeFilters == 0 ? '' : '筛选 · '}$count 本',
+            '${activeFilters == 0 ? '' : 'Lọc · '}$count 本',
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -149,7 +149,7 @@ class ShelfToolbar extends StatelessWidget {
                       child: GlassIconButton(
                         key: filterKey,
                         icon: CupertinoIcons.line_horizontal_3_decrease,
-                        label: '筛选',
+                        label: 'Lọc',
                         onPressed: onFilter,
                       ),
                     ),
@@ -159,7 +159,7 @@ class ShelfToolbar extends StatelessWidget {
                     GlassIconButton(
                       key: viewKey,
                       icon: CupertinoIcons.rectangle_grid_1x2,
-                      label: '视图',
+                      label: 'Chế độ xem',
                       onPressed: onView,
                     ),
                   ],
@@ -275,7 +275,7 @@ class ShelfTodayReadingPill extends StatelessWidget {
           ),
           const SizedBox(width: 5),
           AppText(
-            '今日已读$minutes分钟',
+            'Hôm nay đã đọc $minutes phút',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w500,

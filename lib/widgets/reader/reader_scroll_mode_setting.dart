@@ -16,7 +16,7 @@ class ReaderScrollModeSetting extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ReaderSettingsRow(
     key: const ValueKey('reader-scroll-chapter-mode'),
-    label: '跨章',
+    label: 'Xuyên chương',
     child: ReaderSettingsChipRow(
       children: [
         for (final mode in const [

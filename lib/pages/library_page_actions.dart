@@ -84,7 +84,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
   Future<void> _selectCategory(String category) async {
     await _persist(
       () => ShelfViewStore.instance.setCategoryOf(_scope, category),
-      message: '分类已更新，但未能保存',
+      message: 'Thể loại đã cập nhật nhưng không thể lưu',
     );
   }
 
@@ -121,10 +121,10 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       if (!mounted) return;
       _exitEdit();
       _showSnack(
-        pin ? '已置顶 ${selected.length} 本' : '已取消置顶 ${selected.length} 本',
+        pin ? '已置顶 ${selected.length} 本' : 'Đã hủy ghim ${selected.length} cuốn',
       );
     } catch (_) {
-      if (mounted) _showSnack('更新置顶状态失败，请重试');
+      if (mounted) _showSnack('Cập nhật trạng thái ghim thất bại, vui lòng thử lại');
     }
   }
 
@@ -132,10 +132,10 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     try {
       final pinned = await ShelfStore.instance.togglePin(entry.item);
       if (mounted) {
-        _showSnack(pinned ? '已置顶《${entry.title}》' : '已取消置顶《${entry.title}》');
+        _showSnack(pinned ? '已置顶《${entry.title}》' : 'Đã hủy ghim 《${entry.title}》');
       }
     } catch (_) {
-      if (mounted) _showSnack('更新置顶状态失败，请重试');
+      if (mounted) _showSnack('Cập nhật trạng thái ghim thất bại, vui lòng thử lại');
     }
   }
 
@@ -154,11 +154,11 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       final saved = await showShelfBookEditSheet(context, record: record);
       if (saved && mounted) {
         _load();
-        _showSnack('已保存书籍信息');
+        _showSnack('Đã lưu thông tin sách');
       }
     } catch (error) {
       if (mounted) {
-        _showSnack(error is FormatException ? error.message : '保存失败，请重试');
+        _showSnack(error is FormatException ? error.message : 'Lưu thất bại, vui lòng thử lại');
       }
     }
   }
@@ -188,7 +188,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
   Future<void> _moveSingleToCategory(_ShelfEntry entry) async {
     final store = ShelfGroupStore.instance;
     if (!store.isReady) {
-      _showSnack('分类暂不可用，请稍后再试');
+      _showSnack('Thể loại tạm thời không khả dụng, vui lòng thử lại sau');
       return;
     }
     final category = await chooseShelfCategory(
@@ -200,10 +200,10 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     if (!mounted || category == null) return;
     try {
       await store.assignKeys([entry.contentKey], category);
-      if (mounted) _showSnack('已移至「${store.nameOf(category)}」');
+      if (mounted) _showSnack('Đã chuyển tới 「${store.nameOf(category)}」');
     } catch (error) {
       if (mounted) {
-        _showSnack(error is FormatException ? error.message : '移动分类失败，请重试');
+        _showSnack(error is FormatException ? error.message : 'Di chuyển thể loại thất bại, vui lòng thử lại');
       }
     }
   }
@@ -270,7 +270,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     final palette = HomePalette.of(context);
     return IconButton(
       key: Key('shelf-item-actions-${entry.contentKey}'),
-      tooltip: '书籍操作',
+      tooltip: 'Thao tác sách',
       onPressed: () => unawaited(_openBookQuickActions(entry)),
       visualDensity: VisualDensity.compact,
       constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
@@ -288,7 +288,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
 
   Future<void> _persist(
     Future<void> Function() action, {
-    String message = '设置已更新，但未能保存',
+    String message = 'Cài đặt đã cập nhật nhưng không lưu được',
   }) async {
     try {
       await action();
@@ -313,7 +313,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
             target: target,
             mode: view.mode,
             onModeChanged: (mode) =>
-                _persist(() => view.setMode(mode), message: '布局已更新，但未能保存'),
+                _persist(() => view.setMode(mode), message: 'Bố cục đã cập nhật, nhưng không lưu được'),
             density: view.state.density,
             onDensityChanged: (density) =>
                 _persist(() => view.setGridDensity(density)),
@@ -371,7 +371,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     if (!mounted || result == null || !store.isReady) return;
     await _persist(
       () => ShelfViewStore.instance.setCategoryOf(scope, result),
-      message: '分类已更新，但未能保存',
+      message: 'Thể loại đã cập nhật nhưng không thể lưu',
     );
   }
 
@@ -440,32 +440,32 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
             children: [
               const ListTile(
                 title: Text(
-                  '导入本地书籍',
+                  'Nhập sách cục bộ',
                   style: TextStyle(fontWeight: FontWeight.w600),
                 ),
-                subtitle: Text('支持 TXT / EPUB 批量多选与文件夹扫描导入'),
+                subtitle: Text('Hỗ trợ chọn nhiều hàng loạt TXT / EPUB và quét thư mục để nhập'),
               ),
               const Divider(height: 1),
               ListTile(
                 key: const ValueKey('local-import-files'),
                 leading: const Icon(LucideIcons.files),
-                title: const Text('选择文件导入（支持多选）'),
-                subtitle: const Text('选择 1 本或多本 TXT / EPUB 文件'),
+                title: const Text('Chọn tệp để nhập (hỗ trợ chọn nhiều)'),
+                subtitle: const Text('Chọn 1 hoặc nhiều tệp TXT / EPUB'),
                 onTap: () => Navigator.pop(sheetContext, 'files'),
               ),
               if (supportsLocalFolderImport)
                 ListTile(
                   key: const ValueKey('local-import-folder'),
                   leading: const Icon(LucideIcons.folder_search),
-                  title: const Text('扫描文件夹导入'),
-                  subtitle: const Text('递归扫描文件夹内 TXT / EPUB 并自动去重'),
+                  title: const Text('Quét thư mục để nhập'),
+                  subtitle: const Text('Quét đệ quy TXT / EPUB trong thư mục và tự động loại trùng'),
                   onTap: () => Navigator.pop(sheetContext, 'folder'),
                 ),
               ListTile(
                 key: const ValueKey('local-import-toc-rules'),
                 leading: const Icon(LucideIcons.list_tree),
-                title: const Text('TXT 目录规则设置'),
-                subtitle: const Text('管理内置/自定义分章正则与 Legado 规则'),
+                title: const Text('Cài đặt quy tắc mục lục TXT'),
+                subtitle: const Text('Quản lý regex chia chương tích hợp/tùy chỉnh và quy tắc Legado'),
                 onTap: () => Navigator.pop(sheetContext, 'rules'),
               ),
               const SizedBox(height: 8),
@@ -494,7 +494,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
         folderTruncated = folder.truncated;
         descriptors = folder.files;
         if (descriptors.isEmpty) {
-          _showSnack('文件夹「$folderName」中未找到 TXT 或 EPUB 文件');
+          _showSnack('Không tìm thấy tệp TXT hoặc EPUB trong thư mục 「$folderName」');
           return;
         }
       } else {
@@ -508,8 +508,8 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       );
     } catch (e) {
       if (mounted) {
-        final message = e is FormatException ? e.message : '请重试';
-        _showSnack('导入失败：$message');
+        final message = e is FormatException ? e.message : 'Hãy thử lại';
+        _showSnack('Nhập thất bại: $message');
       }
     } finally {
       if (mounted) setState(() => _importingBook = false);
@@ -556,13 +556,13 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      '正在处理 (${p.currentIndex}/${p.total})：${p.currentName}',
+                      'Đang xử lý (${p.currentIndex}/${p.total}): ${p.currentName}',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '成功 ${p.importedCount} · 跳过重复 ${p.skippedCount} · 失败 ${p.failedCount}',
+                      'Thành công ${p.importedCount} · Bỏ qua trùng ${p.skippedCount} · Thất bại ${p.failedCount}',
                       style: const TextStyle(fontSize: 12),
                     ),
                   ],
@@ -571,7 +571,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
                   TextButton(
                     key: const ValueKey('local-batch-import-cancel'),
                     onPressed: () => cancelled = true,
-                    child: const Text('停止导入'),
+                    child: const Text('Dừng nhập'),
                   ),
                 ],
               ),
@@ -601,20 +601,20 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     if (descriptors.length == 1 &&
         result.imported.length == 1 &&
         result.failures.isEmpty) {
-      _showSnack('已导入《${result.imported.first.title}》');
+      _showSnack('Đã nhập 《${result.imported.first.title}》');
       return;
     }
     if (result.failures.isEmpty &&
         result.skippedDuplicates.isEmpty &&
         !folderTruncated) {
-      _showSnack('已批量导入 ${result.imported.length} 本书籍');
+      _showSnack('Đã nhập hàng loạt ${result.imported.length} cuốn sách');
       return;
     }
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         key: const ValueKey('local-batch-import-summary'),
-        title: Text(result.cancelled ? '批量导入已停止' : '批量导入完成'),
+        title: Text(result.cancelled ? 'Nhập hàng loạt đã dừng' : 'Nhập hàng loạt hoàn tất'),
         content: SizedBox(
           width: 420,
           child: SingleChildScrollView(
@@ -623,22 +623,22 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '成功导入 ${result.imported.length} 本'
-                  '${result.skippedDuplicates.isNotEmpty ? '，跳过重复 ${result.skippedDuplicates.length} 本' : ''}'
-                  '${result.failures.isNotEmpty ? '，失败 ${result.failures.length} 本' : ''}。',
+                  'Nhập thành công ${result.imported.length} cuốn'
+                  '${result.skippedDuplicates.isNotEmpty ? '，bỏ qua trùng ${result.skippedDuplicates.length} cuốn' : ''}'
+                  '${result.failures.isNotEmpty ? '，thất bại ${result.failures.length} cuốn' : ''}.',
                 ),
                 if (folderTruncated)
                   const Padding(
                     padding: EdgeInsets.only(top: 6),
                     child: Text(
-                      '注：文件夹文件过多，本次最多扫描前 500 本。',
+                      'Lưu ý: thư mục có quá nhiều file, lần này chỉ quét tối đa 500 cuốn đầu tiên.',
                       style: TextStyle(fontSize: 12),
                     ),
                   ),
                 if (result.failures.isNotEmpty) ...[
                   const SizedBox(height: 10),
                   const Text(
-                    '失败明细：',
+                    'Chi tiết thất bại:',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                   for (final f in result.failures.take(10))
@@ -657,7 +657,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('知道了'),
+            child: const Text('Đã hiểu'),
           ),
         ],
       ),
@@ -750,7 +750,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       readerStore: widget.readerStore,
     );
     if (!opened && mounted) {
-      _showSnack('本地书籍文件不可用');
+      _showSnack('Tệp sách cục bộ không khả dụng');
     }
   }
 
@@ -931,7 +931,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     if (keys.isEmpty) return;
     final store = ShelfGroupStore.instance;
     if (!store.isReady) {
-      _showSnack('分类暂不可用，请稍后再试');
+      _showSnack('Thể loại tạm thời không khả dụng, vui lòng thử lại sau');
       return;
     }
     final groups = {for (final key in keys) store.groupOfKey(key)};
@@ -950,10 +950,10 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       if (_scope == scope && _editing && setEquals(_selected, keys)) {
         _exitEdit();
       }
-      _showSnack('已移至「${store.nameOf(category)}」');
+      _showSnack('Đã chuyển tới 「${store.nameOf(category)}」');
     } catch (error, stack) {
-      AppLog.w('shelf', '移动分类失败', error: error, stack: stack);
-      _showSnack(error is FormatException ? error.message : '移动分类失败，请重试');
+      AppLog.w('shelf', 'Di chuyển thể loại thất bại', error: error, stack: stack);
+      _showSnack(error is FormatException ? error.message : 'Di chuyển thể loại thất bại, vui lòng thử lại');
     } finally {
       if (mounted) setState(() => _assigningCategory = false);
     }
@@ -1004,7 +1004,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
             localEntries.map((entry) => entry.contentKey),
           );
         } catch (error, stack) {
-          AppLog.w('shelf', '清理本地书分组失败', error: error, stack: stack);
+          AppLog.w('shelf', 'Dọn nhóm sách cục bộ thất bại', error: error, stack: stack);
         }
       }
       for (final entry in localEntries) {
@@ -1014,7 +1014,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       }
     } catch (_) {
       if (mounted) {
-        _showSnack('移出书架失败，请重试');
+        _showSnack('Gỡ khỏi kệ sách thất bại, vui lòng thử lại');
         // A failed write means the optimistic list was wrong: reload it.
         _load();
       }
@@ -1024,7 +1024,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          '已移出 ${selected.length} ${fromCollection ? '部' : '本'}，阅读记录会保留',
+          'Đã đưa ra ${selected.length} ${fromCollection ? 'bộ' : 'cuốn'}, bản ghi đọc sẽ được giữ lại',
         ),
         duration: const Duration(seconds: 4),
         // 带 action 的 SnackBar 默认 persist，duration 不生效，撤销条会挂在根
@@ -1032,7 +1032,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
         persist: MediaQuery.accessibleNavigationOf(context),
         action: SnackBarAction(
           key: const Key('shelf-undo-button'),
-          label: '撤销',
+          label: 'Hoàn tác',
           onPressed: () => _undoRemove(records),
         ),
       ),
@@ -1046,7 +1046,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       await ShelfStore.instance.restoreAll(records);
     } catch (_) {
       if (mounted) {
-        _showSnack('撤销失败，请重新添加');
+        _showSnack('Hoàn tác thất bại, hãy thêm lại');
         // 恢复失败意味着乐观列表可能与磁盘不一致：回真。
         _load();
       }
@@ -1066,9 +1066,9 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     if (selected.isEmpty) return;
     final confirmed = await confirmArchiveAction(
       context,
-      title: '删除历史记录',
-      message: '确定删除选中的 ${selected.length} 条记录吗？此操作无法撤销。',
-      confirmLabel: '删除',
+      title: 'Xóa bản ghi lịch sử',
+      message: 'Xác nhận xóa ${selected.length} bản ghi đã chọn? Thao tác này không thể hoàn tác.',
+      confirmLabel: 'Xóa',
       reduceMotion: _reduceMotion,
       destructive: true,
       confirmKey: const Key('history-delete-confirm'),
@@ -1097,7 +1097,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       await LibraryStore.instance.removeHistoryEntries(targets);
     } catch (_) {
       if (mounted) {
-        _showSnack('删除失败，请重试');
+        _showSnack('Xóa thất bại, vui lòng thử lại');
         // Restore the optimistic rows even if the failed operation did not
         // emit a history notification.
         _historyChanged();
@@ -1108,9 +1108,9 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
   Future<void> _confirmClear() async {
     final confirmed = await confirmArchiveAction(
       context,
-      title: '清空历史',
-      message: '确定清空全部阅读历史吗？',
-      confirmLabel: '清空',
+      title: 'Xóa sạch lịch sử',
+      message: 'Xác nhận xóa sạch toàn bộ lịch sử đọc?',
+      confirmLabel: 'Xóa sạch',
       reduceMotion: _reduceMotion,
       destructive: false,
       confirmKey: const Key('clear-history-confirm'),
@@ -1120,7 +1120,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     try {
       await LibraryStore.instance.clearHistory();
     } catch (_) {
-      if (mounted) _showSnack('清空失败，请重试');
+      if (mounted) _showSnack('Xóa sạch thất bại, vui lòng thử lại');
     }
   }
 }

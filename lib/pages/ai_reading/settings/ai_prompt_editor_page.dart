@@ -15,7 +15,7 @@ class AiPromptEditorPage extends StatefulWidget {
     required this.initial,
     this.hint,
     this.allowEmpty = false,
-    this.actionLabel = '保存',
+    this.actionLabel = 'Lưu',
     this.restoreText,
   });
 
@@ -62,7 +62,7 @@ class _AiPromptEditorPageState extends State<AiPromptEditorPage> {
   void _save() {
     final text = _controller.text;
     if (!widget.allowEmpty && text.trim().isEmpty) {
-      setState(() => _error = '提示词不能为空');
+      setState(() => _error = 'Prompt không được để trống');
       return;
     }
     Navigator.of(context).pop(text);
@@ -153,10 +153,10 @@ class _AiPromptEditorPageState extends State<AiPromptEditorPage> {
                     TextButton(
                       onPressed: () => _controller.text = widget.restoreText!,
                       style: sandboxStyle.textButton(),
-                      child: const Text('恢复全局'),
+                      child: const Text('Khôi phục toàn cục'),
                     ),
                     Text(
-                      '${_controller.text.characters.length} 字',
+                      '${_controller.text.characters.length} chữ',
                       style: TextStyle(fontSize: 12, color: palette.muted),
                     ),
                   ],
@@ -180,7 +180,7 @@ class _AiPromptEditorPageState extends State<AiPromptEditorPage> {
                   else
                     const Spacer(),
                   Text(
-                    '${_controller.text.characters.length} 字符',
+                    '${_controller.text.characters.length} ký tự',
                     style: TextStyle(fontSize: 12, color: palette.muted),
                   ),
                 ],

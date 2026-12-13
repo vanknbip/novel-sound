@@ -19,7 +19,7 @@ Future<Uint8List> downloadChapterIllustration(
       (uri.scheme != 'http' && uri.scheme != 'https') ||
       uri.host.isEmpty ||
       uri.userInfo.isNotEmpty) {
-    throw const FormatException('插图地址无效');
+    throw const FormatException('Địa chỉ minh họa không hợp lệ');
   }
   final abort = Completer<void>();
   final deadline = Timer(timeout, () {
@@ -44,31 +44,31 @@ Future<Uint8List> downloadChapterIllustration(
               onError: (_, _) {},
             ),
           );
-          throw TimeoutException('插图下载超时', timeout);
+          throw TimeoutException('Tải minh họa hết thời gian chờ', timeout);
         },
       );
     } on http.RequestAbortedException {
       if (abort.isCompleted) {
-        throw TimeoutException('插图下载超时', timeout);
+        throw TimeoutException('Tải minh họa hết thời gian chờ', timeout);
       }
       rethrow;
     }
     if (response.statusCode != 200 || (response.contentLength ?? 0) > limit) {
       await response.stream.listen((_) {}).cancel();
-      throw const FormatException('插图下载失败或超过大小上限');
+      throw const FormatException('Tải minh họa thất bại hoặc vượt giới hạn kích thước');
     }
     final data = BytesBuilder(copy: false);
     final chunks = response.stream.timeout(
       chunkTimeout,
       onTimeout: (sink) {
-        sink.addError(TimeoutException('插图传输超时', chunkTimeout));
+        sink.addError(TimeoutException('Truyền minh họa hết thời gian chờ', chunkTimeout));
         sink.close();
         if (!abort.isCompleted) abort.complete();
       },
     );
     await for (final chunk in chunks) {
       if (data.length + chunk.length > limit) {
-        throw const FormatException('插图超过大小上限');
+        throw const FormatException('Minh họa vượt giới hạn kích thước');
       }
       data.add(chunk);
     }

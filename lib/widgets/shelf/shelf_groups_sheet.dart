@@ -80,9 +80,9 @@ Future<String?> showShelfGroupsSheet(
       final id = result.substring(7);
       final confirmed = await confirmArchiveAction(
         context,
-        title: '删除这个分类？',
-        message: '书籍会回到未分类，原书与阅读记录保留。',
-        confirmLabel: '删除分类',
+        title: 'Xóa thể loại này?',
+        message: 'Sách sẽ trở về chưa phân loại, sách gốc và lịch sử đọc được giữ lại.',
+        confirmLabel: 'Xóa thể loại',
         reduceMotion: reduceMotion,
       );
       if (!confirmed) return null;
@@ -94,7 +94,7 @@ Future<String?> showShelfGroupsSheet(
     if (context.mounted) {
       showShelfFeedback(
         context,
-        error is FormatException ? error.message : '分类保存失败，请重试',
+        error is FormatException ? error.message : 'Lưu thể loại thất bại, vui lòng thử lại',
       );
     }
     return null;
@@ -150,9 +150,9 @@ Future<String?> _chooseAuthor(
     builder: (sheet) => ListView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
       children: [
-        const ArchiveSection(title: '按作者分类', code: 'LIBRARY / AUTHORS'),
+        const ArchiveSection(title: 'Phân loại theo tác giả', code: 'LIBRARY / AUTHORS'),
         const SizedBox(height: 16),
-        if (authors.isEmpty) const AppText('当前书库暂无作者信息'),
+        if (authors.isEmpty) const AppText('Thư viện hiện tại chưa có thông tin tác giả'),
         for (final author in authors)
           GlassTextButton(
             key: ValueKey('category-author-$author'),
@@ -187,7 +187,7 @@ class _CategoriesSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const ArchiveSection(title: '书籍分类', code: 'LIBRARY / CATEGORIES'),
+        const ArchiveSection(title: 'Thể loại sách', code: 'LIBRARY / CATEGORIES'),
         const SizedBox(height: 8),
         for (final entry in {
           ShelfCategory.all: '全部书籍',
@@ -210,14 +210,14 @@ class _CategoriesSheet extends StatelessWidget {
                   const SizedBox(width: 8),
                   GlassIconButton(
                     icon: CupertinoIcons.pencil,
-                    label: '重命名 ${entry.value}',
+                    label: 'Đổi tên ${entry.value}',
                     onPressed: () =>
                         Navigator.pop(context, 'rename:${entry.key}'),
                   ),
                   const SizedBox(width: 8),
                   GlassIconButton(
                     icon: CupertinoIcons.trash,
-                    label: '删除分类 ${entry.value}',
+                    label: 'Xóa thể loại ${entry.value}',
                     onPressed: () =>
                         Navigator.pop(context, 'delete:${entry.key}'),
                   ),
@@ -227,7 +227,7 @@ class _CategoriesSheet extends StatelessWidget {
           ),
         _CategoryRow(
           key: const ValueKey('category-by-author'),
-          label: '按作者分类',
+          label: 'Phân loại theo tác giả',
           selected: selected.startsWith(ShelfCategory.authorPrefix),
           onPressed: () => Navigator.pop(context, '_authors'),
         ),
@@ -310,7 +310,7 @@ class _AssignSheet extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
     children: [
-      const ArchiveSection(title: '移至分类', code: 'LIBRARY / ORGANIZE'),
+      const ArchiveSection(title: 'Chuyển đến thể loại', code: 'LIBRARY / ORGANIZE'),
       const SizedBox(height: 16),
       for (final entry in {
         ShelfCategory.unfiled: '未分类',
@@ -341,9 +341,9 @@ class _ReadOnlyCategories extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const ArchiveSection(title: '书籍分类', code: 'LIBRARY / CATEGORIES'),
+        const ArchiveSection(title: 'Thể loại sách', code: 'LIBRARY / CATEGORIES'),
         const SizedBox(height: 16),
-        const AppText('分类暂不可用，请稍后再试'),
+        const AppText('Thể loại tạm thời không khả dụng, vui lòng thử lại sau'),
         const SizedBox(height: 12),
         GlassTextButton(
           onPressed: () => Navigator.pop(context, ShelfCategory.all),
@@ -391,7 +391,7 @@ class _GroupNameSheetState extends State<_GroupNameSheet> {
         setState(() => _busy = false);
         showShelfFeedback(
           context,
-          error is FormatException ? error.message : '分类保存失败',
+          error is FormatException ? error.message : 'Lưu thể loại thất bại',
         );
       }
     }
@@ -412,7 +412,7 @@ class _GroupNameSheetState extends State<_GroupNameSheet> {
         CupertinoTextField(
           controller: _text,
           enabled: !_busy,
-          placeholder: '分类名称',
+          placeholder: 'Tên thể loại',
           maxLength: 30,
           padding: const EdgeInsets.all(16),
           style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
@@ -420,7 +420,7 @@ class _GroupNameSheetState extends State<_GroupNameSheet> {
         const SizedBox(height: 18),
         GlassPillButton(
           icon: CupertinoIcons.checkmark,
-          label: '保存分类',
+          label: 'Lưu thể loại',
           onPressed: _busy ? null : _save,
         ),
       ],

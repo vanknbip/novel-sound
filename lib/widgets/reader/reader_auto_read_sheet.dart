@@ -94,7 +94,7 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
                 ),
               ),
               Text(
-                '自动翻页速度',
+                'Tốc độ tự động lật trang',
                 style: TextStyle(
                   color: preset.paletteOf(context).textColor,
                   fontSize: 14,
@@ -115,7 +115,7 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
       children: [
         Expanded(
           child: Text(
-            '自动翻页',
+            'Tự động lật trang',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -126,7 +126,7 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
         ),
         Semantics(
           button: true,
-          label: '停止自动翻页',
+          label: 'Dừng tự động lật trang',
           child: Material(
             color: preset.paletteOf(context).panelColor.withValues(alpha: 0.76),
             shape: RoundedRectangleBorder(
@@ -155,7 +155,7 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
                     ),
                     const SizedBox(width: 5),
                     Text(
-                      '停止',
+                      'Dừng',
                       style: TextStyle(
                         color: preset.paletteOf(context).accentColor,
                         fontSize: 13,
@@ -180,11 +180,11 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
     );
     return Row(
       children: [
-        Text('慢', style: labelStyle),
+        Text('Chậm', style: labelStyle),
         const SizedBox(width: 4),
         Expanded(
           child: Semantics(
-            label: '自动翻页速度',
+            label: 'Tốc độ tự động lật trang',
             child: GlassControls.slider(
               context,
               key: const ValueKey('reader-auto-read-speed'),
@@ -197,7 +197,7 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
               trackColor: preset.paletteOf(context).borderColor,
               thumbColor: preset.paletteOf(context).panelColor,
               tint: preset.paletteOf(context).panelColor,
-              semanticFormatter: (position) => '${position.round() + 1}档',
+              semanticFormatter: (position) => 'Mức ${position.round() + 1}',
               onChanged: _speedChanged,
               onChangeStart: (_) => _dragging = true,
               onChangeEnd: _speedChangeEnded,
@@ -205,7 +205,7 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
           ),
         ),
         const SizedBox(width: 4),
-        Text('快', style: labelStyle),
+        Text('Nhanh', style: labelStyle),
       ],
     );
   }
@@ -222,12 +222,12 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
         children: [
           _pageModeChoice(
             key: const ValueKey('reader-auto-read-mode-scroll'),
-            label: '滚动',
+            label: 'Cuộn',
             mode: ReaderAutoReadPageMode.scroll,
           ),
           _pageModeChoice(
             key: const ValueKey('reader-auto-read-mode-cover'),
-            label: '覆盖',
+            label: 'Ghi đè',
             mode: ReaderAutoReadPageMode.cover,
           ),
         ],
@@ -246,7 +246,7 @@ class _ReaderAutoReadSheetState extends State<ReaderAutoReadSheet> {
       child: Semantics(
         button: true,
         selected: selected,
-        label: '$label自动翻页方式',
+        label: 'Cách tự động lật trang $label',
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(

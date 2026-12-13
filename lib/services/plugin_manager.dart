@@ -161,11 +161,11 @@ class InstalledPlugin {
   }
 
   String get publisherTrustLabel {
-    if (isOfficial) return '官方签名';
+    if (isOfficial) return 'Chữ ký chính thức';
     if (publisher.trim().isNotEmpty && publisher.trim() != 'unsigned') {
-      return '第三方签名';
+      return 'Chữ ký bên thứ ba';
     }
-    return '未签名第三方';
+    return 'Bên thứ ba chưa ký';
   }
 
   bool get isOfficial => trustLevel == 'official';
@@ -312,7 +312,7 @@ class PluginDiscoverItem {
         : null;
     return MediaItem(
       id: bookId,
-      title: title.trim().isEmpty ? '未命名作品' : title.trim(),
+      title: title.trim().isEmpty ? 'Tác phẩm chưa đặt tên' : title.trim(),
       cover: coverUrl.trim(),
       author: author.trim(),
       badge: badgeText,
@@ -590,7 +590,7 @@ class PluginCommentItem {
   static PluginCommentItem fromJson(Map<String, dynamic> j) =>
       PluginCommentItem(
         commentId: (j['commentId'] ?? j['id'] ?? '').toString(),
-        author: (j['author'] ?? j['userName'] ?? '匿名书友').toString(),
+        author: (j['author'] ?? j['userName'] ?? 'Bạn đọc ẩn danh').toString(),
         content: (j['content'] ?? j['text'] ?? '').toString(),
         likes: (j['likes'] as num?)?.toInt() ?? 0,
         createdAt: (j['createdAt'] ?? j['time'] ?? '').toString(),
@@ -801,7 +801,7 @@ class PluginManager extends ChangeNotifier {
         (p) => p.id == normalized && p.enabled && !p.isRevoked,
       );
       if (!exists) {
-        throw StateError('插件未安装或未启用，无法切换为当前书源');
+        throw StateError('Plugin chưa cài hoặc chưa bật, không thể chuyển thành nguồn truyện hiện tại');
       }
     }
     if (_activeSourceId == normalized) return;
@@ -1008,11 +1008,11 @@ class PluginManager extends ChangeNotifier {
     if (override != null) return override(zipPath);
     final host = PluginHostFfi.tryOpen();
     if (host == null) {
-      throw StateError('WASM 插件宿主库（fq_plugin_host）未加载');
+      throw StateError('Thư viện máy chủ plugin WASM (fq_plugin_host) chưa tải');
     }
     final res = host.inspectZip(zipPath);
     if (res['ok'] != true) {
-      throw StateError((res['error'] ?? 'ZIP 校验失败').toString());
+      throw StateError((res['error'] ?? 'Kiểm chứng ZIP thất bại').toString());
     }
     return PluginInspection.fromNative(res);
   }
@@ -1175,7 +1175,7 @@ class PluginManager extends ChangeNotifier {
     });
     final envelope = jsonDecode((res['response'] ?? '{}').toString()) as Map;
     if (envelope['ok'] != true) {
-      throw StateError((envelope['error'] ?? '插件返回错误').toString());
+      throw StateError((envelope['error'] ?? 'Plugin trả về lỗi').toString());
     }
     final data = (envelope['data'] as Map).cast<String, dynamic>();
     final rawItems = (data['items'] as List?) ?? const [];
@@ -1200,11 +1200,11 @@ class PluginManager extends ChangeNotifier {
       _invalidateLoadedPlugin(plugin.id);
       _corruptedPluginIds.add(plugin.id);
       notifyListeners();
-      throw StateError('插件文件缺失或已损坏，请修复或恢复默认插件');
+      throw StateError('Tệp plugin thiếu hoặc đã hỏng, hãy sửa hoặc khôi phục plugin mặc định');
     }
     final host = PluginHostFfi.tryOpen();
     if (host == null) {
-      throw StateError('WASM 插件宿主库未加载');
+      throw StateError('Thư viện máy chủ plugin WASM chưa tải');
     }
     if (!Platform.environment.containsKey('FLUTTER_TEST') &&
         plugin.signedRequestHosts.isNotEmpty &&
@@ -1223,14 +1223,14 @@ class PluginManager extends ChangeNotifier {
       coreProxyBaseUrl: baseUrl.isNotEmpty ? baseUrl : null,
     );
     if (res['stage'] == 'load' && res['ok'] != true) {
-      final err = (res['error'] ?? '插件加载失败').toString();
+      final err = (res['error'] ?? 'Tải plugin thất bại').toString();
       _invalidateLoadedPlugin(plugin.id);
       _corruptedPluginIds.add(plugin.id);
       notifyListeners();
       throw StateError(err);
     }
     if (res['ok'] != true) {
-      throw StateError((res['error'] ?? '插件调用失败').toString());
+      throw StateError((res['error'] ?? 'Gọi plugin thất bại').toString());
     }
     _loadedPluginKeys.add(loadKey);
     _corruptedPluginIds.remove(plugin.id);
@@ -1248,14 +1248,14 @@ class PluginManager extends ChangeNotifier {
       if (envelope['ok'] == true) {
         return (envelope['data'] as Map).cast<String, dynamic>();
       }
-      final errStr = (envelope['error'] ?? '插件返回错误').toString();
+      final errStr = (envelope['error'] ?? 'Plugin trả về lỗi').toString();
       if (attempt == 0 && errStr.contains('Connection refused')) {
         await Future<void>.delayed(const Duration(seconds: 2));
         continue;
       }
       throw StateError(errStr);
     }
-    throw StateError('插件调用失败');
+    throw StateError('Gọi plugin thất bại');
   }
 
   Future<List<PluginDiscoverItem>> search(
@@ -1415,7 +1415,7 @@ class PluginManager extends ChangeNotifier {
   Map<String, dynamic> verifyStorageIsolation(InstalledPlugin plugin) {
     final host = PluginHostFfi.tryOpen();
     if (host == null) {
-      return {'ok': false, 'error': 'WASM 宿主库未加载'};
+      return {'ok': false, 'error': 'Thư viện máy chủ WASM chưa tải'};
     }
     const probeKey = '_isolation_probe';
     final probeVal = 'secret_${DateTime.now().millisecondsSinceEpoch}';

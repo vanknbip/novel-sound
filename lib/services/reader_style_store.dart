@@ -126,7 +126,7 @@ class ReaderStyleStore extends ChangeNotifier {
     if (await _file!.exists()) {
       final data = jsonDecode(await _file!.readAsString());
       if (data is! Map || data['presets'] is! List) {
-        throw const FormatException('排版配置格式无效');
+        throw const FormatException('Định dạng cấu hình bố cục không hợp lệ');
       }
       for (final entry in data['presets'] as List) {
         if (entry is Map && entry['id'] is String && entry['name'] is String) {
@@ -151,7 +151,7 @@ class ReaderStyleStore extends ChangeNotifier {
       _presets.add(
         ReaderStylePreset(
           id: 'default',
-          name: '默认',
+          name: 'Mặc định',
           preferences: await ReaderPreferences.load(),
         ),
       );
@@ -268,7 +268,7 @@ class ReaderStyleStore extends ChangeNotifier {
   Future<void> create(String name, ReaderPreferences preferences) async {
     await load();
     final label = name.trim();
-    if (label.isEmpty) throw ArgumentError('名称不能为空');
+    if (label.isEmpty) throw ArgumentError('Tên không được để trống');
     final id = DateTime.now().microsecondsSinceEpoch.toString();
     _presets.add(
       ReaderStylePreset(id: id, name: label, preferences: preferences),
@@ -279,7 +279,7 @@ class ReaderStyleStore extends ChangeNotifier {
 
   Future<void> rename(String id, String name) async {
     final index = _presets.indexWhere((p) => p.id == id);
-    if (index < 0 || name.trim().isEmpty) throw ArgumentError('名称无效');
+    if (index < 0 || name.trim().isEmpty) throw ArgumentError('Tên không hợp lệ');
     _presets[index] = ReaderStylePreset(
       id: id,
       name: name.trim(),
@@ -291,7 +291,7 @@ class ReaderStyleStore extends ChangeNotifier {
   Future<void> duplicate(String id, String name) =>
       create(name, _presets.firstWhere((p) => p.id == id).preferences);
   Future<void> delete(String id) async {
-    if (_presets.length <= 1) throw StateError('至少保留一个预设');
+    if (_presets.length <= 1) throw StateError('Giữ lại ít nhất một cài đặt sẵn');
     _presets.removeWhere((p) => p.id == id);
     if (readStyleSelect == id) readStyleSelect = _presets.first.id;
     await _save();
@@ -316,11 +316,11 @@ class ReaderStyleStore extends ChangeNotifier {
         ? decoded['presets'] ?? [decoded]
         : null;
     if (entries is! List || entries.isEmpty) {
-      throw const FormatException('没有可导入的预设');
+      throw const FormatException('Không có cài đặt sẵn nào để nhập');
     }
     final imported = <ReaderStylePreset>[];
     for (final raw in entries) {
-      if (raw is! Map) throw const FormatException('预设必须为对象');
+      if (raw is! Map) throw const FormatException('Thiết lập sẵn phải là đối tượng');
       final ours = raw['preferences'];
       final prefs = ours is Map
           ? ReaderPreferences.fromJson(ours)
@@ -328,7 +328,7 @@ class ReaderStyleStore extends ChangeNotifier {
       imported.add(
         ReaderStylePreset(
           id: '${DateTime.now().microsecondsSinceEpoch}-${imported.length}',
-          name: (raw['name'] ?? '导入预设').toString(),
+          name: (raw['name'] ?? 'Nhập preset').toString(),
           preferences: prefs,
         ),
       );
@@ -417,7 +417,7 @@ class ReaderStyleStore extends ChangeNotifier {
         'paddingTop': 6,
         'paddingBottom': 6,
         'bgType': 1,
-        'bgStr': '山水画.jpg',
+        'bgStr': 'Tranh sơn thủy.jpg',
         'bgTypeNight': 0,
         'bgStrNight': '#000000',
         'bgTypeEInk': 0,
@@ -452,7 +452,7 @@ class ReaderStyleStore extends ChangeNotifier {
       ..add(
         ReaderStylePreset(
           id: 'default',
-          name: '默认',
+          name: 'Mặc định',
           preferences: _fromLegado(const {}),
         ),
       );
@@ -473,7 +473,7 @@ class ReaderStyleStore extends ChangeNotifier {
       await temporary.rename(_file!.path);
       final sp = await SharedPreferences.getInstance();
       if (!await sp.setString('readStyleSelect', select)) {
-        throw const FileSystemException('预设选择保存失败');
+        throw const FileSystemException('Lưu lựa chọn thiết lập sẵn thất bại');
       }
     });
     _pending = write;

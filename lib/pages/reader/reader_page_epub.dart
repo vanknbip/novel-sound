@@ -26,7 +26,10 @@ extension _ReaderPageEpub on _ReaderPageState {
       _isEpub &&
       !kIsWeb &&
       defaultTargetPlatform == TargetPlatform.android &&
-      _epubDocument != null;
+      _epubDocument != null &&
+      // Bật Dịch Việt thì ép render fallback để nội dung đi qua pipeline
+      // dịch; tắt dịch lại quay về dàn trang nguyên bản EPUB.
+      !ReaderStyleStore.instance.book(widget.bookId).flag('translateVi');
 
   int? get _readerPageCount => _nativeEpub
       ? (_epubPositionChapterId == _chapter.itemId
@@ -44,12 +47,12 @@ extension _ReaderPageEpub on _ReaderPageState {
         widget.bookId,
       );
       if (_epubDocument == null) {
-        throw const FormatException('本书原始 EPUB 已缺失，请重新导入原书');
+        throw const FormatException('EPUB gốc của cuốn này đã bị thiếu, vui lòng nhập lại sách gốc');
       }
     } on Exception catch (error) {
       _epubDocument = null;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _showMessage('原书排版暂不可用，继续使用已保存正文：$error');
+        if (mounted) _showMessage('Dàn trang sách gốc tạm thời không khả dụng, tiếp tục dùng nội dung đã lưu: $error');
       });
     }
   }
@@ -151,7 +154,7 @@ extension _ReaderPageEpub on _ReaderPageState {
           final section = document.sections.indexWhere(
             (item) => item.chapterId == id,
           );
-          if (section < 0) throw const FormatException('原书章节与已保存目录不匹配');
+          if (section < 0) throw const FormatException('Chương của sách gốc không khớp với mục lục đã lưu');
           final projection = await _projectEpub(chapter.layout, id);
           final result = _ReaderEpubPreparedChapter(
             index: index,
@@ -405,11 +408,11 @@ extension _ReaderPageEpub on _ReaderPageState {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('原书正文映射失败：${snapshot.error}'),
+                  Text('Ánh xạ nội dung sách gốc thất bại: ${snapshot.error}'),
                   TextButton(onPressed: _retryEpub, child: const Text('重试')),
                   TextButton(
                     onPressed: _fallbackEpub,
-                    child: const Text('继续阅读已保存正文'),
+                    child: const Text('Tiếp tục đọc nội dung đã lưu'),
                   ),
                 ],
               ),
@@ -442,7 +445,7 @@ extension _ReaderPageEpub on _ReaderPageState {
           (item) => item.chapterId == _chapter.itemId,
         );
         if (section < 0) {
-          return const Center(child: Text('原书章节与已保存目录不匹配，请重新导入'));
+          return const Center(child: Text('Chương của sách gốc không khớp với mục lục đã lưu, vui lòng nhập lại'));
         }
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -563,11 +566,11 @@ extension _ReaderPageEpub on _ReaderPageState {
                               children: [
                                 TextButton(
                                   onPressed: _retryEpub,
-                                  child: const Text('重试原书排版'),
+                                  child: const Text('Thử bố cục sách gốc lại'),
                                 ),
                                 TextButton(
                                   onPressed: _fallbackEpub,
-                                  child: const Text('阅读已保存正文'),
+                                  child: const Text('Đọc nội dung đã lưu'),
                                 ),
                               ],
                             ),
@@ -672,7 +675,7 @@ extension _ReaderPageEpub on _ReaderPageState {
         if (actionUrl.isNotEmpty) {
           unawaited(_openEpubLink(actionUrl));
         } else if (event['unsupportedClick'] == true) {
-          _showMessage('此图片的书内脚本操作暂不支持，可查看图片');
+          _showMessage('Thao tác script trong sách của ảnh này tạm thời chưa được hỗ trợ, có thể xem ảnh');
         }
       case 'paragraphComment':
         unawaited(_showIdeas(focusParaIndex: number('paraIndex')));
@@ -788,7 +791,7 @@ extension _ReaderPageEpub on _ReaderPageState {
       if (uri != null && resolveAppLink(raw) != null) {
         await openAppLink(context, raw);
       } else {
-        _showMessage('无法打开本书链接');
+        _showMessage('Không thể mở liên kết của cuốn sách này');
       }
       return;
     }
@@ -796,7 +799,7 @@ extension _ReaderPageEpub on _ReaderPageState {
       (item) => item.path == uri.pathSegments.join('/'),
     );
     if (section < 0) {
-      _showMessage('本书中没有找到链接目标');
+      _showMessage('Không tìm thấy đích liên kết trong cuốn này');
       return;
     }
     final chapterId = _epubDocument!.sections[section].chapterId;
@@ -811,7 +814,7 @@ extension _ReaderPageEpub on _ReaderPageState {
         if (uri.fragment.isNotEmpty) 'fragment': uri.fragment else 'offset': 0,
       });
     } on PlatformException catch (error) {
-      if (mounted) _showMessage('本书链接定位失败：${error.message}');
+      if (mounted) _showMessage('Định vị liên kết của cuốn này thất bại: ${error.message}');
     }
   }
 
@@ -824,7 +827,7 @@ extension _ReaderPageEpub on _ReaderPageState {
           _chapter.itemId == chapterId &&
           _progressReady;
     } on TimeoutException {
-      if (mounted) _showMessage('原书排版尚未就绪，请稍后重试');
+      if (mounted) _showMessage('Dàn trang sách gốc chưa sẵn sàng, vui lòng thử lại sau');
       return false;
     }
   }

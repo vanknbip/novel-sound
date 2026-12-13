@@ -87,18 +87,18 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
 
   String get _status {
     final state = _search.state;
-    if (_composing) return '完成输入后搜索';
-    if (_query.text.trim().isEmpty) return '搜索全书正文，点击结果跳转原文';
-    if (_query.text.trim().length > 120) return '搜索文字请控制在 120 字以内';
-    if (state.query.isEmpty) return '准备搜索…';
-    final scope = '已搜索 ${state.scanned}/${state.total} 章';
-    final matches = '${state.matchCount} 处匹配';
+    if (_composing) return 'Tìm kiếm sau khi nhập xong';
+    if (_query.text.trim().isEmpty) return 'Tìm kiếm toàn bộ nội dung sách, nhấn kết quả để nhảy tới văn bản gốc';
+    if (_query.text.trim().length > 120) return 'Văn bản tìm kiếm hãy giữ trong 120 ký tự';
+    if (state.query.isEmpty) return 'Chuẩn bị tìm kiếm…';
+    final scope = 'Đã tìm kiếm ${state.scanned}/${state.total} chương';
+    final matches = '${state.matchCount} chỗ khớp';
     if (state.running) return '$scope · $matches';
-    if (state.cancelled) return '已停止 · $scope · $matches';
+    if (state.cancelled) return 'Đã dừng · $scope · $matches';
     if (state.failedChapters.isNotEmpty) {
-      return '$scope · $matches · ${state.failedChapters.length} 章未能搜索';
+      return '$scope · $matches · ${state.failedChapters.length} chương không tìm kiếm được';
     }
-    return '全书 ${state.total} 章 · $matches';
+    return 'Toàn bộ sách ${state.total} chương · $matches';
   }
 
   @override
@@ -165,8 +165,8 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
                             fontSize: 16,
                           ),
                           decoration: InputDecoration(
-                            hintText: '搜索全文',
-                            labelText: '全文搜索',
+                            hintText: 'Tìm kiếm toàn văn',
+                            labelText: 'Tìm kiếm toàn văn',
                             floatingLabelBehavior: FloatingLabelBehavior.never,
                             filled: true,
                             fillColor: preset.paletteOf(context).fieldColor,
@@ -177,7 +177,7 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
                             suffixIcon: _query.text.isEmpty
                                 ? null
                                 : IconButton(
-                                    tooltip: '清空搜索',
+                                    tooltip: 'Xóa sạch tìm kiếm',
                                     onPressed: _query.clear,
                                     icon: const Icon(Icons.close, size: 20),
                                   ),
@@ -199,7 +199,7 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
                           foregroundColor: preset.paletteOf(context).textColor,
                           minimumSize: const Size(56, 48),
                         ),
-                        child: const Text('取消'),
+                        child: const Text('Hủy'),
                       ),
                     ],
                   ),
@@ -217,9 +217,9 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
                               'reader-full-search-order-${order.name}',
                             ),
                             label: Text(switch (order) {
-                              _SearchOrder.combined => '综合',
-                              _SearchOrder.mentions => '提到最多',
-                              _SearchOrder.chapter => '按章节顺序',
+                              _SearchOrder.combined => 'Tổng hợp',
+                              _SearchOrder.mentions => 'Nhắc đến nhiều nhất',
+                              _SearchOrder.chapter => 'Theo thứ tự chương',
                             }),
                             selected: order == _order,
                             selectedColor: preset
@@ -257,13 +257,13 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
                       if (state.running)
                         TextButton(
                           onPressed: _search.cancel,
-                          child: const Text('停止'),
+                          child: const Text('Dừng'),
                         )
                       else if (state.cancelled ||
                           state.failedChapters.isNotEmpty)
                         TextButton(
                           onPressed: _submit,
-                          child: const Text('重新搜索'),
+                          child: const Text('Tìm kiếm lại'),
                         ),
                     ],
                   ),
@@ -302,7 +302,7 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
                             ReaderFullSearchGroup group => Padding(
                               padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
                               child: Text(
-                                '${group.chapter.title} · ${group.count} 处',
+                                '${group.chapter.title} · ${group.count} chỗ',
                                 style: TextStyle(
                                   color: preset
                                       .paletteOf(context)
@@ -342,12 +342,12 @@ class _ReaderFullSearchPanelState extends State<ReaderFullSearchPanel> {
 
   String get _emptyMessage {
     final state = _search.state;
-    if (_query.text.trim().isEmpty) return '输入关键词，查找全书内容';
+    if (_query.text.trim().isEmpty) return 'Nhập từ khóa, tìm trong toàn bộ sách';
     if (_query.text.trim().length > 120 || _composing) return '';
-    if (state.running || state.query.isEmpty) return '正在逐章搜索，可随时停止';
-    if (state.cancelled) return '搜索已停止，重新搜索可继续查找全书';
-    if (state.failedChapters.isNotEmpty) return '已搜索章节中未找到匹配内容\n部分章节未能加载，请重新搜索';
-    return '未找到相关内容，换个关键词试试';
+    if (state.running || state.query.isEmpty) return 'Đang tìm kiếm từng chương, có thể dừng bất cứ lúc nào';
+    if (state.cancelled) return 'Tìm kiếm đã dừng, tìm lại có thể tiếp tục tìm toàn sách';
+    if (state.failedChapters.isNotEmpty) return 'Không tìm thấy nội dung khớp trong các chương đã tìm kiếm\nMột số chương không tải được, vui lòng tìm kiếm lại';
+    return 'Không tìm thấy nội dung liên quan, đổi từ khóa thử xem';
   }
 
   Widget _result(BuildContext context, ReaderFullSearchHit hit, int index) {

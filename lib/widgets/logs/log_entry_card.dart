@@ -136,7 +136,7 @@ class _LogEntryCardState extends State<LogEntryCard> {
                         foregroundColor: palette.accentText,
                       ),
                       icon: const Icon(LucideIcons.copy, size: 16),
-                      label: const Text('复制单条'),
+                      label: const Text('Sao chép một mục'),
                     ),
                   ],
                 ),

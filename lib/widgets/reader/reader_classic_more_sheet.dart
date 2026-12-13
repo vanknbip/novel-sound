@@ -64,7 +64,7 @@ class ReaderClassicMoreSheet extends StatelessWidget {
             child: Row(
               children: [
                 Semantics(
-                  label: canDetails ? '书籍详情' : '书籍封面',
+                  label: canDetails ? 'Chi tiết sách' : 'Bìa sách',
                   button: canDetails,
                   child: InkWell(
                     key: const ValueKey('classic-reader-cover'),
@@ -185,7 +185,7 @@ class ReaderClassicMoreSheet extends StatelessWidget {
                         context,
                         'classic-reader-details',
                         LucideIcons.book_open,
-                        '书籍详情',
+                        'Chi tiết sách',
                         () => _showDetails(context),
                       ),
                     ),
@@ -195,7 +195,7 @@ class ReaderClassicMoreSheet extends StatelessWidget {
                       context,
                       'classic-reader-add-bookmark',
                       LucideIcons.bookmark_plus,
-                      '添加书签',
+                      'Thêm dấu trang',
                       canBookmark
                           ? () => Navigator.pop(context, 'bookmark')
                           : null,
@@ -207,7 +207,7 @@ class ReaderClassicMoreSheet extends StatelessWidget {
                       context,
                       'classic-reader-bookmarks',
                       LucideIcons.bookmark,
-                      '书签管理',
+                      'Quản lý dấu trang',
                       onBookmarks ?? () => Navigator.pop(context, 'bookmarks'),
                     ),
                   ),
@@ -217,7 +217,7 @@ class ReaderClassicMoreSheet extends StatelessWidget {
                       context,
                       'classic-reader-full-search',
                       LucideIcons.search,
-                      '全文搜索',
+                      'Tìm kiếm toàn văn',
                       canSearch ? () => Navigator.pop(context, 'search') : null,
                     ),
                   ),

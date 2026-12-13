@@ -17,17 +17,17 @@ enum AppThemeStyle {
   study;
 
   String get label => switch (this) {
-    classic => '经典主题',
-    archive => '档案主题',
-    minimal => '极简主题',
-    study => '书斋主题',
+    classic => 'Chủ đề giao diện cổ điển',
+    archive => 'Chủ đề giao diện hồ sơ',
+    minimal => 'Chủ đề giao diện tối giản',
+    study => 'Chủ đề giao diện Thư phòng',
   };
 
   String get description => switch (this) {
-    classic => '老版界面 · 封面书架 · 阅读统计',
-    archive => '纸张底色 · 档案编号 · 留白排版',
-    minimal => '中性底色 · 分组卡片 · 克制留白',
-    study => '宣纸暖底 · 黛青点缀 · 温润圆角',
+    classic => 'Giao diện phiên bản cũ · Kệ sách bìa · Thống kê đọc',
+    archive => 'Màu nền giấy · Số lưu trữ · Bố cục nhiều khoảng trắng',
+    minimal => 'Nền trung tính · Thẻ nhóm · Khoảng trắng tiết chế',
+    study => 'Nền giấy Tuyên ấm · Điểm xuyết xanh mực · Bo góc mềm mại',
   };
 
   static AppThemeStyle fromStorage(Object? value) => switch (value) {

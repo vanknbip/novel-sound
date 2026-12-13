@@ -116,7 +116,7 @@ class DesktopSystemSession extends ChangeNotifier {
         suspended = value;
       case 'service':
         serviceAvailable = value;
-        if (!value) AppLog.w('session', 'logind 不可用，无法保证锁屏/挂起通知');
+        if (!value) AppLog.w('session', 'logind không khả dụng, không đảm bảo thông báo khi khóa màn hình/tạm ngưng');
       default:
         return;
     }
@@ -184,7 +184,7 @@ class DesktopPlatform with WindowListener {
       // call stalls. Keep that optional setup off the first-frame path.
       unawaited(
         _initializeWindow().catchError((Object error, StackTrace stack) {
-          AppLog.w('startup', 'macOS 窗口设置失败', error: error, stack: stack);
+          AppLog.w('startup', 'Thiết lập cửa sổ macOS thất bại', error: error, stack: stack);
         }),
       );
       return;
@@ -238,7 +238,7 @@ class DesktopPlatform with WindowListener {
           size: resolved.size,
           minimumSize: minSize,
           center: resolved.position == null,
-          title: '什锦铺',
+          title: 'Thập Cẩm Phô',
           titleBarStyle: isMacOSDesktop
               ? TitleBarStyle.normal
               : TitleBarStyle.hidden,
@@ -924,7 +924,7 @@ class DesktopPlatform with WindowListener {
           return null;
         }
         if (host == null) {
-          throw PlatformException(code: 'player_closed', message: '播放器已关闭');
+          throw PlatformException(code: 'player_closed', message: 'Trình phát đã đóng');
         }
         if (method == 'getPlaybackSettings') {
           return {
@@ -964,7 +964,7 @@ class DesktopPlatform with WindowListener {
             ],
           );
           if (path == null) {
-            throw PlatformException(code: 'cancelled', message: '已取消保存');
+            throw PlatformException(code: 'cancelled', message: 'Đã hủy lưu');
           }
           // iOS 的分享面板写的是应用私有临时目录,不能报成「下载目录」。
           return {'path': path, 'public': !isIOSPlatform};
@@ -975,7 +975,7 @@ class DesktopPlatform with WindowListener {
           if (rawBytes is! Uint8List || rawBytes.isEmpty) {
             throw PlatformException(
               code: 'invalid_argument',
-              message: '图片内容为空',
+              message: 'Nội dung ảnh trống',
             );
           }
           final ext = switch (fileName.split('.').last.toLowerCase()) {
@@ -989,7 +989,7 @@ class DesktopPlatform with WindowListener {
           };
           final path = await _save(fileName, rawBytes, [ext]);
           if (path == null) {
-            throw PlatformException(code: 'cancelled', message: '已取消保存');
+            throw PlatformException(code: 'cancelled', message: 'Đã hủy lưu');
           }
           return {'path': path, 'public': !isIOSPlatform};
         }
@@ -1005,7 +1005,7 @@ class DesktopPlatform with WindowListener {
         if (method == 'login') {
           final context = navigatorKey.currentContext;
           if (context == null) {
-            throw PlatformException(code: 'not_ready', message: '窗口尚未就绪');
+            throw PlatformException(code: 'not_ready', message: 'Cửa sổ chưa sẵn sàng');
           }
           return DesktopLogin.open(context);
         }
@@ -1037,7 +1037,7 @@ class DesktopPlatform with WindowListener {
         return {
           'defaultEngine': 'windows',
           'engines': [
-            {'package': 'windows', 'label': 'Windows 默认语音'},
+            {'package': 'windows', 'label': 'Giọng mặc định Windows'},
             if (voices is List)
               for (final voice in voices)
                 if (voice is Map && voice['name'] is String)
@@ -1127,7 +1127,7 @@ class DesktopPlatform with WindowListener {
         await _tts.setPitch(pitch.toDouble());
         final text = (args['text'] as String?)?.trim().isNotEmpty == true
             ? args['text'] as String
-            : '这是一段系统朗读试听，当前语速与音调已生效。';
+            : 'Đây là đoạn nghe thử đọc thành tiếng của hệ thống, tốc độ và cao độ hiện tại đã có hiệu lực.';
         await _tts.speak(text);
         return null;
       case 'speak':
@@ -1136,7 +1136,7 @@ class DesktopPlatform with WindowListener {
         if (result == 0) {
           throw PlatformException(
             code: 'tts_failed',
-            message: 'Windows 语音不可用，请安装中文语音',
+            message: 'Giọng Windows không khả dụng, vui lòng cài giọng tiếng Trung',
           );
         }
         return null;
@@ -1210,7 +1210,7 @@ class DesktopPlatform with WindowListener {
         final file = await openFile(
           acceptedTypeGroups: [
             _openTypeGroup(
-              label: '字体',
+              label: 'Phông chữ',
               extensions: ['ttf', 'otf', 'ttc'],
               iosTypes: ['public.font'],
             ),
@@ -1218,7 +1218,7 @@ class DesktopPlatform with WindowListener {
         );
         if (file == null) return null;
         if (await file.length() > 32 * 1024 * 1024) {
-          throw PlatformException(code: 'file_size', message: '字体不能超过 32 MB');
+          throw PlatformException(code: 'file_size', message: 'Phông chữ không được vượt quá 32 MB');
         }
         final root = await getApplicationSupportDirectory();
         final fonts = await Directory(
@@ -1233,7 +1233,7 @@ class DesktopPlatform with WindowListener {
         final file = await openFile(
           acceptedTypeGroups: [
             _openTypeGroup(
-              label: '阅读背景图片',
+              label: 'Ảnh nền đọc',
               extensions: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'],
               iosTypes: ['public.image'],
             ),
@@ -1357,7 +1357,7 @@ class DesktopPlatform with WindowListener {
     }
     final location = await getSaveLocation(
       suggestedName: _safeName(name),
-      acceptedTypeGroups: [XTypeGroup(label: '文件', extensions: extensions)],
+      acceptedTypeGroups: [XTypeGroup(label: 'Tệp', extensions: extensions)],
     );
     if (location == null) return null;
     if (isLinuxDesktop) {
@@ -1399,7 +1399,7 @@ class DesktopPlatform with WindowListener {
         fd = open(nativePath, flags, 0);
       }
       if (fd < 0) {
-        throw FileSystemException('无法打开保存文件', path, OSError('', errno().value));
+        throw FileSystemException('Không thể mở tệp lưu', path, OSError('', errno().value));
       }
     } finally {
       malloc.free(nativePath);
@@ -1409,26 +1409,26 @@ class DesktopPlatform with WindowListener {
       final file = File('/proc/self/fd/$fd');
       final before = await file.stat();
       if (before.type != FileSystemEntityType.file) {
-        throw FileSystemException('只能保存到普通文件', path);
+        throw FileSystemException('Chỉ có thể lưu thành tệp thông thường', path);
       }
       if (existing) {
         final context = navigatorKey.currentContext;
         if (context == null || !context.mounted) {
-          throw PlatformException(code: 'not_ready', message: '窗口尚未就绪');
+          throw PlatformException(code: 'not_ready', message: 'Cửa sổ chưa sẵn sàng');
         }
         final confirmed = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('覆盖已有文件？'),
-            content: Text('文件已存在，覆盖后无法撤销：\n$path'),
+            title: const Text('Ghi đè tệp hiện có?'),
+            content: Text('Tệp đã tồn tại, ghi đè rồi không thể hoàn tác:\n$path'),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('取消'),
+                child: const Text('Hủy'),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('覆盖'),
+                child: const Text('Ghi đè'),
               ),
             ],
           ),
@@ -1446,13 +1446,13 @@ class DesktopPlatform with WindowListener {
           before.mode != after.mode) {
         throw PlatformException(
           code: 'file_changed',
-          message: '目标文件已变化，请重新选择保存位置',
+          message: 'File đích đã thay đổi, vui lòng chọn lại vị trí lưu',
         );
       }
       await file.writeAsBytes(bytes, flush: true);
       if (await Link(file.path).target() !=
           await File(path).resolveSymbolicLinks()) {
-        throw PlatformException(code: 'file_changed', message: '保存期间目标文件已被替换');
+        throw PlatformException(code: 'file_changed', message: 'Tệp đích đã bị thay thế trong khi lưu');
       }
       return true;
     } finally {
@@ -1478,7 +1478,7 @@ class DesktopPlatform with WindowListener {
         final selected = await openFile(
           acceptedTypeGroups: [
             _openTypeGroup(
-              label: '备份文件',
+              label: 'Tệp sao lưu',
               extensions: ['json'],
               iosTypes: ['public.json'],
             ),
@@ -1490,12 +1490,12 @@ class DesktopPlatform with WindowListener {
             ? requestedLimit.clamp(1, 128 * 1024 * 1024)
             : 128 * 1024 * 1024;
         if (await selected.length() > limit) {
-          throw PlatformException(code: 'file_size', message: '备份文件过大');
+          throw PlatformException(code: 'file_size', message: 'Tệp sao lưu quá lớn');
         }
         final bytes = BytesBuilder(copy: false);
         await for (final chunk in selected.openRead()) {
           if (bytes.length + chunk.length > limit) {
-            throw PlatformException(code: 'file_size', message: '备份文件过大');
+            throw PlatformException(code: 'file_size', message: 'Tệp sao lưu quá lớn');
           }
           bytes.add(chunk);
         }
@@ -1526,7 +1526,7 @@ class DesktopPlatform with WindowListener {
       case 'readFanqieCapturePart':
         final name = args['name'] as String;
         if (!_validPart(name)) {
-          throw PlatformException(code: 'invalid_part', message: '分卷名称无效');
+          throw PlatformException(code: 'invalid_part', message: 'Tên quyển không hợp lệ');
         }
         final root = await _captureDirectory();
         final file = File('${root.path}/$name');
@@ -1600,7 +1600,7 @@ class DesktopPlatform with WindowListener {
   }
 
   Future<Map<String, dynamic>?> pickBookFolder() async {
-    final dirPath = await getDirectoryPath(confirmButtonText: '选择书籍文件夹');
+    final dirPath = await getDirectoryPath(confirmButtonText: 'Chọn thư mục sách');
     if (dirPath == null || dirPath.isEmpty) return null;
     final root = Directory(dirPath);
     if (!await root.exists()) return null;
@@ -1668,7 +1668,7 @@ class DesktopPlatform with WindowListener {
   Future<Map<String, dynamic>> readPickedBook(String token) async {
     final entry = _pickedBooks[token];
     if (entry == null) {
-      throw PlatformException(code: 'INVALID_TOKEN', message: '文件授权已过期，请重新选择');
+      throw PlatformException(code: 'INVALID_TOKEN', message: 'Quyền truy cập tệp đã hết hạn, vui lòng chọn lại');
     }
     if (entry.xfile != null) {
       return _readPickedXFile(entry.xfile!);
@@ -1676,7 +1676,7 @@ class DesktopPlatform with WindowListener {
     final file = entry.file!;
     final length = await file.length();
     if (length > 32 * 1024 * 1024) {
-      throw PlatformException(code: 'file_size', message: '书籍不能超过 32 MB');
+      throw PlatformException(code: 'file_size', message: 'Sách không được vượt quá 32 MB');
     }
     final bytes = await file.readAsBytes();
     final isTxt = entry.name.toLowerCase().endsWith('.txt');
@@ -1693,7 +1693,7 @@ class DesktopPlatform with WindowListener {
 
   Future<Map<String, dynamic>> _readPickedXFile(XFile file) async {
     if (await file.length() > 32 * 1024 * 1024) {
-      throw PlatformException(code: 'file_size', message: '书籍不能超过 32 MB');
+      throw PlatformException(code: 'file_size', message: 'Sách không được vượt quá 32 MB');
     }
     final bytes = await file.readAsBytes();
     final isTxt = file.name.toLowerCase().endsWith('.txt');
@@ -1782,7 +1782,7 @@ String _decodeGb18030Windows(Uint8List bytes) {
     if (length == 0) throw const FormatException('无法识别 TXT 编码');
     output = calloc<Uint16>(length);
     if (convert(54936, 0, input, bytes.length, output, length) == 0) {
-      throw const FormatException('无法读取 TXT');
+      throw const FormatException('Không thể đọc TXT');
     }
     return String.fromCharCodes(output.asTypedList(length));
   } finally {
@@ -1966,7 +1966,7 @@ class _DesktopPlayer {
       player.stream.error.listen((message) {
         // 界面只给通用提示；原始错误（解码器、HTTP 状态、解密）留在日志里排查。
         AppLog.w('desktop-player', 'id=$id mpv error: $message');
-        event('error', {'message': '媒体播放失败，请重试或切换清晰度'});
+        event('error', {'message': 'Phát phương tiện thất bại, vui lòng thử lại hoặc chuyển độ nét'});
       }),
       // 默认只有 error 级会到这里；诊断构建放宽到 info，能看到开流、
       // 选轨、编码格式、硬解是否生效等起播过程。
@@ -2021,7 +2021,7 @@ class _DesktopPlayer {
       emit({'playerId': id, 'type': 'created', 'value': id});
       _size();
     } catch (error) {
-      if (!ready.isCompleted) ready.completeError(StateError('无法打开媒体'));
+      if (!ready.isCompleted) ready.completeError(StateError('Không thể mở phương tiện'));
       final value = desktopOpenFailure(id, error);
       if (!disposed) {
         emit({'playerId': id, 'type': 'error', 'value': value});

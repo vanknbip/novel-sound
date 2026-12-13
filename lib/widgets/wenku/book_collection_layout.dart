@@ -51,10 +51,10 @@ enum BookCollectionMode {
   String get storageValue => this == shelfList ? 'shelf' : name;
 
   String get label => switch (this) {
-    list => '纯列表',
-    shelfList => '立体书架 + 列表',
-    shelfGrid => '立体书架 + 宫格',
-    grid => '纯宫格',
+    list => 'Chỉ danh sách',
+    shelfList => 'Kệ sách 3D + Danh sách',
+    shelfGrid => 'Kệ sách 3D + Lưới',
+    grid => 'Chỉ lưới',
   };
 
   static BookCollectionMode? tryParse(Object? value) => switch (value) {
@@ -86,10 +86,10 @@ class BookGridDensity {
   bool get automatic => columns == 0 && size == null;
   String get value => size?.name ?? (automatic ? 'auto' : '${columns}x$rows');
   String get label => switch (size) {
-    BookGridSize.small => '小',
-    BookGridSize.medium => '中',
-    BookGridSize.large => '大',
-    null => automatic ? '自动' : '$columns × $rows',
+    BookGridSize.small => 'Nhỏ',
+    BookGridSize.medium => 'Giữa',
+    BookGridSize.large => 'Lớn',
+    null => automatic ? 'Tự động' : '$columns × $rows',
   };
 
   static BookGridDensity? tryParse(Object? value) {
@@ -245,7 +245,7 @@ class BookGridGeometry {
       ? effective == null
             ? '已设 ${requested.label}；当前自动布局（窗口或字号限制）'
             : '已设 ${requested.label}；当前 ${effective!.label}（窗口或字号限制）'
-      : '每屏 ${effective!.columns} 列 × ${effective!.rows} 行';
+      : 'Mỗi màn hình ${effective!.columns} cột × ${effective!.rows} hàng';
 }
 
 class BookGridScope extends InheritedWidget {

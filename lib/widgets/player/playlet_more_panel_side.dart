@@ -229,7 +229,7 @@ class PlayletMorePanelSide extends StatelessWidget {
       if (onFillScreenChanged != null)
         PlayerSidePanelTile(
           tileKey: 'player-more-fill',
-          label: '画面撑满',
+          label: 'Kéo giãn đầy khung hình',
           icon: 'fill',
           active: fillScreen,
           stateKey: 'player-more-fill-switch',
@@ -238,7 +238,7 @@ class PlayletMorePanelSide extends StatelessWidget {
       if (onDefaultMuteChanged != null)
         PlayerSidePanelTile(
           tileKey: 'player-more-mute',
-          label: '默认静音',
+          label: 'Mặc định tắt tiếng',
           icon: 'mute',
           active: defaultMute,
           stateKey: 'player-more-mute-switch',
@@ -247,7 +247,7 @@ class PlayletMorePanelSide extends StatelessWidget {
       if (onToggleDanmaku != null)
         PlayerSidePanelTile(
           tileKey: 'player-more-danmaku',
-          label: '弹幕',
+          label: 'Bình luận chạy',
           icon: 'danmaku',
           active: danmakuEnabled,
           stateKey: 'player-more-danmaku-switch',
@@ -256,26 +256,26 @@ class PlayletMorePanelSide extends StatelessWidget {
       if (onToggleClearScreen != null)
         PlayerSidePanelTile(
           tileKey: 'player-more-clear',
-          label: clearScreen ? '退出清屏' : '清屏播放',
+          label: clearScreen ? 'Thoát xóa màn hình' : 'Phát ẩn giao diện',
           icon: clearScreen ? 'clear_exit' : 'clear',
           onTap: onToggleClearScreen,
         ),
       if (onOpenListenMode != null)
         PlayerSidePanelTile(
           tileKey: 'player-more-listen',
-          label: '听视频',
+          label: 'Nghe video',
           icon: 'listen',
           onTap: onOpenListenMode,
         ),
       // 离线缓存暂无后端链路，点了关面板并提示——不留静默死入口。
       PlayerSidePanelTile(
         tileKey: 'player-more-download',
-        label: '离线缓存',
+        label: 'Cache offline',
         icon: 'download',
         onTap:
             onOpenOfflineCache ??
             () {
-              PlayerToast.show(context, '离线缓存暂未支持');
+              PlayerToast.show(context, 'Cache offline chưa được hỗ trợ');
               Navigator.pop(context);
             },
       ),
@@ -284,14 +284,14 @@ class PlayletMorePanelSide extends StatelessWidget {
       if (danmakuSettings)
         PlayerSidePanelRow(
           rowKey: 'player-more-danmaku_settings',
-          label: '弹幕设置',
+          label: 'Cài đặt bình luận chạy',
           icon: 'danmaku_settings',
           onTap: () => onStep(PlayerSidePanelRoute.danmakuSettings),
         ),
       if (fontScale)
         PlayerSidePanelRow(
           rowKey: 'player-more-font',
-          label: '字体大小',
+          label: 'Kích thước phông chữ',
           icon: 'font',
           value: fontScaleLabel,
           onTap: () => onStep(PlayerSidePanelRoute.fontScale),
@@ -299,7 +299,7 @@ class PlayletMorePanelSide extends StatelessWidget {
       if (onToggleStatistics != null)
         PlayerSidePanelRow(
           rowKey: 'player-more-statistics',
-          label: '详细统计信息',
+          label: 'Thông tin thống kê chi tiết',
           leading: const SizedBox.square(
             dimension: 24,
             child: Icon(
@@ -320,7 +320,7 @@ class PlayletMorePanelSide extends StatelessWidget {
         key: const ValueKey('player-more-panel'),
         children: [
           PlayerSidePanelHeader(
-            title: '视频设置',
+            title: 'Cài đặt video',
             onClose: () => Navigator.pop(context),
           ),
           Expanded(

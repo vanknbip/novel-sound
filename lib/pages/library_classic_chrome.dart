@@ -14,7 +14,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
 
   void _setClassicLayout(BookshelfLayout layout) {
     unawaited(
-      _persist(() => _classicLayout.setLayout(layout), message: '布局已更新，但未能保存'),
+      _persist(() => _classicLayout.setLayout(layout), message: 'Bố cục đã cập nhật, nhưng không lưu được'),
     );
   }
 
@@ -97,7 +97,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         if (_tab != 1 && _tab != _cachedTabIndex)
           IconButton(
             key: const Key('shelf-in-search-toggle'),
-            tooltip: '架内搜索',
+            tooltip: 'Tìm kiếm trong kệ',
             onPressed: _toggleShelfSearch,
             style: IconButton.styleFrom(
               foregroundColor: _shelfSearchOpen || _hasShelfSearch
@@ -124,7 +124,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         ],
         PopupMenuButton<_ClassicMenuAction>(
           key: const Key('library-more-button'),
-          tooltip: '更多',
+          tooltip: 'Thêm',
           color: palette.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -348,7 +348,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
   );
 
   Widget _classicTodayText(HomePalette palette) => Text(
-    '今日已读$_todayMinutes分钟',
+    'Hôm nay đã đọc $_todayMinutes phút',
     style: TextStyle(
       fontSize: ShelfTokens.subtitle,
       fontWeight: FontWeight.w400,
@@ -373,7 +373,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         ),
         const SizedBox(width: 5),
         Text(
-          '今日已读$_todayMinutes分钟',
+          'Hôm nay đã đọc $_todayMinutes phút',
           style: TextStyle(
             fontSize: ShelfTokens.subtitle,
             fontWeight: FontWeight.w500,
@@ -438,7 +438,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
             TextButton(
               key: const Key('classic-shelf-clear-filters'),
               onPressed: _clearFilters,
-              child: const Text('清除筛选'),
+              child: const Text('Xóa bộ lọc'),
             ),
           ],
         ),
@@ -460,14 +460,14 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
           onPressed: _toggleSelectAll,
           style: TextButton.styleFrom(foregroundColor: palette.ink),
           child: const Text(
-            '全选',
+            'Chọn tất cả',
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
         ),
         Expanded(
           child: Center(
             child: Text(
-              '已选择 ${_selected.length} ${_tab == 2 ? '部' : '本'}',
+              '已选择 ${_selected.length} ${_tab == 2 ? 'bộ' : 'cuốn'}',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -483,7 +483,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
             foregroundColor: HomePalette.accentOf(context),
           ),
           child: const Text(
-            '完成',
+            'Hoàn thành',
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
         ),
@@ -515,7 +515,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
                   icon: _allSelectedPinned
                       ? LucideIcons.pin_off
                       : LucideIcons.pin,
-                  label: _allSelectedPinned ? '取消置顶' : '置顶',
+                  label: _allSelectedPinned ? 'Bỏ ghim' : 'Ghim lên đầu',
                   color: palette.ink,
                   onTap: enabled ? () => unawaited(_togglePinSelected()) : null,
                 ),
@@ -523,7 +523,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
                 _ClassicBottomAction(
                   key: const Key('shelf-edit-info-action'),
                   icon: LucideIcons.pencil,
-                  label: '编辑信息',
+                  label: 'Chỉnh sửa thông tin',
                   color: palette.ink,
                   onTap: enabled && _selected.length == 1
                       ? () => unawaited(_editSelectedBookInfo())
@@ -532,7 +532,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
               _ClassicBottomAction(
                 key: const Key('shelf-move-category-action'),
                 icon: LucideIcons.folder,
-                label: '移至分类',
+                label: 'Chuyển đến thể loại',
                 color: palette.ink,
                 onTap: enabled ? _moveToCategory : null,
               ),
@@ -541,7 +541,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
                   removing ? 'shelf-remove-action' : 'history-delete-action',
                 ),
                 icon: removing ? LucideIcons.bookmark_x : LucideIcons.trash,
-                label: removing ? '移出书架' : '删除',
+                label: removing ? 'Gỡ khỏi kệ sách' : 'Xóa',
                 color: removing ? palette.ink : ShelfTokens.deleteRed,
                 onTap: !enabled
                     ? null

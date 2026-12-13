@@ -95,7 +95,7 @@ class SecureKeyProvider {
       }
       if (name == hiveBoxKeyName) return null;
       if (stored != null && defaultTargetPlatform == TargetPlatform.linux) {
-        throw StateError('密钥损坏，拒绝替换现有 Linux 密钥');
+        throw StateError('Khóa bị hỏng, từ chối thay thế khóa Linux hiện tại');
       }
       final fresh = Uint8List.fromList(Hive.generateSecureKey());
       final write = _storage.write(name, base64Encode(fresh));
@@ -104,7 +104,7 @@ class SecureKeyProvider {
           : write.timeout(storageTimeout));
       if (defaultTargetPlatform == TargetPlatform.linux &&
           await _storage.read(name) != base64Encode(fresh)) {
-        throw StateError('Linux 密钥写入确认失败');
+        throw StateError('Xác nhận ghi khóa Linux thất bại');
       }
       _cache[name] = fresh;
       return fresh;
@@ -115,7 +115,7 @@ class SecureKeyProvider {
       // degrade. The generated-but-unpersisted key is deliberately NOT
       // returned: persisting it is what makes it usable next launch.
       _failedAt[name] = DateTime.now();
-      AppLog.w('keys', '读取或保存加密密钥失败（$name）', error: error, stack: stack);
+      AppLog.w('keys', 'Đọc hoặc lưu khóa mã hóa thất bại ($name)', error: error, stack: stack);
       return null;
     }
   }

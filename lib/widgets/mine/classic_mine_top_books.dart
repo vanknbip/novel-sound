@@ -40,7 +40,7 @@ class ClassicMineTopBooks extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         HomeSectionHeader(
-          title: '读得最多',
+          title: 'Đọc nhiều nhất',
           action: rank.length > previewCount
               ? HomeBlockMore(
                   label: '全部',
@@ -52,7 +52,7 @@ class ClassicMineTopBooks extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: homeGutter),
             child: Text(
-              '读过的书会按时长排在这里',
+              'Sách đã đọc sẽ xếp tại đây theo thời gian',
               style: TextStyle(fontSize: 13, height: 1.4, color: palette.muted),
             ),
           )
@@ -76,7 +76,7 @@ Future<void> showClassicMineRankSheet(
 ) async {
   await showHomeSheet<void>(
     context: context,
-    title: '全部 ${rank.length} 本',
+    title: 'Toàn bộ ${rank.length} cuốn',
     contentPadding: EdgeInsets.zero,
     children: [
       for (var i = 0; i < rank.length; i++)

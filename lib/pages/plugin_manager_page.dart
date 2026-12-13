@@ -34,7 +34,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
   }
 
   Future<void> _pickAndImportZip() async {
-    const group = XTypeGroup(label: 'ZIP 插件包', extensions: ['zip']);
+    const group = XTypeGroup(label: 'Gói plugin ZIP', extensions: ['zip']);
     final file = await openFile(acceptedTypeGroups: [group]);
     if (file == null || !mounted) return;
     await _inspectAndConfirmInstall(file.path);
@@ -46,14 +46,14 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
       if (!mounted) return;
       setState(() {
         _statusMessage = restored.isEmpty
-            ? '所有默认官方插件均已安装'
-            : '已恢复 ${restored.length} 个默认官方插件：${restored.map((e) => e.name).join('、')}';
+            ? 'Tất cả plugin chính thức mặc định đã cài đặt'
+            : 'Đã khôi phục ${restored.length} plugin chính thức mặc định: ${restored.map((e) => e.name).join('、')}';
       });
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('恢复默认插件失败：$e')));
+      ).showSnackBar(SnackBar(content: Text('Khôi phục plugin mặc định thất bại: $e')));
     }
   }
 
@@ -64,8 +64,8 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     } catch (e) {
       if (!mounted) return;
       final msg = e.toString().contains('Permission denied')
-          ? '无法读取该路径（系统存储权限受限），请通过系统文件选择器「导入 ZIP」选择文件。'
-          : 'ZIP 校验失败：$e';
+          ? 'Không thể đọc đường dẫn này (quyền lưu trữ hệ thống bị hạn chế), vui lòng qua trình chọn tệp hệ thống 「Nhập ZIP」 để chọn tệp.'
+          : 'Kiểm chứng ZIP thất bại: $e';
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
       return;
     }
@@ -80,10 +80,10 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
         existing != null && existing.publisher != inspection.publisher;
 
     final dialogTitle = isDowngrade
-        ? (inspection.isOfficial ? '覆盖降级官方书源插件' : '覆盖降级第三方插件警告')
+        ? (inspection.isOfficial ? 'Ghi đè hạ cấp plugin nguồn truyện chính thức' : 'Cảnh báo ghi đè hạ cấp plugin bên thứ ba')
         : isUpgrade
-        ? (inspection.isOfficial ? '覆盖升级官方书源插件' : '覆盖升级第三方插件警告')
-        : (inspection.isOfficial ? '安装官方书源插件' : '安装第三方书源插件警告');
+        ? (inspection.isOfficial ? 'Ghi đè nâng cấp plugin nguồn truyện chính thức' : 'Cảnh báo ghi đè nâng cấp plugin bên thứ ba')
+        : (inspection.isOfficial ? 'Cài đặt plugin nguồn truyện chính thức' : 'Cảnh báo cài đặt plugin nguồn truyện bên thứ ba');
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -101,7 +101,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
               ),
               const SizedBox(height: 4),
               Text(
-                'ID：${inspection.id}\n作者：${inspection.author}\n出品标识：${inspection.isOfficial ? "官方出品" : "第三方插件（非官方签名）"}',
+                'ID: ${inspection.id}\nTác giả: ${inspection.author}\nDấu hiệu xuất bản: ${inspection.isOfficial ? "Chính thức phát hành" : "Plugin bên thứ ba (không phải chữ ký chính thức)"}',
                 style: Theme.of(ctx).textTheme.bodySmall,
               ),
               if (isUpgrade) ...[
@@ -117,7 +117,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                   child: Text(
                     isDowngrade
                         ? '注意：导入包版本（v${inspection.version}）低于当前版本（v${existing.version}），将覆盖降级并保留隔离私有存储、启用状态与书源设置。'
-                        : '将覆盖更新插件包，保留现有隔离私有存储、启用状态与书源设置。',
+                        : 'Sẽ cập nhật ghi đè gói plugin, giữ nguyên bộ nhớ riêng cách ly hiện có, trạng thái bật và cài đặt nguồn truyện.',
                     style: const TextStyle(fontSize: 12),
                   ),
                 ),
@@ -133,7 +133,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    '注意：发布者标识变更（${existing.publisher} → ${inspection.publisher}），新版本将启用独立的隔离存储命名空间。',
+                    'Lưu ý: mã định danh nhà phát hành đã thay đổi (${existing.publisher} → ${inspection.publisher}), phiên bản mới sẽ dùng không gian tên lưu trữ cách ly riêng.',
                     style: const TextStyle(fontSize: 12),
                   ),
                 ),
@@ -148,7 +148,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Text(
-                    '该插件来自第三方，未持有官方出品签名。请确认来源可信后再安装。',
+                    'Plugin này đến từ bên thứ ba và không có chữ ký chính thức. Vui lòng xác nhận nguồn đáng tin cậy trước khi cài đặt.',
                     style: TextStyle(fontSize: 12),
                   ),
                 ),
@@ -163,7 +163,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    '【核心代签请求能力声明】\n该插件申请通过核心代签访问以下域名：\n${inspection.signedRequestHosts.join("、")}\n核心仅代为注入签名并执行独立限频，不向插件暴露算法或设备标识。',
+                    '【Tuyên bố khả năng yêu cầu ký thay của lõi】\nPlugin này xin truy cập các tên miền sau thông qua ký thay của lõi:\n${inspection.signedRequestHosts.join("、")}\nLõi chỉ chèn chữ ký thay và giới hạn tần suất riêng, không để lộ thuật toán hay mã định danh thiết bị cho plugin.',
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -173,7 +173,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
               ],
               const SizedBox(height: 10),
               Text(
-                '声明能力：${inspection.capabilities.join(", ")}\n普通网络域名：${inspection.httpHosts.isEmpty ? "无" : inspection.httpHosts.join(", ")}\n私有存储：${inspection.storage ? "是" : "否"}',
+                'Khả năng khai báo: ${inspection.capabilities.join(", ")}\nTên miền mạng thông thường: ${inspection.httpHosts.isEmpty ? "Không có" : inspection.httpHosts.join(", ")}\nBộ nhớ riêng: ${inspection.storage ? "Có" : "Không"}',
                 style: Theme.of(ctx).textTheme.bodySmall,
               ),
             ],
@@ -182,12 +182,12 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(
-              isDowngrade ? '确认覆盖降级' : (isUpgrade ? '确认覆盖升级' : '已知晓风险，确认安装'),
+              isDowngrade ? 'Xác nhận ghi đè hạ cấp' : (isUpgrade ? 'Xác nhận ghi đè nâng cấp' : 'Đã biết rủi ro, xác nhận cài đặt'),
             ),
           ),
         ],
@@ -203,13 +203,13 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
             ? '已覆盖降级：${installed.name} v${existing.version} → v${installed.version}（数据与设置已保留）'
             : isUpgrade
             ? '已覆盖升级：${installed.name} v${existing.version} → v${installed.version}（数据与设置已保留）'
-            : '已安装并启用：${installed.name} v${installed.version}',
+            : 'Đã cài đặt và bật: ${installed.name} v${installed.version}',
       );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('安装失败：$e')));
+      ).showSnackBar(SnackBar(content: Text('Cài đặt thất bại: $e')));
     }
   }
 
@@ -218,11 +218,11 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('${plugin.name} 运行日志'),
+        title: Text('Nhật ký chạy ${plugin.name}'),
         content: SizedBox(
           width: double.maxFinite,
           child: logs.isEmpty
-              ? const Text('暂无日志（调用一次插件后会记录）')
+              ? const Text('Chưa có nhật ký (sau khi gọi plugin một lần sẽ ghi lại)')
               : SingleChildScrollView(
                   child: Text(
                     logs.join('\n'),
@@ -254,17 +254,17 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(ok ? '隔离存储与会话自检：通过' : '隔离存储自检异常'),
+        title: Text(ok ? 'Tự kiểm tra bộ nhớ cách ly và phiên: Đạt' : 'Tự kiểm tra bộ nhớ cách ly bất thường'),
         content: SingleChildScrollView(
           child: Text(
             ok
-                ? '书源：${plugin.name}\n'
-                      '发布者：${plugin.publisherTrustLabel} (${plugin.publisher})\n'
+                ? 'Nguồn truyện: ${plugin.name}\n'
+                      'Nhà phát hành: ${plugin.publisherTrustLabel} (${plugin.publisher})\n'
                       '命名空间：${shortHash(res['selfNamespace'])}...\n\n'
                       '1. 本插件读写探针值：命中 (${res['selfValue']})\n'
-                      '2. 同书源 ID 不同发布者（${shortHash(res['diffPublisherNamespace'])}...）读取：null（无串扰）\n'
-                      '3. 同发布者不同书源 ID（${shortHash(res['diffSourceNamespace'])}...）读取：null（无串扰）\n'
-                      '4. 宿主番茄真实账号登录态：完全隔离，未接触'
+                      '2. Cùng ID nguồn truyện khác nhà phát hành (${shortHash(res['diffPublisherNamespace'])}...) đọc: null (không nhiễu chéo)\n'
+                      '3. Cùng nhà phát hành khác ID nguồn truyện (${shortHash(res['diffSourceNamespace'])}...) đọc: null (không nhiễu chéo)\n'
+                      '4. Trạng thái đăng nhập tài khoản Fanqie thật của máy chủ: hoàn toàn cách ly, không tiếp xúc'
                 : '自检失败：${res['error'] ?? res}',
             style: const TextStyle(fontSize: 13),
           ),
@@ -284,17 +284,17 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     final plugins = _manager.plugins;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('书源插件'),
+        title: const Text('Plugin nguồn truyện'),
         actions: [
           TextButton.icon(
             onPressed: _restoreDefaultPlugins,
             icon: const Icon(Icons.restore),
-            label: const Text('恢复默认'),
+            label: const Text('Khôi phục mặc định'),
           ),
           TextButton.icon(
             onPressed: _pickAndImportZip,
             icon: const Icon(Icons.add),
-            label: const Text('导入 ZIP'),
+            label: const Text('Nhập ZIP'),
           ),
         ],
       ),
@@ -306,7 +306,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
               actions: [
                 TextButton(
                   onPressed: () => setState(() => _statusMessage = null),
-                  child: const Text('知道了'),
+                  child: const Text('Đã hiểu'),
                 ),
               ],
             ),
@@ -319,14 +319,14 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const Text(
-                            '尚未安装书源插件\n点击「恢复默认官方插件」重新安装内置书源，或点击右上角「导入 ZIP」手动安装或覆盖升级插件包',
+                            'Chưa cài đặt plugin nguồn truyện\nNhấn 「Khôi phục plugin chính thức mặc định」 để cài lại nguồn truyện tích hợp sẵn, hoặc nhấn 「Nhập ZIP」 ở góc trên bên phải để cài thủ công hoặc nâng cấp ghi đè gói plugin',
                             textAlign: TextAlign.center,
                           ),
                           const SizedBox(height: 16),
                           FilledButton.tonalIcon(
                             onPressed: _restoreDefaultPlugins,
                             icon: const Icon(Icons.restore),
-                            label: const Text('恢复默认官方插件'),
+                            label: const Text('Khôi phục plugin chính thức mặc định'),
                           ),
                         ],
                       ),
@@ -359,7 +359,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                   if (corrupted) ...[
                                     Chip(
                                       label: Text(
-                                        '文件损坏',
+                                        'Tệp bị hỏng',
                                         style: TextStyle(
                                           color: cs.onErrorContainer,
                                         ),
@@ -372,7 +372,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                   Chip(
                                     label: Text(
                                       item.isBuiltIn
-                                          ? '内置官方'
+                                          ? 'Chính thức tích hợp sẵn'
                                           : item.publisherTrustLabel,
                                     ),
                                     visualDensity: VisualDensity.compact,
@@ -385,7 +385,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                 ],
                               ),
                               Text(
-                                '${item.id} · ${item.author}\n隔离命名空间：${item.storageNamespaceKey}',
+                                '${item.id} · ${item.author}\nKhông gian tên cách ly: ${item.storageNamespaceKey}',
                                 style: Theme.of(ctx).textTheme.bodySmall,
                               ),
                               if (corrupted)
@@ -393,8 +393,8 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                   padding: const EdgeInsets.only(top: 6),
                                   child: Text(
                                     item.isBuiltIn
-                                        ? '检测到插件文件缺失或校验异常，点击「修复恢复」可从内置包重新恢复。'
-                                        : '检测到第三方插件文件缺失或校验异常，请重新「导入 ZIP」覆盖修复或卸载。',
+                                        ? 'Phát hiện tệp plugin bị thiếu hoặc kiểm tra bất thường, nhấn 「Khôi phục sửa chữa」 có thể khôi phục từ gói tích hợp sẵn.'
+                                        : 'Phát hiện tệp plugin bên thứ ba bị thiếu hoặc kiểm tra bất thường, vui lòng 「Nhập ZIP」 lại để ghi đè sửa chữa hoặc gỡ cài đặt.',
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: cs.error,
@@ -405,7 +405,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 4),
                                   child: Text(
-                                    '核心代签域名：${item.signedRequestHosts.join(", ")}',
+                                    'Tên miền ký thay của lõi: ${item.signedRequestHosts.join(", ")}',
                                     style: const TextStyle(
                                       fontSize: 12,
                                       color: Colors.deepOrange,
@@ -423,15 +423,15 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                         if (!mounted) return;
                                         setState(() {
                                           _statusMessage = repaired != null
-                                              ? '已修复并恢复：${repaired.name} v${repaired.version}'
-                                              : '修复失败，请重试';
+                                              ? 'Đã sửa và khôi phục: ${repaired.name} v${repaired.version}'
+                                              : 'Sửa chữa thất bại, vui lòng thử lại';
                                         });
                                       },
                                       icon: const Icon(
                                         Icons.build_outlined,
                                         size: 16,
                                       ),
-                                      label: const Text('修复恢复'),
+                                      label: const Text('Sửa chữa và khôi phục'),
                                     ),
                                   if (!corrupted &&
                                       item.enabled &&
@@ -446,7 +446,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                           ),
                                         );
                                       },
-                                      child: const Text('打开题材发现'),
+                                      child: const Text('Mở khám phá thể loại'),
                                     ),
                                   if (!corrupted &&
                                       item.enabled &&
@@ -464,12 +464,12 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                             ),
                                           );
                                         },
-                                        child: const Text('打开小说搜索'),
+                                        child: const Text('Mở tìm kiếm truyện'),
                                       ),
                                     ),
                                   const SizedBox(width: 4),
                                   PopupMenuButton<String>(
-                                    tooltip: '更多操作',
+                                    tooltip: 'Thêm thao tác',
                                     onSelected: (action) {
                                       if (action == 'logs') {
                                         _showLogs(item);
@@ -487,8 +487,8 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                           SnackBar(
                                             content: Text(
                                               cleared
-                                                  ? '已清除「${item.name}」的私有存储与会话'
-                                                  : '私有存储目录暂无数据或宿主未就绪',
+                                                  ? 'Đã xóa bộ nhớ riêng và phiên của 「${item.name}」'
+                                                  : 'Thư mục lưu trữ riêng chưa có dữ liệu hoặc máy chủ chưa sẵn sàng',
                                             ),
                                           ),
                                         );
@@ -499,23 +499,23 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                     itemBuilder: (_) => const [
                                       PopupMenuItem(
                                         value: 'logs',
-                                        child: Text('查看运行日志'),
+                                        child: Text('Xem nhật ký chạy'),
                                       ),
                                       PopupMenuItem(
                                         value: 'isolation_check',
-                                        child: Text('调试：隔离存储与会话自检'),
+                                        child: Text('Gỡ lỗi: tự kiểm tra cách ly lưu trữ và phiên'),
                                       ),
                                       PopupMenuItem(
                                         value: 'clear_private',
-                                        child: Text('清除私有数据与会话'),
+                                        child: Text('Xóa dữ liệu riêng tư và phiên'),
                                       ),
                                       PopupMenuItem(
                                         value: 'sandbox_check',
-                                        child: Text('调试：运行沙箱拦截自检'),
+                                        child: Text('Gỡ lỗi: chạy tự kiểm tra chặn sandbox'),
                                       ),
                                       PopupMenuItem(
                                         value: 'uninstall',
-                                        child: Text('卸载插件'),
+                                        child: Text('Gỡ cài đặt plugin'),
                                       ),
                                     ],
                                   ),

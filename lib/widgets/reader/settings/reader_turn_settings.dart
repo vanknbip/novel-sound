@@ -26,7 +26,7 @@ class ReaderTurnSettings extends StatelessWidget {
       children: [
         _turnRow(),
         ReaderSettingsRow(
-          label: '特效',
+          label: 'Hiệu ứng',
           child: ReaderSettingsChipRow(
             children: [
               for (final style in ReaderPageTurnStyle.shaderStyles)
@@ -64,24 +64,24 @@ class ReaderTurnSettings extends StatelessWidget {
     bool style(ReaderPageTurnStyle style) =>
         paged && value.pageTurnStyle == style;
     return ReaderSettingsRow(
-      label: '翻页',
+      label: 'Lật trang',
       child: ReaderSettingsChipRow(
         children: [
           ReaderSettingsChip(
             key: const ValueKey('reader-turn-curl'),
-            label: '仿真',
+            label: 'Mô phỏng',
             selected: style(ReaderPageTurnStyle.curl),
             onTap: () => _selectPagedStyle(ReaderPageTurnStyle.curl),
           ),
           ReaderSettingsChip(
             key: const ValueKey('reader-mode-paged'),
-            label: '覆盖',
+            label: 'Ghi đè',
             selected: style(ReaderPageTurnStyle.cover),
             onTap: () => _selectPagedStyle(ReaderPageTurnStyle.cover),
           ),
           ReaderSettingsChip(
             key: const ValueKey('reader-turn-slide'),
-            label: '平移',
+            label: 'Di chuyển',
             selected: style(ReaderPageTurnStyle.slide),
             onTap: () => _selectPagedStyle(ReaderPageTurnStyle.slide),
           ),
@@ -91,7 +91,7 @@ class ReaderTurnSettings extends StatelessWidget {
           // 此时其余样式 chip 全灭，这一项仍要亮着才对得上现状。
           ReaderSettingsChip(
             key: const ValueKey('reader-turn-none'),
-            label: '无动画',
+            label: 'Không hiệu ứng động',
             selected:
                 value.pageMode == ReaderPageMode.paged &&
                 value.pageTurnStyle == ReaderPageTurnStyle.none,
@@ -99,7 +99,7 @@ class ReaderTurnSettings extends StatelessWidget {
           ),
           ReaderSettingsChip(
             key: const ValueKey('reader-mode-scroll'),
-            label: '滚动',
+            label: 'Cuộn',
             selected: value.pageMode == ReaderPageMode.scroll,
             onTap: () =>
                 onChanged(value.copyWith(pageMode: ReaderPageMode.scroll)),

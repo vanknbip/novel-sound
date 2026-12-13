@@ -129,7 +129,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
             )
             .then((applied) {
               if (!applied && mounted && !isLinuxDesktop) {
-                _showMessage('暂时无法调整亮度，请重新进入本页');
+                _showMessage('Tạm thời không thể điều chỉnh độ sáng, vui lòng vào lại trang này');
               }
             }),
       );
@@ -158,7 +158,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
       _dirty = true;
       if (mounted && !_saveFailed) {
         _saveFailed = true;
-        _showMessage('阅读设置保存失败，请稍后再修改一次');
+        _showMessage('Lưu cài đặt đọc thất bại, vui lòng sửa lại sau');
       }
     }
   }
@@ -195,10 +195,10 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
         if (!mounted || generation != _fontGeneration) return;
         setState(() => _fontFamily = family);
       } on ReaderFontLimitException {
-        _showMessage('已导入字体过多，重启应用后可继续更换字体');
+        _showMessage('Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng rồi có thể tiếp tục đổi phông chữ');
         return;
       } catch (_) {
-        _showMessage('字体无法读取，请选择有效的 TTF、OTF 或 TTC 文件');
+        _showMessage('Không thể đọc phông chữ, vui lòng chọn tệp TTF, OTF hoặc TTC hợp lệ');
         return;
       }
     } else {
@@ -231,7 +231,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
     final result = await showDialog<int>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('自定义纸色'),
+        title: const Text('Màu giấy tùy chỉnh'),
         scrollable: true,
         content: Form(
           key: formKey,
@@ -247,7 +247,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
             validator: (value) =>
                 RegExp(r'^#?[0-9a-fA-F]{6}$').hasMatch(value ?? '')
                 ? null
-                : '请输入 6 位颜色值，例如 #F3E4C2',
+                : 'Hãy nhập giá trị màu 6 ký tự, ví dụ #F3E4C2',
             decoration: const InputDecoration(
               labelText: 'HEX',
               hintText: '#F3E4C2',
@@ -257,7 +257,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () {
@@ -265,7 +265,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
               final raw = hex.replaceFirst('#', '');
               Navigator.pop(context, int.parse('FF$raw', radix: 16));
             },
-            child: const Text('使用'),
+            child: const Text('Sử dụng'),
           ),
         ],
       ),
@@ -299,7 +299,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
   @override
   Widget build(BuildContext context) {
     return AppFeaturePage(
-      title: '小说阅读器',
+      title: 'Trình đọc truyện',
       code: 'READING / APPEARANCE',
       child: ReaderSettingsTheme(
         preset: _settingsPreset,
@@ -310,7 +310,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('阅读设置读取失败'),
+                    const Text('Đọc cài đặt đọc thất bại'),
                     TextButton(
                       onPressed: () {
                         setState(() => _loading = true);
@@ -336,20 +336,20 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
           padding: featurePadding(context),
           children: [
             _card([
-              _heading('阅读外观', '纸色、翻页与字体', icon: LucideIcons.book_open),
+              _heading('Giao diện đọc', 'Màu giấy, lật trang và phông chữ', icon: LucideIcons.book_open),
               _themeChoices(),
               _readingPreview(),
               if (_backgroundLocked)
-                const ReaderSettingsSectionHeader(title: '全局显示模式已接管阅读纸色'),
+                const ReaderSettingsSectionHeader(title: 'Chế độ hiển thị toàn cục đã tiếp quản màu giấy đọc'),
               if (_value.customBackgroundColor != null)
                 _navRow(
-                  label: '恢复预设纸色',
+                  label: 'Khôi phục màu giấy preset',
                   onTap: () => _apply(
                     (value) => value.copyWith(clearCustomBackground: true),
                   ),
                 ),
               _choiceRow(
-                label: '阅读方式',
+                label: 'Cách đọc',
                 choices: [
                   _Choice('上下滚动', _value.pageMode == ReaderPageMode.scroll),
                   _Choice('左右翻页', _value.pageMode == ReaderPageMode.paged),
@@ -363,7 +363,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               _navRow(
-                label: '自定义纸色',
+                label: 'Màu giấy tùy chỉnh',
                 value: _paperHex,
                 leading: _paperSwatch,
                 enabled: !_backgroundLocked,
@@ -384,7 +384,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
               ),
               if (_value.pageMode == ReaderPageMode.paged)
                 _choiceRow(
-                  label: '翻页动画',
+                  label: 'Hiệu ứng lật trang',
                   choices: [
                     for (final style in const [
                       ReaderPageTurnStyle.slide,
@@ -424,13 +424,13 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               if (_value.pageMode == ReaderPageMode.paged)
                 _choiceRow(
-                  label: '双页模式',
+                  label: 'Chế độ hai trang',
                   choices: [
                     for (final mode in const {
-                      0: '单页',
-                      1: '双页',
-                      2: '横屏双页',
-                      3: '平板或横屏',
+                      0: 'Một trang',
+                      1: 'Hai trang',
+                      2: 'Hai trang ngang màn hình',
+                      3: 'Máy tính bảng hoặc màn hình ngang',
                     }.entries)
                       _Choice(
                         mode.value,
@@ -451,22 +451,22 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                     ),
                   ),
                 ),
-              _navRow(label: '字体', value: _fontLabel, onTap: _pickFont),
+              _navRow(label: 'Phông chữ', value: _fontLabel, onTap: _pickFont),
               _switchRow(
-                '段首缩进',
+                'Thụt lề đầu đoạn',
                 _value.firstLineIndent,
                 (enabled) =>
                     _apply((value) => value.copyWith(firstLineIndent: enabled)),
               ),
               _switchRow(
-                '两端对齐',
+                'Căn đều hai bên',
                 _value.justifyText,
                 (enabled) =>
                     _apply((value) => value.copyWith(justifyText: enabled)),
               ),
               if (_value.pageMode == ReaderPageMode.scroll)
                 _choiceRow(
-                  label: '滚动跨章',
+                  label: 'Cuộn qua chương',
                   choices: [
                     _Choice(
                       '分割线拼接',
@@ -488,7 +488,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                   ),
                 ),
               _switchRow(
-                '连续阅读',
+                'Đọc liên tục',
                 _value.continuousReading,
                 (enabled) => _apply(
                   (value) => value.copyWith(continuousReading: enabled),
@@ -497,13 +497,13 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
             ]),
             const SizedBox(height: 14),
             _card([
-              _heading('本机显示', '只保存在这台设备上', icon: LucideIcons.smartphone),
+              _heading('Hiển thị trên máy này', 'Chỉ lưu trên thiết bị này', icon: LucideIcons.smartphone),
               ValueListenableBuilder<ReaderDeviceStatus?>(
                 valueListenable: _brightnessListenable,
                 builder: (context, status, _) => Column(
                   children: [
                     _sliderRow(
-                      label: '阅读亮度',
+                      label: 'Độ sáng đọc',
                       value: _value.followSystemBrightness
                           ? status?.systemBrightness ?? _value.brightness
                           : _value.brightness,
@@ -522,11 +522,11 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                     ),
                     if (!_loading && !_deviceAvailable)
                       const ReaderSettingsRow(
-                        label: '设备亮度',
+                        label: 'Độ sáng thiết bị',
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: Text(
-                            '当前平台不可用',
+                            'Nền tảng hiện tại không khả dụng',
                             style: TextStyle(fontSize: 12),
                           ),
                         ),
@@ -535,7 +535,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               _switchRow(
-                '跟随系统亮度',
+                'Theo độ sáng hệ thống',
                 _value.followSystemBrightness,
                 _deviceAvailable
                     ? (enabled) => _apply(
@@ -545,20 +545,20 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                     : null,
               ),
               _switchRow(
-                '阅读时保持屏幕常亮',
+                'Giữ màn hình luôn sáng khi đọc',
                 _value.keepScreenOn,
                 (enabled) =>
                     _apply((value) => value.copyWith(keepScreenOn: enabled)),
               ),
               _switchRow(
-                '系统状态栏',
+                'Thanh trạng thái hệ thống',
                 _value.showSystemStatusBar,
                 (enabled) => _apply(
                   (value) => value.copyWith(showSystemStatusBar: enabled),
                 ),
               ),
               _switchRow(
-                '底部导航栏',
+                'Thanh điều hướng dưới',
                 _value.showSystemNavigationBar,
                 (enabled) => _apply(
                   (value) => value.copyWith(showSystemNavigationBar: enabled),
@@ -568,12 +568,12 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
             const SizedBox(height: 14),
             _card([
               _heading(
-                '版面与操作',
-                '字号、间距和翻页手势',
+                'Bố cục và thao tác',
+                'Cỡ chữ, khoảng cách và cử chỉ lật trang',
                 icon: LucideIcons.sliders_horizontal,
               ),
               _sliderRow(
-                label: '字号',
+                label: 'Cỡ chữ',
                 // 官方滑条走档位表下标（每格一档），存盘仍是字号本身。
                 value: ReaderPreferences.fontSizeIndex(
                   _value.fontSize,
@@ -590,7 +590,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               _choiceRow(
-                label: '字重',
+                label: 'Độ đậm chữ',
                 choices: [
                   for (final entry in const {
                     100: '100',
@@ -610,7 +610,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               _sliderRow(
-                label: '行距',
+                label: 'Khoảng cách dòng',
                 value: _value.lineHeight - 1,
                 min: -1,
                 max: 1,
@@ -621,19 +621,19 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               _sliderRow(
-                label: '段距',
+                label: 'Khoảng cách đoạn',
                 value: _value.paragraphSpacing / 10,
                 min: 0,
                 max: 2,
                 divisions: 20,
-                format: (value) => '${value.toStringAsFixed(1)} 字高',
+                format: (value) => 'Chiều cao chữ ${value.toStringAsFixed(1)}',
                 onChanged: (value) => _apply(
                   (preferences) =>
                       preferences.copyWith(paragraphSpacing: value * 10),
                 ),
               ),
               _sliderRow(
-                label: '字距',
+                label: 'Khoảng cách chữ',
                 value: _value.letterSpacing,
                 min: -0.5,
                 max: .5,
@@ -644,10 +644,10 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               for (final entry in const {
-                'paddingLeft': '左边距',
-                'paddingRight': '右边距',
-                'paddingTop': '上边距',
-                'paddingBottom': '下边距',
+                'paddingLeft': 'Lề trái',
+                'paddingRight': 'Lề phải',
+                'paddingTop': 'Lề trên',
+                'paddingBottom': 'Lề dưới',
               }.entries)
                 _sliderRow(
                   label: entry.value,
@@ -666,7 +666,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                   ),
                 ),
               _stepperRow(
-                label: '标题字号',
+                label: 'Cỡ chữ tiêu đề',
                 value: (_value.titleSize - _value.fontSize).round(),
                 min: 0,
                 max: 20,
@@ -677,18 +677,18 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               _choiceRow(
-                label: '章名对齐',
+                label: 'Căn chỉnh tên chương',
                 choices: [
                   _Choice(
-                    '靠左',
+                    'Căn trái',
                     _value.titleAlignment == ReaderTitleAlignment.start,
                   ),
                   _Choice(
-                    '居中',
+                    'Căn giữa',
                     _value.titleAlignment == ReaderTitleAlignment.center,
                   ),
                   _Choice(
-                    '隐藏',
+                    'Ẩn',
                     _value.titleAlignment == ReaderTitleAlignment.hidden,
                   ),
                 ],
@@ -699,24 +699,24 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               _switchRow(
-                '音量键翻页',
+                'Lật trang bằng phím âm lượng',
                 _value.volumeKeyTurn,
                 (enabled) =>
                     _apply((value) => value.copyWith(volumeKeyTurn: enabled)),
               ),
               _choiceRow(
-                label: '阅读信息',
+                label: 'Thông tin đọc',
                 choices: [
                   _Choice(
-                    '隐藏',
+                    'Ẩn',
                     _value.readingInfoMode == ReaderInfoMode.hidden,
                   ),
                   _Choice(
-                    '简洁',
+                    'Tối giản',
                     _value.readingInfoMode == ReaderInfoMode.compact,
                   ),
                   _Choice(
-                    '详细',
+                    'Chi tiết',
                     _value.readingInfoMode == ReaderInfoMode.detailed,
                   ),
                 ],
@@ -727,33 +727,33 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 ),
               ),
               _switchRow(
-                '显示段评',
+                'Hiển thị bình luận đoạn',
                 _value.showParagraphBubbles,
                 (enabled) => _apply(
                   (value) => value.copyWith(showParagraphBubbles: enabled),
                 ),
               ),
               _stepperRow(
-                label: '段评预加载条数',
+                label: 'Số lượng tải trước bình luận đoạn',
                 value: _value.paragraphCommentCount,
                 min: 1,
                 max: 50,
-                suffix: ' 条',
+                suffix: ' mục',
                 onChanged: (count) => _apply(
                   (value) => value.copyWith(paragraphCommentCount: count),
                 ),
               ),
               _stepperRow(
-                label: '回复单次展开条数',
+                label: 'Số mục mở rộng mỗi lần trả lời',
                 value: _value.commentReplyBatchCount,
                 min: 1,
                 max: 50,
-                suffix: ' 条',
+                suffix: ' mục',
                 onChanged: (count) => _apply(
                   (value) => value.copyWith(commentReplyBatchCount: count),
                 ),
               ),
-              _navRow(label: '点击区域', onTap: _editTapZones),
+              _navRow(label: 'Vùng nhấn', onTap: _editTapZones),
             ]),
           ],
         ),
@@ -762,9 +762,9 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
   }
 
   String get _fontLabel {
-    if (_value.builtinSerifFont) return '宋体';
+    if (_value.builtinSerifFont) return 'Songti';
     if (_value.fontName.isNotEmpty) return _value.fontName;
-    return '系统字体';
+    return 'Phông chữ hệ thống';
   }
 
   String get _paperHex {
@@ -865,7 +865,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                     (_backgroundLocked ||
                         _value.customBackgroundColor == null) &&
                     _selectedPreset == preset,
-                label: '${preset.label}阅读背景',
+                label: 'Nền đọc ${preset.label}',
                 child: InkWell(
                   onTap: _backgroundLocked
                       ? null
@@ -945,10 +945,10 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
         : _value.effectiveTextColor;
     final fontFamily = _value.builtinSerifFont ? 'Home Serif' : _fontFamily;
     final fontName = _value.builtinSerifFont
-        ? '宋体'
+        ? 'Songti'
         : _value.fontName.isNotEmpty
         ? _value.fontName
-        : '系统字体';
+        : 'Phông chữ hệ thống';
     final titleAlign = _value.titleAlignment == ReaderTitleAlignment.center
         ? TextAlign.center
         : TextAlign.start;
@@ -960,15 +960,15 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
             !_backgroundLocked &&
             !preset.isEink &&
             !preset.isOled
-        ? '自定义背景'
-        : '${preset.label}背景';
+        ? 'Nền tùy chỉnh'
+        : 'Nền ${preset.label}';
     final semantics = [
-      '阅读效果预览',
+      'Xem trước hiệu ứng đọc',
       backgroundName,
       fontName,
-      '${_value.fontSize.round()}号字',
-      _value.firstLineIndent ? '段首缩进' : '无段首缩进',
-      _value.justifyText ? '两端对齐' : '左对齐',
+      'Cỡ chữ ${_value.fontSize.round()}',
+      _value.firstLineIndent ? 'Thụt lề đầu đoạn' : 'Không thụt đầu đoạn',
+      _value.justifyText ? 'Căn đều hai bên' : 'Căn trái',
     ].join('，');
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -993,7 +993,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                   children: [
                     Expanded(
                       child: Text(
-                        '效果预览',
+                        'Xem trước hiệu ứng',
                         style: TextStyle(
                           color: text.withValues(alpha: 0.64),
                           fontSize: 10,
@@ -1012,7 +1012,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                 const SizedBox(height: 10),
                 if (_value.titleAlignment != ReaderTitleAlignment.hidden)
                   Text(
-                    '第一章 风从纸页间来',
+                    'Chương một Gió đến từ giữa trang giấy',
                     key: const ValueKey('reader-preview-title'),
                     textAlign: titleAlign,
                     style: TextStyle(
@@ -1040,7 +1040,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
                   ),
                 const SizedBox(height: 8),
                 Text(
-                  '$indent山雨初歇，窗外的光落在书页上。',
+                  '$indent Mưa núi vừa tạnh, ánh sáng ngoài cửa sổ rơi trên trang sách.',
                   key: const ValueKey('reader-preview-body'),
                   textAlign: bodyAlign,
                   style: TextStyle(
@@ -1085,7 +1085,7 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
           label: label,
           child: const Align(
             alignment: Alignment.centerRight,
-            child: Text('当前平台不可用', style: TextStyle(fontSize: 12)),
+            child: Text('Nền tảng hiện tại không khả dụng', style: TextStyle(fontSize: 12)),
           ),
         )
       : ReaderSettingsSwitchRow(
@@ -1131,8 +1131,8 @@ class _ReaderPreferencesPageState extends State<ReaderPreferencesPage>
     label: label,
     child: ReaderSettingsStepper(
       value: '$value$suffix',
-      decreaseTooltip: '减小$label',
-      increaseTooltip: '增大$label',
+      decreaseTooltip: 'Giảm $label',
+      increaseTooltip: 'Tăng $label',
       onDecrease: value > min ? () => onChanged(value - 1) : null,
       onIncrease: value < max ? () => onChanged(value + 1) : null,
     ),

@@ -82,7 +82,7 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
         setState(
           () => error = failure is SyncFailure
               ? failure.message
-              : '目录读取失败，请检查连接后重试',
+              : 'Đọc mục lục thất bại, vui lòng kiểm tra kết nối rồi thử lại',
         );
       }
     } finally {
@@ -128,7 +128,7 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            failure is SyncFailure ? failure.message : '新建目录失败，请检查权限后重试',
+            failure is SyncFailure ? failure.message : 'Tạo thư mục mới thất bại, vui lòng kiểm tra quyền rồi thử lại',
           ),
         ),
       );
@@ -147,7 +147,7 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
         .where((folder) => !shortcutIds.contains(folder.id))
         .toList();
     if (!showShortcuts && remaining.isEmpty) {
-      return const Center(child: Text('此目录下没有文件夹'));
+      return const Center(child: Text('Trong thư mục này không có thư mục con'));
     }
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -157,7 +157,7 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
             children: [
               if (shortcuts.isEmpty)
                 SettingsRow(
-                  title: '创建并使用目录【$defaultSyncFolderName】',
+                  title: 'Tạo và sử dụng thư mục 【$defaultSyncFolderName】',
                   icon: LucideIcons.folder_plus,
                   onTap: () =>
                       createFolder(defaultSyncFolderName, useImmediately: true),
@@ -166,13 +166,13 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
                 SettingsRow(
                   title: folder.name,
                   subtitle: folder.name == defaultSyncFolderName
-                      ? '默认同步目录'
-                      : '上次使用的同步目录',
+                      ? 'Thư mục đồng bộ mặc định'
+                      : 'Thư mục đồng bộ đã dùng lần trước',
                   icon: LucideIcons.folder,
                   onTap: () => openFolder(folder),
                   trailing: TextButton(
                     onPressed: () => Navigator.pop(context, folder),
-                    child: const Text('使用'),
+                    child: const Text('Sử dụng'),
                   ),
                 ),
             ],
@@ -196,10 +196,10 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
 
   @override
   Widget build(BuildContext context) => SettingsScaffold(
-    title: '选择同步目录',
+    title: 'Chọn thư mục đồng bộ',
     actions: [
       IconButton(
-        tooltip: '新建目录',
+        tooltip: 'Tạo thư mục mới',
         onPressed: loading || error != null ? null : create,
         icon: const Icon(LucideIcons.folder_plus),
       ),
@@ -213,7 +213,7 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
               children: [
                 if (stack.length > 1)
                   SettingsRow(
-                    title: '上一级',
+                    title: 'Cấp trên',
                     icon: LucideIcons.arrow_up,
                     onTap: loading
                         ? null
@@ -256,7 +256,7 @@ class _SyncFolderPickerState extends State<SyncFolderPicker> {
                 onPressed: canSelect
                     ? () => Navigator.pop(context, current)
                     : null,
-                child: const Text('使用此目录'),
+                child: const Text('Sử dụng thư mục này'),
               ),
             ),
           ),
@@ -293,19 +293,19 @@ class _NewFolderDialogState extends State<_NewFolderDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: const Text('新建目录'),
+    title: const Text('Tạo thư mục mới'),
     content: TextField(
       controller: controller,
       autofocus: true,
-      decoration: InputDecoration(labelText: '目录名称', errorText: error),
+      decoration: InputDecoration(labelText: 'Tên thư mục', errorText: error),
       onSubmitted: (_) => submit(),
     ),
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Hủy'),
       ),
-      FilledButton(onPressed: submit, child: const Text('创建')),
+      FilledButton(onPressed: submit, child: const Text('Tạo')),
     ],
   );
 }

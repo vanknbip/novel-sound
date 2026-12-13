@@ -13,10 +13,10 @@
 library;
 
 enum DefaultListeningVoice {
-  automatic('自动'),
-  dialogueUpgraded('多角色对话升级版'),
+  automatic('Tự động'),
+  dialogueUpgraded('Bản nâng cấp đối thoại đa nhân vật'),
   dialogueClassic('多角色对话经典版'),
-  matureUpgraded('成熟大叔升级版'),
+  matureUpgraded('Bản nâng cấp chú trưởng thành'),
   matureClassic('成熟大叔');
 
   const DefaultListeningVoice(this.label);
@@ -130,9 +130,9 @@ class AudioToneSet {
     DefaultListeningVoice preferred = DefaultListeningVoice.automatic,
   ]) {
     const groups = [
-      {'多角色对话升级版', '多角色对话升级'},
-      {'多角色对话经典版', '多角色对话经典', '多角色对话'},
-      {'成熟大叔升级版', '成熟大叔音升级版', '成熟大叔升级', '成熟大叔音升级'},
+      {'Bản nâng cấp đối thoại đa nhân vật', 'Nâng cấp đối thoại đa nhân vật'},
+      {'多角色对话经典版', 'Đối thoại đa nhân vật kinh điển', '多角色对话'},
+      {'Bản nâng cấp chú trưởng thành', 'Bản nâng cấp giọng chú trưởng thành', 'Chú trưởng thành nâng cấp', 'Giọng chú trưởng thành nâng cấp'},
       {'成熟大叔', '成熟大叔音'},
     ];
     String nameOf(AudioTone tone) {
@@ -140,12 +140,12 @@ class AudioToneSet {
       final upgraded = const {'升级', '升级版'}.contains(tone.badge.trim());
       if (tone.isMultiTone) {
         if (title == '升级版' || (title == '多角色对话' && upgraded)) {
-          return '多角色对话升级版';
+          return 'Bản nâng cấp đối thoại đa nhân vật';
         }
         if (title == '经典版') return '多角色对话经典版';
       }
       if (upgraded && const {'成熟大叔', '成熟大叔音'}.contains(title)) {
-        return '成熟大叔升级版';
+        return 'Bản nâng cấp chú trưởng thành';
       }
       return title;
     }
@@ -204,10 +204,10 @@ RelatedWork? _relatedNovel(Map<String, dynamic> data) {
   if (id == null) return null;
   for (final entry in entries) {
     if (_string(entry['book_id']) == id) {
-      return RelatedWork._work(entry, kind: 'book', label: '原著小说');
+      return RelatedWork._work(entry, kind: 'book', label: 'Tiểu thuyết nguyên tác');
     }
   }
-  return RelatedWork(kind: 'book', id: id, title: '', label: '原著小说');
+  return RelatedWork(kind: 'book', id: id, title: '', label: 'Tiểu thuyết nguyên tác');
 }
 
 String? _decimalBookId(dynamic raw) {
@@ -346,14 +346,14 @@ class RelatedWork {
       final books = cell['book_data'];
       if (books is List) {
         for (final entry in books) {
-          final work = _work(entry, kind: 'book', label: '原著小说');
+          final work = _work(entry, kind: 'book', label: 'Tiểu thuyết nguyên tác');
           if (work != null) works.add(work);
         }
       }
       final videos = cell['video_data'];
       if (videos is List) {
         for (final entry in videos) {
-          final work = _work(entry, kind: 'video', label: '改编短剧');
+          final work = _work(entry, kind: 'video', label: 'Phim ngắn chuyển thể');
           if (work != null) works.add(work);
         }
       }

@@ -13,18 +13,18 @@ bool readerHasConfiguredTips(ReaderConfigValues style) =>
     style.flag('tipsConfigured');
 
 const readerTipLabels = <int, String>{
-  0: '空白',
-  7: '书名',
-  1: '章节名',
-  2: '时间',
-  3: '电池',
-  10: '电量百分比',
-  4: '本章页码',
-  5: '全书进度百分比',
-  11: '章节进度',
-  6: '页码和进度',
-  8: '时间和电池',
-  9: '时间和电量百分比',
+  0: 'Trống',
+  7: 'Tên sách',
+  1: 'Tên chương',
+  2: 'Thời gian',
+  3: 'Pin',
+  10: 'Phần trăm pin',
+  4: 'Số trang chương này',
+  5: 'Phần trăm tiến độ toàn bộ sách',
+  11: 'Tiến độ chương',
+  6: 'Số trang và tiến độ',
+  8: 'Thời gian và pin',
+  9: 'Thời gian và phần trăm pin',
 };
 
 /// Placed outside the text viewport so both images and text affect pagination.
@@ -114,10 +114,10 @@ class ReaderConfigurableTips extends StatelessWidget {
                   File(image),
                   fit: BoxFit.contain,
                   errorBuilder: (_, error, _) => Semantics(
-                    label: '${header ? '页眉' : '页脚'}图片加载失败：$error',
+                    label: 'Tải ảnh ${header ? 'Đầu trang' : 'Chân trang'} thất bại: $error',
                     child: Center(
                       child: Text(
-                        '${header ? '页眉' : '页脚'}图片加载失败，请重新选择',
+                        'Tải ảnh ${header ? 'Đầu trang' : 'Chân trang'} thất bại, vui lòng chọn lại',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
@@ -164,7 +164,7 @@ class ReaderConfigurableTips extends StatelessWidget {
                       width: 36,
                       height: 32,
                       child: IconButton(
-                        tooltip: '返回',
+                        tooltip: 'Quay lại',
                         padding: EdgeInsets.zero,
                         iconSize: 20,
                         onPressed: onBack,

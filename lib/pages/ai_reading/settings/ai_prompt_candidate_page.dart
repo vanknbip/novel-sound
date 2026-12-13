@@ -94,11 +94,11 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
       );
       await _store.putCandidate(candidate);
       if (!mounted) return;
-      aiShowSnack(context, '已用当前提示词创建草稿');
+      aiShowSnack(context, 'Đã dùng prompt hiện tại tạo bản nháp');
       await _load();
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '创建草稿失败：$error');
+      aiShowSnack(context, 'Tạo bản nháp thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -108,12 +108,12 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
     if (_busy || _generating) return;
     final controller = AiReadingController.instance;
     if (!controller.settings.device.cloudConsent) {
-      aiShowSnack(context, '请先在全局设置里同意云端正文传输');
+      aiShowSnack(context, 'Hãy đồng ý truyền nội dung lên đám mây trong cài đặt chung trước');
       return;
     }
     final effective = controller.settings.resolve(widget.bookId);
     if (!effective.enabled) {
-      aiShowSnack(context, '请先开启 AI 阅读优化');
+      aiShowSnack(context, 'Hãy bật Tối ưu đọc bằng AI trước');
       return;
     }
     final aggregates = await AiFeedbackService.instance.aggregatesForBook(
@@ -126,7 +126,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
           if (item.isActive) item,
     ];
     if (cases.isEmpty) {
-      aiShowSnack(context, '还没有生效中的反馈用例');
+      aiShowSnack(context, 'Chưa có trường hợp phản hồi đang có hiệu lực');
       return;
     }
     setState(() => _generating = true);
@@ -136,10 +136,10 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
         feedback: cases,
       );
       if (!mounted) return;
-      aiShowSnack(context, '候选已生成，请检查 diff 后再采纳');
+      aiShowSnack(context, 'Ứng viên đã tạo, vui lòng kiểm tra diff trước khi chấp nhận');
       await _load();
     } catch (error) {
-      if (mounted) aiShowSnack(context, '生成候选失败：$error');
+      if (mounted) aiShowSnack(context, 'Tạo ứng viên thất bại: $error');
     } finally {
       if (mounted) setState(() => _generating = false);
     }
@@ -153,7 +153,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('系统提示词预览'),
+        title: const Text('Xem trước prompt hệ thống'),
         content: SizedBox(
           width: double.maxFinite,
           height: 420,
@@ -178,9 +178,9 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
     if (_busy) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '撤销最近一次采纳？',
-      message: '会恢复上一版提示词；没有上一版时恢复继承全局。已缓存的正式结果不刷新。',
-      confirmLabel: '撤销',
+      title: 'Hoàn tác lần chấp nhận gần nhất?',
+      message: 'Sẽ khôi phục prompt phiên bản trước; khi không có phiên bản trước sẽ khôi phục kế thừa toàn cục. Kết quả chính thức đã cache không làm mới.',
+      confirmLabel: 'Hoàn tác',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -188,10 +188,10 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
     try {
       await AiPromptService.instance.undoLastAdopt(widget.bookId);
       if (!mounted) return;
-      aiShowSnack(context, '已撤销最近一次采纳');
+      aiShowSnack(context, 'Đã hoàn tác lần chấp nhận gần nhất');
       await _load();
     } catch (error) {
-      if (mounted) aiShowSnack(context, '撤销失败：$error');
+      if (mounted) aiShowSnack(context, 'Hoàn tác thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -201,22 +201,22 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
     if (_busy) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '采纳这个候选？',
+      title: 'Chấp nhận ứng viên này?',
       message:
-          '会写入本书提示词覆写，只影响之后发起的校对；'
-          '已缓存的正式结果不会刷新。',
-      confirmLabel: '采纳',
+          'Sẽ ghi vào ghi đè prompt của sách này, chỉ ảnh hưởng các lần hiệu đính khởi tạo sau đó;'
+          'Kết quả chính thức đã lưu đệm sẽ không làm mới.',
+      confirmLabel: 'Chấp nhận',
     );
     if (!confirmed) return;
     setState(() => _busy = true);
     try {
       await AiPromptService.instance.adopt(candidate);
       if (!mounted) return;
-      aiShowSnack(context, '已采纳，之后的校对会使用本书提示词');
+      aiShowSnack(context, 'Đã chấp nhận, các lần hiệu đính sau sẽ dùng prompt của cuốn này');
       await _load();
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '采纳失败：$error');
+      aiShowSnack(context, 'Chấp nhận thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -225,7 +225,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
   @override
   Widget build(BuildContext context) {
     return SettingsScaffold(
-      title: '提示词候选',
+      title: 'Prompt ứng viên',
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
@@ -243,7 +243,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              '候选读取失败',
+              'Đọc ứng viên thất bại',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -275,8 +275,8 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
       children: [
         if (_candidates.isEmpty)
           AiInfoCard(
-            title: '还没有候选',
-            body: '用反馈生成或手动创建草稿。',
+            title: 'Chưa có ứng viên',
+            body: 'Tạo từ phản hồi hoặc tạo bản nháp thủ công.',
             icon: Icons.article_outlined,
           )
         else
@@ -289,7 +289,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
             const SizedBox(height: 16),
           ],
         if (_history.isNotEmpty) ...[
-          const SettingsSectionHeader(title: '提示词历史'),
+          const SettingsSectionHeader(title: 'Lịch sử prompt'),
           const SizedBox(height: 8),
           SettingsGroupCard(
             children: [
@@ -305,7 +305,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
                       : record.text,
                 ),
               SettingsRow(
-                title: '撤销最近一次采纳',
+                title: 'Hoàn tác lần chấp nhận gần nhất',
                 showChevron: false,
                 onTap: _busy ? null : _undoLastAdopt,
               ),
@@ -318,7 +318,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(46),
           ),
-          child: const Text('预览系统提示词'),
+          child: const Text('Xem trước prompt hệ thống'),
         ),
         const SizedBox(height: 8),
         FilledButton.tonal(
@@ -330,7 +330,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
                   height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('用反馈生成候选'),
+              : const Text('Tạo ứng viên từ phản hồi'),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
@@ -340,7 +340,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
             side: BorderSide(color: palette.line),
             minimumSize: const Size.fromHeight(46),
           ),
-          child: Text(_busy ? '处理中' : '用当前提示词创建草稿'),
+          child: Text(_busy ? 'Đang xử lý' : 'Tạo bản nháp bằng prompt hiện tại'),
         ),
       ],
     );
@@ -368,7 +368,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '候选 v$version',
+                      'Ứng viên v$version',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -384,7 +384,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
                 ),
               ),
               AiStatusPill(
-                label: adopted ? '已采纳' : '草稿',
+                label: adopted ? 'Đã chấp nhận' : 'Bản nháp',
                 tone: adopted ? AiStatusTone.ok : AiStatusTone.neutral,
               ),
             ],
@@ -393,7 +393,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            '与当前提示词比较：新增 $added 行，删除 $removed 行',
+            'So với prompt hiện tại: thêm $added dòng, xóa $removed dòng',
             style: TextStyle(fontSize: 12.5, height: 1.4, color: palette.muted),
           ),
         ),
@@ -423,7 +423,7 @@ class _AiPromptCandidatePageState extends State<AiPromptCandidatePage> {
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(42),
               ),
-              child: const Text('采纳这个候选'),
+              child: const Text('Chấp nhận ứng viên này'),
             ),
           )
         else

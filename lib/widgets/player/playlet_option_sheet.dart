@@ -45,7 +45,7 @@ Future<EpisodeVariant?> showPlayletQualitySheet(
   dark: dark,
   child: PlayletOptionSheet<EpisodeVariant>(
     sheetKey: 'player-quality-sheet',
-    title: '清晰度',
+    title: 'Độ phân giải',
     dark: dark,
     isSelected: (variant) => variant.url == currentUrl,
     options: [

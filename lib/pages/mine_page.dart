@@ -167,7 +167,7 @@ class _MinePageState extends State<MinePage> {
           appBar: inDesktopFrame
               ? null
               : AppBar(
-                  title: const Text('我的'),
+                  title: const Text('Của tôi'),
                   centerTitle: false,
                   backgroundColor: palette.canvas,
                   surfaceTintColor: Colors.transparent,
@@ -175,7 +175,7 @@ class _MinePageState extends State<MinePage> {
                   actions: [
                     IconButton(
                       key: const ValueKey('classic-mine-settings'),
-                      tooltip: '应用设置',
+                      tooltip: 'Cài đặt ứng dụng',
                       icon: const Icon(LucideIcons.settings, size: 21),
                       onPressed: () => Navigator.push(
                         context,
@@ -197,7 +197,7 @@ class _MinePageState extends State<MinePage> {
                         child: Row(
                           children: [
                             Text(
-                              '我的',
+                              'Của tôi',
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w700,
@@ -207,7 +207,7 @@ class _MinePageState extends State<MinePage> {
                             const Spacer(),
                             IconButton(
                               key: const ValueKey('classic-mine-settings'),
-                              tooltip: '应用设置',
+                              tooltip: 'Cài đặt ứng dụng',
                               icon: Icon(
                                 LucideIcons.settings,
                                 size: 20,
@@ -309,7 +309,7 @@ class _MinePageState extends State<MinePage> {
       return Scaffold(
         backgroundColor: palette.canvas,
         appBar: AppBar(
-          title: const Text('我的'),
+          title: const Text('Của tôi'),
           centerTitle: false,
           backgroundColor: palette.canvas,
           surfaceTintColor: Colors.transparent,
@@ -317,7 +317,7 @@ class _MinePageState extends State<MinePage> {
           actions: [
             IconButton(
               key: const ValueKey('classic-mine-settings'),
-              tooltip: '应用设置',
+              tooltip: 'Cài đặt ứng dụng',
               icon: const Icon(LucideIcons.settings, size: 21),
               onPressed: () => Navigator.push(
                 context,
@@ -358,8 +358,8 @@ class _MinePageState extends State<MinePage> {
       final palette = HomePalette.of(context);
       final statsEntry = FeatureEntry(
         key: const ValueKey('mine-statistics'),
-        title: '统计',
-        subtitle: '阅读记录、藏书与阅读时长',
+        title: 'Thống kê',
+        subtitle: 'Lịch sử đọc, sách đã lưu và thời gian đọc',
         icon: CupertinoIcons.chart_bar,
         onTap: () => Navigator.push(
           context,
@@ -384,7 +384,7 @@ class _MinePageState extends State<MinePage> {
                       children: [
                         if (inDesktopFrame) ...[
                           const ArchiveMasthead(
-                            title: '我的',
+                            title: 'Của tôi',
                             code: '04 / PERSONAL ARCHIVE',
                           ),
                           const SizedBox(height: 16),
@@ -425,7 +425,7 @@ class _MinePageState extends State<MinePage> {
                 children: [
                   if (inDesktopFrame) ...[
                     const ArchiveMasthead(
-                      title: '我的',
+                      title: 'Của tôi',
                       code: '04 / PERSONAL ARCHIVE',
                     ),
                     const SizedBox(height: 16),
@@ -450,7 +450,7 @@ class _MinePageState extends State<MinePage> {
       return WenkuPage(
         header: const Align(
           alignment: Alignment.centerLeft,
-          child: ArchiveMasthead(title: '我的', code: '04 / PERSONAL ARCHIVE'),
+          child: ArchiveMasthead(title: 'Của tôi', code: '04 / PERSONAL ARCHIVE'),
         ),
         child: Padding(
           padding: EdgeInsets.only(top: featurePadding(context).top),
@@ -461,7 +461,7 @@ class _MinePageState extends State<MinePage> {
     return WenkuPage(
       header: const Align(
         alignment: Alignment.centerLeft,
-        child: ArchiveMasthead(title: '我的', code: '04 / PERSONAL ARCHIVE'),
+        child: ArchiveMasthead(title: 'Của tôi', code: '04 / PERSONAL ARCHIVE'),
       ),
       child: Align(
         alignment: Alignment.topCenter,
@@ -477,8 +477,8 @@ class _MinePageState extends State<MinePage> {
               SizedBox(height: style.sectionGap),
               FeatureEntry(
                 key: const ValueKey('mine-statistics'),
-                title: '统计',
-                subtitle: '阅读记录、藏书与阅读时长',
+                title: 'Thống kê',
+                subtitle: 'Lịch sử đọc, sách đã lưu và thời gian đọc',
                 icon: CupertinoIcons.chart_bar,
                 onTap: () => Navigator.push(
                   context,
@@ -525,12 +525,12 @@ class _LocalIdentityPanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  '什锦铺',
+                  'Thập Cẩm Phô',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 7),
                 Text(
-                  '本地阅读档案 · 小说、短剧、漫画与听书',
+                  'Hồ sơ đọc cục bộ · Tiểu thuyết, phim ngắn, truyện tranh và nghe sách',
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.6,

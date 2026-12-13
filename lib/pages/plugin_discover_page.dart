@@ -13,7 +13,7 @@ class PluginDiscoverPage extends StatefulWidget {
 }
 
 class _PluginDiscoverPageState extends State<PluginDiscoverPage> {
-  static const _genres = ['全部', '都市', '逆袭', '古装', '悬疑', '甜宠'];
+  static const _genres = ['全部', 'Đô thị', 'Nghịch tập', 'Cổ trang', 'Hồi hộp', 'Sủng ngọt'];
   String _selectedGenre = '全部';
   PluginDiscoverResult? _result;
   String? _error;
@@ -53,7 +53,7 @@ class _PluginDiscoverPageState extends State<PluginDiscoverPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.plugin.name} · 题材发现')),
+      appBar: AppBar(title: Text('${widget.plugin.name} · Khám phá đề tài')),
       body: Column(
         children: [
           Container(
@@ -63,7 +63,7 @@ class _PluginDiscoverPageState extends State<PluginDiscoverPage> {
             child: Text(
               _result == null
                   ? '数据源：WASM 插件 ${widget.plugin.id} v${widget.plugin.version}'
-                  : '数据源：${widget.plugin.name}（WASM 沙箱） · ${_result!.items.length} 条 · ${_result!.elapsedMs.toStringAsFixed(1)} ms · fuel ${_result!.fuel}',
+                  : 'Nguồn dữ liệu: ${widget.plugin.name} (hộp cát WASM) · ${_result!.items.length} mục · ${_result!.elapsedMs.toStringAsFixed(1)} ms · fuel ${_result!.fuel}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -93,7 +93,7 @@ class _PluginDiscoverPageState extends State<PluginDiscoverPage> {
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
                 : _error != null
-                ? Center(child: Text('加载失败：$_error'))
+                ? Center(child: Text('Tải thất bại: $_error'))
                 : ListView.separated(
                     padding: const EdgeInsets.all(12),
                     itemCount: _result?.items.length ?? 0,

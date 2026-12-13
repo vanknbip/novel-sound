@@ -26,22 +26,22 @@ String userFacingError(Object error) {
     if (message.startsWith('get device:')) {
       if (message.contains('device_register:') &&
           message.contains('Network(')) {
-        return '设备注册连接失败，请检查 log.snssdk.com:443 的网络与拦截规则后重试，无需关闭代理';
+        return 'Kết nối đăng ký thiết bị thất bại, vui lòng kiểm tra mạng và quy tắc chặn đối với log.snssdk.com:443 rồi thử lại, không cần tắt proxy';
       }
-      return '设备初始化失败，请稍后重试';
+      return 'Khởi tạo thiết bị thất bại, vui lòng thử lại sau';
     }
-    return '加载失败，请稍后重试';
+    return 'Tải thất bại, vui lòng thử lại sau';
   }
-  if (error is TimeoutException) return '加载超时，请检查网络后重试';
+  if (error is TimeoutException) return 'Hết thời gian tải, vui lòng kiểm tra mạng rồi thử lại';
   // The core's own deadline arrives as an abort, not a TimeoutException.
   if (error is BackendRequestAborted && error.timedOut) {
-    return '加载超时，请检查网络后重试';
+    return 'Hết thời gian tải, vui lòng kiểm tra mạng rồi thử lại';
   }
   if (error is SocketException || error is http.ClientException) {
     // API calls go through the local backend, so a refused loopback
     // connection says nothing about the device's actual connectivity.
-    return '网络连接异常，请稍后重试';
+    return 'Kết nối mạng bất thường, vui lòng thử lại sau';
   }
-  if (error is FormatException) return '内容解析失败，请稍后重试';
-  return '加载失败，请稍后重试';
+  if (error is FormatException) return 'Phân tích nội dung thất bại, vui lòng thử lại sau';
+  return 'Tải thất bại, vui lòng thử lại sau';
 }

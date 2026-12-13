@@ -248,7 +248,7 @@ class RustBackendTransport implements BackendTransport {
           } catch (resetError, resetStack) {
             AppLog.e(
               'backend',
-              'Flutter Rust Bridge 运行时复位失败，需要重启应用',
+              'Đặt lại runtime Flutter Rust Bridge thất bại, cần khởi động lại ứng dụng',
               error: resetError,
               stack: resetStack,
             );
@@ -259,13 +259,13 @@ class RustBackendTransport implements BackendTransport {
           if (identical(_runtimeReady, attempt)) _runtimeReady = null;
           AppLog.e(
             'backend',
-            'Flutter Rust Bridge 运行时初始化失败',
+            'Khởi tạo runtime Flutter Rust Bridge thất bại',
             error: error,
             stack: stack,
           );
           Error.throwWithStackTrace(error, stack);
         }
-        AppLog.w('backend', '导入核心初始化失败，正在回退内置核心');
+        AppLog.w('backend', 'Khởi tạo lõi được nhập thất bại, đang quay lại lõi tích hợp sẵn');
         try {
           await coreLibrary.rollBackImportedCore();
           await runtimeInitializer();
@@ -273,7 +273,7 @@ class RustBackendTransport implements BackendTransport {
           if (identical(_runtimeReady, attempt)) _runtimeReady = null;
           AppLog.e(
             'backend',
-            '内置核心初始化也失败',
+            'Khởi tạo lõi tích hợp sẵn cũng thất bại',
             error: fallbackError,
             stack: fallbackStack,
           );
@@ -410,7 +410,7 @@ class RustBackendTransport implements BackendTransport {
               checkCurrent();
               if (poolKey == null &&
                   defaultTargetPlatform == TargetPlatform.linux) {
-                throw StateError('Linux 设备池密钥不可用');
+                throw StateError('Khóa nhóm thiết bị Linux không khả dụng');
               }
               if (poolKey != null) {
                 try {
@@ -564,21 +564,21 @@ class RustBackendTransport implements BackendTransport {
         : Future.any<void>([ready, request.whenCancelled]);
     await wait.timeout(
       waitBudget,
-      onTimeout: () => throw BackendRequestAborted('本地服务启动超时', timedOut: true),
+      onTimeout: () => throw BackendRequestAborted('Khởi động dịch vụ cục bộ quá thời gian', timedOut: true),
     );
     // 取消优先于启动失败：两个 future 同帧完成时，调用方要的是「被取消」。
     if (request != null && request.isCancelled) {
-      throw BackendRequestAborted('请求已取消');
+      throw BackendRequestAborted('Yêu cầu đã hủy');
     }
     final failure = failureOf();
     if (failure != null) {
       // 核心没起来是终局失败：重试同一个请求只会把同一个失败再跑一遍。
-      throw BackendRequestAborted('本地服务启动失败：$failure', fatal: true);
+      throw BackendRequestAborted('Khởi động dịch vụ cục bộ thất bại: $failure', fatal: true);
     }
     if (callerBudget == null) return null;
     final remaining = callerBudget - stopwatch.elapsed;
     if (remaining <= Duration.zero) {
-      throw BackendRequestAborted('请求超时', timedOut: true);
+      throw BackendRequestAborted('Yêu cầu hết thời gian chờ', timedOut: true);
     }
     return remaining;
   }
@@ -592,7 +592,7 @@ class RustBackendTransport implements BackendTransport {
     BackendRequest? request,
   }) async {
     if (request != null && request.isCancelled) {
-      throw BackendRequestAborted('请求已取消');
+      throw BackendRequestAborted('Yêu cầu đã hủy');
     }
     if (!_coreRunning) {
       // 核心没在运行。若它正在启动（冷启动），请求挂到核心就绪为止：首个请求
@@ -646,7 +646,7 @@ class RustBackendTransport implements BackendTransport {
     }
 
     if (request != null && !request.register(cancelInRust)) {
-      throw BackendRequestAborted('请求已取消');
+      throw BackendRequestAborted('Yêu cầu đã hủy');
     }
 
     final pending = rust.request(
@@ -667,13 +667,13 @@ class RustBackendTransport implements BackendTransport {
             ]);
       if (response == null || !identical(attempt, _attempt) || !_coreRunning) {
         cancelInRust();
-        throw BackendRequestAborted('请求已取消');
+        throw BackendRequestAborted('Yêu cầu đã hủy');
       }
       if (response.status == 499) {
-        throw BackendRequestAborted('请求已取消');
+        throw BackendRequestAborted('Yêu cầu đã hủy');
       }
       if (response.status == 504) {
-        throw BackendRequestAborted('请求超时', timedOut: true);
+        throw BackendRequestAborted('Yêu cầu hết thời gian chờ', timedOut: true);
       }
       return BackendResponse(
         response.status,
@@ -743,7 +743,7 @@ class HttpBackendTransport implements BackendTransport {
     BackendRequest? request,
   }) async {
     if (request != null && request.isCancelled) {
-      throw BackendRequestAborted('请求已取消');
+      throw BackendRequestAborted('Yêu cầu đã hủy');
     }
     final abort = Completer<void>();
     void abortNow() {
@@ -751,7 +751,7 @@ class HttpBackendTransport implements BackendTransport {
     }
 
     if (request != null && !request.register(abortNow)) {
-      throw BackendRequestAborted('请求已取消');
+      throw BackendRequestAborted('Yêu cầu đã hủy');
     }
 
     final httpRequest = http.AbortableRequest(
@@ -783,7 +783,7 @@ class HttpBackendTransport implements BackendTransport {
       if (request != null &&
           request.isCancelled &&
           error is! BackendRequestAborted) {
-        throw BackendRequestAborted('请求已取消');
+        throw BackendRequestAborted('Yêu cầu đã hủy');
       }
       rethrow;
     } finally {

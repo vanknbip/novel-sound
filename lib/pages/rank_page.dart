@@ -126,7 +126,7 @@ class _RankPageState extends State<RankPage> {
       if (snapshot == null) {
         setState(() {
           _loading = false;
-          _error = '排行榜暂时不可用';
+          _error = 'Bảng xếp hạng tạm thời không khả dụng';
         });
         return;
       }
@@ -294,7 +294,7 @@ class _RankPageState extends State<RankPage> {
         leading: inDesktopFrame ? null : const HomeBackButton(),
         titleSpacing: inDesktopFrame ? homeGutter : null,
         title: Text(
-          '排行榜',
+          'Bảng xếp hạng',
           style: TextStyle(
             color: palette.ink,
             fontSize: 16,
@@ -345,7 +345,7 @@ class _RankPageState extends State<RankPage> {
             key: ValueKey('rank_category_${category.id}'),
             label: category.name,
             selected: index == _categoryIndex,
-            semanticLabel: '筛选${category.name}',
+            semanticLabel: 'Lọc ${category.name}',
             onTap: () => _selectCategory(index),
           ),
         );
@@ -379,9 +379,9 @@ class _RankPageState extends State<RankPage> {
       return RankStateView(
         key: const Key('rank_empty'),
         icon: LucideIcons.trophy,
-        title: '该榜单暂无内容',
-        message: '换个榜单或分类看看',
-        actionLabel: '刷新',
+        title: 'Bảng xếp hạng này tạm thời không có nội dung',
+        message: 'Xem bảng xếp hạng hoặc thể loại khác',
+        actionLabel: 'Làm mới',
         onAction: () => unawaited(_loadFirst(++_generation)),
       );
     }
@@ -541,7 +541,7 @@ class _RankRow extends StatelessWidget {
     final top = entry.position <= 3;
     return HomePressable(
       key: ValueKey('rank_entry_${entry.id}'),
-      semanticLabel: '第${entry.position}名 ${entry.title}',
+      semanticLabel: 'Hạng ${entry.position} ${entry.title}',
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Padding(

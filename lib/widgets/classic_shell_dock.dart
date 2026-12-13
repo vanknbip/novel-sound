@@ -82,8 +82,8 @@ class _ClassicShellDockState extends State<ClassicShellDock> {
   static const _allItems = [
     (LucideIcons.house, '首页'),
     (LucideIcons.clapperboard, '短剧'),
-    (LucideIcons.library_big, '书架'),
-    (LucideIcons.circle_user_round, '我的'),
+    (LucideIcons.library_big, 'Kệ sách'),
+    (LucideIcons.circle_user_round, 'Của tôi'),
   ];
 
   List<(IconData, String)> get _items =>

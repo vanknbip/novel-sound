@@ -179,7 +179,7 @@ class _ComicReaderPageState extends State<ComicReaderPage>
     _scroll.addListener(_onScroll);
     if (widget.chapters.isEmpty) {
       _loading = false;
-      _error = '暂无可阅读章节';
+      _error = 'Chưa có chương đọc được';
     } else {
       unawaited(_rememberCatalogue());
       unawaited(_loadChapter());
@@ -268,7 +268,7 @@ class _ComicReaderPageState extends State<ComicReaderPage>
                             ),
                             child: IconButton(
                               key: const Key('comic-desktop-sidebar-toggle'),
-                              tooltip: '展开目录',
+                              tooltip: 'Mở rộng mục lục',
                               visualDensity: VisualDensity.compact,
                               constraints: const BoxConstraints.tightFor(
                                 width: 34,

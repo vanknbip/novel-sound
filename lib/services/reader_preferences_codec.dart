@@ -91,7 +91,7 @@ ReaderPreferences _migrateReaderUnits(ReaderPreferences value) {
   if (value.style.flag('_unitsV1')) return value;
   final painter = TextPainter(
     text: TextSpan(
-      text: '国',
+      text: 'Quốc',
       style: TextStyle(fontSize: value.fontSize),
     ),
     textDirection: TextDirection.ltr,

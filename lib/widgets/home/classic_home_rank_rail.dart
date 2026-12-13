@@ -150,7 +150,7 @@ class ClassicHomeBlockMore extends StatelessWidget {
   const ClassicHomeBlockMore({
     super.key,
     required this.onTap,
-    this.label = '更多',
+    this.label = 'Thêm',
   });
 
   final VoidCallback onTap;

@@ -138,7 +138,7 @@ class LegadoReaderBridge {
           chapterLoader: (Chapter ch) async {
             final target = byId[ch.itemId];
             if (target == null) {
-              throw StateError('未找到章节链接：${ch.title}');
+              throw StateError('Không tìm thấy liên kết chương: ${ch.title}');
             }
             final loaded = await LegadoBookService.instance.content(
               source,
@@ -146,7 +146,7 @@ class LegadoReaderBridge {
               target,
             );
             if (loaded.rawText.trim().isEmpty) {
-              throw StateError('该章节正文为空（${ch.title}）');
+              throw StateError('Nội dung chương này trống (${ch.title})');
             }
             return loaded.rawText;
           },
@@ -166,7 +166,7 @@ class LegadoReaderBridge {
     if (!context.mounted) return true;
     if (remembered == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('未找到「${item.title}」的 Legado 书源元数据')),
+        SnackBar(content: Text('Không tìm thấy siêu dữ liệu nguồn truyện Legado của 「${item.title}」')),
       );
       return true;
     }
@@ -177,7 +177,7 @@ class LegadoReaderBridge {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '书源「${remembered.sourceName}」已删除，请重新导入该 Legado 书源后再打开。',
+            'Nguồn truyện 「${remembered.sourceName}」 đã bị xóa, vui lòng nhập lại nguồn truyện Legado đó rồi mở lại.',
           ),
         ),
       );

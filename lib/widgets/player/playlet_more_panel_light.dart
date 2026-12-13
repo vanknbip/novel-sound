@@ -165,7 +165,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                             ),
                           ),
                         ),
-                        label: '清晰度',
+                        label: 'Độ phân giải',
                         trailing: qualityLabel,
                         onTap: () {
                           Navigator.pop(context);
@@ -178,7 +178,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-clear',
                         icon: 'more_clear',
-                        label: clearScreen ? '退出清屏' : '清屏播放',
+                        label: clearScreen ? 'Thoát xóa màn hình' : 'Phát ẩn giao diện',
                         onTap: () {
                           onToggleClearScreen!();
                           Navigator.pop(context);
@@ -189,7 +189,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-download',
                         icon: 'more_download',
-                        label: '离线缓存',
+                        label: 'Cache offline',
                         onTap: () {
                           Navigator.pop(context);
                           onOpenOfflineCache!();
@@ -200,7 +200,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-download',
                         icon: 'more_download',
-                        label: '离线缓存',
+                        label: 'Cache offline',
                       ),
                   ]),
                   const SizedBox(height: 10),
@@ -210,7 +210,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-listen',
                         icon: 'more_listen',
-                        label: '听视频',
+                        label: 'Nghe video',
                         onTap: () {
                           Navigator.pop(context);
                           onOpenListenMode!();
@@ -220,7 +220,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                       _SwitchRow(
                         rowKey: 'player-more-light-danmaku',
                         icon: 'more_danmaku',
-                        label: '弹幕',
+                        label: 'Bình luận chạy',
                         toggled: danmakuEnabled,
                         onToggle: onToggleDanmaku!,
                         foreground: _foreground(context),
@@ -231,7 +231,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-danmaku-settings',
                         icon: 'more_danmaku_settings',
-                        label: '弹幕设置',
+                        label: 'Cài đặt bình luận chạy',
                         onTap: () {
                           Navigator.pop(context);
                           onOpenDanmakuSettings!();
@@ -242,7 +242,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-font',
                         icon: 'more_font',
-                        label: '字体大小',
+                        label: 'Kích thước phông chữ',
                         trailing: fontScaleLabel,
                         onTap: () {
                           Navigator.pop(context);
@@ -257,7 +257,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                           size: 22,
                           color: _foreground(context),
                         ),
-                        label: '详细统计信息',
+                        label: 'Thông tin thống kê chi tiết',
                         toggled: statisticsEnabled,
                         onToggle: () {
                           onToggleStatistics!();
@@ -350,7 +350,7 @@ class PlayletMorePanelLight extends StatelessWidget {
     void onTap() {
       // 面板随后就关，提示先挂到根 Overlay 上：换成紧凑胶囊 Toast 后
       // 不再依赖 ScaffoldMessenger 的排队与时长。
-      PlayerToast.show(context, '$label暂未支持');
+      PlayerToast.show(context, '$label tạm thời chưa được hỗ trợ');
       Navigator.pop(context);
     }
 

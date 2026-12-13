@@ -21,7 +21,7 @@ class DesktopChapterSidebar extends StatefulWidget {
     this.inputFillColor,
     this.hoverColor,
     this.eink,
-    this.collapseTooltip = '收起目录',
+    this.collapseTooltip = 'Thu gọn mục lục',
     this.onCollapse,
     this.showBorder = true,
     this.content,
@@ -168,7 +168,7 @@ class _DesktopChapterSidebarState extends State<DesktopChapterSidebar> {
                   child: Row(
                     children: [
                       Text(
-                        '目录',
+                        'Mục lục',
                         style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
@@ -213,7 +213,7 @@ class _DesktopChapterSidebarState extends State<DesktopChapterSidebar> {
                       cursorColor: accent,
                       style: TextStyle(fontSize: 12.5, color: ink),
                       decoration: InputDecoration(
-                        hintText: '搜索目录',
+                        hintText: 'Tìm kiếm mục lục',
                         hintStyle: TextStyle(fontSize: 12.5, color: muted),
                         isDense: true,
                         filled: true,
@@ -234,7 +234,7 @@ class _DesktopChapterSidebarState extends State<DesktopChapterSidebar> {
                         suffixIcon: _query.isEmpty
                             ? null
                             : IconButton(
-                                tooltip: '清空',
+                                tooltip: 'Xóa sạch',
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints.tightFor(
                                   width: 28,
@@ -273,7 +273,7 @@ class _DesktopChapterSidebarState extends State<DesktopChapterSidebar> {
                   child: indices.isEmpty
                       ? Center(
                           child: Text(
-                            '未找到匹配章节',
+                            'Không tìm thấy chương khớp',
                             style: TextStyle(fontSize: 12.5, color: muted),
                           ),
                         )

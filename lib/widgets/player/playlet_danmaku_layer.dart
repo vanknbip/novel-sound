@@ -55,8 +55,8 @@ double _validRate(double rate) =>
 /// 官方弹幕发送长度提示（VideoDanmakuSettingConfig）：
 /// 「弹幕最多输入%d个字」/「弹幕最少输入%d个字」。
 String danmakuLengthError(int length, {required int min, required int max}) {
-  if (length > max) return '弹幕最多输入$max个字';
-  if (length < min) return '弹幕最少输入$min个字';
+  if (length > max) return 'Bình luận chạy tối đa $max ký tự';
+  if (length < min) return 'Bình luận chạy tối thiểu $min ký tự';
   return '';
 }
 

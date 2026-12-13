@@ -17,10 +17,10 @@ class LogExportSnapshot {
       'fqapp-${source.name}-logs-${time.microsecondsSinceEpoch}.txt';
 
   String text({required bool all}) =>
-      'fqapp ${source.label}日志\n'
-      '导出时间：${time.toIso8601String()}\n'
-      '范围：${all ? '当前来源全部可用日志' : '当前筛选结果'}\n'
-      '共 ${entries.length} 条\n\n${formatLogLines(entries)}';
+      'Nhật ký fqapp ${source.label}\n'
+      'Thời gian xuất: ${time.toIso8601String()}\n'
+      'Phạm vi: ${all ? 'Toàn bộ log khả dụng của nguồn hiện tại' : 'Kết quả lọc hiện tại'}\n'
+      'Tổng cộng ${entries.length} mục\n\n${formatLogLines(entries)}';
 }
 
 /// Combined export keeps sources distinct and reports an unavailable core file.
@@ -45,11 +45,11 @@ class CombinedLogExportSnapshot {
   String get fileName => 'fqapp-all-logs-${time.microsecondsSinceEpoch}.txt';
 
   String get text =>
-      'fqapp 应用 + 核心日志\n'
-      '导出时间：${time.toIso8601String()}\n'
-      '范围：应用与核心全部可用日志，不受筛选影响\n'
-      '应用日志：${appEntries.length} 条\n'
-      '核心日志：$coreSummary\n\n'
+      'Nhật ký ứng dụng fqapp + lõi\n'
+      'Thời gian xuất: ${time.toIso8601String()}\n'
+      'Phạm vi: tất cả nhật ký khả dụng của ứng dụng và lõi, không bị ảnh hưởng bởi bộ lọc\n'
+      'Nhật ký ứng dụng: ${appEntries.length} mục\n'
+      'Nhật ký lõi: $coreSummary\n\n'
       '===== 应用日志 =====\n'
       '${formatLogLines(appEntries)}\n\n'
       '===== 核心日志 =====\n'

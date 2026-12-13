@@ -61,7 +61,7 @@ class UgcStoryPage {
 
   factory UgcStoryPage.fromPayload(Map<String, dynamic> payload) {
     final data = _map(payload['data']);
-    if (data.isEmpty) throw const FormatException('短篇短故事响应缺少 data');
+    if (data.isEmpty) throw const FormatException('Phản hồi truyện ngắn thiếu data');
 
     final cellView = _map(data['cell_view']);
     final rawCells = cellView['cell_data'];
@@ -79,7 +79,7 @@ class UgcStoryPage {
     final nextOffset = _nonNegativeInt(data['next_offset']);
     final hasMore = _bool(data['has_more']);
     if (hasMore && nextOffset == null) {
-      throw const FormatException('短篇短故事分页缺少 next_offset');
+      throw const FormatException('Phân trang truyện ngắn thiếu next_offset');
     }
     final session = _string(data['session_id']).trim();
     return UgcStoryPage(
@@ -118,7 +118,7 @@ class UgcStoryDetail {
 
   factory UgcStoryDetail.fromPayload(Map<String, dynamic> payload) {
     final data = _map(payload['data']);
-    if (data.isEmpty) throw const FormatException('短篇详情响应缺少 data');
+    if (data.isEmpty) throw const FormatException('Phản hồi chi tiết truyện ngắn thiếu data');
     final html = _string(data['html_content']);
     final status = _nullableInt(data['status']);
     final privacy = _nullableInt(data['ugc_privacy']);

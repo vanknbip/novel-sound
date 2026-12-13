@@ -43,15 +43,15 @@ class SyncVersion {
         wall is! int ||
         wall < 0 ||
         wall > 8640000000000000) {
-      throw const FormatException('同步记录版本无效');
+      throw const FormatException('Phiên bản bản ghi đồng bộ không hợp lệ');
     }
     final seen = _vector(raw['seen']);
     if ((seen[actor] ?? 0) >= counter) {
-      throw const FormatException('同步记录因果版本无效');
+      throw const FormatException('Phiên bản nhân quả của bản ghi đồng bộ không hợp lệ');
     }
     final value = raw['value'];
     if (value != null && value is! Map) {
-      throw const FormatException('同步记录内容无效');
+      throw const FormatException('Nội dung bản ghi đồng bộ không hợp lệ');
     }
     return SyncVersion(
       actor,
@@ -65,7 +65,7 @@ class SyncVersion {
 
 Map<String, int> _vector(Object? raw) {
   if (raw is! Map || raw.length > 64) {
-    throw const FormatException('同步设备版本无效或设备过多');
+    throw const FormatException('Phiên bản thiết bị đồng bộ không hợp lệ hoặc quá nhiều thiết bị');
   }
   final result = <String, int>{};
   for (final e in raw.entries) {
@@ -74,7 +74,7 @@ Map<String, int> _vector(Object? raw) {
         e.value is! int ||
         (e.value as int) < 0 ||
         (e.value as int) > 9007199254740991) {
-      throw const FormatException('同步设备版本无效');
+      throw const FormatException('Phiên bản thiết bị đồng bộ không hợp lệ');
     }
     result[e.key as String] = e.value as int;
   }
@@ -115,7 +115,7 @@ class SyncDocument {
     if (!syncActorPattern.hasMatch(actor)) throw ArgumentError('actor');
     if ((!vector.containsKey(actor) && vector.length >= 64) ||
         (vector[actor] ?? 0) >= 9007199254740991) {
-      throw const FormatException('同步设备数量或版本超过限制');
+      throw const FormatException('Số lượng hoặc phiên bản thiết bị đồng bộ vượt quá giới hạn');
     }
     final context = Map<String, int>.from(vector);
     final next = (vector[actor] ?? 0) + 1;
@@ -131,14 +131,14 @@ class SyncDocument {
     }
     if (nextVector.length > 64 ||
         {...records.keys, ...other.records.keys}.length > 150000) {
-      throw const FormatException('同步设备或记录数量超过限制');
+      throw const FormatException('Số thiết bị hoặc bản ghi đồng bộ vượt quá giới hạn');
     }
     for (final e in other.records.entries) {
       final all = <String, SyncVersion>{};
       for (final v in [...?records[e.key], ...e.value]) {
         final prior = all[v.dot];
         if (prior != null && syncJson(prior.toJson()) != syncJson(v.toJson())) {
-          throw const FormatException('同一设备版本出现不同内容，请更换设备身份');
+          throw const FormatException('Cùng một phiên bản thiết bị xuất hiện nội dung khác nhau, vui lòng đổi danh tính thiết bị');
         }
         all[v.dot] = v;
       }
@@ -150,7 +150,7 @@ class SyncDocument {
               .toList()
             ..sort((a, b) => a.dot.compareTo(b.dot));
       if (frontier.length > 64) {
-        throw const FormatException('同步记录并发版本过多');
+        throw const FormatException('Quá nhiều phiên bản đồng thời của bản ghi đồng bộ');
       }
       nextRecords[e.key] = frontier;
     }
@@ -174,7 +174,7 @@ class SyncDocument {
     final vector = _vector(raw['vector']);
     final records = raw['records'];
     if (records is! Map || records.length > 150000) {
-      throw const FormatException('同步记录数量无效');
+      throw const FormatException('Số lượng bản ghi đồng bộ không hợp lệ');
     }
     final result = <String, List<SyncVersion>>{};
     for (final e in records.entries) {
@@ -183,7 +183,7 @@ class SyncDocument {
           e.value is! List ||
           (e.value as List).isEmpty ||
           (e.value as List).length > 64) {
-        throw const FormatException('同步记录格式无效');
+        throw const FormatException('Định dạng bản ghi đồng bộ không hợp lệ');
       }
       final values = (e.value as List)
           .map((v) => SyncVersion.fromJson(Map<String, dynamic>.from(v as Map)))
@@ -191,13 +191,13 @@ class SyncDocument {
       for (final v in values) {
         if ((vector[v.actor] ?? 0) < v.counter ||
             v.seen.entries.any((e) => (vector[e.key] ?? 0) < e.value)) {
-          throw const FormatException('同步记录缺少因果上下文');
+          throw const FormatException('Bản ghi đồng bộ thiếu ngữ cảnh nhân quả');
         }
       }
       final dots = values.map((v) => v.dot).toSet();
       if (dots.length != values.length ||
           values.any((v) => values.any((candidate) => candidate.observes(v)))) {
-        throw const FormatException('同步记录因果前沿无效');
+        throw const FormatException('Biên nhân quả của bản ghi đồng bộ không hợp lệ');
       }
       result[e.key as String] = values;
     }
@@ -226,18 +226,18 @@ class SyncSlot {
       }),
     );
     if (bytes.length > syncMaxBytes) {
-      throw const FormatException('同步快照超过32MB，已保留本地记录');
+      throw const FormatException('Ảnh chụp đồng bộ vượt quá 32MB, đã giữ lại bản ghi cục bộ');
     }
     return Uint8List.fromList(bytes);
   }
 
   factory SyncSlot.decode(Uint8List bytes, String filename) {
-    if (bytes.length > syncMaxBytes) throw const FormatException('同步文件过大');
+    if (bytes.length > syncMaxBytes) throw const FormatException('Tệp đồng bộ quá lớn');
     final outer = jsonDecode(utf8.decode(bytes)) as Map;
     final body = Map<String, dynamic>.from(outer['body'] as Map);
     if (sha256.convert(utf8.encode(syncJson(body))).toString() !=
         outer['sha256']) {
-      throw const FormatException('同步文件校验失败，可能尚未写完');
+      throw const FormatException('Kiểm tra tệp đồng bộ thất bại, có thể chưa ghi xong');
     }
     final device = body['device'], sequence = body['sequence'];
     if (body['format'] != 'fqapp.multi-device-sync' ||
@@ -247,7 +247,7 @@ class SyncSlot {
         sequence is! int ||
         sequence < 1 ||
         sequence > 9007199254740991) {
-      throw const FormatException('同步文件格式不兼容');
+      throw const FormatException('Định dạng tệp đồng bộ không tương thích');
     }
     final slot = SyncSlot(
       device,

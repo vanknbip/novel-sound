@@ -22,7 +22,7 @@ Future<void> showReaderContentSettingsSheet({
   await showReaderMenuSheet(
     context: context,
     preset: preset,
-    title: '内容设置',
+    title: 'Cài đặt nội dung',
     builder: (_) => _ReaderContentEditor(
       bookId: bookId,
       onChanged: onChanged,
@@ -72,7 +72,7 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
     final result = await showDialog<int>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('ARGB颜色'),
+        title: const Text('Màu ARGB'),
         content: TextField(
           controller: controller,
           decoration: const InputDecoration(hintText: 'ff888888'),
@@ -80,14 +80,14 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(
               context,
               int.tryParse(controller.text.replaceFirst('#', ''), radix: 16),
             ),
-            child: const Text('确定'),
+            child: const Text('Xác nhận'),
           ),
         ],
       ),
@@ -109,29 +109,29 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
             error!,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-        const ReaderSettingsSectionHeader(title: '所有书籍'),
+        const ReaderSettingsSectionHeader(title: 'Tất cả sách'),
         ReaderPanelDropdown<int>(
-          label: '简繁转换',
+          label: 'Chuyển đổi giản thể/phồn thể',
           value: global.integer('chineseConverterType'),
           items: const [
-            DropdownMenuItem(value: 0, child: Text('不转换')),
-            DropdownMenuItem(value: 1, child: Text('繁体转简体')),
-            DropdownMenuItem(value: 2, child: Text('简体转繁体')),
+            DropdownMenuItem(value: 0, child: Text('Không chuyển đổi')),
+            DropdownMenuItem(value: 1, child: Text('Chuyển phồn thể sang giản thể')),
+            DropdownMenuItem(value: 2, child: Text('Chuyển giản thể sang phồn thể')),
           ],
           onChanged: (v) => change(
             () => ReaderContentConfig.saveGlobal({'chineseConverterType': v}),
           ),
         ),
         ListTile(
-          title: const Text('替换规则'),
+          title: const Text('Quy tắc thay thế'),
           trailing: const Icon(Icons.chevron_right),
           onTap: widget.onReplacement,
         ),
-        const ReaderSettingsSectionHeader(title: '当前书籍'),
+        const ReaderSettingsSectionHeader(title: 'Sách hiện tại'),
         for (final entry in {
-          'useReplaceRule': '启用替换规则',
-          'removeSameTitle': '移除重复章节标题',
-          'reSegment': '重新分段',
+          'useReplaceRule': 'Bật quy tắc thay thế',
+          'removeSameTitle': 'Gỡ tiêu đề chương trùng lặp',
+          'reSegment': 'Phân đoạn lại',
         }.entries)
           SwitchListTile(
             title: Text(entry.value),
@@ -139,9 +139,19 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
             onChanged: (v) =>
                 change(() => store.updateBook(widget.bookId, {entry.key: v})),
           ),
-        const ReaderSettingsSectionHeader(title: '段评图标'),
+        SwitchListTile(
+          title: const Text('Dịch Việt'),
+          subtitle: const Text(
+            'Dịch chương tiếng Trung sang tiếng Việt. Cần mạng ở lần dịch '
+            'đầu tiên, sau đó đọc offline từ cache.',
+          ),
+          value: book.flag('translateVi'),
+          onChanged: (v) =>
+              change(() => store.updateBook(widget.bookId, {'translateVi': v})),
+        ),
+        const ReaderSettingsSectionHeader(title: 'Biểu tượng bình luận đoạn'),
         ListTile(
-          title: const Text('图标大小'),
+          title: const Text('Kích thước biểu tượng'),
           subtitle: Slider(
             value: global.number('paragraphCommentIcon.size', 16).clamp(8, 48),
             min: 8,
@@ -159,7 +169,7 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
           ),
         ),
         SwitchListTile(
-          title: const Text('图标跟随正文颜色'),
+          title: const Text('Biểu tượng theo màu nội dung'),
           value: global.flag('paragraphCommentIcon.followTextColor', true),
           onChanged: (v) => change(
             () => ReaderContentConfig.saveGlobal({
@@ -168,24 +178,24 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
           ),
         ),
         ListTile(
-          title: const Text('日间图标颜色'),
+          title: const Text('Màu biểu tượng ban ngày'),
           onTap: () => color('paragraphCommentIcon.dayColor'),
         ),
         ListTile(
-          title: const Text('夜间图标颜色'),
+          title: const Text('Màu biểu tượng ban đêm'),
           onTap: () => color('paragraphCommentIcon.nightColor'),
         ),
         if (widget.epub) ...[
-          const ReaderSettingsSectionHeader(title: 'EPUB 原书排版'),
+          const ReaderSettingsSectionHeader(title: 'Trình bày nguyên bản EPUB'),
           for (final entry in {
-            'publisher': '原书排版优先',
-            'font': '字体',
-            'size': '字号',
-            'color': '颜色',
-            'decoration': '背景与装饰',
-            'paragraph': '段落样式',
-            'title': '标题样式',
-            'initial': '首字效果',
+            'publisher': 'Ưu tiên dàn trang sách gốc',
+            'font': 'Phông chữ',
+            'size': 'Cỡ chữ',
+            'color': 'Màu sắc',
+            'decoration': 'Nền và trang trí',
+            'paragraph': 'Kiểu đoạn văn',
+            'title': 'Kiểu tiêu đề',
+            'initial': 'Hiệu ứng chữ đầu',
           }.entries)
             SwitchListTile(
               title: Text(entry.value),
@@ -200,7 +210,7 @@ class _ReaderContentEditorState extends State<_ReaderContentEditor> {
               await ReaderEpubLayoutPreferences.reset(widget.bookId);
               layout = const ReaderConfigValues();
             }),
-            child: const Text('恢复本书EPUB默认'),
+            child: const Text('Khôi phục mặc định EPUB của cuốn này'),
           ),
         ],
       ],

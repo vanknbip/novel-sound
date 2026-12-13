@@ -127,7 +127,7 @@ class _AuthorPageState extends State<AuthorPage> {
       setState(() {
         _profile = profile;
         _loading = false;
-        _error = profile.isEmpty ? '作者信息不可用' : null;
+        _error = profile.isEmpty ? 'Thông tin tác giả không khả dụng' : null;
       });
     } catch (error) {
       if (!mounted || generation != _generation) return;
@@ -149,7 +149,7 @@ class _AuthorPageState extends State<AuthorPage> {
       return _buildClassicPage(context, HomePalette.of(context));
     }
     return ArchiveFeaturePage(
-      title: '作者作品',
+      title: 'Tác phẩm của tác giả',
       code: 'AUTHOR / WORKS',
       child: Builder(builder: _body),
     );
@@ -176,11 +176,11 @@ class _AuthorPageState extends State<AuthorPage> {
               width: double.infinity,
               child: LoadingSkeleton(
                 layout: SkeletonLayout.detail,
-                label: '正在加载作者',
+                label: 'Đang tải tác giả',
               ),
             ),
             SizedBox(height: 18),
-            AppText('正在加载作者信息'),
+            AppText('Đang tải thông tin tác giả'),
           ],
         ),
       );
@@ -192,7 +192,7 @@ class _AuthorPageState extends State<AuthorPage> {
         padding: padding,
         child: ContentNotice(
           icon: CupertinoIcons.person_crop_circle,
-          title: '作者信息不可用',
+          title: 'Thông tin tác giả không khả dụng',
           message: error,
           secondaryAction: GlassTextButton(
             key: const Key('author_retry'),
@@ -224,7 +224,7 @@ class _AuthorPageState extends State<AuthorPage> {
               child: ContentNotice(
                 key: const Key('author_empty'),
                 icon: CupertinoIcons.book,
-                title: '暂无可展示的作品',
+                title: 'Chưa có tác phẩm để hiển thị',
               ),
             ),
           )
@@ -235,9 +235,9 @@ class _AuthorPageState extends State<AuthorPage> {
               child: KeyedSubtree(
                 key: contentAnchorKey('works'),
                 child: ArchiveSection(
-                  title: '全部作品',
+                  title: 'Tất cả tác phẩm',
                   code: '02 / ARCHIVE INDEX',
-                  subtitle: '${works.length} 部作品',
+                  subtitle: '${works.length} tác phẩm',
                 ),
               ),
             ),
@@ -267,7 +267,7 @@ class _AuthorPageState extends State<AuthorPage> {
       if (profile.followerLabel.isNotEmpty) profile.followerLabel,
       if (profile.workCountLabel.isNotEmpty) profile.workCountLabel,
       if (profile.works.isNotEmpty && profile.workCount == 0)
-        '${profile.works.length} 部作品',
+        '${profile.works.length} tác phẩm',
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

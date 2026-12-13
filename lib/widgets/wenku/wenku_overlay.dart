@@ -765,7 +765,7 @@ class _GlassOverlayRoute<T> extends PopupRoute<T>
   }
 
   @override
-  String get barrierLabel => '关闭弹层';
+  String get barrierLabel => 'Đóng lớp phủ';
 
   @override
   Widget buildPage(
@@ -1374,7 +1374,7 @@ Future<bool> confirmArchiveAction(
                     GlassTextButton(
                       key: cancelKey,
                       onPressed: () => Navigator.pop(sheet, false),
-                      child: const AppText('取消'),
+                      child: const AppText('Hủy'),
                     ),
                   ],
                 ),
@@ -1424,7 +1424,7 @@ class _ClassicConfirmBody extends StatelessWidget {
               TextButton(
                 key: cancelKey,
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('取消'),
+                child: const Text('Hủy'),
               ),
               const SizedBox(width: 4),
               TextButton(

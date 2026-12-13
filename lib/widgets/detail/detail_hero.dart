@@ -157,7 +157,7 @@ class DetailHero extends StatelessWidget {
     final rank = detail?.rankLabel ?? '';
     final latest = lastChapterTitle?.trim() ?? '';
     final updating = detail?.creationStatus == 1 && latest.isNotEmpty
-        ? '更新至 $latest'
+        ? 'Cập nhật đến $latest'
         : '';
     final tags = detail?.tags ?? const <String>[];
 
@@ -283,7 +283,7 @@ class DetailHero extends StatelessWidget {
     if (words.isNotEmpty) {
       result.add((
         value: words,
-        label: status.isEmpty ? '字数' : status,
+        label: status.isEmpty ? 'Số chữ' : status,
         starred: false,
       ));
     } else if (status.isNotEmpty) {
@@ -307,7 +307,7 @@ class DetailHero extends StatelessWidget {
     final rank = detail?.rankLabel ?? '';
     final latest = lastChapterTitle?.trim() ?? '';
     final updating = detail?.creationStatus == 1 && latest.isNotEmpty
-        ? '更新至 $latest'
+        ? 'Cập nhật đến $latest'
         : '';
     final tags = detail?.tags ?? const <String>[];
     return [
@@ -540,7 +540,7 @@ class _MetaLine extends StatelessWidget {
       if (name.isNotEmpty)
         canOpen
             ? HomePressable(
-                semanticLabel: '查看 $name 的主页',
+                semanticLabel: 'Xem trang chủ của $name',
                 onTap: onOpenAuthor!,
                 borderRadius: BorderRadius.circular(4),
                 // 点按必须由 CopyableText 自己接：选区区比这里的按钮更深，

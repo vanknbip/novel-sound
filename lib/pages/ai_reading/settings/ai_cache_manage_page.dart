@@ -67,7 +67,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     try {
       await _controller.init();
       if (!_controller.store.isAvailable) {
-        throw StateError(_controller.store.status ?? 'AI 数据暂不可用');
+        throw StateError(_controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng');
       }
       final formal = await _controller.store.allFormal();
       final grouped = <String, List<AiFormalCacheEntry>>{};
@@ -111,7 +111,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '读取 AI 缓存失败：$error';
+        _error = 'Đọc cache AI thất bại: $error';
       });
     }
   }
@@ -134,7 +134,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     } catch (_) {
       // Same as above: fall back to a stable short id.
     }
-    return '书籍 ${bookId.length > 10 ? bookId.substring(0, 10) : bookId}';
+    return 'Sách ${bookId.length > 10 ? bookId.substring(0, 10) : bookId}';
   }
 
   void _toggleSelection(String bookId) {
@@ -173,9 +173,9 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     if (_busy || _selected.isEmpty) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '清理 ${_selected.length} 本书的校对缓存？',
-      message: '只删除正式校对结果和章节状态；反馈、保护、提示词和用量账本不受影响。',
-      confirmLabel: '清理',
+      title: 'Dọn cache hiệu đính của ${_selected.length} cuốn?',
+      message: 'Chỉ xóa kết quả hiệu đính chính thức và trạng thái chương; phản hồi, bảo vệ, prompt và sổ ghi mức sử dụng không bị ảnh hưởng.',
+      confirmLabel: 'Dọn dẹp',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -188,9 +188,9 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
         _selecting = false;
       });
       await _load();
-      if (mounted) aiShowSnack(context, '已清理选中书籍的校对缓存');
+      if (mounted) aiShowSnack(context, 'Đã dọn bộ nhớ đệm hiệu đính của sách đã chọn');
     } catch (error) {
-      if (mounted) aiShowSnack(context, '清理失败：$error');
+      if (mounted) aiShowSnack(context, 'Dọn dẹp thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -200,9 +200,9 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     if (_busy) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '清空全部 AI 缓存？',
-      message: '只删除已保存的正式校对结果，反馈、保护、提示词和用量账本不受影响。',
-      confirmLabel: '清空',
+      title: 'Xóa sạch toàn bộ cache AI?',
+      message: 'Chỉ xóa kết quả hiệu đính chính thức đã lưu, phản hồi, bảo vệ, prompt và sổ ghi mức sử dụng không bị ảnh hưởng.',
+      confirmLabel: 'Xóa sạch',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -210,9 +210,9 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     try {
       await _controller.clearFormalCache();
       await _load();
-      if (mounted) aiShowSnack(context, 'AI 缓存已清空');
+      if (mounted) aiShowSnack(context, 'Cache AI đã được xóa sạch');
     } catch (error) {
-      if (mounted) aiShowSnack(context, '清空失败：$error');
+      if (mounted) aiShowSnack(context, 'Xóa sạch thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -223,7 +223,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     final palette = HomePalette.of(context);
     final canSelect = !_loading && _books.isNotEmpty;
     return SettingsScaffold(
-      title: _selecting ? '已选 ${_selected.length} 本' : 'AI 校对缓存',
+      title: _selecting ? '已选 ${_selected.length} 本' : 'Cache hiệu đính AI',
       actions: [
         if (canSelect)
           TextButton(
@@ -233,15 +233,15 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
                     _selecting = !_selecting;
                     if (!_selecting) _selected.clear();
                   }),
-            child: Text(_selecting ? '取消' : '批量'),
+            child: Text(_selecting ? 'Hủy' : 'Hàng loạt'),
           ),
         if (canSelect && !_selecting)
           PopupMenuButton<String>(
-            tooltip: '更多',
+            tooltip: 'Thêm',
             icon: Icon(LucideIcons.ellipsis_vertical, color: palette.ink),
             onSelected: (_) => unawaited(_clearAll()),
             itemBuilder: (_) => const [
-              PopupMenuItem(value: 'all', child: Text('清空全部 AI 缓存')),
+              PopupMenuItem(value: 'all', child: Text('Xóa sạch toàn bộ cache AI')),
             ],
           ),
       ],
@@ -255,14 +255,14 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
                   children: [
                     TextButton(
                       onPressed: _busy ? null : _toggleSelectAll,
-                      child: Text(_allSelected ? '取消全选' : '全选'),
+                      child: Text(_allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'),
                     ),
                     const Spacer(),
                     TextButton(
                       onPressed: _selected.isEmpty || _busy
                           ? null
                           : _clearSelected,
-                      child: const Text('清理选中'),
+                      child: const Text('Dọn mục đã chọn'),
                     ),
                   ],
                 ),
@@ -278,7 +278,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     if (_error case final error?) {
       return HomeStateView(
         icon: LucideIcons.triangle_alert,
-        title: '读取失败',
+        title: 'Đọc thất bại',
         message: error,
         actionLabel: '重试',
         onAction: () => unawaited(_load()),
@@ -287,8 +287,8 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     if (_books.isEmpty) {
       return const HomeStateView(
         icon: LucideIcons.inbox,
-        title: '暂无校对缓存',
-        message: '校对过的章节会显示在这里，可以按书或按章清理。',
+        title: 'Chưa có cache hiệu đính',
+        message: 'Các chương đã hiệu đính sẽ hiển thị tại đây, có thể dọn dẹp theo sách hoặc theo chương.',
       );
     }
     final entries = _books.fold(0, (sum, book) => sum + book.entryCount);
@@ -300,8 +300,8 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
             SettingsRow(
               icon: LucideIcons.inbox,
               iconTile: true,
-              title: '已缓存 ${_books.length} 本书',
-              subtitle: '共 $entries 条校对结果 · 点击进入可按章清理',
+              title: 'Đã lưu đệm ${_books.length} cuốn sách',
+              subtitle: 'Tổng cộng $entries kết quả hiệu đính · nhấn để vào và dọn dẹp theo chương',
             ),
           ],
         ),
@@ -314,7 +314,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
                 icon: LucideIcons.book_open,
                 iconTile: true,
                 title: book.title,
-                subtitle: '${book.chapterCount} 章有缓存 · ${book.entryCount} 条结果',
+                subtitle: '${book.chapterCount} chương có cache · ${book.entryCount} kết quả',
                 onTap: () => unawaited(_openBook(book)),
                 trailing: _selecting
                     ? Checkbox(
@@ -404,7 +404,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     try {
       await _controller.init();
       if (!_controller.store.isAvailable) {
-        throw StateError(_controller.store.status ?? 'AI 数据暂不可用');
+        throw StateError(_controller.store.status ?? 'Dữ liệu AI tạm thời không khả dụng');
       }
       final formal = await _controller.store.allFormal();
       final entries = {
@@ -480,7 +480,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '读取 AI 缓存失败：$error';
+        _error = 'Đọc cache AI thất bại: $error';
       });
     }
   }
@@ -495,7 +495,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     final index = order[status.chapterId];
     if (index != null) return '第${index + 1}章';
     final id = status.chapterId;
-    return '章节 ${id.length > 12 ? id.substring(0, 12) : id}';
+    return 'Chương ${id.length > 12 ? id.substring(0, 12) : id}';
   }
 
   void _toggleSelection(String chapterId) {
@@ -534,11 +534,11 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
         .length;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '清理 ${selected.length} 章的校对缓存？',
+      title: 'Dọn cache hiệu đính của ${selected.length} chương?',
       message: shared > selected.length
-          ? '同正文哈希的章节共享一条缓存，本次会一起失效（共 $shared 章）。反馈、保护、提示词和用量账本不受影响。'
-          : '只删除正式校对结果和章节状态；反馈、保护、提示词和用量账本不受影响。',
-      confirmLabel: '清理',
+          ? 'Các chương có cùng hash nội dung dùng chung một cache, lần này sẽ cùng mất hiệu lực (tổng $shared chương). Phản hồi, bảo vệ, prompt và sổ ghi mức sử dụng không bị ảnh hưởng.'
+          : 'Chỉ xóa kết quả hiệu đính chính thức và trạng thái chương; phản hồi, bảo vệ, prompt và sổ ghi mức sử dụng không bị ảnh hưởng.',
+      confirmLabel: 'Dọn dẹp',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -551,9 +551,9 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
         _selecting = false;
       });
       await _load();
-      if (mounted) aiShowSnack(context, '已清理选中章节的校对缓存');
+      if (mounted) aiShowSnack(context, 'Đã dọn bộ nhớ đệm hiệu đính của chương đã chọn');
     } catch (error) {
-      if (mounted) aiShowSnack(context, '清理失败：$error');
+      if (mounted) aiShowSnack(context, 'Dọn dẹp thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -563,9 +563,9 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     if (_busy) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '清理《${widget.bookTitle}》的全部校对缓存？',
-      message: '只删除正式校对结果和章节状态；反馈、保护、提示词和用量账本不受影响。',
-      confirmLabel: '清理',
+      title: 'Dọn toàn bộ cache hiệu đính của “${widget.bookTitle}”?',
+      message: 'Chỉ xóa kết quả hiệu đính chính thức và trạng thái chương; phản hồi, bảo vệ, prompt và sổ ghi mức sử dụng không bị ảnh hưởng.',
+      confirmLabel: 'Dọn dẹp',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -575,7 +575,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
       if (!mounted) return;
       Navigator.of(context).pop(true);
     } catch (error) {
-      if (mounted) aiShowSnack(context, '清理失败：$error');
+      if (mounted) aiShowSnack(context, 'Dọn dẹp thất bại: $error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -586,7 +586,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     final palette = HomePalette.of(context);
     final canSelect = !_loading && _chapters.isNotEmpty;
     return SettingsScaffold(
-      title: _selecting ? '已选 ${_selected.length} 章' : '本书校对缓存',
+      title: _selecting ? '已选 ${_selected.length} 章' : 'Cache hiệu đính của cuốn này',
       actions: [
         if (canSelect)
           TextButton(
@@ -596,16 +596,16 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
                     _selecting = !_selecting;
                     if (!_selecting) _selected.clear();
                   }),
-            child: Text(_selecting ? '取消' : '批量'),
+            child: Text(_selecting ? 'Hủy' : 'Hàng loạt'),
           ),
         if (!_selecting && !_loading)
           PopupMenuButton<String>(
-            tooltip: '更多',
+            tooltip: 'Thêm',
             icon: Icon(LucideIcons.ellipsis_vertical, color: palette.ink),
             enabled: !_busy,
             onSelected: (_) => unawaited(_clearBook()),
             itemBuilder: (_) => const [
-              PopupMenuItem(value: 'book', child: Text('清空本书缓存')),
+              PopupMenuItem(value: 'book', child: Text('Xóa sạch cache của cuốn này')),
             ],
           ),
       ],
@@ -619,14 +619,14 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
                   children: [
                     TextButton(
                       onPressed: _busy ? null : _toggleSelectAll,
-                      child: Text(_allSelected ? '取消全选' : '全选'),
+                      child: Text(_allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'),
                     ),
                     const Spacer(),
                     TextButton(
                       onPressed: _selected.isEmpty || _busy
                           ? null
                           : _clearSelected,
-                      child: const Text('清理选中'),
+                      child: const Text('Dọn mục đã chọn'),
                     ),
                   ],
                 ),
@@ -642,7 +642,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     if (_error case final error?) {
       return HomeStateView(
         icon: LucideIcons.triangle_alert,
-        title: '读取失败',
+        title: 'Đọc thất bại',
         message: error,
         actionLabel: '重试',
         onAction: () => unawaited(_load()),
@@ -651,10 +651,10 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     if (_chapters.isEmpty) {
       return HomeStateView(
         icon: LucideIcons.inbox,
-        title: '本书暂无校对缓存',
+        title: 'Cuốn này hiện không có cache hiệu đính',
         message: _unlinked > 0
-            ? '有 $_unlinked 条缓存无法关联到章节，可用右上角清空本书缓存。'
-            : '校对完成的章节会显示在这里。',
+            ? 'Có $_unlinked mục cache không thể liên kết đến chương, có thể dùng nút ở góc trên bên phải xóa cache cuốn sách này.'
+            : 'Các chương đã hiệu đính xong sẽ hiển thị tại đây.',
       );
     }
     return ListView(
@@ -667,8 +667,8 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
               iconTile: true,
               title: widget.bookTitle,
               subtitle:
-                  '${_chapters.length} 章有缓存'
-                  '${_unlinked > 0 ? ' · 另有 $_unlinked 条未关联章节' : ''}',
+                  '${_chapters.length} chương có cache'
+                  '${_unlinked > 0 ? ' · còn $_unlinked mục chưa liên kết chương' : ''}',
             ),
           ],
         ),
@@ -703,9 +703,9 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
 
   String _chapterSubtitle(_AiCacheChapter chapter) {
     final state = chapter.status.state == AiChapterCheckState.failed
-        ? '上次校对失败，缓存仍在'
-        : '已校验';
-    final edits = '${chapter.edits} 处修改';
+        ? 'Hiệu đính lần trước thất bại, cache vẫn còn'
+        : 'Đã kiểm tra';
+    final edits = '${chapter.edits} chỗ sửa';
     final shared = chapter.sharedChapters > 1
         ? ' · 同正文 ${chapter.sharedChapters} 章共享'
         : '';

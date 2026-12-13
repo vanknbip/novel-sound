@@ -193,7 +193,7 @@ class ClassicHotSearchBoard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const HomeSectionHeader(title: '热搜榜'),
+        const HomeSectionHeader(title: 'Bảng tìm kiếm thịnh hành'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: homeGutter),
           child: Column(
@@ -226,7 +226,7 @@ class _HotRow extends StatelessWidget {
     final top = rank <= 3;
     return HomePressable(
       key: ValueKey('search_hot_${entry.title}'),
-      semanticLabel: '搜索 ${entry.title}',
+      semanticLabel: 'Tìm kiếm ${entry.title}',
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
       child: SizedBox(
@@ -362,7 +362,7 @@ class ClassicSearchDiscoveryView extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        '搜索历史',
+                        'Lịch sử tìm kiếm',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -380,7 +380,7 @@ class ClassicSearchDiscoveryView extends StatelessWidget {
                               vertical: 4,
                             ),
                             child: Text(
-                              '清空',
+                              'Xóa sạch',
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w500,
@@ -437,7 +437,7 @@ class ClassicSearchDiscoveryView extends StatelessWidget {
     final top = desired.clamp(0.0, math.max(0.0, headerHeight - 44));
     return Stack(
       children: [
-        const HomeSectionHeader(title: '搜索历史'),
+        const HomeSectionHeader(title: 'Lịch sử tìm kiếm'),
         if (history.isNotEmpty)
           Positioned(
             right: homeGutter - 4,
@@ -452,7 +452,7 @@ class ClassicSearchDiscoveryView extends StatelessWidget {
                 foregroundColor: palette.muted,
               ),
               child: const Text(
-                '清空',
+                'Xóa sạch',
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w500,
@@ -482,8 +482,8 @@ class ClassicSearchDiscoveryView extends StatelessWidget {
         ),
       );
     }
-    if (history.isEmpty) return _message(context, '暂无搜索历史');
-    if (visible.isEmpty) return _message(context, '没有匹配的搜索记录');
+    if (history.isEmpty) return _message(context, 'Chưa có lịch sử tìm kiếm');
+    if (visible.isEmpty) return _message(context, 'Không có lịch sử tìm kiếm nào khớp');
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -538,7 +538,7 @@ class ClassicSearchDiscoveryView extends StatelessWidget {
             width: 32,
             height: 32,
             child: Tooltip(
-              message: '删除 $query',
+              message: 'Xóa $query',
               child: InkWell(
                 onTap: () => onRemoveHistory(query),
                 customBorder: const CircleBorder(),

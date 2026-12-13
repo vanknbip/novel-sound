@@ -90,7 +90,7 @@ class TxtTocRuleStore extends ChangeNotifier {
     final next = (_writes ?? Future<void>.value()).then((_) async {
       await load();
       if (immutable.length > maxRules) {
-        throw const FormatException('最多保存 $maxRules 条 TXT 目录规则');
+        throw const FormatException('Lưu tối đa $maxRules quy tắc mục lục TXT');
       }
       final ids = <String>{};
       for (final rule in immutable) {
@@ -107,7 +107,7 @@ class TxtTocRuleStore extends ChangeNotifier {
           'rules': [for (final r in immutable) r.toJson()],
         }),
       );
-      if (!ok) throw StateError('TXT 目录规则保存失败');
+      if (!ok) throw StateError('Lưu quy tắc mục lục TXT thất bại');
       _rules = immutable;
       _defaultRuleId = nextDefault;
       notifyListeners();
@@ -146,7 +146,7 @@ class TxtTocRuleStore extends ChangeNotifier {
       }
     }
     if (valid.isEmpty) {
-      throw const FormatException('没有可导入的有效目录规则');
+      throw const FormatException('Không có quy tắc mục lục hợp lệ nào để nhập');
     }
     final merged = [..._rules];
     final byId = <String, int>{

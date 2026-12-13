@@ -10,9 +10,9 @@ import '../../../widgets/home/home_design.dart';
 import 'ai_sandbox_request_page.dart';
 import 'ai_sandbox_style.dart';
 
-const aiSandboxSample = '他以经在门口等了半个小时。\n“我踏马真是服了。”他叹了口气。\n他拿出手机，打开*****给朋友发消息。';
+const aiSandboxSample = 'Anh ấy đả đợi ở cửa nửa tiếng.\n“Đệt, tôi thật sự chịu thua luôn.” Anh ấy thở dài.\nAnh ấy lấy điện thoại ra, mở ***** gửi tin nhắn cho bạn.';
 const aiSandboxExampleResponse =
-    '{"edits":[{"original":"以经","replacement":"已经","category":"错别字","reason":"“已经”表示动作完成或时间经过。"}]}';
+    '{"edits":[{"original":"đả","replacement":"đã","category":"Lỗi chính tả","reason":"“đã” diễn tả hành động đã hoàn thành hoặc thời gian đã trôi qua."}]}';
 
 ChapterContent aiSandboxContent(String text) => ChapterContent(
   blocks: [
@@ -91,7 +91,7 @@ class AiSandboxLayout extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              '测试结果将在这里显示',
+                              'Kết quả kiểm tra sẽ hiển thị tại đây',
                               style: TextStyle(
                                 fontSize: 14,
                                 color: HomePalette.of(context).muted,
@@ -188,7 +188,7 @@ class AiSandboxProviderSummary extends StatelessWidget {
           TextButton(
             onPressed: onViewRequest,
             style: AiSandboxStyle(context).textButton(),
-            child: const Text('查看请求'),
+            child: const Text('Xem yêu cầu'),
           ),
         ],
       ),
@@ -297,7 +297,7 @@ class AiSandboxRestoreOption extends StatelessWidget {
     final style = AiSandboxStyle(context);
     final muted = style.palette.muted;
     return Semantics(
-      label: '去屏蔽词',
+      label: 'Đến từ bị chặn',
       onTap: onChanged == null ? null : () => onChanged!(!value),
       toggled: value,
       enabled: onChanged != null,
@@ -311,7 +311,7 @@ class AiSandboxRestoreOption extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '去屏蔽词',
+                    'Đến từ bị chặn',
                     style: TextStyle(fontSize: 14, color: style.palette.ink),
                   ),
                 ),
@@ -422,13 +422,13 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
   }
 
   String _usage(AiUsage usage) {
-    if (!usage.hasAnyKnown) return 'Token 用量未知';
+    if (!usage.hasAnyKnown) return 'Lượng dùng Token không rõ';
     if (usage.status == AiUsageStatus.known) {
       return '${usage.knownTokenSum} tokens';
     }
-    return '部分 Token 用量：输入 ${usage.promptTokens ?? '未知'} / 输出 ${usage.completionTokens ?? '未知'}'
-        '${usage.cachedTokens == null ? '' : ' / 缓存 ${usage.cachedTokens}'}'
-        '${usage.reasoningTokens == null ? '' : ' / 思考 ${usage.reasoningTokens}'}';
+    return 'Mức sử dụng Token một phần: đầu vào ${usage.promptTokens ?? 'Không rõ'} / đầu ra ${usage.completionTokens ?? 'Không rõ'}'
+        '${usage.cachedTokens == null ? '' : ' / cache ${usage.cachedTokens}'}'
+        '${usage.reasoningTokens == null ? '' : ' / suy luận ${usage.reasoningTokens}'}';
   }
 
   Widget _error(
@@ -529,7 +529,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
         result.raw != null &&
         (result.request != null || widget.onValidate != null);
     final labels = valid
-        ? ['正文预览', '修改详情', if (showRawTab) '原始 JSON']
+        ? ['Xem trước nội dung', 'Chi tiết chỉnh sửa', if (showRawTab) 'JSON gốc']
         : <String>[];
     final muted = TextStyle(fontSize: 12, height: 1.5, color: palette.muted);
     return Column(
@@ -543,7 +543,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
             spacing: 8,
             runSpacing: 4,
             children: [
-              if (widget.previous) Text('上次结果', style: muted),
+              if (widget.previous) Text('Kết quả lần trước', style: muted),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -585,7 +585,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
               spacing: 16,
               runSpacing: 4,
               children: [
-                if (valid) Text('${validation!.spans.length} 处修改'),
+                if (valid) Text('${validation!.spans.length} chỗ sửa'),
                 if (result.requests != null) Text('${result.requests} 次请求'),
                 if (result.usage != null) Text(_usage(result.usage!)),
               ],
@@ -607,7 +607,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
                 if (issue.path != null) issue.path!,
                 if (issue.editIndex != null) '第 ${issue.editIndex! + 1} 条修改',
                 if (issue.editIndices.isNotEmpty)
-                  '修改 ${issue.editIndices.map((i) => i + 1).join('、')}',
+                  'Chỉnh sửa ${issue.editIndices.map((i) => i + 1).join('、')}',
                 if (issue.start != null)
                   '位置 ${issue.start! + 1}${issue.end == null ? '' : '–${issue.end}'}',
                 if (issue.detailKey != null) issue.detailKey!,
@@ -646,7 +646,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
           _preview(context, result)
         else if (validation!.spans.isEmpty)
           Text(
-            '没有修改。',
+            'Không có thay đổi.',
             style: TextStyle(fontSize: 14, height: 1.7, color: palette.muted),
           )
         else
@@ -669,12 +669,12 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
                     style: muted,
                   ),
                   const SizedBox(height: 8),
-                  _pair(context, '原文', span.original, old: true),
+                  _pair(context, 'Văn bản gốc', span.original, old: true),
                   const SizedBox(height: 6),
                   _pair(
                     context,
-                    '修改',
-                    span.isDeletion ? '删除' : span.replacement,
+                    'Chỉnh sửa',
+                    span.isDeletion ? 'Xóa' : span.replacement,
                   ),
                   const SizedBox(height: 9),
                   SelectableText(
@@ -696,7 +696,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
             child: TextButton(
               onPressed: widget.onValidate,
               style: style.textButton(),
-              child: const Text('用于 JSON 校验'),
+              child: const Text('Dùng để kiểm tra JSON'),
             ),
           ),
         if (result.request case final request?)
@@ -707,7 +707,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  '${request.settings.modelId ?? '未选择模型'} · ${request.behaviorSource} · 去屏蔽词${request.restore ? '开启' : '关闭'}',
+                  '${request.settings.modelId ?? 'Chưa chọn mô hình'} · ${request.behaviorSource} · Khôi phục từ bị che ${request.restore ? 'Bật' : 'Đóng'}',
                   key: const ValueKey('sandbox-result-config'),
                   style: muted,
                 ),
@@ -715,7 +715,7 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
                   TextButton(
                     onPressed: widget.onViewRequest,
                     style: style.textButton(size: 12),
-                    child: const Text('查看本次请求'),
+                    child: const Text('Xem yêu cầu lần này'),
                   ),
               ],
             ),
@@ -728,10 +728,10 @@ class _AiSandboxResultViewState extends State<AiSandboxResultView> {
 AiSandboxResult aiSandboxValidate(String source, String raw) {
   if (source.trim().isEmpty) {
     return AiSandboxResult(
-      title: '校验未通过',
+      title: 'Kiểm tra không đạt',
       source: source,
       raw: raw,
-      message: 'ORIGINAL_REQUIRED · 请填写原文',
+      message: 'ORIGINAL_REQUIRED · Vui lòng điền nguyên văn',
     );
   }
   try {
@@ -741,14 +741,14 @@ AiSandboxResult aiSandboxValidate(String source, String raw) {
     );
     final validation = const AiValidator().validateContent(raw, snapshot);
     return AiSandboxResult(
-      title: validation.valid ? '校验通过' : '校验未通过',
+      title: validation.valid ? 'Kiểm tra đạt' : 'Kiểm tra không đạt',
       source: snapshot.requestText,
       raw: raw,
       validation: validation,
     );
   } on AiSnapshotException catch (error) {
     return AiSandboxResult(
-      title: '校验未通过',
+      title: 'Kiểm tra không đạt',
       source: source,
       raw: raw,
       message: 'SNAPSHOT_INVALID · ${error.message}',

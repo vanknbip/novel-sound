@@ -226,13 +226,13 @@ class ReaderControls extends StatelessWidget {
                                     icon: autoTurnActive
                                         ? CupertinoIcons.pause_circle
                                         : CupertinoIcons.play_circle,
-                                    label: '自动',
+                                    label: 'Tự động',
                                     onPressed: onAutoTurn,
                                   ),
                                   _DockAction(
                                     key: const ValueKey('reader-replace-entry'),
                                     icon: CupertinoIcons.arrow_2_squarepath,
-                                    label: '替换',
+                                    label: 'Thay thế',
                                     onPressed: onReplace,
                                   ),
                                   _DockAction(

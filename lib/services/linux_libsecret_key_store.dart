@@ -70,7 +70,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
   static const _schemaName = 'com.fqapp.fqapp.secure_keys';
   static const _attributeName = 'account';
   static const _attributeValue = 'fqapp_secure_keys_v1';
-  static const _label = '什锦铺本机密钥';
+  static const _label = 'Khóa trên máy của Thập Cẩm Phô';
 
   /// C 结构体自检：libsecret `SecretSchema` 在 64 位 ABI 下为 592 字节
   /// （name 8 + flags 4 + 32×16 attributes + reserved 4 + 7×8 保留指针 + 对齐）。
@@ -101,7 +101,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
         if (text.isEmpty) return <String, String>{};
         final decoded = jsonDecode(text);
         if (decoded is! Map) {
-          throw const LinuxKeyringException('密钥条目不是对象');
+          throw const LinuxKeyringException('Mục khóa không phải đối tượng');
         }
         return {
           for (final entry in decoded.entries)
@@ -168,7 +168,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
     final service = api.serviceGetSync(0x2 | 0x4, nullptr, error);
     _throwOnError(api, error, 'service');
     if (service == nullptr) {
-      throw const LinuxKeyringException('密钥服务不可用');
+      throw const LinuxKeyringException('Dịch vụ khóa không khả dụng');
     }
     api.objectUnref(service);
   }
@@ -204,7 +204,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
     final errorPointer = error.value;
     if (errorPointer == nullptr) return;
     final message = errorPointer.ref.message == nullptr
-        ? '未知错误'
+        ? 'Lỗi không xác định'
         : errorPointer.ref.message.toDartString();
     api.gErrorFree(errorPointer);
     error.value = nullptr;

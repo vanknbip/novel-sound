@@ -181,7 +181,7 @@ class _ReaderVideoButtonState extends State<ReaderVideoButton>
     return Semantics(
       button: true,
       enabled: !widget.loading && widget.onTap != null,
-      label: widget.loading ? '正在打开改编剧' : '播放本书改编剧',
+      label: widget.loading ? 'Đang mở phim chuyển thể' : 'Phát phim chuyển thể của cuốn này',
       child: Material(
         color: preset.isEink ? Colors.white : background,
         shape: StadiumBorder(
@@ -218,7 +218,7 @@ class _ReaderVideoButtonState extends State<ReaderVideoButton>
               left: 14,
               right: 47,
               child: Text(
-                '播放本书改编剧',
+                'Phát phim chuyển thể của cuốn này',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: Colors.white, fontSize: 13),
@@ -238,7 +238,7 @@ class _ReaderVideoButtonState extends State<ReaderVideoButton>
                       child: Center(
                         // 与「听」同一个上界：42 圆里字号 ≤ 42/√2 ≈ 29。
                         child: Text(
-                          '看',
+                          'Xem',
                           style: TextStyle(color: Colors.black, fontSize: 28),
                         ),
                       ),

@@ -64,13 +64,13 @@ class SeriesDetailReviews extends StatelessWidget {
   Widget _body(BuildContext context, HomePalette palette) {
     if (loading) return const SeriesDetailSkeleton();
     if (failed) {
-      return SeriesRetryInline(message: '剧评加载失败', onRetry: onRetry);
+      return SeriesRetryInline(message: 'Tải đánh giá phim thất bại', onRetry: onRetry);
     }
     if (comments.isEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Text(
-          '暂无剧评',
+          'Chưa có bình luận phim',
           key: const ValueKey('series-detail-comments-empty'),
           style: TextStyle(fontSize: 13, color: palette.muted),
         ),
@@ -222,10 +222,10 @@ String relativeTime(DateTime? time) {
   if (time == null) return '';
   final local = time.toLocal();
   final diff = DateTime.now().difference(local);
-  if (diff.inMinutes < 1) return '刚刚';
-  if (diff.inHours < 1) return '${diff.inMinutes} 分钟前';
-  if (diff.inDays < 1) return '${diff.inHours} 小时前';
-  if (diff.inDays < 30) return '${diff.inDays} 天前';
+  if (diff.inMinutes < 1) return 'Vừa xong';
+  if (diff.inHours < 1) return '${diff.inMinutes} phút trước';
+  if (diff.inDays < 1) return '${diff.inHours} giờ trước';
+  if (diff.inDays < 30) return '${diff.inDays} ngày trước';
   String two(int value) => value.toString().padLeft(2, '0');
   return '${local.year}-${two(local.month)}-${two(local.day)}';
 }

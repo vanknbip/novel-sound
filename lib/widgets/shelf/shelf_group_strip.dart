@@ -35,11 +35,11 @@ class ShelfGroupStrip extends StatelessWidget {
     final palette = HomePalette.of(context);
     final accent = palette.eink ? palette.ink : HomePalette.accentOf(context);
     final tabs = <({String id, String label})>[
-      (id: ShelfCategory.all, label: '全部 · $totalCount'),
+      (id: ShelfCategory.all, label: 'Tất cả · $totalCount'),
       for (final entry in groups.entries)
         (id: entry.key, label: '${entry.value} · ${counts[entry.key] ?? 0}'),
       if (groups.isNotEmpty || selected == ShelfCategory.unfiled)
-        (id: ShelfCategory.unfiled, label: '未分组 · $unfiledCount'),
+        (id: ShelfCategory.unfiled, label: 'Chưa phân nhóm · $unfiledCount'),
     ];
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.4,
@@ -108,10 +108,10 @@ class ShelfGroupStrip extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Tooltip(
-              message: '管理分组',
+              message: 'Quản lý nhóm',
               child: Semantics(
                 button: true,
-                label: '管理分组',
+                label: 'Quản lý nhóm',
                 child: InkWell(
                   key: const Key('shelf-group-strip-manage'),
                   onTap: onManage,

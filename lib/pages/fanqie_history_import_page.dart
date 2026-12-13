@@ -55,7 +55,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
   BackendRequest? _request;
   bool _error = false;
   bool _loadingLatest = true;
-  String _previewSource = '最近采集';
+  String _previewSource = 'Thu thập gần đây';
   bool _busy = false;
   String? _message;
 
@@ -109,18 +109,18 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
         _error = true;
         _message = switch (error) {
           FormatException() => error.message,
-          BackendRequestAborted() => '读取已取消，未导入本机',
+          BackendRequestAborted() => 'Đọc đã hủy, chưa nhập vào máy này',
           MissingPluginException() =>
             isLinuxDesktop
-                ? '当前环境无法选择文件，请检查桌面文件选择器后重试'
-                : '当前环境不支持此操作，请使用 Android 应用',
+                ? 'Môi trường hiện tại không thể chọn tệp, hãy kiểm tra bộ chọn tệp desktop rồi thử lại'
+                : 'Môi trường hiện tại không hỗ trợ thao tác này, hãy dùng ứng dụng Android',
           // Never display raw platform/network exceptions containing account data.
           PlatformException() =>
-            isLinuxDesktop ? '文件操作未完成，请重试' : '登录或文件操作未完成，请重试',
+            isLinuxDesktop ? 'Thao tác tệp chưa hoàn thành, vui lòng thử lại' : 'Thao tác đăng nhập hoặc file chưa hoàn tất, vui lòng thử lại',
           _ =>
             isLinuxDesktop
-                ? '文件读取或导入未完成，请检查文件后重试。若正在合并，部分记录可能已写入，可重复导入。'
-                : '操作未完成，请检查网络后重试。若正在合并，部分记录可能已写入，可重复导入。',
+                ? 'Đọc hoặc nhập tệp chưa hoàn thành, vui lòng kiểm tra tệp rồi thử lại. Nếu đang gộp, một số bản ghi có thể đã được ghi, có thể nhập lại.'
+                : 'Thao tác chưa hoàn thành, hãy kiểm tra mạng rồi thử lại. Nếu đang gộp, một số bản ghi có thể đã ghi, có thể nhập lại.',
         };
       });
     } finally {
@@ -153,7 +153,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
   Future<void> _collect() => _run(() async {
     setState(() {
       _libraryPreview = null;
-      _captureProgress = '等待你在官方页面完成登录';
+      _captureProgress = 'Đang chờ bạn hoàn tất đăng nhập trên trang chính thức';
     });
     final request = BackendRequest();
     _request = request;
@@ -176,7 +176,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
       });
     }
     if (capture == null || capture.sources.isEmpty) {
-      if (mounted) setState(() => _message = '采集已取消，未保存新文件');
+      if (mounted) setState(() => _message = 'Thu thập đã hủy, chưa lưu tệp mới');
       return;
     }
     // Keep the in-memory result available for export even if private storage
@@ -185,11 +185,11 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
       final saved = await _collector.save(capture);
       if (mounted) {
         setState(
-          () => _message = saved ? '书架数据已保存，解析后即可预览并导入' : '本机保存未完成，当前数据仍可导出',
+          () => _message = saved ? 'Dữ liệu kệ sách đã lưu, phân tích xong có thể xem trước và nhập' : 'Lưu trên máy này chưa hoàn tất, dữ liệu hiện tại vẫn có thể xuất',
         );
       }
     } on PlatformException {
-      if (mounted) setState(() => _message = '本机保存失败，当前数据仍可导出');
+      if (mounted) setState(() => _message = 'Lưu trên máy này thất bại, dữ liệu hiện tại vẫn có thể xuất');
     }
   });
 
@@ -199,7 +199,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
     if (!mounted) return;
     setState(() {
       if (preview == null) {
-        _message = '已取消选择';
+        _message = 'Đã hủy lựa chọn';
       } else {
         _previewSource = '历史文件';
         _libraryPreview = FanqieImportPreview(
@@ -233,7 +233,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
     final saved = await _collector.save(capture);
     if (mounted) {
       setState(
-        () => _message = saved ? '补取结果已保存，可导出完整分卷包；未修改本机书架' : '保存未完成，请先导出当前结果',
+        () => _message = saved ? 'Kết quả lấy bổ sung đã lưu, có thể xuất gói phân quyển đầy đủ; không sửa đổi kệ sách trên máy này' : 'Lưu chưa hoàn tất, vui lòng xuất kết quả hiện tại trước',
       );
     }
   });
@@ -250,7 +250,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
     if (mounted) {
       setState(() {
         _libraryPreview = preview;
-        _previewSource = '番茄书架';
+        _previewSource = 'Kệ sách Fanqie';
       });
     }
   });
@@ -263,34 +263,34 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
       setState(() {
         _libraryPreview = null;
         _message = result.shelf > 0
-            ? '已合并书架 ${result.shelf} 本、历史 ${result.history} 本；'
-                  '保留较新的本机阅读位置。重复导入不会产生重复书籍。'
-            : '已合并历史 ${result.history} 本（未新增书架）；'
-                  '保留较新的本机阅读位置。重复导入不会产生重复书籍。';
+            ? 'Đã gộp kệ sách ${result.shelf} cuốn, lịch sử ${result.history} cuốn;'
+                  'Giữ lại vị trí đọc mới hơn trên máy. Nhập lại sẽ không tạo sách trùng lặp.'
+            : 'Đã gộp lịch sử ${result.history} cuốn (không thêm kệ sách);'
+                  'Giữ lại vị trí đọc mới hơn trên máy. Nhập lại sẽ không tạo sách trùng lặp.';
       });
     }
   });
 
   String _previewSummary(FanqieImportPreview parsed) {
     if (_previewSource == '历史文件') {
-      return '历史文件仅包含阅读记录，将全部 ${parsed.records.length} 本导入浏览历史，'
-          '不加入书架；保留较新的本机阅读位置。';
+      return 'Tệp lịch sử chỉ chứa bản ghi đọc, sẽ nhập toàn bộ ${parsed.records.length} cuốn vào lịch sử duyệt,'
+          'Không thêm vào kệ sách; giữ vị trí đọc mới hơn trên máy này.';
     }
     if (parsed.shelfCount == 0 && parsed.shelfSourceFailed) {
-      return '书架接口未能采集成功，本次仅将 ${parsed.records.length} 本导入浏览历史，'
-          '不写入书架；保留较新的本机阅读位置。';
+      return 'Giao diện kệ sách thu thập không thành công, lần này chỉ nhập ${parsed.records.length} cuốn vào lịch sử duyệt,'
+          'Không ghi vào kệ sách; giữ vị trí đọc mới hơn trên máy này.';
     }
     if (parsed.shelfCount == 0) {
-      return '番茄账号书架中暂无小说，本次仅将 ${parsed.records.length} 本导入浏览历史；'
-          '保留较新的本机阅读位置。';
+      return 'Kệ sách tài khoản Fanqie hiện chưa có truyện, lần này chỉ nhập ${parsed.records.length} cuốn vào lịch sử duyệt;'
+          'Giữ lại vị trí đọc mới hơn trên máy.';
     }
-    return '仅将番茄书架中的 ${parsed.shelfCount} 本加入本机书架，'
-        '全部 ${parsed.records.length} 本加入浏览历史，保留较新的本机阅读位置。';
+    return 'Chỉ thêm ${parsed.shelfCount} cuốn trong kệ sách Fanqie vào kệ sách máy này,'
+        'Thêm toàn bộ ${parsed.records.length} cuốn vào lịch sử duyệt, giữ lại vị trí đọc mới hơn trên máy.';
   }
 
   String _mergeButtonLabel(FanqieImportPreview parsed) => parsed.shelfCount > 0
       ? '导入书架 ${parsed.shelfCount} 本、历史 ${parsed.records.length} 本'
-      : '导入 ${parsed.records.length} 本到浏览历史';
+      : 'Nhập ${parsed.records.length} cuốn vào lịch sử duyệt';
 
   Future<void> _loadLatest() async {
     try {
@@ -305,7 +305,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
 
   Future<void> _logout() => _run(() async {
     await _service.clearSession();
-    if (mounted) setState(() => _message = '已退出本应用中的番茄网页登录，已采集的数据仍保留');
+    if (mounted) setState(() => _message = 'Đã thoát đăng nhập web Fanqie trong ứng dụng này, dữ liệu đã thu thập vẫn được giữ lại');
   });
 
   @override
@@ -328,17 +328,17 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
       color: classic ? palette.muted : scheme.onSurfaceVariant,
     );
     final captureInfo =
-        '${capture?.received ?? 0} 个响应已保存 · 无需重新登录'
-        '${capture != null && capture.stopReason.isNotEmpty ? ' · 部分采集' : ''}';
+        '${capture?.received ?? 0} phản hồi đã lưu · Không cần đăng nhập lại'
+        '${capture != null && capture.stopReason.isNotEmpty ? ' · thu thập một phần' : ''}';
     final content = <Widget>[
       KeyedSubtree(
         key: _anchor.keyFor('heading'),
         child: SettingsHeading(
           icon: LucideIcons.book_open,
-          title: '书架和进度，一起带回来',
+          title: 'Mang kệ sách và tiến độ trở lại cùng nhau',
           subtitle: isLinuxDesktop
-              ? 'Linux 仅支持导入已保存的番茄历史 JSON，预览后合并到本机浏览历史。'
-              : '仅将账号书架小说导入本机书架，全部小说加入浏览历史。',
+              ? 'Linux chỉ hỗ trợ nhập JSON lịch sử Fanqie đã lưu, xem trước rồi hợp nhất vào lịch sử duyệt trên máy này.'
+              : 'Chỉ nhập truyện trong kệ sách tài khoản vào kệ sách máy này, toàn bộ truyện thêm vào lịch sử duyệt.',
         ),
       ),
       const SizedBox(height: 24),
@@ -346,7 +346,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
         key: _anchor.keyFor('sources'),
         child: const SettingsSection(
           key: ValueKey('fanqie-sources-section'),
-          title: '选择导入来源',
+          title: 'Chọn nguồn nhập',
           code: 'MIGRATION / SOURCE',
         ),
       ),
@@ -359,8 +359,8 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
               key: const ValueKey('fanqie-collect'),
               icon: CupertinoIcons.globe,
               classicIcon: LucideIcons.globe,
-              title: '从番茄账号读取',
-              subtitle: '打开官方页面登录，保留本机登录状态',
+              title: 'Đọc từ tài khoản Fanqie',
+              subtitle: 'Mở trang chính thức để đăng nhập, giữ trạng thái đăng nhập trên máy này',
               enabled: enabled,
               onPressed: _collect,
             ),
@@ -368,8 +368,8 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
             key: const ValueKey('fanqie-pick'),
             icon: CupertinoIcons.doc_text,
             classicIcon: LucideIcons.file_input,
-            title: '从历史文件导入',
-            subtitle: '兼容此前保存的番茄历史 JSON',
+            title: 'Nhập từ tệp lịch sử',
+            subtitle: 'Tương thích JSON lịch sử Fanqie đã lưu trước đây',
             enabled: enabled,
             onPressed: _pick,
           ),
@@ -389,7 +389,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
               Semantics(
                 liveRegion: true,
                 child: AppText(
-                  _captureProgress ?? '正在处理，请稍候…',
+                  _captureProgress ?? 'Đang xử lý, vui lòng chờ…',
                   style: muted.copyWith(fontSize: 13),
                 ),
               ),
@@ -398,7 +398,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
               if (_request != null)
                 GlassTextButton(
                   onPressed: _cancelRead,
-                  child: const AppText('取消读取'),
+                  child: const AppText('Hủy đọc'),
                 ),
             ],
           ),
@@ -409,7 +409,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
         KeyedSubtree(
           key: _anchor.keyFor('capture'),
           child: const SettingsSection(
-            title: '最近一次采集',
+            title: 'Lần thu thập gần nhất',
             code: 'MIGRATION / CAPTURED',
           ),
         ),
@@ -429,7 +429,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
               key: const ValueKey('fanqie-use-capture'),
               icon: CupertinoIcons.clock,
               classicIcon: LucideIcons.clock,
-              title: '使用已保存的书架数据',
+              title: 'Sử dụng dữ liệu kệ sách đã lưu',
               subtitle: classic ? captureInfo : null,
               enabled: enabled,
               onPressed: _prepareLibrary,
@@ -444,11 +444,11 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
           key: _anchor.keyFor('preview'),
           child: SettingsSection(
             key: _previewKey,
-            title: '导入预览 · $_previewSource',
+            title: 'Xem trước nhập · $_previewSource',
             code: 'MIGRATION / PREVIEW',
             subtitle: parsed.records.isEmpty
                 ? ''
-                : '共 ${parsed.records.length} 本',
+                : 'Tổng cộng ${parsed.records.length} cuốn',
           ),
         ),
         const SizedBox(height: 14),
@@ -462,10 +462,10 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                 children: [
                   SettingsStats(
                     values: {
-                      '加入书架': parsed.shelfCount,
-                      '加入历史': parsed.records.length,
-                      '章节已定位': parsed.matched,
-                      '待重试': parsed.unresolved,
+                      'Thêm vào kệ sách': parsed.shelfCount,
+                      'Thêm vào lịch sử': parsed.records.length,
+                      'Đã định vị chương': parsed.matched,
+                      'Chờ thử lại': parsed.unresolved,
                     },
                   ),
                   const SizedBox(height: 14),
@@ -474,7 +474,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                     style: muted.copyWith(fontSize: 13),
                   ),
                   const SizedBox(height: 8),
-                  Text('未取得章节的作品从头开始；已定位的作品从对应章节开头续读。', style: subtle),
+                  Text('Tác phẩm chưa lấy được chương bắt đầu từ đầu; tác phẩm đã định vị tiếp tục đọc từ đầu chương tương ứng.', style: subtle),
                   if (!classic) const SizedBox(height: 16),
                 ],
               ),
@@ -499,7 +499,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                 child: Text(
                   parsed.shelfCount > 0
                       ? '仅展示前 6 本（书架优先），导入包含书架 ${parsed.shelfCount} 本、历史 ${parsed.records.length} 本'
-                      : '仅展示前 6 本，导入包含全部 ${parsed.records.length} 本浏览历史',
+                      : 'Chỉ hiển thị 6 cuốn đầu, nhập gồm toàn bộ ${parsed.records.length} cuốn trong lịch sử duyệt',
                   style: subtle,
                 ),
               ),
@@ -530,9 +530,9 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
         key: _anchor.keyFor('footer'),
         child: Text(
           isLinuxDesktop
-              ? 'Linux 仅支持历史 JSON 文件导入，不支持账号读取或最近采集。选择文件后先预览，确认后才合并到本机。'
-              : '只读取番茄数据，不向账号写入。网页登录状态保存在本应用中，可在右上角退出；'
-                    '导出文件不含登录凭证。',
+              ? 'Linux chỉ hỗ trợ nhập tệp JSON lịch sử, không hỗ trợ đọc tài khoản hoặc thu thập gần đây. Sau khi chọn tệp hãy xem trước, xác nhận rồi mới hợp nhất vào máy này.'
+              : 'Chỉ đọc dữ liệu Fanqie, không ghi vào tài khoản. Trạng thái đăng nhập web được lưu trong ứng dụng này, có thể thoát ở góc trên bên phải;'
+                    'Tệp xuất không chứa thông tin đăng nhập.',
           style: subtle,
         ),
       ),
@@ -540,7 +540,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
     return PopScope(
       canPop: !_busy,
       child: SettingsArchivePage(
-        title: '导入番茄书架',
+        title: 'Nhập kệ sách Fanqie',
         code: 'MIGRATION / FANQIE',
         actions: [if (!isLinuxDesktop) _loginActions(enabled)],
         // The pre-#291 page owns a fixed bottom action bar (busy progress or
@@ -587,16 +587,16 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
               Semantics(
                 liveRegion: true,
                 child: Text(
-                  _captureProgress ?? '正在处理，请稍候…',
+                  _captureProgress ?? 'Đang xử lý, vui lòng chờ…',
                   style: TextStyle(color: palette.ink, fontSize: 13),
                 ),
               ),
               if (_request != null)
-                TextButton(onPressed: _cancelRead, child: const Text('取消读取')),
+                TextButton(onPressed: _cancelRead, child: const Text('Hủy đọc')),
             ] else
               DataTransferAction(
                 label: parsed == null
-                    ? '解析并预览已保存的数据'
+                    ? 'Phân tích và xem trước dữ liệu đã lưu'
                     : _mergeButtonLabel(parsed),
                 onPressed:
                     enabled && (parsed == null || parsed.records.isNotEmpty)
@@ -621,15 +621,15 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
     final scheme = Theme.of(context).colorScheme;
     return SettingsDisclosure(
       key: const ValueKey('fanqie-capture-details'),
-      title: '采集详情与文件',
+      title: 'Chi tiết và tệp thu thập',
       expanded: _captureExpanded,
       onExpandedChanged: (value) => setState(() => _captureExpanded = value),
       children: [
         if (capture.stopReason.isNotEmpty)
           SettingsMessage(message: capture.stopReason, error: true),
         Text(
-          '已保存 ${capture.parts.length} 个分卷，失败 ${capture.failed} 个响应。'
-          '响应数量不是书籍数量。',
+          'Đã lưu ${capture.parts.length} tập phân đoạn, thất bại ${capture.failed} phản hồi.'
+          'Số lượng phản hồi không phải số lượng sách.',
           style: muted.copyWith(fontSize: 12),
         ),
         for (final group in _captureSummary(capture).entries)
@@ -664,13 +664,13 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
           runSpacing: 8,
           children: [
             SettingsAction(
-              label: '补齐书籍资料',
+              label: 'Bổ sung đầy đủ thông tin sách',
               icon: LucideIcons.refresh_cw,
               compact: true,
               onPressed: _busy ? null : _resumeMetadata,
             ),
             SettingsAction(
-              label: '导出原始数据',
+              label: 'Xuất dữ liệu gốc',
               icon: LucideIcons.download,
               compact: true,
               onPressed: _busy
@@ -679,7 +679,7 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
                       final saved = await _collector.export(capture);
                       if (mounted) {
                         setState(
-                          () => _message = saved ? '原始数据文件已导出' : '已取消导出',
+                          () => _message = saved ? 'Tệp dữ liệu gốc đã được xuất' : '已取消导出',
                         );
                       }
                     }),
@@ -707,12 +707,12 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
     final palette = HomePalette.of(context);
     final scheme = Theme.of(context).colorScheme;
     final title = (record['title'] as String).isEmpty
-        ? '未注明书名'
+        ? 'Chưa ghi tên sách'
         : record['title'] as String;
     final chapter =
         record['ep'] as String? ??
         (record['chapterId'] == null ? '未取得阅读章节' : '打开时重新匹配章节');
-    final subtitle = '${inShelf ? '书架 + 历史 · ' : '仅历史 · '}$chapter';
+    final subtitle = '${inShelf ? 'Kệ sách + lịch sử · ' : 'Chỉ lịch sử · '}$chapter';
     if (classic) {
       return ListTile(
         key: ValueKey('fanqie-record-${_recordKey(record)}'),
@@ -766,10 +766,10 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
 
   Widget _loginActions(bool enabled) => PopupMenuButton<String>(
     enabled: enabled,
-    tooltip: '登录管理',
+    tooltip: 'Quản lý đăng nhập',
     onSelected: (_) => _logout(),
     itemBuilder: (_) => [
-      const PopupMenuItem(value: 'logout', child: Text('退出网页登录')),
+      const PopupMenuItem(value: 'logout', child: Text('Thoát đăng nhập web')),
     ],
   );
 
@@ -800,22 +800,22 @@ class _FanqieHistoryImportPageState extends State<FanqieHistoryImportPage> {
 
   Map<String, String> _captureSummary(FanqieLibraryCapture capture) {
     const labels = {
-      'shelf_list': '书架列表',
-      'shelf_info': '书架完整信息',
-      'history': '阅读历史',
-      'progress_list': '进度列表',
-      'progress_batch': '按作品查询进度',
-      'folder_list': '文件夹列表',
-      'folder_detail': '文件夹内容',
-      'topping': '置顶信息',
-      'tabs': '书架标签',
-      'book_detail': '书籍详情',
+      'shelf_list': 'Danh sách kệ sách',
+      'shelf_info': 'Thông tin đầy đủ của kệ sách',
+      'history': 'Lịch sử đọc',
+      'progress_list': 'Danh sách tiến độ',
+      'progress_batch': 'Tra tiến độ theo tác phẩm',
+      'folder_list': 'Danh sách thư mục',
+      'folder_detail': 'Nội dung thư mục',
+      'topping': 'Thông tin ghim',
+      'tabs': 'Nhãn kệ sách',
+      'book_detail': 'Chi tiết sách',
     };
     return {
       for (final entry in labels.entries)
         entry.value: [
           for (final status in ['received', 'failed', 'incomplete'])
-            '${{'received': '收到', 'failed': '失败', 'incomplete': '分页未完成'}[status]} '
+            '${{'received': 'Đã nhận', 'failed': 'Thất bại', 'incomplete': 'Phân trang chưa xong'}[status]} '
                 '${capture.sources.where((s) => s['resource'] == entry.key && s['status'] == status).length}',
         ].join(' / '),
     };

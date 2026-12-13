@@ -393,7 +393,7 @@ class _PluginSourceHomeBodyState extends State<PluginSourceHomeBody> {
     } else if (!channelSupported) {
       content = PluginCapabilityDegradedView(
         plugin: widget.plugin,
-        capabilityLabel: '${_channel.label}频道',
+        capabilityLabel: 'Kênh ${_channel.label}',
         onSwitchSource: () => showBookSourceSwitcherSheet(context),
       );
     } else if (_loading && _items.isEmpty) {
@@ -409,7 +409,7 @@ class _PluginSourceHomeBodyState extends State<PluginSourceHomeBody> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '加载插件「${_channel.label}」失败：$_error',
+                'Tải plugin 「${_channel.label}」 thất bại: $_error',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
@@ -449,7 +449,7 @@ class _PluginSourceHomeBodyState extends State<PluginSourceHomeBody> {
                 if (_items.isEmpty)
                   const SliverFillRemaining(
                     hasScrollBody: false,
-                    child: Center(child: Text('当前频道暂无内容')),
+                    child: Center(child: Text('Kênh hiện tại chưa có nội dung')),
                   )
                 else
                   SliverPadding(
@@ -529,7 +529,7 @@ class _PluginSourceBanner extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '当前书源：${plugin.name}（v${plugin.version}）· $caps',
+                  'Nguồn truyện hiện tại: ${plugin.name} (v${plugin.version}) · $caps',
                   style: Theme.of(
                     context,
                   ).textTheme.bodySmall?.copyWith(color: palette.ink),
@@ -539,7 +539,7 @@ class _PluginSourceBanner extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () => showBookSourceSwitcherSheet(context),
-                child: const Text('切换'),
+                child: const Text('Chuyển đổi'),
               ),
             ],
           ),
@@ -553,7 +553,7 @@ class _PluginSourceBanner extends StatelessWidget {
                   plugin.supportsSearch ? Icons.search : Icons.block,
                   size: 16,
                 ),
-                label: Text(plugin.supportsSearch ? '搜索' : '搜索(未支持)'),
+                label: Text(plugin.supportsSearch ? '搜索' : 'Tìm kiếm (chưa hỗ trợ)'),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -572,7 +572,7 @@ class _PluginSourceBanner extends StatelessWidget {
                       : Icons.block,
                   size: 16,
                 ),
-                label: Text(plugin.supportsCategories ? '分类' : '分类(未支持)'),
+                label: Text(plugin.supportsCategories ? '分类' : 'Thể loại (chưa hỗ trợ)'),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -589,7 +589,7 @@ class _PluginSourceBanner extends StatelessWidget {
                       : Icons.block,
                   size: 16,
                 ),
-                label: Text(plugin.supportsRankings ? '榜单' : '榜单(未支持)'),
+                label: Text(plugin.supportsRankings ? '榜单' : 'Bảng xếp hạng (chưa hỗ trợ)'),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -670,7 +670,7 @@ class _PluginSourceCategoryPageState extends State<PluginSourceCategoryPage> {
     final palette = HomePalette.of(context);
     return Scaffold(
       backgroundColor: palette.canvas,
-      appBar: AppBar(title: Text('${widget.plugin.name} · 分类')),
+      appBar: AppBar(title: Text('${widget.plugin.name} · Thể loại')),
       body: !widget.plugin.supportsCategories
           ? PluginCapabilityDegradedView(
               plugin: widget.plugin,
@@ -684,7 +684,7 @@ class _PluginSourceCategoryPageState extends State<PluginSourceCategoryPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('加载分类失败：$_error'),
+                  Text('Tải thể loại thất bại: $_error'),
                   const SizedBox(height: 12),
                   FilledButton.tonal(onPressed: _load, child: const Text('重试')),
                 ],
@@ -716,7 +716,7 @@ class _PluginSourceCategoryPageState extends State<PluginSourceCategoryPage> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  '当前书源「${widget.plugin.name}」未声明「搜索」能力',
+                                  'Nguồn truyện hiện tại «${widget.plugin.name}» chưa khai báo tính năng «Tìm kiếm»',
                                 ),
                               ),
                             );
@@ -753,7 +753,7 @@ class _PluginSourceCategoryPageState extends State<PluginSourceCategoryPage> {
                               ),
                               if (cat.count > 0)
                                 Text(
-                                  '${cat.count} 本',
+                                  '${cat.count} cuốn',
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: palette.muted,
@@ -847,7 +847,7 @@ class _PluginSourceRankPageState extends State<PluginSourceRankPage> {
     final palette = HomePalette.of(context);
     return Scaffold(
       backgroundColor: palette.canvas,
-      appBar: AppBar(title: Text('${widget.plugin.name} · 榜单')),
+      appBar: AppBar(title: Text('${widget.plugin.name} · Bảng xếp hạng')),
       body: !widget.plugin.supportsRankings
           ? PluginCapabilityDegradedView(
               plugin: widget.plugin,
@@ -861,7 +861,7 @@ class _PluginSourceRankPageState extends State<PluginSourceRankPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('加载榜单失败：$_error'),
+                  Text('Tải bảng xếp hạng thất bại: $_error'),
                   const SizedBox(height: 12),
                   FilledButton.tonal(onPressed: _load, child: const Text('重试')),
                 ],
@@ -1061,7 +1061,7 @@ class _PluginDramaTabPageState extends State<PluginDramaTabPage> {
             final plugin = PluginManager.instance.effectiveActivePlugin;
             if (plugin == null) {
               return const PluginSourceUnavailableView(
-                featureLabel: '短剧频道',
+                featureLabel: 'Kênh phim ngắn',
                 reserveBottomDockClearance: true,
               );
             }
@@ -1086,7 +1086,7 @@ class PluginSourceSearchDegradedPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${plugin.name} · 搜索')),
+      appBar: AppBar(title: Text('${plugin.name} · Tìm kiếm')),
       body: PluginCapabilityDegradedView(
         plugin: plugin,
         capabilityLabel: '搜索',
@@ -1167,13 +1167,13 @@ class _PluginBookCommentsSectionState extends State<PluginBookCommentsSection> {
     if (_error != null) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Text('评论加载失败：$_error'),
+        child: Text('Tải bình luận thất bại: $_error'),
       );
     }
     if (_comments.isEmpty) {
       return const Padding(
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Text('暂无书评'),
+        child: Text('Chưa có bình luận sách'),
       );
     }
     return Column(
@@ -1182,7 +1182,7 @@ class _PluginBookCommentsSectionState extends State<PluginBookCommentsSection> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Text(
-            '书评（${_comments.length}）',
+            'Bình luận sách (${_comments.length})',
             style: Theme.of(context).textTheme.titleSmall,
           ),
         ),

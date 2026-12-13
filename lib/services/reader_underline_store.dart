@@ -267,7 +267,7 @@ class ReaderUnderlineStore {
       final box = await _box();
       if (box == null) {
         if (failWhenUnavailable) {
-          throw StateError('划线存储不可用');
+          throw StateError('Lưu trữ gạch chân không khả dụng');
         }
         return onUnavailable;
       }
@@ -299,7 +299,7 @@ class ReaderUnderlineStore {
         final entry = ReaderUnderline.fromMap(raw);
         final range = ReaderRangeUnderline.fromMap(raw);
         if (entry == null && range == null) {
-          throw const FormatException('划线记录无法读取');
+          throw const FormatException('Không thể đọc bản ghi gạch chân');
         }
         if (entry?.bookId == bookId) out.add(entry!);
       }
@@ -316,7 +316,7 @@ class ReaderUnderlineStore {
           for (final raw in box.values) {
             final entry = ReaderRangeUnderline.fromMap(raw);
             if (entry == null && ReaderUnderline.fromMap(raw) == null) {
-              throw const FormatException('划线记录无法读取');
+              throw const FormatException('Không thể đọc bản ghi gạch chân');
             }
             if (entry?.bookId == bookId) out.add(entry!);
           }
@@ -348,7 +348,7 @@ class ReaderUnderlineStore {
         } else if (selection != null) {
           selections.add(selection);
         } else {
-          throw const FormatException('划线记录无法读取');
+          throw const FormatException('Không thể đọc bản ghi gạch chân');
         }
       }
       return (paragraphs: paragraphs, selections: selections);
@@ -370,7 +370,7 @@ class ReaderUnderlineStore {
           if (!box.containsKey(mark.key)) mark.key: mark.toMap(),
       };
       if (missing.isNotEmpty && box.length + missing.length > maxEntries) {
-        throw StateError('恢复后会超过 $maxEntries 条划线上限');
+        throw StateError('Sau khi khôi phục sẽ vượt giới hạn $maxEntries gạch chân');
       }
       if (!dryRun && missing.isNotEmpty) {
         await box.putAll(missing);

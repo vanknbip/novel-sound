@@ -7,7 +7,7 @@ extension UgcStoryApi on ApiClient {
   /// [UgcStoryPage.nextOffset]; callers do not synthesize either cursor.
   Future<UgcStoryPage> ugcStories({int offset = 0, String? sessionId}) async {
     if (offset < 0) {
-      throw ArgumentError.value(offset, 'offset', '不能小于 0');
+      throw ArgumentError.value(offset, 'offset', 'Không được nhỏ hơn 0');
     }
     final response = await _get(
       _url('/api/v1/recommend/ugc-stories', {
@@ -35,7 +35,7 @@ extension UgcStoryApi on ApiClient {
   Future<UgcStoryDetail> ugcStoryDetail(String postId) async {
     final id = postId.trim();
     if (id.isEmpty || !id.codeUnits.every((unit) => unit >= 48 && unit <= 57)) {
-      throw ArgumentError.value(postId, 'postId', '必须是 UGC 帖子 ID');
+      throw ArgumentError.value(postId, 'postId', 'Phải là ID bài đăng UGC');
     }
     final response = await _get(
       _url('/api/v1/novels/${Uri.encodeComponent(id)}', {}),

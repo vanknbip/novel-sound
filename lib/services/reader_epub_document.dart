@@ -137,13 +137,13 @@ class ReaderEpubDocument {
   Future<String> readSection(String chapterId) async {
     final section = sections.where((s) => s.chapterId == chapterId).firstOrNull;
     if (section == null || !isReaderEpubResourcePath(section.path)) {
-      throw const FormatException('EPUB章节没有对应的原书文档');
+      throw const FormatException('Chương EPUB không có tài liệu sách gốc tương ứng');
     }
     final bytes = await File(
       '$directory${Platform.pathSeparator}${section.path.replaceAll('/', Platform.pathSeparator)}',
     ).readAsBytes();
     if (readerEpubSourceHash(bytes) != section.sourceHash) {
-      throw const FormatException('EPUB章节资源已变化，请重新打开本书');
+      throw const FormatException('Tài nguyên chương EPUB đã thay đổi, vui lòng mở lại cuốn này');
     }
     return decodeReaderEpubText(bytes);
   }
@@ -251,7 +251,7 @@ class ReaderEpubDocumentStore {
         );
     if (parsed.sourceHash != sourceHash ||
         parsed.sections.length != chapters.length) {
-      throw const FormatException('旧导入章节与原书目录无法一一对应，请重新导入以使用原书排版；原文本仍可阅读');
+      throw const FormatException('Chương nhập cũ không thể tương ứng một-một với mục lục sách gốc, vui lòng nhập lại để dùng trình bày sách gốc; văn bản gốc vẫn đọc được');
     }
     final current = List.generate(
       hashes.length,
@@ -262,7 +262,7 @@ class ReaderEpubDocumentStore {
       (i) => hashes[i] == parsed.sections[i].legacyCanonicalHash,
     ).every((same) => same);
     if (!current && !legacy) {
-      throw const FormatException('旧章节缓存与原书内容无法保持原位置映射，原书排版不可用；原文本仍可阅读');
+      throw const FormatException('Cache chương cũ và nội dung sách gốc không thể giữ ánh xạ vị trí gốc, trình bày sách gốc không dùng được; văn bản gốc vẫn đọc được');
     }
     final sections = [
       for (var i = 0; i < chapters.length; i++)
@@ -287,7 +287,7 @@ class ReaderEpubDocumentStore {
       final root = '${temporary.path}${Platform.pathSeparator}resources';
       for (final entry in parsed.resources.entries) {
         if (!isReaderEpubResourcePath(entry.key)) {
-          throw const FormatException('EPUB资源路径无效');
+          throw const FormatException('Đường dẫn tài nguyên EPUB không hợp lệ');
         }
         final file = File(
           '$root${Platform.pathSeparator}${entry.key.replaceAll('/', Platform.pathSeparator)}',

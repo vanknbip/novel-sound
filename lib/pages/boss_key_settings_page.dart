@@ -59,7 +59,7 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
     if (!mounted || updated == null) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('老板键已更新为 ${updated.formatLabel()}')));
+    ).showSnackBar(SnackBar(content: Text('Phím sếp đã cập nhật thành ${updated.formatLabel()}')));
   }
 
   Future<void> _resetDefault() async {
@@ -75,7 +75,7 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
           content: Text(
             result.ok
                 ? '已恢复默认快捷键 ${BossKeyShortcut.defaultShortcut.formatLabel()}'
-                : (result.errorMessage ?? '恢复默认快捷键失败'),
+                : (result.errorMessage ?? 'Khôi phục phím tắt mặc định thất bại'),
           ),
         ),
       );
@@ -94,7 +94,7 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
     final classicTopPadding = featurePadding(context).top;
 
     return SettingsArchivePage(
-      title: '老板键',
+      title: 'Phím sếp',
       code: 'SYSTEM / BOSS KEY',
       child: ListenableBuilder(
         listenable: Listenable.merge([
@@ -114,22 +114,22 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
             SettingsToggleRow(
               key: const ValueKey('settings-boss-key-toggle'),
               icon: CupertinoIcons.eye_slash,
-              title: '启用老板键',
-              description: '按下全局快捷键隐藏窗口（含任务栏），再按一次恢复；播放行为由下方设置决定',
+              title: 'Bật phím sếp',
+              description: 'Nhấn phím tắt toàn cục để ẩn cửa sổ (gồm thanh tác vụ), nhấn lại để khôi phục; hành vi phát do cài đặt bên dưới quyết định',
               value: enabled,
               optimistic: false,
               onChanged: _busy ? null : _setEnabled,
             ),
             GlassSettingMenu<bool>(
               icon: CupertinoIcons.playpause,
-              label: '隐藏时',
+              label: 'Khi ẩn',
               value: prefs.pauseWhenHidden.value,
-              options: const {true: '暂停播放', false: '继续后台播放'},
+              options: const {true: 'Tạm dừng phát', false: 'Tiếp tục phát trong nền'},
               reduceMotion: MediaQuery.disableAnimationsOf(context),
               onChanged: (pause) async {
                 if (!await prefs.setPauseWhenHidden(pause) && context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('隐藏播放行为保存失败，请重试')),
+                    const SnackBar(content: Text('Lưu hành vi phát khi ẩn thất bại, vui lòng thử lại')),
                   );
                 }
               },
@@ -139,8 +139,8 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
                 key: const ValueKey('settings-boss-key-shortcut'),
                 icon: LucideIcons.keyboard,
                 iconTile: true,
-                title: '自定义快捷键',
-                subtitle: '点击后按下想绑定的组合键（支持隐藏或失焦后全局触发）',
+                title: 'Phím tắt tùy chỉnh',
+                subtitle: 'Sau khi nhấn, hãy bấm tổ hợp phím muốn gán (hỗ trợ kích hoạt toàn cục khi ẩn hoặc mất tiêu điểm)',
                 value: shortcutLabel,
                 onTap: _busy ? null : _openRecorder,
               )
@@ -148,8 +148,8 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
               SettingsLinkRow(
                 key: const ValueKey('settings-boss-key-shortcut'),
                 icon: CupertinoIcons.keyboard,
-                title: '自定义快捷键',
-                subtitle: '点击后按下想绑定的组合键（支持隐藏或失焦后全局触发）',
+                title: 'Phím tắt tùy chỉnh',
+                subtitle: 'Sau khi nhấn, hãy bấm tổ hợp phím muốn gán (hỗ trợ kích hoạt toàn cục khi ẩn hoặc mất tiêu điểm)',
                 trailing: _ShortcutBadge(label: shortcutLabel),
                 onTap: _busy ? null : _openRecorder,
               ),
@@ -159,9 +159,9 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
                   key: const ValueKey('settings-boss-key-reset'),
                   icon: LucideIcons.rotate_ccw,
                   iconTile: true,
-                  title: '恢复默认快捷键',
+                  title: 'Khôi phục phím tắt mặc định',
                   subtitle:
-                      '重置为 ${BossKeyShortcut.defaultShortcut.formatLabel()}',
+                      'Đặt lại thành ${BossKeyShortcut.defaultShortcut.formatLabel()}',
                   showChevron: false,
                   onTap: _busy ? null : _resetDefault,
                 )
@@ -169,9 +169,9 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
                 SettingsLinkRow(
                   key: const ValueKey('settings-boss-key-reset'),
                   icon: CupertinoIcons.arrow_counterclockwise,
-                  title: '恢复默认快捷键',
+                  title: 'Khôi phục phím tắt mặc định',
                   subtitle:
-                      '重置为 ${BossKeyShortcut.defaultShortcut.formatLabel()}',
+                      'Đặt lại thành ${BossKeyShortcut.defaultShortcut.formatLabel()}',
                   onTap: _busy ? null : _resetDefault,
                 ),
           ];
@@ -236,25 +236,25 @@ class _BossKeySettingsPageState extends State<BossKeySettingsPage> {
     final Color iconColor;
 
     if (!status.globalHotkeySupported) {
-      headline = '当前会话不支持全局老板键';
-      body = status.errorMessage ?? '当前桌面会话无法监听隐藏后的全局快捷键，已禁用隐藏以防窗口无法恢复。';
+      headline = 'Phiên hiện tại không hỗ trợ phím boss toàn cục';
+      body = status.errorMessage ?? 'Phiên desktop hiện tại không thể nghe phím tắt toàn cục sau khi ẩn, đã tắt ẩn để tránh không khôi phục được cửa sổ.';
       icon = LucideIcons.triangle_alert;
       iconColor = palette.accentText;
     } else if (hasError) {
-      headline = '全局快捷键未生效';
+      headline = 'Phím tắt toàn cục chưa có hiệu lực';
       body = status.errorMessage!;
       icon = LucideIcons.triangle_alert;
       iconColor = palette.accentText;
     } else if (enabled && status.registered) {
-      headline = '全局监听已生效（$shortcutLabel）';
+      headline = 'Lắng nghe toàn cục đã có hiệu lực ($shortcutLabel)';
       body = BossKeyPreferences.instance.pauseWhenHidden.value
-          ? '隐藏时暂停${supportsSystemTts ? '短剧、听书和系统朗读' : '短剧和听书'}；再次按下 $shortcutLabel 恢复窗口并聚焦，播放不会自动恢复。'
-          : '隐藏时继续后台播放；再次按下 $shortcutLabel 恢复窗口并聚焦。';
+          ? '隐藏时暂停${supportsSystemTts ? 'Phim ngắn, nghe sách và đọc hệ thống' : 'Phim ngắn và nghe sách'}；再次按下 $shortcutLabel 恢复窗口并聚焦，播放不会自动恢复。'
+          : 'Khi ẩn vẫn tiếp tục phát nền; nhấn lại $shortcutLabel để khôi phục cửa sổ và lấy tiêu điểm.';
       icon = LucideIcons.shield_check;
       iconColor = palette.accentText;
     } else {
-      headline = '使用说明';
-      body = '开启后，随时按下 $shortcutLabel 即可隐藏窗口和任务栏入口；按「隐藏时」设置暂停或继续播放，再按一次恢复窗口。';
+      headline = 'Hướng dẫn sử dụng';
+      body = 'Sau khi bật, bất cứ lúc nào nhấn $shortcutLabel là có thể ẩn cửa sổ và lối vào thanh tác vụ; theo cài đặt 「Khi ẩn」 tạm dừng hoặc tiếp tục phát, nhấn lại một lần khôi phục cửa sổ.';
       icon = LucideIcons.info;
       iconColor = palette.muted;
     }

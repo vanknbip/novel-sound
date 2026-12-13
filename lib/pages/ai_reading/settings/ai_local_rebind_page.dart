@@ -163,7 +163,7 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                   child: Text(
-                    '选择章节',
+                    'Chọn chương',
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
@@ -231,7 +231,7 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     final snapshot = _snapshot;
     if (bookId == null || chapter == null || snapshot == null) return;
     if (!_matches(binding)) {
-      aiShowSnack(context, '当前章节正文哈希不匹配，不能绑定');
+      aiShowSnack(context, 'Hash nội dung chương hiện tại không khớp, không thể liên kết');
       return;
     }
     final existing = await AiStore.instance.aggregate(
@@ -242,18 +242,18 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     );
     if (existing != null) {
       if (!mounted) return;
-      aiShowSnack(context, '本章已有反馈，请先在反馈管理里处理');
+      aiShowSnack(context, 'Chương này đã có phản hồi, vui lòng xử lý trước trong quản lý phản hồi');
       return;
     }
     if (!mounted) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '绑定到本章？',
+      title: 'Gắn với chương này?',
       message:
-          '将把 ${pendingAggregate.cases.length} 条反馈、'
-          '${pendingAggregate.protections.length} 条保护绑定到「${chapter.title}」。'
-          '绑定只建立章节映射，不会改写正文。',
-      confirmLabel: '确认绑定',
+          'Sẽ đưa ${pendingAggregate.cases.length} phản hồi,'
+          '${pendingAggregate.protections.length} mục bảo vệ liên kết với「${chapter.title}」.'
+          'Việc gắn chỉ tạo ánh xạ chương, không viết lại nội dung.',
+      confirmLabel: 'Xác nhận liên kết',
     );
     if (!confirmed || !mounted) return;
     setState(() => _busyBindingId = binding.id);
@@ -267,11 +267,11 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
       await AiStore.instance.deletePending(binding.id);
       AiReadingController.instance.notifyExternalDataChanged();
       if (!mounted) return;
-      aiShowSnack(context, '已绑定到「${chapter.title}」');
+      aiShowSnack(context, 'Đã liên kết tới 「${chapter.title}」');
       await _load();
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '绑定失败：$error');
+      aiShowSnack(context, 'Gắn kết thất bại: $error');
     } finally {
       if (mounted) setState(() => _busyBindingId = null);
     }
@@ -282,23 +282,23 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     if (bookId == null || !_matches(binding)) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '绑定到本书？',
+      title: 'Gắn với cuốn này?',
       message:
-          '将把来源 ${binding.sourceBookId} 的提示词绑定到「${widget.title ?? bookId}」。'
-          '请确认是同一本书；本书已有的提示词会保留。\n\n'
+          'Sẽ liên kết prompt từ nguồn ${binding.sourceBookId} với 「${widget.title ?? bookId}」.'
+          'Hãy xác nhận đây là cùng một cuốn sách; prompt hiện có của sách sẽ được giữ lại.\n\n'
           '${binding.behaviorPrompt}',
-      confirmLabel: '确认绑定',
+      confirmLabel: 'Xác nhận liên kết',
     );
     if (!confirmed || !mounted) return;
     setState(() => _busyBindingId = binding.id);
     try {
       await AiBackupService.instance.bindBookPrompt(binding, bookId);
       if (!mounted) return;
-      aiShowSnack(context, '本书提示词已绑定');
+      aiShowSnack(context, 'Prompt của cuốn này đã được liên kết');
       await _load();
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '绑定失败：$error');
+      aiShowSnack(context, 'Gắn kết thất bại: $error');
     } finally {
       if (mounted) setState(() => _busyBindingId = null);
     }
@@ -307,20 +307,20 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
   Future<void> _delete(AiPendingBinding binding) async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '删除这条待处理记录？',
-      message: '删除后无法重新绑定这条资产，且不可恢复。',
-      confirmLabel: '删除',
+      title: 'Xóa bản ghi chờ xử lý này?',
+      message: 'Sau khi xóa không thể liên kết lại tài sản này và không thể khôi phục.',
+      confirmLabel: 'Xóa',
       destructive: true,
     );
     if (!confirmed) return;
     try {
       await AiStore.instance.deletePending(binding.id);
       if (!mounted) return;
-      aiShowSnack(context, '已删除');
+      aiShowSnack(context, 'Đã xóa');
       await _load();
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '删除失败：$error');
+      aiShowSnack(context, 'Xóa thất bại: $error');
     }
   }
 
@@ -328,9 +328,9 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     if (_bindings.isEmpty) return;
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '删除全部待处理记录？',
-      message: '共 ${_bindings.length} 条，删除后不可恢复。',
-      confirmLabel: '全部删除',
+      title: 'Xóa tất cả bản ghi chờ xử lý?',
+      message: 'Tổng cộng ${_bindings.length} mục, sau khi xóa không thể khôi phục.',
+      confirmLabel: 'Xóa tất cả',
       destructive: true,
     );
     if (!confirmed) return;
@@ -339,11 +339,11 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
         await AiStore.instance.deletePending(binding.id);
       }
       if (!mounted) return;
-      aiShowSnack(context, '已删除全部待处理记录');
+      aiShowSnack(context, 'Đã xóa tất cả bản ghi chờ xử lý');
       await _load();
     } catch (error) {
       if (!mounted) return;
-      aiShowSnack(context, '删除失败：$error');
+      aiShowSnack(context, 'Xóa thất bại: $error');
     }
   }
 
@@ -351,7 +351,7 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     return SettingsScaffold(
-      title: '本地书待绑定',
+      title: 'Sách cục bộ chờ liên kết',
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
@@ -362,7 +362,7 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      '待处理记录读取失败',
+                      'Đọc bản ghi chờ xử lý thất bại',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -390,19 +390,19 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
               children: [
                 if (_chapters.isNotEmpty &&
                     _bindings.any((binding) => binding.aggregate != null)) ...[
-                  const SettingsSectionHeader(title: '匹配章节'),
+                  const SettingsSectionHeader(title: 'Khớp chương'),
                   const SizedBox(height: 8),
                   SettingsGroupCard(
                     children: [
                       SettingsRow(
                         icon: Icons.menu_book_outlined,
-                        title: '当前章节',
+                        title: 'Chương hiện tại',
                         subtitle: _snapshotLoading
-                            ? '正在校验正文…'
+                            ? 'Đang kiểm tra nội dung…'
                             : _snapshotError != null
-                            ? '正文读取失败'
-                            : _chapter?.title ?? '未选择',
-                        value: '选择',
+                            ? 'Đọc nội dung thất bại'
+                            : _chapter?.title ?? 'Chưa chọn',
+                        value: 'Chọn',
                         onTap: _pickChapter,
                       ),
                     ],
@@ -412,27 +412,27 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
                   Padding(
                     padding: const EdgeInsets.only(top: 16),
                     child: AiInfoCard(
-                      title: '没有待处理记录',
-                      body: '恢复本地书备份后，旧反馈和本书提示词会出现在这里。',
+                      title: 'Không có bản ghi nào chờ xử lý',
+                      body: 'Sau khi khôi phục sao lưu sách local, phản hồi cũ và prompt của cuốn này sẽ xuất hiện tại đây.',
                       icon: Icons.check_circle_outline,
                       tone: AiStatusTone.ok,
                     ),
                   )
                 else ...[
                   const SizedBox(height: 16),
-                  const SettingsSectionHeader(title: '待处理'),
+                  const SettingsSectionHeader(title: 'Chờ xử lý'),
                   const SizedBox(height: 8),
                   SettingsGroupCard(
                     children: [
                       for (final binding in _bindings)
                         SettingsRow(
                           title: binding.title.isEmpty
-                              ? '未命名章节'
+                              ? 'Chương chưa đặt tên'
                               : binding.title,
                           subtitle: binding.aggregate == null
-                              ? '来源书籍 ${binding.sourceBookId}，请确认书籍后绑定'
-                              : '来源章节 ${binding.sourceChapterId}，'
-                                    '用例 ${binding.aggregate!.cases.length} 条，'
+                              ? 'Sách nguồn ${binding.sourceBookId}, vui lòng xác nhận sách rồi liên kết'
+                              : 'Chương nguồn ${binding.sourceChapterId},'
+                                    'Trường hợp kiểm tra ${binding.aggregate!.cases.length} mục,'
                                     '${aiFormatDateTime(binding.createdAt)}',
                           trailing: _bindingTrailing(binding, palette),
                         ),
@@ -447,12 +447,12 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
                     side: BorderSide(color: palette.line),
                     minimumSize: const Size.fromHeight(46),
                   ),
-                  child: const Text('暂不绑定'),
+                  child: const Text('Tạm thời không liên kết'),
                 ),
                 if (_bindings.isNotEmpty)
                   TextButton(
                     onPressed: _deleteAll,
-                    child: const Text('删除全部待处理'),
+                    child: const Text('Xóa tất cả mục chờ xử lý'),
                   ),
               ],
             ),
@@ -469,7 +469,7 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
       );
     }
     final delete = IconButton(
-      tooltip: '删除待处理记录',
+      tooltip: 'Xóa bản ghi chờ xử lý',
       visualDensity: VisualDensity.compact,
       icon: Icon(Icons.delete_outline, size: 20, color: palette.muted),
       onPressed: () => _delete(binding),
@@ -478,7 +478,7 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('不匹配', style: TextStyle(fontSize: 12.5, color: palette.muted)),
+          Text('Không khớp', style: TextStyle(fontSize: 12.5, color: palette.muted)),
           delete,
         ],
       );
@@ -486,7 +486,7 @@ class _AiLocalRebindPageState extends State<AiLocalRebindPage> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        TextButton(onPressed: () => _bind(binding), child: const Text('绑定')),
+        TextButton(onPressed: () => _bind(binding), child: const Text('Gắn kết')),
         delete,
       ],
     );

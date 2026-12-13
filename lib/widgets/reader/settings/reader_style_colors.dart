@@ -94,12 +94,12 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
     final bgType = style.integer('bgType$_suffix');
     final bgStr = style.text('bgStr$_suffix');
     final bgSubtitle = isEinkSlot
-        ? '墨水屏固定纯白，绕过背景图'
+        ? 'Màn hình mực điện tử cố định trắng tinh, bỏ qua ảnh nền'
         : bgType == 1
         ? '内置纹理：${ReaderBackgroundTextures.find(bgStr)?.label ?? bgStr}'
         : bgType > 0
         ? bgStr
-        : '未选择';
+        : 'Chưa chọn';
     final slotPreset = switch (_suffix) {
       'EInk' => ReaderThemePreset.eink,
       'Night' => ReaderThemePreset.dark,
@@ -122,9 +122,9 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
           spacing: 8,
           children: [
             for (final mode in const {
-              '': '日间',
+              '': 'Ban ngày',
               'Night': '夜间',
-              'EInk': '墨水屏',
+              'EInk': 'Màn hình mực điện tử',
             }.entries)
               ChoiceChip(
                 label: Text(mode.value),
@@ -141,7 +141,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
           onChanged: widget.onChanged,
         ),
         ReaderStyleColorRow(
-          label: '强调颜色',
+          label: 'Màu nhấn',
           raw:
               style.values['textAccentColor$_suffix'] ??
               slotPreset.accentColor.toARGB32(),
@@ -149,7 +149,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
           onChanged: (color) => _update({'textAccentColor$_suffix': color}),
         ),
         ReaderStyleColorRow(
-          label: '背景颜色',
+          label: 'Màu nền',
           raw: slotBg.toARGB32(),
           companionColor: slotFg,
           editingBackground: true,
@@ -171,7 +171,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
           ),
         ),
         ListTile(
-          title: const Text('背景图片'),
+          title: const Text('Ảnh nền'),
           subtitle: Text(bgSubtitle),
           trailing: TextButton(
             onPressed: isEinkSlot || widget.backgroundLocked
@@ -181,7 +181,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
                     'bgStr$_suffix':
                         '#${widget.value.themePreset.backgroundColor.toARGB32().toRadixString(16)}',
                   }, clearUseCustomImage: true),
-            child: const Text('移除'),
+            child: const Text('Gỡ bỏ'),
           ),
           onTap:
               widget.onPickImage == null ||
@@ -199,7 +199,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
                 },
         ),
         ReaderNumericControl(
-          label: '背景图片不透明度',
+          label: 'Độ đục của ảnh nền',
           value: style.number('bgAlpha', 100),
           min: 0,
           max: 100,

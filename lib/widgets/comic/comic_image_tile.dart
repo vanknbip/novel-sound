@@ -172,7 +172,7 @@ class _ComicImageTileState extends State<ComicImageTile> {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     return Semantics(
-      label: '第 ${widget.pageNumber} 页漫画',
+      label: 'Truyện tranh trang ${widget.pageNumber}',
       button: widget.onTap != null,
       child: GestureDetector(
         onTap: widget.onTap,
@@ -214,7 +214,7 @@ class _ComicImageTileState extends State<ComicImageTile> {
               ),
             const SizedBox(height: 8),
             Text(
-              '正在加载第 ${widget.pageNumber} 页',
+              'Đang tải trang ${widget.pageNumber}',
               style: TextStyle(fontSize: 13, color: palette.muted),
             ),
           ],
@@ -237,7 +237,7 @@ class _ComicImageTileState extends State<ComicImageTile> {
               Icon(LucideIcons.image_off, size: 24, color: palette.muted),
               const SizedBox(height: 8),
               Text(
-                '第 ${widget.pageNumber} 页加载失败',
+                'Tải trang ${widget.pageNumber} thất bại',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: palette.ink),
               ),
@@ -248,7 +248,7 @@ class _ComicImageTileState extends State<ComicImageTile> {
                   foregroundColor: palette.accentText,
                 ),
                 icon: const Icon(LucideIcons.refresh_cw, size: 16),
-                label: Text(_retrying ? '正在重试' : '重试图片'),
+                label: Text(_retrying ? 'Đang thử lại' : 'Thử hình ảnh lại'),
               ),
             ],
           ),
