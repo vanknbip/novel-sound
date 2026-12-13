@@ -78,3 +78,19 @@
 # The SMB sync connection uses NTLM on Android. SMBJ also carries an optional
 # desktop GSS/Kerberos authenticator, whose JDK classes are unavailable here.
 -dontwarn org.ietf.jgss.**
+
+# --- ML Kit dịch offline (google_mlkit_translation) -----------------------
+# TextTranslator khởi tạo GenericModelManager -> RemoteModelManager.getInstance()
+# ngay trong onAttachedToEngine. ML Kit tìm các ComponentRegistrar qua
+# reflection theo tên class khai trong manifest meta-data; R8 đổi tên/strip
+# các class này khiến khởi tạo ném exception, GeneratedPluginRegistrant nuốt
+# lỗi và channel google_mlkit_on_device_translator không tồn tại
+# (MissingPluginException trên máy thật, build vẫn thành công).
+# Plugin Flutter không kèm consumer rules nên phải giữ tường minh tại đây.
+-keep class com.google.mlkit.** { *; }
+-keep class com.google_mlkit_commons.** { *; }
+-keep class com.google_mlkit_translation.** { *; }
+-keep class com.google.firebase.components.** { *; }
+-keep class * implements com.google.firebase.components.ComponentRegistrar { *; }
+-dontwarn com.google.mlkit.**
+-dontwarn com.google.firebase.components.**

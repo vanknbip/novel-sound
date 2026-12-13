@@ -2,7 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
 
-import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter/services.dart'
+    show MissingPluginException, PlatformException;
 import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:http/http.dart' as http;
 
@@ -397,7 +398,17 @@ class ChapterTranslationService {
     }
     final lower = raw.toLowerCase();
     final String hint;
-    if (lower.contains('play services') ||
+    if (error is MissingPluginException ||
+        lower.contains('missingpluginexception') ||
+        lower.contains('no implementation found')) {
+      // Channel không tồn tại nghĩa là plugin native không đăng ký được
+      // lúc khởi tạo (thường do R8 strip/đổi tên class ML Kit trong bản
+      // release) — không liên quan Play services hay mạng của máy.
+      hint =
+          'Thành phần dịch offline chưa đăng ký được trong bản build này '
+          '(lỗi đóng gói ứng dụng, không phải do máy hay mạng). '
+          'Hãy cập nhật bản mới nhất; tạm thời sẽ dùng Google online.';
+    } else if (lower.contains('play services') ||
         lower.contains('googleplayservices') ||
         lower.contains('service_missing') ||
         lower.contains('service_version_update_required') ||
